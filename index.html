@@ -213,7 +213,8 @@
       gap: 2px;
       font-weight: 800;
     }
-    .slot-em { font-size: 22px; }
+    .slot-em { font-size: 22px; display: flex; align-items: center; justify-content: center; height: 34px; }
+    .slot-img { width: 34px; height: 34px; object-fit: contain; border-radius: 8px; }
     .slot-txt { font-size: 11px; color: #fde047; text-align: center; padding: 0 3px; }
 
     .grid {
@@ -228,7 +229,8 @@
       padding: 11px 10px;
       text-align: center;
     }
-    .prize-em { font-size: 24px; }
+    .prize-em { font-size: 24px; display: flex; align-items: center; justify-content: center; height: 42px; }
+    .prize-img { width: 42px; height: 42px; object-fit: contain; border-radius: 10px; }
     .prize-name { font-size: 14px; font-weight: 800; margin-top: 4px; }
     .prize-val { font-size: 12px; color: #fde047; margin-top: 2px; }
 
@@ -263,7 +265,8 @@
       border-radius: 999px;
       margin-bottom: 8px;
     }
-    .win-big-em { font-size: 56px; margin: 6px 0; }
+    .win-big-em { font-size: 56px; margin: 8px auto; display: flex; align-items: center; justify-content: center; height: 76px; }
+    .win-big-img { width: 76px; height: 76px; object-fit: contain; border-radius: 16px; }
     .win-title { font-size: 20px; font-weight: 800; }
     .win-meta { font-size: 13px; color: #c4b892; margin: 6px 0 14px; }
     .modal-actions { display: flex; flex-direction: column; gap: 8px; }
@@ -390,11 +393,18 @@
 
   <script>
     (function () {
-      const KEY = "anmi_tap_cases3_v1";
+      const KEY = "anmi_tap_cases3_v2";
       const STEP_MS = 5 * 60 * 1000;
       const DAY_MS = 24 * 60 * 60 * 1000;
+      const ENERGY_ICON_SRC = "energy-bolt.png";
 
-      // 3 кейси з прихованими вагами шансів
+      function iconHtml(prize, cls) {
+        if (prize.type === "energy") {
+          return '<img class="' + cls + '" src="' + ENERGY_ICON_SRC + '" alt="Енергія" onerror="this.outerHTML=\'⚡\'" />';
+        }
+        return prize.em;
+      }
+
       const CASES = [
         {
           id: "daily",
@@ -404,10 +414,10 @@
           cost: 0,
           hint: "Безкоштовно раз на 24 години",
           prizes: [
-            { id: "e10", em: "⚡", label: "+10 енергії", short: "+10 ⚡", type: "energy", amount: 10, w: 450 },
-            { id: "e25", em: "⚡", label: "+25 енергії", short: "+25 ⚡", type: "energy", amount: 25, w: 300 },
-            { id: "e50", em: "⚡", label: "+50 енергії", short: "+50 ⚡", type: "energy", amount: 50, w: 170 },
-            { id: "e100", em: "⚡", label: "+100 енергії", short: "+100 ⚡", type: "energy", amount: 100, w: 80 }
+            { id: "e10", em: "⚡", label: "+10 енергії", short: "+10", type: "energy", amount: 10, w: 450 },
+            { id: "e25", em: "⚡", label: "+25 енергії", short: "+25", type: "energy", amount: 25, w: 300 },
+            { id: "e50", em: "⚡", label: "+50 енергії", short: "+50", type: "energy", amount: 50, w: 170 },
+            { id: "e100", em: "⚡", label: "+100 енергії", short: "+100", type: "energy", amount: 100, w: 80 }
           ]
         },
         {
@@ -418,10 +428,10 @@
           cost: 50,
           hint: "Вартість: 50 ⚡ — шанс повернути та примножити",
           prizes: [
-            { id: "ee20", em: "⚡", label: "+20 енергії", short: "+20 ⚡", type: "energy", amount: 20, w: 360 },
-            { id: "ee50", em: "⚡", label: "+50 енергії", short: "+50 ⚡", type: "energy", amount: 50, w: 340 },
-            { id: "ee80", em: "⚡", label: "+80 енергії", short: "+80 ⚡", type: "energy", amount: 80, w: 200 },
-            { id: "ee140", em: "⚡", label: "+140 енергії", short: "+140 ⚡", type: "energy", amount: 140, w: 100 }
+            { id: "ee20", em: "⚡", label: "+20 енергії", short: "+20", type: "energy", amount: 20, w: 360 },
+            { id: "ee50", em: "⚡", label: "+50 енергії", short: "+50", type: "energy", amount: 50, w: 340 },
+            { id: "ee80", em: "⚡", label: "+80 енергії", short: "+80", type: "energy", amount: 80, w: 200 },
+            { id: "ee140", em: "⚡", label: "+140 енергії", short: "+140", type: "energy", amount: 140, w: 100 }
           ]
         },
         {
@@ -552,7 +562,7 @@
         items.forEach(p => {
           const el = document.createElement("div");
           el.className = "slot";
-          el.innerHTML = '<div class="slot-em">' + p.em + '</div><div class="slot-txt">' + p.short + '</div>';
+          el.innerHTML = '<div class="slot-em">' + iconHtml(p, "slot-img") + '</div><div class="slot-txt">' + p.short + '</div>';
           track.appendChild(el);
         });
       }
@@ -570,11 +580,11 @@
           const item = i === winIdx ? winPrize : c.prizes[Math.floor(Math.random() * c.prizes.length)];
           const el = document.createElement("div");
           el.className = "slot";
-          el.innerHTML = '<div class="slot-em">' + item.em + '</div><div class="slot-txt">' + item.short + '</div>';
+          el.innerHTML = '<div class="slot-em">' + iconHtml(item, "slot-img") + '</div><div class="slot-txt">' + item.short + '</div>';
           track.appendChild(el);
         }
 
-        const step = 82; // 74px + 8px gap
+        const step = 82;
         const center = (box.clientWidth || 320) / 2 - 45;
         const dist = Math.max(0, winIdx * step - center);
 
@@ -610,24 +620,4 @@
           row.innerHTML =
             '<div class="case-left">' +
               '<div class="case-icon">' + c.icon + '</div>' +
-              '<div>' +
-                '<strong>' + c.title + '</strong>' +
-                '<div class="muted">' + subText + '</div>' +
-                '<div class="price-pill">' + badgeText + '</div>' +
-              '</div>' +
-            '</div>' +
-            '<button class="btn ' + (isSel ? "" : "btn-sec") + '" type="button">' + (isSel ? "Обрано" : "Обрати") + '</button>';
-
-          row.querySelector("button").addEventListener("click", () => {
-            if (spinning) return;
-            selectedCaseId = c.id;
-            renderReelPreview(c);
-            draw();
-          });
-
-          catalog.appendChild(row);
-        });
-
-        const active = getActiveCase();
-        document.getElementById("activeCaseTitle").textContent = active.title;
-   
+              '<div>'
