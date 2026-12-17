@@ -17,7 +17,7 @@
     }
     .app {
       min-height: 100vh;
-      padding-bottom: 84px;
+      padding-bottom: 86px;
       background: radial-gradient(circle at top, #281f0b 0%, #0e0e13 65%);
     }
 
@@ -61,6 +61,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      padding: 0;
     }
     .avatar-btn {
       width: 38px;
@@ -89,7 +90,7 @@
     .page.active { display: block; }
 
     .play-inner {
-      min-height: calc(100vh - 170px);
+      min-height: calc(100vh - 172px);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -123,6 +124,7 @@
       color: #ffe680;
       pointer-events: none;
       z-index: 60;
+      transform: translate(-50%, -50%);
     }
 
     .e-box { width: 100%; max-width: 430px; }
@@ -330,6 +332,9 @@
     .rar-common { background: rgba(59, 130, 246, 0.25); color: #93c5fd; }
     .rar-rare { background: rgba(168, 85, 247, 0.28); color: #d8b4fe; }
     .rar-epic { background: rgba(245, 158, 11, 0.28); color: #fde047; }
+    .rar-label-common { color: #93c5fd; }
+    .rar-label-rare { color: #d8b4fe; }
+    .rar-label-epic { color: #fde047; }
     .item-sub-name { font-size: 16px; font-weight: 800; }
     .item-rar-line { font-size: 13px; margin-top: 4px; font-weight: 700; }
 
@@ -424,9 +429,9 @@
       <div class="stats-right">
         <div class="tag">
           <span id="uStars">⭐ 0</span>
-          <button class="plus-mini" type="button" onclick="AnMiApp.openDonate()" title="Поповнити зірки">+</button>
+          <button class="plus-mini" id="openDonateBtn" type="button" title="Поповнити зірки">+</button>
         </div>
-        <button class="avatar-btn" id="profileBtn" type="button" onclick="AnMiApp.openProfile()" title="Профіль">
+        <button class="avatar-btn" id="profileBtn" type="button" title="Профіль">
           <span id="avatarFallback">Г</span>
         </button>
       </div>
@@ -439,7 +444,7 @@
           <div class="muted" id="pow">Сила тапу: +1 за клік</div>
         </div>
 
-        <button class="coin" id="coinBtn" type="button" onclick="AnMiApp.tapCoin(event)">A</button>
+        <button class="coin" id="coinBtn" type="button">A</button>
 
         <div class="e-box">
           <div class="e-row">
@@ -459,21 +464,21 @@
             <strong>Сила тапу</strong>
             <div class="muted" id="mInfo">Зараз: +1 | Ціна: 50</div>
           </div>
-          <button class="btn" id="bMult" type="button" onclick="AnMiApp.buyBoost('mult')">Купити</button>
+          <button class="btn" id="bMult" type="button">Купити</button>
         </div>
         <div class="box">
           <div>
             <strong>Макс. енергія</strong>
             <div class="muted" id="cInfo">Ліміт: 500 | Ціна: 75</div>
           </div>
-          <button class="btn" id="bCap" type="button" onclick="AnMiApp.buyBoost('cap')">Купити</button>
+          <button class="btn" id="bCap" type="button">Купити</button>
         </div>
         <div class="box">
           <div>
             <strong>Швидкість енергії</strong>
             <div class="muted" id="rInfo">Зараз: +2/5 хв | Ціна: 100</div>
           </div>
-          <button class="btn" id="bReg" type="button" onclick="AnMiApp.buyBoost('reg')">Купити</button>
+          <button class="btn" id="bReg" type="button">Купити</button>
         </div>
       </div>
     </section>
@@ -488,7 +493,7 @@
               <strong id="activeCaseTitle">Щоденний кейс</strong>
               <div class="muted" id="activeCaseHint">Безкоштовно раз на 24 години</div>
             </div>
-            <button class="btn" id="spinBtn" type="button" onclick="AnMiApp.openCase()">Відкрити</button>
+            <button class="btn" id="spinBtn" type="button">Відкрити</button>
           </div>
           <div class="arrow">▼</div>
           <div class="reel-box" id="reelBox">
@@ -503,24 +508,24 @@
     </section>
   </div>
 
-  <nav class="nav">
-    <button class="tab active" id="tab-play" type="button" onclick="AnMiApp.switchTab('play')">Грати</button>
-    <button class="tab" id="tab-boosts" type="button" onclick="AnMiApp.switchTab('boosts')">Бусти</button>
-    <button class="tab" id="tab-cases" type="button" onclick="AnMiApp.switchTab('cases')">Кейси</button>
+  <nav class="nav" id="bottomNav">
+    <button class="tab active" id="tab-play" data-tab="play" type="button">Грати</button>
+    <button class="tab" id="tab-boosts" data-tab="boosts" type="button">Бусти</button>
+    <button class="tab" id="tab-cases" data-tab="cases" type="button">Кейси</button>
   </nav>
 
   <!-- Картка предмета -->
-  <div class="modal-bg" id="itemModal" onclick="if (event.target === this) AnMiApp.closeModal('itemModal')">
+  <div class="modal-bg" id="itemModal">
     <div class="modal">
       <div class="item-modal-head">
         <h3 class="item-modal-title">Предмет</h3>
-        <button class="close-x" type="button" onclick="AnMiApp.closeModal('itemModal')">✕</button>
+        <button class="close-x" id="closeItemBtn" type="button">✕</button>
       </div>
       <div class="item-hero">
         <div class="item-badge-box rar-common" id="itemBadgeBox">🎁</div>
         <div>
           <div class="item-sub-name" id="itemModalName">Мишка</div>
-          <div class="item-rar-line" id="itemModalRarity">● Звичайний</div>
+          <div class="item-rar-line rar-label-common" id="itemModalRarity">● Звичайний</div>
         </div>
       </div>
       <div class="win-table">
@@ -534,13 +539,13 @@
         </div>
       </div>
       <div class="modal-actions">
-        <button class="btn btn-sec" type="button" onclick="AnMiApp.closeModal('itemModal')">Закрити</button>
+        <button class="btn btn-sec" id="itemOkBtn" type="button">Закрити</button>
       </div>
     </div>
   </div>
 
   <!-- Меню профілю по кліку на аватарку справа вгорі -->
-  <div class="modal-bg" id="profileModal" onclick="if (event.target === this) AnMiApp.closeModal('profileModal')">
+  <div class="modal-bg" id="profileModal">
     <div class="modal">
       <div class="win-badge">ПРОФІЛЬ ГРАВЦЯ</div>
       <div class="win-kicker" id="pName">Гравець</div>
@@ -556,19 +561,19 @@
 
       <div class="promo-box">
         <input class="promo-inp" id="promoCodeInput" type="text" placeholder="Промокод (ANMI100)" />
-        <button class="btn" type="button" onclick="AnMiApp.applyPromo()">ОК</button>
+        <button class="btn" id="applyPromoBtn" type="button">ОК</button>
       </div>
       <div class="muted" id="promoMsg" style="margin-bottom:10px;"></div>
 
       <div class="modal-actions">
-        <button class="btn" type="button" onclick="AnMiApp.openBotDonate()">Підтримка / Донат (@AnMitupbot)</button>
-        <button class="btn btn-sec" type="button" onclick="AnMiApp.closeModal('profileModal')">Закрити</button>
+        <button class="btn" id="profileDonateBtn" type="button">Підтримка / Донат (@AnMitupbot)</button>
+        <button class="btn btn-sec" id="closeProfileBtn" type="button">Закрити</button>
       </div>
     </div>
   </div>
 
   <!-- Вікно виграшу -->
-  <div class="modal-bg" id="winModal" onclick="if (event.target === this) AnMiApp.claimWin()">
+  <div class="modal-bg" id="winModal">
     <div class="modal">
       <div class="win-badge">ВИГРАШ!</div>
       <div class="win-kicker">ТВІЙ ПРИЗ</div>
@@ -586,21 +591,43 @@
         </div>
       </div>
       <div class="modal-actions">
-        <button class="btn" id="winClaimBtn" type="button" onclick="AnMiApp.claimWin()">ЗАБРАТИ ПРИЗ</button>
-        <button class="btn btn-sec" id="winSellBtn" type="button" onclick="AnMiApp.sellWin()" style="display:none;">Продати у зірки</button>
+        <button class="btn" id="winClaimBtn" type="button">ЗАБРАТИ ПРИЗ</button>
+        <button class="btn btn-sec" id="winSellBtn" type="button" style="display:none;">Продати у зірки</button>
       </div>
     </div>
   </div>
 
   <!-- Вікно донату -->
-  <div class="modal-bg" id="donateModal" onclick="if (event.target === this) AnMiApp.closeModal('donateModal')">
+  <div class="modal-bg" id="donateModal">
     <div class="modal">
       <div class="win-badge">ДОНАТ / БАЛАНС ЗІРОК</div>
       <div class="win-kicker">Поповнення ⭐ / GRAM</div>
       <div class="win-sub">Обери спосіб поповнення або тестовий пакет для перевірки:</div>
       <div class="modal-actions">
-        <button class="btn" type="button" onclick="AnMiApp.openBotDonate()">⭐ Оплатити в @AnMitupbot</button>
-        <button class="btn btn-sec" type="button" onclick="AnMiApp.copyGram()">💎 Скопіювати адресу GRAM / TON</button>
-        <button class="btn" type="button" onclick="AnMiApp.addStars(30)">Тест: +30 ⭐</button>
-        <button class="btn" type="button" onclick="AnMiApp.addStars(90)">Тест: +90 ⭐</button>
-        <button class="btn btn-sec" type="button" onclick="AnMiApp.closeModal('donateModal')">Закрити</bu
+        <button class="btn" id="donateBotBtn" type="button">⭐ Оплатити в @AnMitupbot</button>
+        <button class="btn btn-sec" id="copyGramBtn" type="button">💎 Скопіювати адресу GRAM / TON</button>
+        <button class="btn test-star-btn" data-stars="30" type="button">Тест: +30 ⭐</button>
+        <button class="btn test-star-btn" data-stars="90" type="button">Тест: +90 ⭐</button>
+        <button class="btn btn-sec" id="closeDonateBtn" type="button">Закрити</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'anmi_tap_clean_v1';
+      var STEP_MS = 5 * 60 * 1000;
+      var DAY_MS = 24 * 60 * 60 * 1000;
+      var BOLT_SRC = 'energy-bolt.png';
+
+      var CASES = [
+        {
+          id: 'daily',
+          title: 'Щоденний кейс',
+          icon: '🎁',
+          iconType: 'emoji',
+          costType: 'free',
+          cost: 0,
+          hint: 'Безкоштовно раз на 24 години',
+          prizes: [
+            { id: 'd1', em: '⚡', label: '+10 енергі
