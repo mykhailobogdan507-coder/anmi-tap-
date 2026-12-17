@@ -31,6 +31,10 @@
       border-radius: 999px;
       font-size: 14px;
       font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 48vw;
     }
     .screen { display: none; flex: 1; padding: 10px 16px 20px; }
     .screen.active { display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
@@ -62,6 +66,7 @@
       color: #ffe680;
       pointer-events: none;
       animation: floatUp 0.75s ease-out forwards;
+      z-index: 30;
     }
     @keyframes floatUp {
       0% { opacity: 1; transform: translateY(0); }
@@ -92,9 +97,22 @@
       padding: 10px 14px;
       font-weight: 700;
       cursor: pointer;
+      flex-shrink: 0;
     }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-ghost {
+      background: rgba(255,255,255,0.08);
+      color: #ddd;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+    }
     .list-wrap { width: 100%; max-width: 440px; }
+    h2 { margin: 6px 0 14px; font-size: 22px; }
     .nav {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -120,7 +138,7 @@
 <body>
   <div class="top-bar">
     <div class="pill" id="userLabel">Гравець</div>
-    <div class="pill">Bronze</div>
+    <div class="pill" id="leagueLabel">Bronze</div>
   </div>
 
   <section id="screen-play" class="screen active">
@@ -136,7 +154,7 @@
     <div class="energy-box">
       <div class="energy-row">
         <span id="energyText">⚡ 500 / 500</span>
-        <span>+2 / сек</span>
+        <span id="regenText">+2 / сек</span>
       </div>
       <div class="bar"><div id="energyBar" class="bar-fill"></div></div>
     </div>
@@ -159,8 +177,295 @@
         </div>
         <button id="buyCapBtn" class="btn" type="button">Купити</button>
       </div>
+      <div class="card">
+        <div>
+          <div><strong>Швидкість енергії</strong></div>
+          <div class="sub" id="regenInfo">Зараз: +2/сек | Ціна: 100</div>
+        </div>
+        <button id="buyRegenBtn" class="btn" type="button">Купити</button>
+      </div>
+      <button id="resetBtn" class="btn-ghost" type="button">Скинути прогрес</button>
     </div>
   </section>
 
-  <section id="
-    
+  <section id="screen-cases" class="screen">
+    <div class="list-wrap">
+      <h2>Кейси</h2>
+      <div class="card">
+        <div>
+          <div><strong>Щоденний кейс</strong></div>
+          <div class="sub" id="caseTimer">Доступний зараз</div>
+        </div>
+        <button id="openCaseBtn" class="btn" type="button">Відкрити</button>
+      </div>
+      <div class="msg" id="caseMsg"></div>
+    </div>
+  </section>
+
+  <nav class="nav">
+    <button class="nav-btn active" data-tab="play" type="button">Грати</button>
+    <button class="nav-btn" data-tab="boosts" type="button">Бусти</button>
+    <button class="nav-btn" data-tab="cases" type="button">Кейси</button>
+  </nav>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "anmi_tap_save_v2";
+      const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+      if (tg) {
+        try { tg.ready(); } catch (e) {}
+        try { tg.expand(); } catch (e) {}
+      }
+
+      const tgUser = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
+      const defaultName = tgUser && tgUser.first_name ? tgUser.first_name : "Гравець";
+
+      function createDefaultState() {
+        return {
+          balance: 0,
+          tapPower: 1,
+          energy: 500,
+          maxEnergy: 500,
+          regen: 2,
+          multCost: 50,
+          capCost: 75,
+          regenCost: 100,
+          lastCaseTime: 0,
+          lastSeen: Date.now()
+        };
+      }
+
+      let state = createDefaultState();
+
+      function applyOfflineProgress(rawObj) {
+        const merged = Object.assign(createDefaultState(), rawObj || {});
+        merged.balance = Math.max(0, Number(merged.balance) || 0);
+        merged.tapPower = Math.max(1, Number(merged.tapPower) || 1);
+        merged.maxEnergy = Math.max(100, Number(merged.maxEnergy) || 500);
+        merged.regen = Math.max(1, Number(merged.regen) || 2);
+        merged.energy = Math.max(0, Math.min(merged.maxEnergy, Number(merged.energy) || merged.maxEnergy));
+        merged.multCost = Math.max(10, Number(merged.multCost) || 50);
+        merged.capCost = Math.max(10, Number(merged.capCost) || 75);
+        merged.regenCost = Math.max(10, Number(merged.regenCost) || 100);
+        merged.lastCaseTime = Number(merged.lastCaseTime) || 0;
+
+        const now = Date.now();
+        if (merged.lastSeen && now > merged.lastSeen) {
+          const elapsedSec = Math.min(86400, Math.floor((now - merged.lastSeen) / 1000));
+          merged.energy = Math.min(merged.maxEnergy, merged.energy + elapsedSec * merged.regen);
+        }
+        merged.lastSeen = now;
+        return merged;
+      }
+
+      function readLocal() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function writeLocal(serialized) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, serialized);
+        } catch (e) {}
+      }
+
+      function saveState() {
+        state.lastSeen = Date.now();
+        const serialized = JSON.stringify(state);
+        writeLocal(serialized);
+        if (tg && tg.CloudStorage && typeof tg.CloudStorage.setItem === "function") {
+          try {
+            tg.CloudStorage.setItem(STORAGE_KEY, serialized, function () {});
+          } catch (e) {}
+        }
+      }
+
+      const balanceText = document.getElementById("balanceText");
+      const tapPowerText = document.getElementById("tapPowerText");
+      const energyText = document.getElementById("energyText");
+      const regenText = document.getElementById("regenText");
+      const energyBar = document.getElementById("energyBar");
+      const coinBtn = document.getElementById("coinBtn");
+      const multInfo = document.getElementById("multInfo");
+      const capInfo = document.getElementById("capInfo");
+      const regenInfo = document.getElementById("regenInfo");
+      const buyMultBtn = document.getElementById("buyMultBtn");
+      const buyCapBtn = document.getElementById("buyCapBtn");
+      const buyRegenBtn = document.getElementById("buyRegenBtn");
+      const resetBtn = document.getElementById("resetBtn");
+      const caseTimer = document.getElementById("caseTimer");
+      const openCaseBtn = document.getElementById("openCaseBtn");
+      const caseMsg = document.getElementById("caseMsg");
+      const userLabel = document.getElementById("userLabel");
+      const leagueLabel = document.getElementById("leagueLabel");
+
+      userLabel.textContent = defaultName;
+
+      function getLeague(balance) {
+        if (balance >= 50000) return "Diamond";
+        if (balance >= 10000) return "Gold";
+        if (balance >= 1500) return "Silver";
+        return "Bronze";
+      }
+
+      function spawnFloat(x, y, text) {
+        const el = document.createElement("div");
+        el.className = "float-num";
+        el.textContent = text;
+        el.style.left = x + "px";
+        el.style.top = y + "px";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 750);
+      }
+
+      function render() {
+        balanceText.textContent = String(state.balance);
+        leagueLabel.textContent = getLeague(state.balance);
+        tapPowerText.textContent = "Сила тапу: +" + state.tapPower + " за клік";
+        energyText.textContent = "⚡ " + state.energy + " / " + state.maxEnergy;
+        regenText.textContent = "+" + state.regen + " / сек";
+        const pct = Math.max(0, Math.min(100, (state.energy / state.maxEnergy) * 100));
+        energyBar.style.width = pct + "%";
+
+        multInfo.textContent = "Поточне: +" + state.tapPower + " | Ціна: " + state.multCost;
+        capInfo.textContent = "Ліміт: " + state.maxEnergy + " | Ціна: " + state.capCost;
+        regenInfo.textContent = "Зараз: +" + state.regen + "/сек | Ціна: " + state.regenCost;
+
+        buyMultBtn.disabled = state.balance < state.multCost;
+        buyCapBtn.disabled = state.balance < state.capCost;
+        buyRegenBtn.disabled = state.balance < state.regenCost;
+
+        const now = Date.now();
+        const cooldown = 24 * 60 * 60 * 1000;
+        const left = cooldown - (now - state.lastCaseTime);
+        if (state.lastCaseTime === 0 || left <= 0) {
+          caseTimer.textContent = "Доступний зараз";
+          openCaseBtn.disabled = false;
+        } else {
+          const mins = Math.ceil(left / 60000);
+          caseTimer.textContent = "Оновиться через ~" + mins + " хв";
+          openCaseBtn.disabled = true;
+        }
+      }
+
+      coinBtn.addEventListener("pointerdown", function (e) {
+        if (state.energy <= 0) return;
+        const gain = Math.min(state.tapPower, state.energy);
+        state.energy -= gain;
+        state.balance += gain;
+        if (tg && tg.HapticFeedback) {
+          try { tg.HapticFeedback.impactOccurred("light"); } catch (err) {}
+        }
+        spawnFloat(e.clientX || 160, e.clientY || 260, "+" + gain);
+        saveState();
+        render();
+      });
+
+      buyMultBtn.addEventListener("click", function () {
+        if (state.balance < state.multCost) return;
+        state.balance -= state.multCost;
+        state.tapPower += 1;
+        state.multCost = Math.round(state.multCost * 1.6);
+        saveState();
+        render();
+      });
+
+      buyCapBtn.addEventListener("click", function () {
+        if (state.balance < state.capCost) return;
+        state.balance -= state.capCost;
+        state.maxEnergy += 250;
+        state.energy = state.maxEnergy;
+        state.capCost = Math.round(state.capCost * 1.6);
+        saveState();
+        render();
+      });
+
+      buyRegenBtn.addEventListener("click", function () {
+        if (state.balance < state.regenCost) return;
+        state.balance -= state.regenCost;
+        state.regen += 1;
+        state.regenCost = Math.round(state.regenCost * 1.7);
+        saveState();
+        render();
+      });
+
+      resetBtn.addEventListener("click", function () {
+        state = createDefaultState();
+        caseMsg.textContent = "";
+        saveState();
+        render();
+      });
+
+      openCaseBtn.addEventListener("click", function () {
+        const now = Date.now();
+        if (state.lastCaseTime !== 0 && now - state.lastCaseTime < 24 * 60 * 60 * 1000) return;
+        state.lastCaseTime = now;
+        const isLegendary = Math.random() < 0.001;
+        const reward = isLegendary ? 5000 : (50 + Math.floor(Math.random() * 151));
+        state.balance += reward;
+        caseMsg.textContent = "Випало +" + reward + " монет!";
+        saveState();
+        render();
+      });
+
+      document.querySelectorAll(".nav-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const tab = btn.getAttribute("data-tab");
+          document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+          const target = document.getElementById("screen-" + tab);
+          if (target) target.classList.add("active");
+          render();
+        });
+      });
+
+      setInterval(function () {
+        if (state.energy < state.maxEnergy) {
+          state.energy = Math.min(state.maxEnergy, state.energy + state.regen);
+          saveState();
+          render();
+        }
+      }, 1000);
+
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+          saveState();
+        } else {
+          state = applyOfflineProgress(state);
+          render();
+        }
+      });
+
+      const localData = readLocal();
+      if (localData) {
+        state = applyOfflineProgress(localData);
+      }
+
+      if (tg && tg.CloudStorage && typeof tg.CloudStorage.getItem === "function") {
+        try {
+          tg.CloudStorage.getItem(STORAGE_KEY, function (err, value) {
+            if (!err && value) {
+              try {
+                const cloudParsed = JSON.parse(value);
+                if ((Number(cloudParsed.balance) || 0) >= state.balance) {
+                  state = applyOfflineProgress(cloudParsed);
+                  writeLocal(JSON.stringify(state));
+                  render();
+                }
+              } catch (e) {}
+            }
+          });
+        } catch (e) {}
+      }
+
+      saveState();
+      render();
+    })();
+  </script>
+</body>
+</html>
