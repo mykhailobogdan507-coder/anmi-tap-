@@ -6,7 +6,6 @@
   <title>AnMi Tap</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script>
-    // Окремий простий скрипт для вкладок — працює завжди, навіть до завантаження гри
     function switchTab(name) {
       var pages = document.querySelectorAll('.page');
       for (var i = 0; i < pages.length; i++) {
@@ -16,13 +15,13 @@
       for (var j = 0; j < tabs.length; j++) {
         tabs[j].classList.remove('active');
       }
-      var p = document.getElementById('page-' + name);
-      var t = document.getElementById('tab-' + name);
-      if (p) p.classList.add('active');
-      if (t) t.classList.add('active');
-      window.activeTabName = name;
-      if (typeof window.onTabOpen === 'function') {
-        try { window.onTabOpen(name); } catch (e) {}
+      var pageEl = document.getElementById('page-' + name);
+      var tabEl = document.getElementById('tab-' + name);
+      if (pageEl) pageEl.classList.add('active');
+      if (tabEl) tabEl.classList.add('active');
+      window.currentTab = name;
+      if (typeof window.refreshCasesUI === 'function' && name === 'cases') {
+        window.refreshCasesUI();
       }
     }
   </script>
@@ -38,7 +37,7 @@
     }
     .app {
       min-height: 100vh;
-      padding-bottom: 76px;
+      padding-bottom: 82px;
       background: radial-gradient(circle at top, #281f0b 0%, #0e0e13 65%);
     }
     .top {
@@ -79,7 +78,7 @@
     .page.active { display: block; }
 
     .play-inner {
-      min-height: calc(100vh - 160px);
+      min-height: calc(100vh - 165px);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -87,7 +86,7 @@
       gap: 16px;
     }
     .center { text-align: center; margin-top: 6px; }
-    .bal { font-size: 42px; font-weight: 800; line-height: 1.1; }
+    .bal { font-size: 44px; font-weight: 800; line-height: 1.1; }
     .muted { color: #c4b892; font-size: 13px; margin-top: 4px; }
 
     .coin {
@@ -102,6 +101,7 @@
       font-weight: 900;
       cursor: pointer;
       user-select: none;
+      touch-action: manipulation;
     }
     .coin:active { transform: scale(0.95); }
 
@@ -139,7 +139,7 @@
       color: #121216;
       border: none;
       border-radius: 11px;
-      padding: 10px 13px;
+      padding: 10px 14px;
       font-weight: 700;
       font-size: 13px;
       cursor: pointer;
@@ -165,7 +165,7 @@
     }
     .case-item.selected {
       border-color: #f59e0b;
-      background: rgba(245, 158, 11, 0.12);
+      background: rgba(245, 158, 11, 0.14);
     }
     .case-left { display: flex; align-items: center; gap: 12px; }
     .case-icon {
@@ -192,9 +192,9 @@
 
     .spinner-card {
       background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,215,64,0.25);
+      border: 1px solid rgba(255,215,64,0.28);
       border-radius: 16px;
-      padding: 13px;
+      padding: 14px;
       margin-top: 8px;
     }
     .spinner-top {
@@ -204,31 +204,31 @@
       gap: 8px;
       margin-bottom: 10px;
     }
-    .arrow { text-align: center; font-size: 11px; color: #fde047; line-height: 1.2; }
+    .arrow { text-align: center; font-size: 12px; color: #fde047; line-height: 1.2; }
     .reel-box {
       position: relative;
       overflow: hidden;
       border-radius: 12px;
-      background: rgba(0,0,0,0.38);
-      border: 1px solid rgba(255,255,255,0.1);
-      padding: 8px 0;
+      background: rgba(0,0,0,0.42);
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 10px 0;
     }
     .reel-mark {
       position: absolute;
       top: 4px;
       bottom: 4px;
       left: 50%;
-      width: 82px;
+      width: 84px;
       transform: translateX(-50%);
       border: 2px solid #f59e0b;
       border-radius: 10px;
       pointer-events: none;
       z-index: 2;
     }
-    .reel-track { display: flex; gap: 8px; padding: 0 8px; }
+    .reel-track { display: flex; gap: 8px; padding: 0 8px; will-change: transform; }
     .slot {
-      flex: 0 0 74px;
-      height: 74px;
+      flex: 0 0 76px;
+      height: 76px;
       border-radius: 10px;
       background: rgba(255,255,255,0.08);
       border: 1px solid rgba(255,255,255,0.12);
@@ -236,11 +236,11 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
+      gap: 3px;
       font-weight: 800;
     }
-    .slot-em { font-size: 22px; display: flex; align-items: center; justify-content: center; height: 34px; }
-    .slot-img { width: 34px; height: 34px; object-fit: contain; border-radius: 8px; }
+    .slot-em { font-size: 24px; display: flex; align-items: center; justify-content: center; height: 36px; }
+    .slot-img { width: 36px; height: 36px; object-fit: contain; border-radius: 8px; }
     .slot-txt { font-size: 11px; color: #fde047; text-align: center; padding: 0 3px; }
 
     .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
@@ -256,11 +256,12 @@
     .prize-name { font-size: 14px; font-weight: 800; margin-top: 4px; }
     .prize-val { font-size: 12px; color: #fde047; margin-top: 2px; }
 
+    /* Картка виграшу у стилі прикладу */
     .modal-bg {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.75);
+      background: rgba(0, 0, 0, 0.8);
       z-index: 10000;
       align-items: center;
       justify-content: center;
@@ -270,26 +271,62 @@
     .modal {
       width: 100%;
       max-width: 360px;
-      background: #1a1a22;
+      background: linear-gradient(180deg, #241d38 0%, #161522 100%);
       border: 1px solid rgba(255, 215, 64, 0.35);
-      border-radius: 18px;
-      padding: 18px;
+      border-radius: 20px;
+      padding: 20px 18px;
       text-align: center;
     }
     .win-badge {
       display: inline-block;
-      background: rgba(34, 197, 94, 0.18);
+      background: rgba(34, 197, 94, 0.22);
       color: #86efac;
       font-size: 11px;
       font-weight: 800;
-      padding: 4px 10px;
+      letter-spacing: 0.5px;
+      padding: 4px 12px;
       border-radius: 999px;
       margin-bottom: 8px;
     }
-    .win-big-em { font-size: 56px; margin: 8px auto; display: flex; align-items: center; justify-content: center; height: 76px; }
-    .win-big-img { width: 76px; height: 76px; object-fit: contain; border-radius: 16px; }
-    .win-title { font-size: 20px; font-weight: 800; }
-    .win-meta { font-size: 13px; color: #c4b892; margin: 6px 0 14px; }
+    .win-kicker {
+      font-size: 22px;
+      font-weight: 900;
+      margin: 2px 0;
+    }
+    .win-sub {
+      font-size: 13px;
+      color: #c7c2dc;
+      margin-bottom: 12px;
+    }
+    .win-art-box {
+      width: 132px;
+      height: 132px;
+      margin: 0 auto 12px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 64px;
+    }
+    .win-big-img { width: 92px; height: 92px; object-fit: contain; }
+    .win-title { font-size: 24px; font-weight: 900; color: #fde047; margin-bottom: 12px; }
+    .win-table {
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+    .win-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+    }
+    .win-row + .win-row {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
     .modal-actions { display: flex; flex-direction: column; gap: 8px; }
 
     .nav {
@@ -389,7 +426,7 @@
           <div class="spinner-top">
             <div>
               <strong id="activeCaseTitle">Щоденний кейс</strong>
-              <div class="muted" id="activeCaseHint">Раз на 24 години</div>
+              <div class="muted" id="activeCaseHint">Безкоштовно раз на 24 години</div>
             </div>
             <button id="spinBtn" class="btn" type="button">Відкрити</button>
           </div>
@@ -415,11 +452,22 @@
   <div class="modal-bg" id="winModal">
     <div class="modal">
       <div class="win-badge">ВИГРАШ!</div>
-      <div class="win-big-em" id="winEm">⚡</div>
+      <div class="win-kicker">ТВІЙ ПРИЗ</div>
+      <div class="win-sub" id="winCaseSub">Щоденний кейс</div>
+      <div class="win-art-box" id="winEm">⚡</div>
       <div class="win-title" id="winTitle">+50 енергії</div>
-      <div class="win-meta" id="winMeta">Нагороду додано</div>
+      <div class="win-table">
+        <div class="win-row">
+          <span class="muted">Кейс</span>
+          <strong id="winCaseName">Щоденний кейс</strong>
+        </div>
+        <div class="win-row">
+          <span class="muted">Виграш</span>
+          <strong id="winPrizeName">+50 енергії</strong>
+        </div>
+      </div>
       <div class="modal-actions">
-        <button class="btn" id="winClaimBtn" type="button">Забрати</button>
+        <button class="btn" id="winClaimBtn" type="button">ЗАБРАТИ ПРИЗ</button>
         <button class="btn btn-sec" id="winSellBtn" type="button" style="display:none;">Продати у зірки</button>
       </div>
     </div>
@@ -428,8 +476,8 @@
   <div class="modal-bg" id="donateModal">
     <div class="modal">
       <div class="win-badge">ДОНАТ / БАЛАНС ЗІРОК</div>
-      <div class="win-title">Поповнення ⭐</div>
-      <div class="win-meta">Зірки — донатна валюта (як GRAM або $). Обери пакет для тесту:</div>
+      <div class="win-kicker">Поповнення ⭐</div>
+      <div class="win-sub">Зірки — донатна валюта (як GRAM або $). Обери пакет:</div>
       <div class="modal-actions">
         <button class="btn" data-add-stars="30" type="button">+30 ⭐ (на 1 кейс)</button>
         <button class="btn" data-add-stars="90" type="button">+90 ⭐ (на 3 кейси)</button>
@@ -440,7 +488,7 @@
 
   <script>
     (function () {
-      var KEY = "anmi_tap_cases3_v6";
+      var KEY = "anmi_tap_cases3_v7";
       var STEP_MS = 5 * 60 * 1000;
       var DAY_MS = 24 * 60 * 60 * 1000;
       var ENERGY_ICON_SRC = "energy-bolt.png";
@@ -575,34 +623,4 @@
         return d.lastDaily ? Math.max(0, DAY_MS - (Date.now() - d.lastDaily)) : 0;
       }
 
-      function canAffordCase(c) {
-        if (spinning) return false;
-        if (c.costType === "free") return dailyLeftMs() <= 0;
-        if (c.costType === "energy") return d.en >= c.cost;
-        if (c.costType === "stars") return d.stars >= c.cost;
-        return false;
-      }
-
-      function pickPrize(c) {
-        var total = 0;
-        for (var i = 0; i < c.prizes.length; i++) total += c.prizes[i].w;
-        var r = Math.random() * total;
-        for (var j = 0; j < c.prizes.length; j++) {
-          r -= c.prizes[j].w;
-          if (r <= 0) return c.prizes[j];
-        }
-        return c.prizes[0];
-      }
-
-      function renderReelPreview(c) {
-        var track = document.getElementById("reelTrack");
-        if (!track) return;
-        track.style.transition = "none";
-        track.style.transform = "translateX(0px)";
-        track.innerHTML = "";
-        var items = c.prizes.concat(c.prizes, c.prizes);
-        for (var i = 0; i < items.length; i++) {
-          var p = items[i];
-          var el = document.createElement("div");
-          el.className = "slot";
-          el.innerHTML = '<div class="slot-em">' + iconHtml(p, "slot-img") + '</div><div class="slot-txt">' + p.sh
+      func
