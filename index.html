@@ -6,718 +6,315 @@
   <title>AnMi Tap</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
-    :root {
-      --bg: #08090d;
-      --card: rgba(255, 255, 255, 0.06);
-      --border: rgba(255, 255, 255, 0.12);
-      --gold1: #ffe066;
-      --gold2: #f59f00;
-      --gold3: #b35c00;
-      --text: #ffffff;
-      --muted: #9aa0b4;
-    }
-
-    * {
-      box-sizing: border-box;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
+    * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      padding: 0;
-      background:
-        radial-gradient(circle at 50% 28%, rgba(245, 159, 0, 0.22), transparent 55%),
-        radial-gradient(circle at 15% 85%, rgba(88, 101, 242, 0.16), transparent 45%),
-        var(--bg);
-      color: var(--text);
-      height: 100vh;
-      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #2b2108 0%, #0d0d10 65%);
+      color: #fff;
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
-
-    .header {
-      padding: 14px 18px 6px;
+    .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      padding: 14px 16px;
+      gap: 10px;
     }
-
-    .user-pill {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
+    .pill {
+      background: rgba(255, 215, 64, 0.12);
+      border: 1px solid rgba(255, 215, 64, 0.35);
+      padding: 7px 14px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 600;
     }
-
-    .league {
-      font-size: 13px;
-      color: var(--gold1);
-      font-weight: 700;
-      background: rgba(255, 224, 102, 0.1);
-      border: 1px solid rgba(255, 224, 102, 0.25);
-      padding: 6px 12px;
-      border-radius: 999px;
-    }
-
-    .screen {
-      display: none;
-      flex: 1;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 18px 16px;
-      overflow-y: auto;
-    }
-
-    .screen.active {
-      display: flex;
-    }
-
-    .balance-box {
-      text-align: center;
-      margin-top: 8px;
-    }
-
-    .balance-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      font-size: 42px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-    }
-
-    .mini-coin {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, var(--gold1), var(--gold2) 70%, var(--gold3));
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: #4a2800;
-      font-weight: 900;
-      font-size: 18px;
-      box-shadow: 0 0 14px rgba(245, 159, 0, 0.5);
-    }
-
-    .tap-info {
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .coin-stage {
-      position: relative;
-      width: 260px;
-      height: 260px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      perspective: 800px;
-    }
-
+    .screen { display: none; flex: 1; padding: 10px 16px 20px; }
+    .screen.active { display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+    .balance-box { text-align: center; margin-top: 8px; }
+    .balance { font-size: 42px; font-weight: 800; line-height: 1.1; }
+    .sub { color: #cbbd8a; font-size: 14px; margin-top: 6px; }
+    .coin-wrap { position: relative; display: flex; align-items: center; justify-content: center; margin: 16px 0; }
     .coin {
-      width: 245px;
-      height: 245px;
+      width: 220px;
+      height: 220px;
       border-radius: 50%;
-      background: radial-gradient(circle at 32% 28%, #fff099 0%, #ffd43b 35%, #f08c00 78%, #9c4200 100%);
-      box-shadow:
-        0 0 45px rgba(245, 159, 0, 0.35),
-        inset 0 6px 14px rgba(255, 255, 255, 0.65),
-        inset 0 -10px 18px rgba(120, 50, 0, 0.7);
+      border: 8px solid #f7c948;
+      background: radial-gradient(circle at 30% 30%, #ffe680, #d69610 75%, #8c5a00);
+      box-shadow: 0 0 36px rgba(247, 201, 72, 0.35), inset 0 0 18px rgba(255, 255, 255, 0.35);
+      color: #3b2400;
+      font-size: 92px;
+      font-weight: 900;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.08s ease-out;
-      position: relative;
+      transition: transform 0.08s ease;
     }
-
-    .coin-inner {
-      width: 196px;
-      height: 196px;
-      border-radius: 50%;
-      border: 4px solid rgba(145, 65, 0, 0.45);
-      background: radial-gradient(circle at 40% 35%, #ffe066, #e67700);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.25);
-    }
-
-    .coin-symbol {
-      font-size: 92px;
-      font-weight: 900;
-      color: #663000;
-      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.45);
-      pointer-events: none;
-    }
-
+    .coin:active { transform: scale(0.94); }
     .float-num {
       position: fixed;
-      font-size: 28px;
+      font-size: 24px;
       font-weight: 800;
-      color: #ffffff;
-      text-shadow: 0 2px 10px rgba(245, 159, 0, 0.9);
+      color: #ffe680;
       pointer-events: none;
-      animation: floatUp 0.85s ease-out forwards;
-      z-index: 50;
+      animation: floatUp 0.75s ease-out forwards;
     }
-
     @keyframes floatUp {
-      0% { opacity: 1; transform: translateY(0) scale(1); }
-      100% { opacity: 0; transform: translateY(-95px) scale(1.15); }
+      0% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-65px); }
     }
-
-    .energy-wrap {
-      width: 100%;
-      max-width: 380px;
-    }
-
-    .energy-head {
-      display: flex;
-      justify-content: space-between;
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .energy-bar {
-      width: 100%;
-      height: 14px;
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 999px;
-      overflow: hidden;
-      padding: 2px;
-    }
-
-    .energy-fill {
-      height: 100%;
-      width: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #ffd43b, #ff922b);
-      transition: width 0.15s ease;
-    }
-
-    .section-title {
-      width: 100%;
-      font-size: 20px;
-      font-weight: 800;
-      margin: 6px 0 12px;
-      text-align: left;
-    }
-
-    .list {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
+    .energy-box { width: 100%; max-width: 420px; }
+    .energy-row { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 8px; }
+    .bar { width: 100%; height: 12px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #f59e0b, #fde047); transition: width 0.2s ease; }
     .card {
       width: 100%;
-      background: var(--card);
-      border: 1px solid var(--border);
+      max-width: 440px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
       border-radius: 16px;
-      padding: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 12px;
-    }
-
-    .card-left {
-      display: flex;
       align-items: center;
       gap: 12px;
     }
-
-    .icon-box {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      background: rgba(255, 212, 59, 0.14);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      flex-shrink: 0;
-    }
-
-    .card-title {
-      font-size: 15px;
-      font-weight: 700;
-    }
-
-    .card-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
     .btn {
-      background: linear-gradient(135deg, #ffd43b, #f59f00);
-      color: #1c1100;
+      background: #f59e0b;
+      color: #141414;
       border: none;
       border-radius: 12px;
       padding: 10px 14px;
-      font-size: 13px;
-      font-weight: 800;
+      font-weight: 700;
       cursor: pointer;
-      white-space: nowrap;
     }
-
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .btn-star {
-      background: linear-gradient(135deg, #4dabf7, #3b5bdb);
-      color: #fff;
-    }
-
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .list-wrap { width: 100%; max-width: 440px; }
     .nav {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      padding: 10px 14px 16px;
-      background: rgba(12, 14, 20, 0.92);
-      border-top: 1px solid var(--border);
+      background: #141418;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding: 8px;
+      gap: 6px;
     }
-
     .nav-btn {
       background: transparent;
-      border: 1px solid transparent;
-      border-radius: 14px;
-      padding: 8px 4px;
-      color: var(--muted);
-      font-size: 12px;
+      color: #aaa;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 6px;
+      font-size: 14px;
       font-weight: 700;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
       cursor: pointer;
     }
-
-    .nav-btn span.ico {
-      font-size: 20px;
-    }
-
-    .nav-btn.active {
-      background: rgba(255, 212, 59, 0.14);
-      border-color: rgba(255, 212, 59, 0.35);
-      color: var(--gold1);
-    }
-
-    .modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 100;
-    }
-
-    .modal.show {
-      display: flex;
-    }
-
-    .modal-box {
-      width: 100%;
-      max-width: 340px;
-      background: #141722;
-      border: 1px solid rgba(255, 212, 59, 0.35);
-      border-radius: 22px;
-      padding: 24px 20px;
-      text-align: center;
-    }
-
-    .modal-emoji {
-      font-size: 56px;
-      margin-bottom: 10px;
-    }
-
-    .modal-title {
-      font-size: 20px;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .modal-desc {
-      font-size: 14px;
-      color: var(--muted);
-      margin-bottom: 18px;
-    }
+    .nav-btn.active { background: rgba(245, 158, 11, 0.2); color: #fde047; }
+    .msg { min-height: 22px; color: #fde047; font-size: 14px; text-align: center; margin-top: 8px; }
   </style>
 </head>
 <body>
-
-  <div class="header">
-    <div class="user-pill">👤 <span id="username">Гравець</span></div>
-    <div class="league" id="leagueName">🏆 Bronze</div>
+  <div class="top-bar">
+    <div class="pill" id="userLabel">Гравець</div>
+    <div class="pill">Bronze</div>
   </div>
 
-  <div class="screen active" id="screen-tap">
+  <section id="screen-play" class="screen active">
     <div class="balance-box">
-      <div class="balance-row">
-        <div class="mini-coin">A</div>
-        <span id="balance">0</span>
-      </div>
-      <div class="tap-info">Сила тапу: +<span id="tapPowerText">1</span> за клік</div>
+      <div class="balance" id="balanceText">0</div>
+      <div class="sub" id="tapPowerText">Сила тапу: +1 за клік</div>
     </div>
 
-    <div class="coin-stage">
-      <div class="coin" id="coin">
-        <div class="coin-inner">
-          <div class="coin-symbol">A</div>
-        </div>
-      </div>
+    <div class="coin-wrap">
+      <button id="coinBtn" class="coin" type="button">A</button>
     </div>
 
-    <div class="energy-wrap">
-      <div class="energy-head">
-        <span>⚡ <span id="energyText">500</span> / <span id="maxEnergyText">500</span></span>
-        <span id="regenText">+2 / сек</span>
+    <div class="energy-box">
+      <div class="energy-row">
+        <span id="energyText">⚡ 500 / 500</span>
+        <span>+2 / сек</span>
       </div>
-      <div class="energy-bar">
-        <div class="energy-fill" id="energyFill"></div>
+      <div class="bar"><div id="energyBar" class="bar-fill"></div></div>
+    </div>
+  </section>
+
+  <section id="screen-boosts" class="screen">
+    <div class="list-wrap">
+      <h2>Бусти</h2>
+      <div class="card">
+        <div>
+          <div><strong>Сила тапу</strong></div>
+          <div class="sub" id="multInfo">Поточне: +1 | Ціна: 50</div>
+        </div>
+        <button id="buyMultBtn" class="btn" type="button">Купити</button>
+      </div>
+      <div class="card">
+        <div>
+          <div><strong>Макс. енергія</strong></div>
+          <div class="sub" id="capInfo">Ліміт: 500 | Ціна: 75</div>
+        </div>
+        <button id="buyCapBtn" class="btn" type="button">Купити</button>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div class="screen" id="screen-boost">
-    <div class="section-title">🚀 Прокачка</div>
-    <div class="list">
+  <section id="screen-cases" class="screen">
+    <div class="list-wrap">
+      <h2>Кейси</h2>
       <div class="card">
-        <div class="card-left">
-          <div class="icon-box">👆</div>
-          <div>
-            <div class="card-title">Multitap (Рівень <span id="lvlTap">1</span>)</div>
-            <div class="card-sub">+1 монета за кожен тап</div>
-          </div>
+        <div>
+          <div><strong>Щоденний кейс</strong></div>
+          <div class="sub" id="caseTimer">Доступний зараз</div>
         </div>
-        <button class="btn" id="btnUpgTap" onclick="buyTap()">100</button>
+        <button id="openCaseBtn" class="btn" type="button">Відкрити</button>
       </div>
-
-      <div class="card">
-        <div class="card-left">
-          <div class="icon-box">🔋</div>
-          <div>
-            <div class="card-title">Energy Limit (Рівень <span id="lvlEnergy">1</span>)</div>
-            <div class="card-sub">+500 до запасу енергії</div>
-          </div>
-        </div>
-        <button class="btn" id="btnUpgEnergy" onclick="buyEnergy()">250</button>
-      </div>
-
-      <div class="card">
-        <div class="card-left">
-          <div class="icon-box">⚡</div>
-          <div>
-            <div class="card-title">Recharging (Рівень <span id="lvlRegen">1</span>)</div>
-            <div class="card-sub">+1 до відновлення енергії/сек</div>
-          </div>
-        </div>
-        <button class="btn" id="btnUpgRegen" onclick="buyRegen()">500</button>
-      </div>
+      <div class="msg" id="caseMsg"></div>
     </div>
-  </div>
+  </section>
 
-  <div class="screen" id="screen-cases">
-    <div class="section-title">🎁 Кейси</div>
-    <div class="list">
-      <div class="card">
-        <div class="card-left">
-          <div class="icon-box">🎁</div>
-          <div>
-            <div class="card-title">Щоденний кейс</div>
-            <div class="card-sub" id="dailyStatus">Доступний безкоштовно 1 раз на 24 год</div>
-          </div>
-        </div>
-        <button class="btn" id="btnDaily" onclick="openDailyCase()">Відкрити</button>
-      </div>
-
-      <div class="card">
-        <div class="card-left">
-          <div class="icon-box">💎</div>
-          <div>
-            <div class="card-title">Mega Case</div>
-            <div class="card-sub">Великий буст монет на баланс</div>
-          </div>
-        </div>
-        <button class="btn" id="btnCoinCase" onclick="openCoinCase()">5 000</button>
-      </div>
-
-      <div class="card">
-        <div class="card-left">
-          <div class="icon-box">⭐</div>
-          <div>
-            <div class="card-title">VIP Star Case</div>
-            <div class="card-sub">Відкриття за Telegram Stars</div>
-          </div>
-        </div>
-        <button class="btn btn-star" onclick="openStarCase()">50 ⭐</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="nav">
-    <button class="nav-btn active" id="nav-tap" onclick="switchTab('tap')">
-      <span class="ico">🪙</span>
-      <span>Грати</span>
-    </button>
-    <button class="nav-btn" id="nav-boost" onclick="switchTab('boost')">
-      <span class="ico">🚀</span>
-      <span>Бусти</span>
-    </button>
-    <button class="nav-btn" id="nav-cases" onclick="switchTab('cases')">
-      <span class="ico">🎁</span>
-      <span>Кейси</span>
-    </button>
-  </div>
-
-  <div class="modal" id="rewardModal">
-    <div class="modal-box">
-      <div class="modal-emoji" id="modalEmoji">🎉</div>
-      <div class="modal-title" id="modalTitle">Нагорода!</div>
-      <div class="modal-desc" id="modalDesc">Ти отримав бонус</div>
-      <button class="btn" style="width: 100%;" onclick="closeModal()">Забрати</button>
-    </div>
-  </div>
+  <nav class="nav">
+    <button class="nav-btn active" data-tab="play" type="button">Грати</button>
+    <button class="nav-btn" data-tab="boosts" type="button">Бусти</button>
+    <button class="nav-btn" data-tab="cases" type="button">Кейси</button>
+  </nav>
 
   <script>
-    const tg = window.Telegram?.WebApp;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-      const user = tg.initDataUnsafe?.user;
-      if (user?.first_name) {
-        document.getElementById("username").textContent = user.first_name;
-      }
-    }
-
-    const defaultState = {
-      balance: 0,
-      energy: 500,
-      maxEnergy: 500,
-      tapPower: 1,
-      regen: 2,
-      lvlTap: 1,
-      lvlEnergy: 1,
-      lvlRegen: 1,
-      lastDaily: 0,
-      lastTick: Date.now()
-    };
-
-    let state = { ...defaultState, ...JSON.parse(localStorage.getItem("anmi_tap_state") || "{}") };
-
-    const elapsedSec = Math.floor((Date.now() - state.lastTick) / 1000);
-    if (elapsedSec > 0) {
-      state.energy = Math.min(state.maxEnergy, state.energy + elapsedSec * state.regen);
-    }
-
-    function save() {
-      state.lastTick = Date.now();
-      localStorage.setItem("anmi_tap_state", JSON.stringify(state));
-    }
-
-    function getLeague(bal) {
-      if (bal >= 1000000) return "👑 Diamond";
-      if (bal >= 250000) return "💎 Platinum";
-      if (bal >= 50000) return "🥇 Gold";
-      if (bal >= 5000) return "🥈 Silver";
-      return "🥉 Bronze";
-    }
-
-    function render() {
-      document.getElementById("balance").textContent = state.balance.toLocaleString("uk-UA");
-      document.getElementById("tapPowerText").textContent = state.tapPower;
-      document.getElementById("energyText").textContent = state.energy;
-      document.getElementById("maxEnergyText").textContent = state.maxEnergy;
-      document.getElementById("regenText").textContent = `+${state.regen} / сек`;
-      document.getElementById("energyFill").style.width = `${(state.energy / state.maxEnergy) * 100}%`;
-      document.getElementById("leagueName").textContent = getLeague(state.balance);
-
-      const tapCost = state.lvlTap * 100;
-      const energyCost = state.lvlEnergy * 250;
-      const regenCost = state.lvlRegen * 500;
-
-      document.getElementById("lvlTap").textContent = state.lvlTap;
-      document.getElementById("lvlEnergy").textContent = state.lvlEnergy;
-      document.getElementById("lvlRegen").textContent = state.lvlRegen;
-
-      const btnTap = document.getElementById("btnUpgTap");
-      btnTap.textContent = tapCost.toLocaleString("uk-UA");
-      btnTap.disabled = state.balance < tapCost;
-
-      const btnEnergy = document.getElementById("btnUpgEnergy");
-      btnEnergy.textContent = energyCost.toLocaleString("uk-UA");
-      btnEnergy.disabled = state.balance < energyCost;
-
-      const btnRegen = document.getElementById("btnUpgRegen");
-      btnRegen.textContent = regenCost.toLocaleString("uk-UA");
-      btnRegen.disabled = state.balance < regenCost;
-
-      document.getElementById("btnCoinCase").disabled = state.balance < 5000;
-
-      const now = Date.now();
-      const dayMs = 24 * 60 * 60 * 1000;
-      const btnDaily = document.getElementById("btnDaily");
-      const dailyStatus = document.getElementById("dailyStatus");
-
-      if (now - state.lastDaily >= dayMs) {
-        btnDaily.disabled = false;
-        btnDaily.textContent = "Відкрити";
-        dailyStatus.textContent = "Доступний безкоштовно зараз";
-      } else {
-        btnDaily.disabled = true;
-        const leftHrs = Math.ceil((dayMs - (now - state.lastDaily)) / (1000 * 60 * 60));
-        btnDaily.textContent = `${leftHrs} год`;
-        dailyStatus.textContent = `Наступний через ~${leftHrs} год`;
-      }
-    }
-
-    const coin = document.getElementById("coin");
-    coin.addEventListener("pointerdown", (e) => {
-      if (state.energy < state.tapPower) return;
-
-      const rect = coin.getBoundingClientRect();
-      const x = e.clientX - rect.left - rect.width / 2;
-      const y = e.clientY - rect.top - rect.height / 2;
-      const rotateX = (-y / (rect.height / 2)) * 16;
-      const rotateY = (x / (rect.width / 2)) * 16;
-      coin.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(0.95)`;
-      setTimeout(() => { coin.style.transform = "rotateX(0) rotateY(0) scale(1)"; }, 90);
-
-      state.balance += state.tapPower;
-      state.energy -= state.tapPower;
-
-      if (tg?.HapticFeedback) {
-        tg.HapticFeedback.impactOccurred("light");
+    (function () {
+      const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+      if (tg) {
+        tg.ready();
+        try { tg.expand(); } catch (e) {}
       }
 
-      const floater = document.createElement("div");
-      floater.className = "float-num";
-      floater.textContent = `+${state.tapPower}`;
-      floater.style.left = `${e.clientX - 14}px`;
-      floater.style.top = `${e.clientY - 24}px`;
-      document.body.appendChild(floater);
-      setTimeout(() => floater.remove(), 850);
+      const tgUser = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
+      const defaultName = tgUser && tgUser.first_name ? tgUser.first_name : "Гравець";
 
-      save();
-      render();
-    });
+      const state = {
+        balance: 0,
+        tapPower: 1,
+        energy: 500,
+        maxEnergy: 500,
+        multCost: 50,
+        capCost: 75,
+        lastCaseTime: 0
+      };
 
-    setInterval(() => {
-      if (state.energy < state.maxEnergy) {
-        state.energy = Math.min(state.maxEnergy, state.energy + state.regen);
-        save();
+      const balanceText = document.getElementById("balanceText");
+      const tapPowerText = document.getElementById("tapPowerText");
+      const energyText = document.getElementById("energyText");
+      const energyBar = document.getElementById("energyBar");
+      const coinBtn = document.getElementById("coinBtn");
+      const multInfo = document.getElementById("multInfo");
+      const capInfo = document.getElementById("capInfo");
+      const buyMultBtn = document.getElementById("buyMultBtn");
+      const buyCapBtn = document.getElementById("buyCapBtn");
+      const caseTimer = document.getElementById("caseTimer");
+      const openCaseBtn = document.getElementById("openCaseBtn");
+      const caseMsg = document.getElementById("caseMsg");
+      const userLabel = document.getElementById("userLabel");
+
+      userLabel.textContent = defaultName;
+
+      function spawnFloat(x, y, text) {
+        const el = document.createElement("div");
+        el.className = "float-num";
+        el.textContent = text;
+        el.style.left = x + "px";
+        el.style.top = y + "px";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 750);
+      }
+
+      function render() {
+        balanceText.textContent = String(state.balance);
+        tapPowerText.textContent = "Сила тапу: +" + state.tapPower + " за клік";
+        energyText.textContent = "⚡ " + state.energy + " / " + state.maxEnergy;
+        const pct = Math.max(0, Math.min(100, (state.energy / state.maxEnergy) * 100));
+        energyBar.style.width = pct + "%";
+
+        multInfo.textContent = "Поточне: +" + state.tapPower + " | Ціна: " + state.multCost;
+        capInfo.textContent = "Ліміт: " + state.maxEnergy + " | Ціна: " + state.capCost;
+        buyMultBtn.disabled = state.balance < state.multCost;
+        buyCapBtn.disabled = state.balance < state.capCost;
+
+        const now = Date.now();
+        const cooldown = 24 * 60 * 60 * 1000;
+        const left = cooldown - (now - state.lastCaseTime);
+        if (state.lastCaseTime === 0 || left <= 0) {
+          caseTimer.textContent = "Доступний зараз";
+          openCaseBtn.disabled = false;
+        } else {
+          const mins = Math.ceil(left / 60000);
+          caseTimer.textContent = "Оновиться через ~" + mins + " хв";
+          openCaseBtn.disabled = true;
+        }
+      }
+
+      coinBtn.addEventListener("pointerdown", function (e) {
+        if (state.energy <= 0) return;
+        const gain = Math.min(state.tapPower, state.energy);
+        state.energy -= gain;
+        state.balance += gain;
+        if (tg && tg.HapticFeedback) {
+          try { tg.HapticFeedback.impactOccurred("light"); } catch (err) {}
+        }
+        spawnFloat(e.clientX || 160, e.clientY || 260, "+" + gain);
         render();
-      }
-    }, 1000);
+      });
 
-    function buyTap() {
-      const cost = state.lvlTap * 100;
-      if (state.balance < cost) return;
-      state.balance -= cost;
-      state.lvlTap += 1;
-      state.tapPower += 1;
-      save();
+      buyMultBtn.addEventListener("click", function () {
+        if (state.balance < state.multCost) return;
+        state.balance -= state.multCost;
+        state.tapPower += 1;
+        state.multCost = Math.round(state.multCost * 1.6);
+        render();
+      });
+
+      buyCapBtn.addEventListener("click", function () {
+        if (state.balance < state.capCost) return;
+        state.balance -= state.capCost;
+        state.maxEnergy += 250;
+        state.energy = state.maxEnergy;
+        state.capCost = Math.round(state.capCost * 1.6);
+        render();
+      });
+
+      openCaseBtn.addEventListener("click", function () {
+        const now = Date.now();
+        if (state.lastCaseTime !== 0 && now - state.lastCaseTime < 24 * 60 * 60 * 1000) return;
+        state.lastCaseTime = now;
+        const isLegendary = Math.random() < 0.001;
+        const reward = isLegendary ? 5000 : (50 + Math.floor(Math.random() * 151));
+        state.balance += reward;
+        caseMsg.textContent = "Випало +" + reward + " монет!";
+        render();
+      });
+
+      document.querySelectorAll(".nav-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const tab = btn.getAttribute("data-tab");
+          document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+          const target = document.getElementById("screen-" + tab);
+          if (target) target.classList.add("active");
+          render();
+        });
+      });
+
+      setInterval(function () {
+        if (state.energy < state.maxEnergy) {
+          state.energy = Math.min(state.maxEnergy, state.energy + 2);
+          render();
+        }
+      }, 1000);
+
       render();
-    }
-
-    function buyEnergy() {
-      const cost = state.lvlEnergy * 250;
-      if (state.balance < cost) return;
-      state.balance -= cost;
-      state.lvlEnergy += 1;
-      state.maxEnergy += 500;
-      state.energy = state.maxEnergy;
-      save();
-      render();
-    }
-
-    function buyRegen() {
-      const cost = state.lvlRegen * 500;
-      if (state.balance < cost) return;
-      state.balance -= cost;
-      state.lvlRegen += 1;
-      state.regen += 1;
-      save();
-      render();
-    }
-
-    function showModal(emoji, title, desc) {
-      document.getElementById("modalEmoji").textContent = emoji;
-      document.getElementById("modalTitle").textContent = title;
-      document.getElementById("modalDesc").textContent = desc;
-      document.getElementById("rewardModal").classList.add("show");
-      if (tg?.HapticFeedback) {
-        tg.HapticFeedback.notificationOccurred("success");
-      }
-    }
-
-    function closeModal() {
-      document.getElementById("rewardModal").classList.remove("show");
-    }
-
-    function openDailyCase() {
-      const now = Date.now();
-      if (now - state.lastDaily < 24 * 60 * 60 * 1000) return;
-
-      state.lastDaily = now;
-      const roll = Math.random() * 100;
-
-      if (roll < 0.1) {
-        const jackpot = 100000;
-        state.balance += jackpot;
-        showModal("👑", "ЛЕГЕНДАРНИЙ ДРОП!", `Тобі випало +${jackpot.toLocaleString("uk-UA")} монет!`);
-      } else {
-        const common = Math.floor(Math.random() * 401) + 100;
-        state.balance += common;
-        showModal("🎁", "Щоденний бонус", `Тобі випало +${common} монет!`);
-      }
-
-      save();
-      render();
-    }
-
-    function openCoinCase() {
-      if (state.balance < 5000) return;
-      state.balance -= 5000;
-      const prizes = [2500, 4000, 6500, 10000, 25000];
-      const win = prizes[Math.floor(Math.random() * prizes.length)];
-      state.balance += win;
-      showModal("💎", "Mega Case відкрито!", `Твій виграш: +${win.toLocaleString("uk-UA")} монет!`);
-      save();
-      render();
-    }
-
-    function openStarCase() {
-      showModal("⭐", "Telegram Stars", "Для реальної оплати зірками потрібно підключити бекенд-бот із методом createInvoiceLink.");
-    }
-
-    function switchTab(tab) {
-      document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
-      document.querySelectorAll(".nav-btn").forEach(el => el.classList.remove("active"));
-      document.getElementById(`screen-${tab}`).classList.add("active");
-      document.getElementById(`nav-${tab}`).classList.add("active");
-    }
-
-    render();
-  </
+    })();
+  </script>
+</body>
+</html>
