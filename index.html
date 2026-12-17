@@ -6,22 +6,22 @@
   <title>AnMi Tap</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script>
-    function setTab(name) {
+    function switchTab(name) {
       var pages = document.querySelectorAll('.page');
       for (var i = 0; i < pages.length; i++) pages[i].classList.remove('active');
-      var tabs = document.querySelectorAll('.nav-btn');
+      var tabs = document.querySelectorAll('.tab');
       for (var j = 0; j < tabs.length; j++) tabs[j].classList.remove('active');
       var p = document.getElementById('page-' + name);
-      var t = document.getElementById('nav-' + name);
+      var t = document.getElementById('tab-' + name);
       if (p) p.classList.add('active');
       if (t) t.classList.add('active');
-      window.activeTab = name;
-      if (typeof window.onTabChange === 'function') {
-        try { window.onTabChange(name); } catch (e) {}
+      window.activeTabName = name;
+      if (typeof window.onTabOpen === 'function') {
+        try { window.onTabOpen(name); } catch (e) {}
       }
     }
 
-    function openBotStars() {
+    function openBotDonate() {
       var url = "https://t.me/AnMitupbot?start=donate";
       if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openTelegramLink) {
         window.Telegram.WebApp.openTelegramLink(url);
@@ -37,186 +37,98 @@
       padding: 0;
       min-height: 100%;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #141426;
-      color: #f4f5ff;
+      background: #0e0e13;
+      color: #fff;
     }
     .app {
       min-height: 100vh;
-      padding-bottom: 84px;
-      background: radial-gradient(circle at 50% 0%, #2a2854 0%, #17172b 55%, #111120 100%);
+      padding-bottom: 78px;
+      background: radial-gradient(circle at top, #281f0b 0%, #0e0e13 65%);
     }
-
-    /* Верхня панель */
-    .topbar {
+    .top {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       padding: 12px 14px;
       gap: 8px;
-      background: rgba(20, 20, 38, 0.85);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      position: sticky;
-      top: 0;
-      z-index: 30;
     }
-    .brand {
-      font-size: 20px;
-      font-weight: 900;
-      letter-spacing: -0.4px;
-      color: #ffffff;
-    }
-    .brand span { color: #f5b921; }
-    .top-pills {
+    .stats-right {
       display: flex;
+      gap: 8px;
       align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
     }
-    .pill {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+    .tag {
+      background: rgba(255, 215, 64, 0.12);
+      border: 1px solid rgba(255, 215, 64, 0.35);
       border-radius: 999px;
-      padding: 6px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .topup-btn {
-      background: linear-gradient(90deg, #7c6cf0, #9b8cff);
-      color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 7px 12px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .mini-plus {
-      background: #f5b921;
-      color: #161622;
-      border: none;
-      border-radius: 999px;
-      width: 18px;
-      height: 18px;
+      padding: 6px 11px;
       font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .plus-mini {
+      background: #f59e0b;
+      color: #121216;
+      border: none;
+      border-radius: 999px;
+      width: 20px;
+      height: 20px;
+      font-size: 14px;
       font-weight: 900;
       line-height: 1;
       cursor: pointer;
       padding: 0;
     }
-
-    .page { display: none; padding: 14px; }
-    .page.active { display: block; }
-    .wrap { max-width: 440px; margin: 0 auto; }
-
-    /* Картки у стилі скріншотів */
-    .card {
-      background: rgba(34, 34, 60, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 20px;
-      padding: 16px;
-      margin-bottom: 12px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
-    }
-    .profile-head {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-    .avatar {
-      width: 48px;
-      height: 48px;
+    .avatar-btn {
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #7c6cf0, #f5b921);
-      display: flex;
+      border: 2px solid rgba(255, 215, 64, 0.55);
+      background: linear-gradient(135deg, #f59e0b, #7c6cf0);
+      color: #121216;
+      font-weight: 900;
+      font-size: 15px;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
-      font-weight: 900;
-      color: #12121a;
+      cursor: pointer;
+      padding: 0;
+      overflow: hidden;
       flex-shrink: 0;
     }
-    .user-title { font-size: 18px; font-weight: 800; }
-    .muted { color: #a8acc9; font-size: 13px; }
-
-    .bal-box { text-align: center; padding: 6px 0 12px; }
-    .bal-num { font-size: 42px; font-weight: 900; line-height: 1.1; }
-
-    .two-btns {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .btn-purple {
-      background: linear-gradient(90deg, #7666ec, #9384ff);
-      color: #fff;
-      border: none;
-      border-radius: 14px;
-      padding: 12px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .btn-dark {
-      background: rgba(255, 255, 255, 0.08);
-      color: #e6e8ff;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 14px;
-      padding: 12px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .league-box {
-      background: rgba(20, 20, 38, 0.55);
-      border-radius: 14px;
-      padding: 11px 12px;
-    }
-    .league-top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 7px;
-    }
-    .prog-bg {
-      height: 8px;
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .prog-fill {
+    .avatar-btn img {
+      width: 100%;
       height: 100%;
-      background: linear-gradient(90deg, #7c6cf0, #f5b921);
-      width: 15%;
+      object-fit: cover;
     }
 
-    /* Монета та енергія */
-    .tap-zone {
+    .page { display: none; padding: 12px 14px 24px; }
+    .page.active { display: block; }
+
+    .play-inner {
+      min-height: calc(100vh - 165px);
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 10px 0 6px;
-      gap: 14px;
+      justify-content: space-between;
+      gap: 16px;
     }
+    .center { text-align: center; margin-top: 6px; }
+    .bal { font-size: 44px; font-weight: 800; line-height: 1.1; }
+    .muted { color: #c4b892; font-size: 13px; margin-top: 4px; }
+
     .coin {
-      width: 190px;
-      height: 190px;
+      width: 205px;
+      height: 205px;
       border-radius: 50%;
       border: 7px solid #f7c948;
       background: radial-gradient(circle at 30% 30%, #ffe680, #d4920b 75%, #7e4f00);
-      box-shadow: 0 0 34px rgba(247, 201, 72, 0.28);
+      box-shadow: 0 0 34px rgba(247, 201, 72, 0.32);
       color: #2c1a00;
-      font-size: 80px;
+      font-size: 86px;
       font-weight: 900;
       cursor: pointer;
       user-select: none;
@@ -224,142 +136,95 @@
     }
     .coin:active { transform: scale(0.95); }
 
-    .float-txt {
+    .float {
       position: fixed;
       font-size: 22px;
-      font-weight: 900;
-      color: #fde047;
+      font-weight: 800;
+      color: #ffe680;
       pointer-events: none;
-      z-index: 60;
+      z-index: 40;
     }
 
-    .en-wrap { width: 100%; }
-    .en-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
+    .e-box { width: 100%; max-width: 430px; }
+    .e-row { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+    .bar { height: 10px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; }
+    .fill { height: 100%; background: linear-gradient(90deg, #f59e0b, #fde047); width: 100%; }
 
-    /* Статистика як на 3-му скріншоті */
-    .stat-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .stat-box {
-      background: rgba(34, 34, 60, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 16px;
-      padding: 13px;
-    }
-    .stat-val { font-size: 22px; font-weight: 900; margin-top: 4px; }
+    .wrap { width: 100%; max-width: 440px; margin: 0 auto; }
+    h2 { margin: 4px 0 12px; font-size: 22px; }
+    h3 { margin: 16px 0 10px; font-size: 16px; color: #f5e6b3; }
 
-    /* Промокод */
-    .promo-row { display: flex; gap: 8px; margin-top: 10px; }
-    .promo-input {
-      flex: 1;
-      background: rgba(18, 18, 34, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 12px;
-      padding: 10px 12px;
-      color: #fff;
-      font-size: 14px;
-      outline: none;
-    }
-
-    /* Список рядків (як на 2-му скріншоті) */
-    .list-card {
-      background: rgba(34, 34, 60, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 18px;
-      overflow: hidden;
-      margin-bottom: 12px;
-    }
-    .list-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 14px 16px;
-      gap: 10px;
-      cursor: pointer;
-    }
-    .list-row + .list-row {
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
-    }
-
-    /* Бусти та кейси */
-    h2 { margin: 2px 0 12px; font-size: 21px; font-weight: 800; }
-    h3 { margin: 14px 0 10px; font-size: 16px; color: #e2e4ff; }
-
-    .boost-row {
-      background: rgba(34, 34, 60, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 16px;
-      padding: 14px;
+    .box {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px;
+      padding: 13px 14px;
       margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
     }
-    .btn-gold {
-      background: #f5b921;
-      color: #161622;
+    .btn {
+      background: #f59e0b;
+      color: #121216;
       border: none;
-      border-radius: 12px;
+      border-radius: 11px;
       padding: 10px 14px;
+      font-weight: 700;
       font-size: 13px;
-      font-weight: 800;
       cursor: pointer;
       flex-shrink: 0;
     }
-    .btn-gold:disabled { opacity: 0.42; cursor: not-allowed; }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .btn-sec {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
 
-    .case-row {
-      background: rgba(34, 34, 60, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+    .case-item {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.13);
       border-radius: 16px;
       padding: 13px;
       margin-bottom: 10px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .case-row.selected {
-      border-color: #f5b921;
-      background: rgba(245, 185, 33, 0.12);
+    .case-item.selected {
+      border-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.14);
     }
     .case-left { display: flex; align-items: center; gap: 12px; }
-    .case-ico {
-      width: 48px;
-      height: 48px;
+    .case-icon {
+      width: 52px;
+      height: 52px;
       border-radius: 14px;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255,255,255,0.08);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 26px;
+      font-size: 28px;
       flex-shrink: 0;
     }
-    .badge-cost {
+    .price-pill {
       display: inline-block;
       margin-top: 4px;
-      padding: 2px 9px;
+      padding: 3px 9px;
       border-radius: 999px;
       font-size: 12px;
-      font-weight: 800;
-      background: rgba(245, 185, 33, 0.2);
+      font-weight: 700;
+      background: rgba(245, 158, 11, 0.2);
       color: #fde047;
     }
 
-    .spinner-box {
-      background: rgba(34, 34, 60, 0.85);
-      border: 1px solid rgba(245, 185, 33, 0.3);
-      border-radius: 18px;
+    .spinner-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,215,64,0.28);
+      border-radius: 16px;
       padding: 14px;
       margin-top: 8px;
     }
@@ -370,65 +235,65 @@
       gap: 8px;
       margin-bottom: 10px;
     }
-    .pointer { text-align: center; font-size: 12px; color: #fde047; }
-    .reel-viewport {
+    .arrow { text-align: center; font-size: 12px; color: #fde047; line-height: 1.2; }
+    .reel-box {
       position: relative;
       overflow: hidden;
       border-radius: 12px;
-      background: rgba(14, 14, 28, 0.7);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(0,0,0,0.42);
+      border: 1px solid rgba(255,255,255,0.12);
       padding: 10px 0;
     }
-    .reel-center-line {
+    .reel-mark {
       position: absolute;
       top: 4px;
       bottom: 4px;
       left: 50%;
-      width: 82px;
+      width: 84px;
       transform: translateX(-50%);
-      border: 2px solid #f5b921;
+      border: 2px solid #f59e0b;
       border-radius: 10px;
       pointer-events: none;
       z-index: 2;
     }
-    .reel-track { display: flex; gap: 8px; padding: 0 8px; }
+    .reel-track { display: flex; gap: 8px; padding: 0 8px; will-change: transform; }
     .slot {
-      flex: 0 0 74px;
-      height: 74px;
+      flex: 0 0 76px;
+      height: 76px;
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
+      gap: 3px;
       font-weight: 800;
     }
-    .slot-ico { height: 34px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
-    .slot-img { width: 34px; height: 34px; object-fit: contain; }
-    .slot-lbl { font-size: 11px; color: #fde047; }
+    .slot-em { font-size: 24px; display: flex; align-items: center; justify-content: center; height: 36px; }
+    .slot-img { width: 36px; height: 36px; object-fit: contain; border-radius: 8px; }
+    .slot-txt { font-size: 11px; color: #fde047; text-align: center; padding: 0 3px; }
 
-    .drops-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-    .drop-card {
-      background: rgba(34, 34, 60, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 14px;
-      padding: 11px;
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+    .prize {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 13px;
+      padding: 11px 10px;
       text-align: center;
     }
-    .drop-ico { height: 40px; display: flex; align-items: center; justify-content: center; font-size: 24px; }
-    .drop-img { width: 40px; height: 40px; object-fit: contain; }
-    .drop-title { font-size: 13px; font-weight: 800; margin-top: 4px; }
-    .drop-meta { font-size: 12px; color: #fde047; margin-top: 2px; }
+    .prize-em { font-size: 24px; display: flex; align-items: center; justify-content: center; height: 42px; }
+    .prize-img { width: 42px; height: 42px; object-fit: contain; border-radius: 10px; }
+    .prize-name { font-size: 14px; font-weight: 800; margin-top: 4px; }
+    .prize-val { font-size: 12px; color: #fde047; margin-top: 2px; }
 
-    /* Модальне вікно виграшу */
+    /* Модальні вікна */
     .modal-bg {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      z-index: 100;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 10000;
       align-items: center;
       justify-content: center;
       padding: 16px;
@@ -437,246 +302,309 @@
     .modal {
       width: 100%;
       max-width: 360px;
-      background: linear-gradient(180deg, #27254d 0%, #18182d 100%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 22px;
+      background: linear-gradient(180deg, #241d38 0%, #161522 100%);
+      border: 1px solid rgba(255, 215, 64, 0.35);
+      border-radius: 20px;
       padding: 20px 18px;
       text-align: center;
     }
-    .win-tag {
+    .win-badge {
       display: inline-block;
       background: rgba(34, 197, 94, 0.22);
       color: #86efac;
       font-size: 11px;
       font-weight: 800;
+      letter-spacing: 0.5px;
       padding: 4px 12px;
       border-radius: 999px;
       margin-bottom: 8px;
     }
-    .win-big {
+    .win-kicker { font-size: 21px; font-weight: 900; margin: 2px 0; }
+    .win-sub { font-size: 13px; color: #c7c2dc; margin-bottom: 12px; }
+    .win-art-box {
       width: 120px;
       height: 120px;
-      margin: 10px auto;
+      margin: 0 auto 12px;
       border-radius: 20px;
       background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 62px;
+      font-size: 60px;
     }
-    .win-big-img { width: 86px; height: 86px; object-fit: contain; }
-    .win-name { font-size: 22px; font-weight: 900; color: #fde047; margin-bottom: 12px; }
-    .win-info {
+    .win-big-img { width: 88px; height: 88px; object-fit: contain; }
+    .win-title { font-size: 22px; font-weight: 900; color: #fde047; margin-bottom: 12px; }
+    .win-table {
       background: rgba(255, 255, 255, 0.06);
       border-radius: 12px;
       padding: 10px 12px;
       margin-bottom: 14px;
       font-size: 13px;
+      text-align: left;
     }
-    .win-line { display: flex; justify-content: space-between; padding: 3px 0; }
-    .modal-btns { display: flex; flex-direction: column; gap: 8px; }
+    .win-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+    }
+    .win-row + .win-row { border-top: 1px solid rgba(255, 255, 255, 0.08); }
+    .promo-box { display: flex; gap: 8px; margin-bottom: 12px; }
+    .promo-inp {
+      flex: 1;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 10px;
+      padding: 9px 11px;
+      color: #fff;
+      font-size: 13px;
+      outline: none;
+    }
+    .modal-actions { display: flex; flex-direction: column; gap: 8px; }
 
-    /* Нижня навігація (4 вкладки) */
-    .bottom-nav {
+    .nav {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      z-index: 50;
+      z-index: 9999;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      background: #191930;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 7px 6px;
-      gap: 4px;
+      grid-template-columns: repeat(3, 1fr);
+      background: #141419;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      padding: 8px;
+      gap: 6px;
     }
-    .nav-btn {
-      background: transparent;
-      color: #9b9ec2;
-      border: none;
-      border-radius: 12px;
-      padding: 9px 4px;
-      font-size: 12px;
-      font-weight: 800;
+    .tab {
+      background: rgba(255,255,255,0.04);
+      color: #9b9ba8;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 12px 8px;
+      font-size: 14px;
+      font-weight: 700;
       cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
     }
-    .nav-btn.active {
-      background: rgba(124, 108, 240, 0.24);
-      color: #ffffff;
+    .tab.active {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fde047;
     }
   </style>
 </head>
 <body>
   <div class="app">
-    <header class="topbar">
-      <div class="brand">AnMi<span>Tap</span></div>
-      <div class="top-pills">
-        <div class="pill">
-          <span id="starsLabel">⭐ 0</span>
-          <button id="plusStarsBtn" class="mini-plus" type="button" title="Поповнити зірки">+</button>
+    <div class="top">
+      <div class="tag" id="uLeague">Bronze</div>
+      <div class="stats-right">
+        <div class="tag">
+          <span id="uStars">⭐ 0</span>
+          <button id="topUpStarsBtn" class="plus-mini" type="button" title="Поповнити зірки">+</button>
         </div>
-        <button id="topUpBtn" class="topup-btn" type="button">Поповнити</button>
+        <button id="profileBtn" class="avatar-btn" type="button" title="Профіль">
+          <span id="avatarFallback">Г</span>
+        </button>
       </div>
-    </header>
+    </div>
 
-    <!-- 1. ІГРИ (Головний екран + профіль + статистика + промокод) -->
-    <section id="page-games" class="page active">
-      <div class="wrap">
-        <div class="card">
-          <div class="profile-head">
-            <div class="avatar" id="avatarLetter">M</div>
-            <div>
-              <div class="user-title" id="playerName">Misha</div>
-              <div class="muted" id="leagueSub">Ліга: Bronze</div>
-            </div>
-          </div>
-
-          <div class="bal-box">
-            <div class="muted">Баланс тапів</div>
-            <div class="bal-num" id="balNum">0</div>
-            <div class="muted" id="tapPowerText">Сила тапу: +1 за клік</div>
-          </div>
-
-          <div class="two-btns">
-            <button id="openDonateCardBtn" class="btn-purple" type="button">Поповнити ⭐</button>
-            <button id="goBoostsBtn" class="btn-dark" type="button" onclick="setTab('bonuses')">Бусти</button>
-          </div>
-
-          <div class="league-box">
-            <div class="league-top">
-              <span id="leagueProgressText">Bronze → Silver</span>
-              <span id="leagueLeftText">ще 1 500</span>
-            </div>
-            <div class="prog-bg"><div class="prog-fill" id="leagueBar"></div></div>
-          </div>
+    <section id="page-play" class="page active">
+      <div class="play-inner">
+        <div class="center">
+          <div class="bal" id="bal">0</div>
+          <div class="muted" id="pow">Сила тапу: +1 за клік</div>
         </div>
 
-        <div class="card">
-          <div class="tap-zone">
-            <button id="coinBtn" class="coin" type="button">A</button>
-            <div class="en-wrap">
-              <div class="en-row">
-                <span id="energyLabel">⚡ 500 / 500</span>
-                <span id="regenLabel">+2 / 5 хв</span>
-              </div>
-              <div class="prog-bg"><div class="prog-fill" id="energyBar" style="width:100%;"></div></div>
-            </div>
-          </div>
-        </div>
+        <button id="coin" class="coin" type="button">A</button>
 
-        <div class="card">
-          <strong>Промокод</strong>
-          <div class="muted">Введи промокод <b>ANMI100</b> для бонусу тапів</div>
-          <div class="promo-row">
-            <input id="promoInput" class="promo-input" type="text" placeholder="Ваш код" />
-            <button id="promoBtn" class="btn-purple" type="button">Активувати</button>
+        <div class="e-box">
+          <div class="e-row">
+            <span id="enText">⚡ 500 / 500</span>
+            <span id="regText">+2 / 5 хв</span>
           </div>
-          <div class="muted" id="promoStatus" style="margin-top:8px;"></div>
-        </div>
-
-        <div class="stat-grid">
-          <div class="stat-box">
-            <div class="muted">Відкрито кейсів</div>
-            <div class="stat-val" id="statCases">0</div>
-          </div>
-          <div class="stat-box">
-            <div class="muted">Всього кліків</div>
-            <div class="stat-val" id="statTaps">0</div>
-          </div>
-          <div class="stat-box">
-            <div class="muted">Поточна ліга</div>
-            <div class="stat-val" id="statLeague">Bronze</div>
-          </div>
-          <div class="stat-box">
-            <div class="muted">Швидкість ⚡</div>
-            <div class="stat-val" id="statRegen">+2/5 хв</div>
-          </div>
-        </div>
-
-        <div class="list-card">
-          <div class="list-row" onclick="alert('Усі шанси в кейсах задані відкрито та чесно.')">
-            <span>🛡️ Чесна гра</span>
-            <span class="muted">›</span>
-          </div>
-          <div class="list-row" onclick="openBotStars()">
-            <span>🎧 Підтримка (@AnMitupbot)</span>
-            <span class="muted">›</span>
-          </div>
+          <div class="bar"><div id="enBar" class="fill"></div></div>
         </div>
       </div>
     </section>
 
-    <!-- 2. КЕЙСИ -->
+    <section id="page-boosts" class="page">
+      <div class="wrap">
+        <h2>Бусти</h2>
+        <div class="box">
+          <div>
+            <strong>Сила тапу</strong>
+            <div class="muted" id="mInfo">Зараз: +1 | Ціна: 50</div>
+          </div>
+          <button id="bMult" class="btn" type="button">Купити</button>
+        </div>
+        <div class="box">
+          <div>
+            <strong>Макс. енергія</strong>
+            <div class="muted" id="cInfo">Ліміт: 500 | Ціна: 75</div>
+          </div>
+          <button id="bCap" class="btn" type="button">Купити</button>
+        </div>
+        <div class="box">
+          <div>
+            <strong>Швидкість енергії</strong>
+            <div class="muted" id="rInfo">Зараз: +2/5 хв | Ціна: 100</div>
+          </div>
+          <button id="bReg" class="btn" type="button">Купити</button>
+        </div>
+      </div>
+    </section>
+
     <section id="page-cases" class="page">
       <div class="wrap">
         <h2>Кейси</h2>
-        <div id="casesList"></div>
-
-        <div class="spinner-box">
+        <div id="caseCatalog"></div>
+        <div class="spinner-card">
           <div class="spinner-top">
             <div>
-              <strong id="curCaseTitle">Щоденний кейс</strong>
-              <div class="muted" id="curCaseHint">Безкоштовно раз на 24 години</div>
+              <strong id="activeCaseTitle">Щоденний кейс</strong>
+              <div class="muted" id="activeCaseHint">Безкоштовно раз на 24 години</div>
             </div>
-            <button id="openCaseBtn" class="btn-gold" type="button">Відкрити</button>
+            <button id="spinBtn" class="btn" type="button">Відкрити</button>
           </div>
-          <div class="pointer">▼</div>
-          <div class="reel-viewport" id="reelViewport">
-            <div class="reel-center-line"></div>
+          <div class="arrow">▼</div>
+          <div class="reel-box" id="reelBox">
+            <div class="reel-mark"></div>
             <div class="reel-track" id="reelTrack"></div>
           </div>
-          <div class="pointer">▲</div>
+          <div class="arrow">▲</div>
         </div>
-
         <h3>Що може випасти</h3>
-        <div class="drops-grid" id="dropsGrid"></div>
+        <div class="grid" id="dropsGrid"></div>
       </div>
     </section>
+  </div>
 
-    <!-- 3. ЗАВДАННЯ -->
-    <section id="page-tasks" class="page">
-      <div class="wrap">
-        <h2>Завдання</h2>
-        <div class="boost-row">
-          <div>
-            <strong>Зробити 50 тапів</strong>
-            <div class="muted" id="task1Sub">Нагорода: +100 тапів</div>
-          </div>
-          <button id="claimTask1" class="btn-gold" type="button">Забрати</button>
+  <nav class="nav">
+    <button id="tab-play" class="tab active" type="button" onclick="switchTab('play')">Грати</button>
+    <button id="tab-boosts" class="tab" type="button" onclick="switchTab('boosts')">Бусти</button>
+    <button id="tab-cases" class="tab" type="button" onclick="switchTab('cases')">Кейси</button>
+  </nav>
+
+  <!-- Модальне вікно профілю при натисканні на аватарку -->
+  <div class="modal-bg" id="profileModal">
+    <div class="modal">
+      <div class="win-badge">ПРОФІЛЬ ГРАВЦЯ</div>
+      <div class="win-kicker" id="pName">Гравець</div>
+      <div class="win-sub" id="pLeagueSub">Ліга: Bronze</div>
+
+      <div class="win-table">
+        <div class="win-row"><span class="muted">Баланс</span><strong id="pBal">0</strong></div>
+        <div class="win-row"><span class="muted">Зірки</span><strong id="pStars">0 ⭐</strong></div>
+        <div class="win-row"><span class="muted">Кліків зроблено</span><strong id="pTaps">0</strong></div>
+        <div class="win-row"><span class="muted">Кейсів відкрито</span><strong id="pCases">0</strong></div>
+        <div class="win-row"><span class="muted">Енергія</span><strong id="pReg">+2 / 5 хв</strong></div>
+      </div>
+
+      <div class="promo-box">
+        <input id="promoCodeInput" class="promo-inp" type="text" placeholder="Промокод (ANMI100)" />
+        <button id="applyPromoBtn" class="btn" type="button">ОК</button>
+      </div>
+      <div class="muted" id="promoMsg" style="margin-bottom:10px;"></div>
+
+      <div class="modal-actions">
+        <button class="btn" type="button" onclick="openBotDonate()">Підтримка / Донат (@AnMitupbot)</button>
+        <button class="btn btn-sec" id="closeProfileBtn" type="button">Закрити</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальне вікно виграшу -->
+  <div class="modal-bg" id="winModal">
+    <div class="modal">
+      <div class="win-badge">ВИГРАШ!</div>
+      <div class="win-kicker">ТВІЙ ПРИЗ</div>
+      <div class="win-sub" id="winCaseSub">Щоденний кейс</div>
+      <div class="win-art-box" id="winEm">⚡</div>
+      <div class="win-title" id="winTitle">+50 енергії</div>
+      <div class="win-table">
+        <div class="win-row">
+          <span class="muted">Кейс</span>
+          <strong id="winCaseName">Щоденний кейс</strong>
         </div>
-        <div class="boost-row">
-          <div>
-            <strong>Відкрити 1 кейс</strong>
-            <div class="muted" id="task2Sub">Нагорода: +50 ⚡ енергії</div>
-          </div>
-          <button id="claimTask2" class="btn-gold" type="button">Забрати</button>
+        <div class="win-row">
+          <span class="muted">Виграш</span>
+          <strong id="winPrizeName">+50 енергії</strong>
         </div>
       </div>
-    </section>
+      <div class="modal-actions">
+        <button class="btn" id="winClaimBtn" type="button">ЗАБРАТИ ПРИЗ</button>
+        <button class="btn btn-sec" id="winSellBtn" type="button" style="display:none;">Продати у зірки</button>
+      </div>
+    </div>
+  </div>
 
-    <!-- 4. БОНУСИ / БУСТИ -->
-    <section id="page-bonuses" class="page">
-      <div class="wrap">
-        <h2>Бусти та бонуси</h2>
-        <div class="boost-row">
-          <div>
-            <strong>Сила тапу</strong>
-            <div class="muted" id="bMultTxt">Зараз: +1 | Ціна: 50</div>
-          </div>
-          <button id="buyMult" class="btn-gold" type="button">Купити</button>
-        </div>
-        <div class="boost-row">
-          <div>
-            <strong>Макс. енергія</strong>
-            <div class="muted" id="bCapTxt">Ліміт: 500 | Ціна: 75</div>
-          </div>
-          <button id="buyCap" class="btn-gold" type="button">Купити</button>
-        </div>
-        <div class="boost-row">
-          <div>
-            <strong>Швидкість енергії</strong>
-            <div class="muted" id="bRegTxt">Зараз: +2/5 хв | Ціна:
+  <!-- Модальне вікно донату -->
+  <div class="modal-bg" id="donateModal">
+    <div class="modal">
+      <div class="win-badge">ДОНАТ / БАЛАНС ЗІРОК</div>
+      <div class="win-kicker">Поповнення ⭐</div>
+      <div class="win-sub">Обери спосіб поповнення: через бота або тестовий пакет.</div>
+      <div class="modal-actions">
+        <button class="btn" type="button" onclick="openBotDonate()">⭐ Оплатити в @AnMitupbot</button>
+        <button class="btn" data-add-stars="30" type="button">Тест: +30 ⭐</button>
+        <button class="btn" data-add-stars="90" type="button">Тест: +90 ⭐</button>
+        <button class="btn btn-sec" id="closeDonateBtn" type="button">Закрити</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var KEY = "anmi_tap_v9";
+      var STEP_MS = 5 * 60 * 1000;
+      var DAY_MS = 24 * 60 * 60 * 1000;
+      var ENERGY_ICON_SRC = "energy-bolt.png";
+
+      var CASES = [
+        {
+          id: "daily",
+          title: "Щоденний кейс",
+          icon: "🎁",
+          costType: "free",
+          cost: 0,
+          hint: "Безкоштовно раз на 24 години",
+          prizes: [
+            { id: "e10", em: "⚡", label: "+10 енергії", short: "+10", type: "energy", amount: 10, w: 450 },
+            { id: "e25", em: "⚡", label: "+25 енергії", short: "+25", type: "energy", amount: 25, w: 300 },
+            { id: "e50", em: "⚡", label: "+50 енергії", short: "+50", type: "energy", amount: 50, w: 170 },
+            { id: "e100", em: "⚡", label: "+100 енергії", short: "+100", type: "energy", amount: 100, w: 80 }
+          ]
+        },
+        {
+          id: "energy_box",
+          title: "Енерго-кейс",
+          icon: "🔋",
+          costType: "energy",
+          cost: 50,
+          hint: "Вартість: 50 ⚡ — шанс повернути та примножити",
+          prizes: [
+            { id: "ee20", em: "⚡", label: "+20 енергії", short: "+20", type: "energy", amount: 20, w: 360 },
+            { id: "ee50", em: "⚡", label: "+50 енергії", short: "+50", type: "energy", amount: 50, w: 340 },
+            { id: "ee80", em: "⚡", label: "+80 енергії", short: "+80", type: "energy", amount: 80, w: 200 },
+            { id: "ee140", em: "⚡", label: "+140 енергії", short: "+140", type: "energy", amount: 140, w: 100 }
+          ]
+        },
+        {
+          id: "stars30",
+          title: "Кейс за 30 зірок",
+          icon: "⭐",
+          costType: "stars",
+          cost: 30,
+          hint: "Донатний кейс за 30 ⭐ — призи з можливістю продажу",
+          prizes: [
+            { id: "s_bear", em: "🧸", label: "Ведмідь", short: "Ведмідь", type: "gift", sellStars: 24, w: 360 },
+            { id: "s_heart", em: "💖", label: "Серце", short: "Серце", type: "gift", sellStars: 32, w: 320 },
+            { id: "s_cake", em: "🎂", label: "Торт", short: "Торт", type: "gift", sellStars: 45, w: 200 },
+            { id: "s_rocket", em: "🚀", label: "Ракета", short: "Ракета", type: "gift", sellStars: 80, w: 120 }
+          ]
+        }
+      ];
+
+      function initData() {
+        return {
+          bal: 0, stars: 0, pow: 1, en: 500, maxEn: 500, reg: 2,
+          mCost: 
