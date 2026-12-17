@@ -10,7 +10,7 @@
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #111;
+      background: radial-gradient(circle at top, #281f0b 0%, #0e0e13 65%);
       color: #fff;
       min-height: 100vh;
       display: flex;
@@ -20,108 +20,281 @@
     .top {
       display: flex;
       justify-content: space-between;
-      padding: 12px 16px;
+      align-items: center;
+      padding: 12px 14px;
       gap: 8px;
+      flex-wrap: wrap;
+    }
+    .stats-right {
+      display: flex;
+      gap: 6px;
+      align-items: center;
     }
     .tag {
-      background: #242014;
-      border: 1px solid #5c4b18;
-      border-radius: 20px;
-      padding: 6px 12px;
-      font-size: 14px;
+      background: rgba(255, 215, 64, 0.12);
+      border: 1px solid rgba(255, 215, 64, 0.35);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 13px;
       font-weight: 700;
+      white-space: nowrap;
     }
-    .page { display: none; flex: 1; padding: 12px 16px 20px; }
+    .page { display: none; flex: 1; padding: 10px 14px 24px; overflow-y: auto; }
     .page.active { display: flex; flex-direction: column; align-items: center; }
     #page-play.active { justify-content: space-between; }
-    .center { text-align: center; }
-    .bal { font-size: 40px; font-weight: 800; }
-    .muted { color: #b9ae8d; font-size: 14px; margin-top: 4px; }
+    #page-boosts.active, #page-cases.active { justify-content: flex-start; }
+
+    .center { text-align: center; margin-top: 6px; }
+    .bal { font-size: 42px; font-weight: 800; line-height: 1.1; }
+    .muted { color: #c4b892; font-size: 13px; margin-top: 4px; }
+
     .coin {
       width: 210px;
       height: 210px;
       border-radius: 50%;
-      border: 7px solid #f5be2c;
-      background: radial-gradient(circle at 30% 30%, #ffe680, #b87b08);
+      border: 7px solid #f7c948;
+      background: radial-gradient(circle at 30% 30%, #ffe680, #d4920b 75%, #7e4f00);
+      box-shadow: 0 0 34px rgba(247, 201, 72, 0.32);
       color: #2c1a00;
       font-size: 88px;
       font-weight: 900;
       cursor: pointer;
+      margin: 14px 0;
     }
     .coin:active { transform: scale(0.95); }
+
     .float {
       position: fixed;
       font-size: 22px;
       font-weight: 800;
       color: #ffe680;
       pointer-events: none;
+      z-index: 40;
     }
-    .e-box { width: 100%; max-width: 420px; }
-    .e-row { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px; }
-    .bar { height: 10px; background: #26262c; border-radius: 10px; overflow: hidden; }
-    .fill { height: 100%; background: #f59e0b; width: 100%; }
-    .wrap { width: 100%; max-width: 430px; }
+
+    .e-box { width: 100%; max-width: 430px; }
+    .e-row { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+    .bar { height: 10px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; }
+    .fill { height: 100%; background: linear-gradient(90deg, #f59e0b, #fde047); width: 100%; }
+
+    .wrap { width: 100%; max-width: 440px; }
+    h2 { margin: 4px 0 12px; font-size: 22px; }
+    h3 { margin: 16px 0 10px; font-size: 16px; color: #f5e6b3; }
+
     .box {
-      background: #1b1b20;
-      border: 1px solid #2e2e36;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
       border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 12px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
     }
+
     .btn {
       background: #f59e0b;
-      color: #111;
+      color: #121216;
       border: none;
-      border-radius: 10px;
-      padding: 10px 14px;
+      border-radius: 11px;
+      padding: 10px 13px;
       font-weight: 700;
+      font-size: 13px;
       cursor: pointer;
+      flex-shrink: 0;
     }
-    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .btn-sec {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+
+    /* Каталог кейсів */
+    .case-item {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.13);
+      border-radius: 16px;
+      padding: 13px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .case-item.selected {
+      border-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.12);
+    }
+    .case-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .case-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+    .price-pill {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(245, 158, 11, 0.2);
+      color: #fde047;
+    }
+
+    /* Рулетка активного кейса */
+    .spinner-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,215,64,0.25);
+      border-radius: 16px;
+      padding: 13px;
       margin-top: 8px;
     }
-    .prize {
-      background: #1b1b20;
-      border: 1px solid #2e2e36;
-      border-radius: 12px;
-      padding: 12px;
-      text-align: center;
-      font-weight: 700;
+    .spinner-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
     }
-    .prize span { display: block; color: #b9ae8d; font-size: 12px; font-weight: 400; margin-top: 3px; }
-    .out { text-align: center; color: #fde047; font-weight: 700; margin-top: 10px; min-height: 22px; }
+    .arrow {
+      text-align: center;
+      font-size: 11px;
+      color: #fde047;
+      line-height: 1.2;
+    }
+    .reel-box {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      background: rgba(0,0,0,0.38);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 8px 0;
+    }
+    .reel-mark {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 50%;
+      width: 82px;
+      transform: translateX(-50%);
+      border: 2px solid #f59e0b;
+      border-radius: 10px;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .reel-track {
+      display: flex;
+      gap: 8px;
+      padding: 0 8px;
+    }
+    .slot {
+      flex: 0 0 74px;
+      height: 74px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-weight: 800;
+    }
+    .slot-em { font-size: 22px; }
+    .slot-txt { font-size: 11px; color: #fde047; text-align: center; padding: 0 3px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+    .prize {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 13px;
+      padding: 11px 10px;
+      text-align: center;
+    }
+    .prize-em { font-size: 24px; }
+    .prize-name { font-size: 14px; font-weight: 800; margin-top: 4px; }
+    .prize-val { font-size: 12px; color: #fde047; margin-top: 2px; }
+
+    /* Модалка виграшу */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      z-index: 60;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 360px;
+      background: #1a1a22;
+      border: 1px solid rgba(255, 215, 64, 0.35);
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+    }
+    .win-badge {
+      display: inline-block;
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .win-big-em { font-size: 56px; margin: 6px 0; }
+    .win-title { font-size: 20px; font-weight: 800; }
+    .win-meta { font-size: 13px; color: #c4b892; margin: 6px 0 14px; }
+    .modal-actions { display: flex; flex-direction: column; gap: 8px; }
+
     .nav {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      background: #16161a;
-      border-top: 1px solid #26262e;
+      background: #141419;
+      border-top: 1px solid rgba(255,255,255,0.1);
       padding: 8px;
       gap: 6px;
     }
     .tab {
       background: none;
-      color: #999;
+      color: #9b9ba8;
       border: none;
       border-radius: 10px;
       padding: 10px;
       font-weight: 700;
       cursor: pointer;
     }
-    .tab.active { background: #2c230e; color: #fde047; }
+    .tab.active { background: rgba(245, 158, 11, 0.2); color: #fde047; }
   </style>
 </head>
 <body>
   <div class="top">
     <div class="tag" id="uName">Гравець</div>
-    <div class="tag" id="uLeague">Bronze</div>
+    <div class="stats-right">
+      <div class="tag" id="uStars">⭐ 100</div>
+      <div class="tag" id="uLeague">Bronze</div>
+    </div>
   </div>
 
   <section id="page-play" class="page active">
@@ -171,25 +344,43 @@
   <section id="page-cases" class="page">
     <div class="wrap">
       <h2>Кейси</h2>
-      <div class="box">
-        <div>
-          <strong>Щоденний кейс</strong>
-          <div class="muted" id="cTimer">Доступний зараз</div>
+
+      <div id="caseCatalog"></div>
+
+      <div class="spinner-card">
+        <div class="spinner-top">
+          <div>
+            <strong id="activeCaseTitle">Щоденний кейс</strong>
+            <div class="muted" id="activeCaseHint">Раз на 24 години</div>
+          </div>
+          <button id="spinBtn" class="btn" type="button">Відкрити</button>
         </div>
-        <button id="bCase" class="btn" type="button">Відкрити</button>
+
+        <div class="arrow">▼</div>
+        <div class="reel-box" id="reelBox">
+          <div class="reel-mark"></div>
+          <div class="reel-track" id="reelTrack"></div>
+        </div>
+        <div class="arrow">▲</div>
       </div>
 
-      <div class="out" id="cOut"></div>
-
-      <div class="muted" style="margin-top:14px;">Що може випасти:</div>
-      <div class="grid">
-        <div class="prize">⚡ +10 енергії<span>Базовий дроп</span></div>
-        <div class="prize">⚡ +20 енергії<span>Звичайний дроп</span></div>
-        <div class="prize">⚡ +50 енергії<span>Рідкісний дроп</span></div>
-        <div class="prize">⚡ +100 енергії<span>Ультра дроп</span></div>
-      </div>
+      <h3>Що може випасти</h3>
+      <div class="grid" id="dropsGrid"></div>
     </div>
   </section>
+
+  <div class="modal-bg" id="winModal">
+    <div class="modal">
+      <div class="win-badge">ВИГРАШ!</div>
+      <div class="win-big-em" id="winEm">⚡</div>
+      <div class="win-title" id="winTitle">+50 енергії</div>
+      <div class="win-meta" id="winMeta">Нагороду додано</div>
+      <div class="modal-actions">
+        <button class="btn" id="winClaimBtn" type="button">Забрати</button>
+        <button class="btn btn-sec" id="winSellBtn" type="button" style="display:none;">Продати у зірки</button>
+      </div>
+    </div>
+  </div>
 
   <nav class="nav">
     <button class="tab active" data-p="play" type="button">Грати</button>
@@ -199,29 +390,67 @@
 
   <script>
     (function () {
-      const KEY = "anmi_tap_simple_v1";
+      const KEY = "anmi_tap_cases3_v1";
       const STEP_MS = 5 * 60 * 1000;
       const DAY_MS = 24 * 60 * 60 * 1000;
 
-      // Приховані шанси (сума = 1000)
-      const DROPS = [
-        { val: 10, w: 520 },
-        { val: 20, w: 310 },
-        { val: 50, w: 140 },
-        { val: 100, w: 30 }
+      // 3 кейси з прихованими вагами шансів
+      const CASES = [
+        {
+          id: "daily",
+          title: "Щоденний кейс",
+          icon: "🎁",
+          costType: "free",
+          cost: 0,
+          hint: "Безкоштовно раз на 24 години",
+          prizes: [
+            { id: "e10", em: "⚡", label: "+10 енергії", short: "+10 ⚡", type: "energy", amount: 10, w: 450 },
+            { id: "e25", em: "⚡", label: "+25 енергії", short: "+25 ⚡", type: "energy", amount: 25, w: 300 },
+            { id: "e50", em: "⚡", label: "+50 енергії", short: "+50 ⚡", type: "energy", amount: 50, w: 170 },
+            { id: "e100", em: "⚡", label: "+100 енергії", short: "+100 ⚡", type: "energy", amount: 100, w: 80 }
+          ]
+        },
+        {
+          id: "energy_box",
+          title: "Енерго-кейс",
+          icon: "🔋",
+          costType: "energy",
+          cost: 50,
+          hint: "Вартість: 50 ⚡ — шанс повернути та примножити",
+          prizes: [
+            { id: "ee20", em: "⚡", label: "+20 енергії", short: "+20 ⚡", type: "energy", amount: 20, w: 360 },
+            { id: "ee50", em: "⚡", label: "+50 енергії", short: "+50 ⚡", type: "energy", amount: 50, w: 340 },
+            { id: "ee80", em: "⚡", label: "+80 енергії", short: "+80 ⚡", type: "energy", amount: 80, w: 200 },
+            { id: "ee140", em: "⚡", label: "+140 енергії", short: "+140 ⚡", type: "energy", amount: 140, w: 100 }
+          ]
+        },
+        {
+          id: "stars30",
+          title: "Кейс за 30 зірок",
+          icon: "⭐",
+          costType: "stars",
+          cost: 30,
+          hint: "Вартість: 30 ⭐ — чесні призи з можливістю продажу",
+          prizes: [
+            { id: "s_bear", em: "🧸", label: "Ведмідь", short: "Ведмідь", type: "gift", sellStars: 24, w: 360 },
+            { id: "s_heart", em: "💖", label: "Серце", short: "Серце", type: "gift", sellStars: 32, w: 320 },
+            { id: "s_cake", em: "🎂", label: "Торт", short: "Торт", type: "gift", sellStars: 45, w: 200 },
+            { id: "s_rocket", em: "🚀", label: "Ракета", short: "Ракета", type: "gift", sellStars: 80, w: 120 }
+          ]
+        }
       ];
 
       const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
       if (tg) {
         try { tg.ready(); tg.expand(); } catch (e) {}
       }
-
       const u = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
       document.getElementById("uName").textContent = (u && u.first_name) ? u.first_name : "Гравець";
 
       function initData() {
         return {
           bal: 0,
+          stars: 100,
           pow: 1,
           en: 500,
           maxEn: 500,
@@ -229,13 +458,15 @@
           mCost: 50,
           cCost: 75,
           rCost: 100,
-          lastCase: 0,
-          lastDrop: 0,
+          lastDaily: 0,
           tickAt: Date.now()
         };
       }
 
       let d = initData();
+      let selectedCaseId = "daily";
+      let spinning = false;
+      let pendingPrize = null;
 
       function tickEnergy() {
         const now = Date.now();
@@ -261,6 +492,7 @@
           if (!raw) return;
           d = Object.assign(initData(), JSON.parse(raw));
           d.bal = Math.max(0, Number(d.bal) || 0);
+          d.stars = Math.max(0, Number(d.stars) || 0);
           d.pow = Math.max(1, Number(d.pow) || 1);
           d.maxEn = Math.max(100, Number(d.maxEn) || 500);
           d.reg = Math.max(2, Number(d.reg) || 2);
@@ -284,133 +516,118 @@
         return h + ":" + m + ":" + s;
       }
 
-      function pickDrop() {
-        const sum = DROPS.reduce((a, b) => a + b.w, 0);
-        let r = Math.random() * sum;
-        for (let i = 0; i < DROPS.length; i++) {
-          r -= DROPS[i].w;
-          if (r <= 0) return DROPS[i].val;
-        }
-        return 10;
+      function getActiveCase() {
+        return CASES.find(c => c.id === selectedCaseId) || CASES[0];
       }
 
-      function draw() {
-        document.getElementById("bal").textContent = String(d.bal);
-        document.getElementById("uLeague").textContent = leagueName(d.bal);
-        document.getElementById("pow").textContent = "Сила тапу: +" + d.pow + " за клік";
-        document.getElementById("enText").textContent = "⚡ " + d.en + " / " + d.maxEn;
-        document.getElementById("regText").textContent = "+" + d.reg + " / 5 хв";
-        document.getElementById("enBar").style.width = Math.max(0, Math.min(100, (d.en / d.maxEn) * 100)) + "%";
-
-        document.getElementById("mInfo").textContent = "Зараз: +" + d.pow + " | Ціна: " + d.mCost;
-        document.getElementById("cInfo").textContent = "Ліміт: " + d.maxEn + " | Ціна: " + d.cCost;
-        document.getElementById("rInfo").textContent = "Зараз: +" + d.reg + "/5 хв | Ціна: " + d.rCost;
-
-        document.getElementById("bMult").disabled = d.bal < d.mCost;
-        document.getElementById("bCap").disabled = d.bal < d.cCost;
-        document.getElementById("bReg").disabled = d.bal < d.rCost;
-
-        const left = DAY_MS - (Date.now() - d.lastCase);
-        const bCase = document.getElementById("bCase");
-        const cTimer = document.getElementById("cTimer");
-        if (d.lastCase === 0 || left <= 0) {
-          cTimer.textContent = "Доступний зараз";
-          bCase.disabled = false;
-        } else {
-          cTimer.textContent = "Через " + fmtTime(left);
-          bCase.disabled = true;
-        }
+      function dailyLeftMs() {
+        if (!d.lastDaily) return 0;
+        return Math.max(0, DAY_MS - (Date.now() - d.lastDaily));
       }
 
-      document.getElementById("coin").addEventListener("pointerdown", function (e) {
-        if (d.en <= 0) return;
-        const wasFull = d.en >= d.maxEn;
-        const gain = Math.min(d.pow, d.en);
-        d.en -= gain;
-        d.bal += gain;
-        if (wasFull && d.en < d.maxEn) d.tickAt = Date.now();
+      function canAffordCase(c) {
+        if (spinning) return false;
+        if (c.costType === "free") return dailyLeftMs() <= 0;
+        if (c.costType === "energy") return d.en >= c.cost;
+        if (c.costType === "stars") return d.stars >= c.cost;
+        return false;
+      }
 
-        const f = document.createElement("div");
-        f.className = "float";
-        f.textContent = "+" + gain;
-        f.style.left = (e.clientX || 160) + "px";
-        f.style.top = (e.clientY || 260) + "px";
-        document.body.appendChild(f);
-        setTimeout(() => f.remove(), 600);
+      function pickPrize(c) {
+        const total = c.prizes.reduce((acc, p) => acc + p.w, 0);
+        let r = Math.random() * total;
+        for (let i = 0; i < c.prizes.length; i++) {
+          r -= c.prizes[i].w;
+          if (r <= 0) return c.prizes[i];
+        }
+        return c.prizes[0];
+      }
 
-        save();
-        draw();
-      });
-
-      document.getElementById("bMult").addEventListener("click", function () {
-        if (d.bal < d.mCost) return;
-        d.bal -= d.mCost;
-        d.pow += 1;
-        d.mCost = Math.round(d.mCost * 1.6);
-        save(); draw();
-      });
-
-      document.getElementById("bCap").addEventListener("click", function () {
-        if (d.bal < d.cCost) return;
-        d.bal -= d.cCost;
-        d.maxEn += 250;
-        d.en = d.maxEn;
-        d.tickAt = Date.now();
-        d.cCost = Math.round(d.cCost * 1.6);
-        save(); draw();
-      });
-
-      document.getElementById("bReg").addEventListener("click", function () {
-        if (d.bal < d.rCost) return;
-        d.bal -= d.rCost;
-        d.reg += 1;
-        d.rCost = Math.round(d.rCost * 1.7);
-        save(); draw();
-      });
-
-      document.getElementById("bCase").addEventListener("click", function () {
-        const now = Date.now();
-        if (d.lastCase !== 0 && now - d.lastCase < DAY_MS) return;
-        const prize = pickDrop();
-        d.lastCase = now;
-        d.lastDrop = prize;
-        d.en = Math.min(d.maxEn, d.en + prize);
-        if (d.en >= d.maxEn) d.tickAt = now;
-        document.getElementById("cOut").textContent = "Випало +" + prize + " енергії ⚡";
-        save(); draw();
-      });
-
-      document.querySelectorAll(".tab").forEach(function (t) {
-        t.addEventListener("click", function () {
-          const p = t.getAttribute("data-p");
-          document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
-          t.classList.add("active");
-          document.querySelectorAll(".page").forEach(x => x.classList.remove("active"));
-          document.getElementById("page-" + p).classList.add("active");
-          draw();
+      function renderReelPreview(c) {
+        const track = document.getElementById("reelTrack");
+        track.style.transition = "none";
+        track.style.transform = "translateX(0px)";
+        track.innerHTML = "";
+        const items = [...c.prizes, ...c.prizes, ...c.prizes];
+        items.forEach(p => {
+          const el = document.createElement("div");
+          el.className = "slot";
+          el.innerHTML = '<div class="slot-em">' + p.em + '</div><div class="slot-txt">' + p.short + '</div>';
+          track.appendChild(el);
         });
-      });
-
-      setInterval(function () {
-        const prev = d.en;
-        tickEnergy();
-        if (d.en !== prev) save();
-        draw();
-      }, 1000);
-
-      document.addEventListener("visibilitychange", function () {
-        tickEnergy();
-        save();
-        draw();
-      });
-
-      load();
-      if (d.lastDrop > 0) {
-        document.getElementById("cOut").textContent = "Останній дроп: +" + d.lastDrop + " енергії ⚡";
       }
-      save();
-      draw();
-    })();
-  </script>
-</body>
-</html>
+
+      function spinReel(c, winPrize) {
+        const track = document.getElementById("reelTrack");
+        const box = document.getElementById("reelBox");
+        track.style.transition = "none";
+        track.style.transform = "translateX(0px)";
+        track.innerHTML = "";
+
+        const slotsCount = 26;
+        const winIdx = 20;
+        for (let i = 0; i < slotsCount; i++) {
+          const item = i === winIdx ? winPrize : c.prizes[Math.floor(Math.random() * c.prizes.length)];
+          const el = document.createElement("div");
+          el.className = "slot";
+          el.innerHTML = '<div class="slot-em">' + item.em + '</div><div class="slot-txt">' + item.short + '</div>';
+          track.appendChild(el);
+        }
+
+        const step = 82; // 74px + 8px gap
+        const center = (box.clientWidth || 320) / 2 - 45;
+        const dist = Math.max(0, winIdx * step - center);
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            track.style.transition = "transform 1.9s cubic-bezier(0.14, 0.85, 0.22, 1)";
+            track.style.transform = "translateX(-" + dist + "px)";
+          });
+        });
+      }
+
+      function renderCasesSection() {
+        const catalog = document.getElementById("caseCatalog");
+        catalog.innerHTML = "";
+
+        CASES.forEach(c => {
+          const isSel = c.id === selectedCaseId;
+          let badgeText = "Безкоштовно";
+          let subText = "Раз на 24 години";
+          if (c.costType === "free") {
+            const left = dailyLeftMs();
+            subText = left > 0 ? "Оновиться через " + fmtTime(left) : "Доступний зараз";
+          } else if (c.costType === "energy") {
+            badgeText = c.cost + " ⚡";
+            subText = "Відкриття за енергію";
+          } else if (c.costType === "stars") {
+            badgeText = c.cost + " ⭐";
+            subText = "Подарунки з можливістю продажу";
+          }
+
+          const row = document.createElement("div");
+          row.className = "case-item" + (isSel ? " selected" : "");
+          row.innerHTML =
+            '<div class="case-left">' +
+              '<div class="case-icon">' + c.icon + '</div>' +
+              '<div>' +
+                '<strong>' + c.title + '</strong>' +
+                '<div class="muted">' + subText + '</div>' +
+                '<div class="price-pill">' + badgeText + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<button class="btn ' + (isSel ? "" : "btn-sec") + '" type="button">' + (isSel ? "Обрано" : "Обрати") + '</button>';
+
+          row.querySelector("button").addEventListener("click", () => {
+            if (spinning) return;
+            selectedCaseId = c.id;
+            renderReelPreview(c);
+            draw();
+          });
+
+          catalog.appendChild(row);
+        });
+
+        const active = getActiveCase();
+        document.getElementById("activeCaseTitle").textContent = active.title;
+   
