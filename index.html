@@ -36,8 +36,10 @@
       text-overflow: ellipsis;
       max-width: 48vw;
     }
-    .screen { display: none; flex: 1; padding: 10px 16px 20px; }
-    .screen.active { display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+    .screen { display: none; flex: 1; padding: 10px 16px 24px; overflow-y: auto; }
+    .screen.active { display: flex; flex-direction: column; align-items: center; }
+    #screen-play.active { justify-content: space-between; }
+    #screen-boosts.active, #screen-cases.active { justify-content: flex-start; }
     .balance-box { text-align: center; margin-top: 8px; }
     .balance { font-size: 42px; font-weight: 800; line-height: 1.1; }
     .sub { color: #cbbd8a; font-size: 14px; margin-top: 6px; }
@@ -100,19 +102,104 @@
       flex-shrink: 0;
     }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-ghost {
-      background: rgba(255,255,255,0.08);
-      color: #ddd;
-      border: 1px solid rgba(255,255,255,0.16);
-      border-radius: 12px;
-      padding: 9px 12px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      margin-top: 8px;
-    }
     .list-wrap { width: 100%; max-width: 440px; }
     h2 { margin: 6px 0 14px; font-size: 22px; }
+    h3 { margin: 18px 0 10px; font-size: 17px; color: #f3e6b8; }
+
+    /* Щоденний кейс у стилі рулетки */
+    .case-panel {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 215, 64, 0.2);
+      border-radius: 18px;
+      padding: 14px;
+    }
+    .case-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .pointer-row {
+      display: flex;
+      justify-content: center;
+      font-size: 12px;
+      color: #fde047;
+      line-height: 1;
+      height: 14px;
+      align-items: center;
+    }
+    .reel-viewport {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 8px 0;
+    }
+    .reel-center-mark {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 50%;
+      width: 86px;
+      transform: translateX(-50%);
+      border: 2px solid #f59e0b;
+      border-radius: 12px;
+      pointer-events: none;
+      z-index: 2;
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.28);
+    }
+    .reel-track {
+      display: flex;
+      gap: 8px;
+      padding: 0 8px;
+      will-change: transform;
+    }
+    .reel-item {
+      flex: 0 0 78px;
+      height: 78px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      gap: 3px;
+    }
+    .reel-bolt { font-size: 22px; }
+    .reel-val { font-size: 14px; color: #fde047; }
+    .cooldown-pill {
+      margin-top: 12px;
+      width: 100%;
+      text-align: center;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #d6c899;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .drops-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .drop-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+    .drop-icon { font-size: 28px; margin-bottom: 6px; }
+    .drop-title { font-size: 16px; font-weight: 800; color: #fde047; }
+    .drop-sub { font-size: 12px; color: #cbbd8a; margin-top: 2px; }
+
     .nav {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -132,7 +219,7 @@
       cursor: pointer;
     }
     .nav-btn.active { background: rgba(245, 158, 11, 0.2); color: #fde047; }
-    .msg { min-height: 22px; color: #fde047; font-size: 14px; text-align: center; margin-top: 8px; }
+    .msg { min-height: 22px; color: #fde047; font-size: 14px; font-weight: 700; text-align: center; margin-top: 10px; }
   </style>
 </head>
 <body>
@@ -184,21 +271,57 @@
         </div>
         <button id="buyRegenBtn" class="btn" type="button">Купити</button>
       </div>
-      <button id="resetBtn" class="btn-ghost" type="button">Скинути прогрес</button>
     </div>
   </section>
 
   <section id="screen-cases" class="screen">
     <div class="list-wrap">
       <h2>Кейси</h2>
-      <div class="card">
-        <div>
-          <div><strong>Щоденний кейс</strong></div>
-          <div class="sub" id="caseTimer">Доступний зараз</div>
+
+      <div class="case-panel">
+        <div class="case-header">
+          <div>
+            <div><strong>Щоденний кейс</strong></div>
+            <div class="sub" id="caseStatusText">Готовий до відкриття</div>
+          </div>
+          <button id="openCaseBtn" class="btn" type="button">Відкрити</button>
         </div>
-        <button id="openCaseBtn" class="btn" type="button">Відкрити</button>
+
+        <div class="pointer-row">▼</div>
+        <div class="reel-viewport" id="reelViewport">
+          <div class="reel-center-mark"></div>
+          <div class="reel-track" id="reelTrack"></div>
+        </div>
+        <div class="pointer-row">▲</div>
+
+        <div class="cooldown-pill" id="caseTimer">Щоденне відкриття доступне зараз</div>
       </div>
+
       <div class="msg" id="caseMsg"></div>
+
+      <h3>Що може випасти</h3>
+      <div class="drops-grid">
+        <div class="drop-card">
+          <div class="drop-icon">⚡</div>
+          <div class="drop-title">+10 енергії</div>
+          <div class="drop-sub">Швидкий заряд</div>
+        </div>
+        <div class="drop-card">
+          <div class="drop-icon">⚡</div>
+          <div class="drop-title">+20 енергії</div>
+          <div class="drop-sub">Стандартний заряд</div>
+        </div>
+        <div class="drop-card">
+          <div class="drop-icon">⚡</div>
+          <div class="drop-title">+50 енергії</div>
+          <div class="drop-sub">Посилений заряд</div>
+        </div>
+        <div class="drop-card">
+          <div class="drop-icon">⚡</div>
+          <div class="drop-title">+100 енергії</div>
+          <div class="drop-sub">Рідкісний джекпот</div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -210,8 +333,18 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = "anmi_tap_save_v3";
-      const REGEN_INTERVAL_MS = 5 * 60 * 1000; // 5 хвилин
+      const STORAGE_KEY = "anmi_tap_save_v4";
+      const REGEN_INTERVAL_MS = 5 * 60 * 1000;
+      const CASE_COOLDOWN_MS = 24 * 60 * 60 * 1000;
+
+      // Приховані шанси випадіння енергії (сума ваг = 1000)
+      const CASE_REWARDS = [
+        { energy: 10, weight: 520 },
+        { energy: 20, weight: 310 },
+        { energy: 50, weight: 140 },
+        { energy: 100, weight: 30 }
+      ];
+
       const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
       if (tg) {
         try { tg.ready(); } catch (e) {}
@@ -228,16 +361,18 @@
           tapPower: 1,
           energy: 500,
           maxEnergy: 500,
-          regen: 2, // +2 кожні 5 хвилин на старті
+          regen: 2,
           multCost: 50,
           capCost: 75,
           regenCost: 100,
           lastCaseTime: 0,
+          lastCaseReward: 0,
           lastEnergyTick: now
         };
       }
 
       let state = createDefaultState();
+      let isSpinning = false;
 
       function syncEnergyByTime(obj) {
         const now = Date.now();
@@ -266,6 +401,7 @@
         merged.capCost = Math.max(10, Number(merged.capCost) || 75);
         merged.regenCost = Math.max(10, Number(merged.regenCost) || 100);
         merged.lastCaseTime = Number(merged.lastCaseTime) || 0;
+        merged.lastCaseReward = Number(merged.lastCaseReward) || 0;
         merged.lastEnergyTick = Number(merged.lastEnergyTick) || now;
         return syncEnergyByTime(merged);
       }
@@ -307,10 +443,12 @@
       const buyMultBtn = document.getElementById("buyMultBtn");
       const buyCapBtn = document.getElementById("buyCapBtn");
       const buyRegenBtn = document.getElementById("buyRegenBtn");
-      const resetBtn = document.getElementById("resetBtn");
+      const caseStatusText = document.getElementById("caseStatusText");
       const caseTimer = document.getElementById("caseTimer");
       const openCaseBtn = document.getElementById("openCaseBtn");
       const caseMsg = document.getElementById("caseMsg");
+      const reelViewport = document.getElementById("reelViewport");
+      const reelTrack = document.getElementById("reelTrack");
       const userLabel = document.getElementById("userLabel");
       const leagueLabel = document.getElementById("leagueLabel");
 
@@ -321,6 +459,65 @@
         if (balance >= 10000) return "Gold";
         if (balance >= 1500) return "Silver";
         return "Bronze";
+      }
+
+      function formatDuration(ms) {
+        const totalSec = Math.max(0, Math.floor(ms / 1000));
+        const h = String(Math.floor(totalSec / 3600)).padStart(2, "0");
+        const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+        const s = String(totalSec % 60).padStart(2, "0");
+        return h + ":" + m + ":" + s;
+      }
+
+      function pickWeightedEnergy() {
+        const total = CASE_REWARDS.reduce((acc, item) => acc + item.weight, 0);
+        let roll = Math.random() * total;
+        for (let i = 0; i < CASE_REWARDS.length; i++) {
+          roll -= CASE_REWARDS[i].weight;
+          if (roll <= 0) return CASE_REWARDS[i].energy;
+        }
+        return CASE_REWARDS[0].energy;
+      }
+
+      function buildReel(winningEnergy) {
+        const totalSlots = 29;
+        const winIndex = 23;
+        const pool = [10, 20, 50, 100];
+        reelTrack.style.transition = "none";
+        reelTrack.style.transform = "translateX(0px)";
+        reelTrack.innerHTML = "";
+
+        for (let i = 0; i < totalSlots; i++) {
+          const val = i === winIndex ? winningEnergy : pool[Math.floor(Math.random() * pool.length)];
+          const card = document.createElement("div");
+          card.className = "reel-item";
+          card.innerHTML = '<div class="reel-bolt">⚡</div><div class="reel-val">+' + val + '</div>';
+          reelTrack.appendChild(card);
+        }
+
+        const itemStep = 86; // 78px ширина + 8px gap
+        const centerOffset = (reelViewport.clientWidth || 320) / 2 - 47;
+        const targetX = Math.max(0, winIndex * itemStep - centerOffset);
+
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            reelTrack.style.transition = "transform 2.1s cubic-bezier(0.12, 0.85, 0.22, 1)";
+            reelTrack.style.transform = "translateX(-" + targetX + "px)";
+          });
+        });
+      }
+
+      function initStaticReel(highlightEnergy) {
+        const preview = [10, 20, highlightEnergy || 50, 100, 10, 20, 50, 100, 20];
+        reelTrack.style.transition = "none";
+        reelTrack.style.transform = "translateX(0px)";
+        reelTrack.innerHTML = "";
+        preview.forEach(function (val) {
+          const card = document.createElement("div");
+          card.className = "reel-item";
+          card.innerHTML = '<div class="reel-bolt">⚡</div><div class="reel-val">+' + val + '</div>';
+          reelTrack.appendChild(card);
+        });
       }
 
       function spawnFloat(x, y, text) {
@@ -351,139 +548,18 @@
         buyRegenBtn.disabled = state.balance < state.regenCost;
 
         const now = Date.now();
-        const cooldown = 24 * 60 * 60 * 1000;
-        const left = cooldown - (now - state.lastCaseTime);
+        const left = CASE_COOLDOWN_MS - (now - state.lastCaseTime);
         if (state.lastCaseTime === 0 || left <= 0) {
-          caseTimer.textContent = "Доступний зараз";
-          openCaseBtn.disabled = false;
+          caseStatusText.textContent = "Доступний зараз";
+          caseTimer.textContent = "Щоденне відкриття доступне зараз";
+          openCaseBtn.disabled = isSpinning;
         } else {
-          const mins = Math.ceil(left / 60000);
-          caseTimer.textContent = "Оновиться через ~" + mins + " хв";
+          caseStatusText.textContent = "Очікування оновлення";
+          caseTimer.textContent = "Наступне відкриття через " + formatDuration(left);
           openCaseBtn.disabled = true;
         }
-      }
 
-      coinBtn.addEventListener("pointerdown", function (e) {
-        if (state.energy <= 0) return;
-        const wasFull = state.energy >= state.maxEnergy;
-        const gain = Math.min(state.tapPower, state.energy);
-        state.energy -= gain;
-        state.balance += gain;
-        if (wasFull && state.energy < state.maxEnergy) {
-          state.lastEnergyTick = Date.now();
+        if (!isSpinning && state.lastCaseReward > 0) {
+          caseMsg.textContent = "Останній дроп: +" + state.lastCaseReward + " енергії ⚡";
         }
-        if (tg && tg.HapticFeedback) {
-          try { tg.HapticFeedback.impactOccurred("light"); } catch (err) {}
-        }
-        spawnFloat(e.clientX || 160, e.clientY || 260, "+" + gain);
-        saveState();
-        render();
-      });
-
-      buyMultBtn.addEventListener("click", function () {
-        if (state.balance < state.multCost) return;
-        state.balance -= state.multCost;
-        state.tapPower += 1;
-        state.multCost = Math.round(state.multCost * 1.6);
-        saveState();
-        render();
-      });
-
-      buyCapBtn.addEventListener("click", function () {
-        if (state.balance < state.capCost) return;
-        state.balance -= state.capCost;
-        state.maxEnergy += 250;
-        state.energy = state.maxEnergy;
-        state.lastEnergyTick = Date.now();
-        state.capCost = Math.round(state.capCost * 1.6);
-        saveState();
-        render();
-      });
-
-      buyRegenBtn.addEventListener("click", function () {
-        if (state.balance < state.regenCost) return;
-        state.balance -= state.regenCost;
-        state.regen += 1; // +2 -> +3 -> +4 -> +5 ... за 5 хв
-        state.regenCost = Math.round(state.regenCost * 1.7);
-        saveState();
-        render();
-      });
-
-      resetBtn.addEventListener("click", function () {
-        state = createDefaultState();
-        caseMsg.textContent = "";
-        saveState();
-        render();
-      });
-
-      openCaseBtn.addEventListener("click", function () {
-        const now = Date.now();
-        if (state.lastCaseTime !== 0 && now - state.lastCaseTime < 24 * 60 * 60 * 1000) return;
-        state.lastCaseTime = now;
-        const isLegendary = Math.random() < 0.001;
-        const reward = isLegendary ? 5000 : (50 + Math.floor(Math.random() * 151));
-        state.balance += reward;
-        caseMsg.textContent = "Випало +" + reward + " монет!";
-        saveState();
-        render();
-      });
-
-      document.querySelectorAll(".nav-btn").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          const tab = btn.getAttribute("data-tab");
-          document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
-          const target = document.getElementById("screen-" + tab);
-          if (target) target.classList.add("active");
-          render();
-        });
-      });
-
-      setInterval(function () {
-        const before = state.energy;
-        state = syncEnergyByTime(state);
-        if (state.energy !== before) {
-          saveState();
-        }
-        render();
-      }, 1000);
-
-      document.addEventListener("visibilitychange", function () {
-        if (document.hidden) {
-          saveState();
-        } else {
-          state = syncEnergyByTime(state);
-          saveState();
-          render();
-        }
-      });
-
-      const localData = readLocal();
-      if (localData) {
-        state = normalizeAndSync(localData);
-      }
-
-      if (tg && tg.CloudStorage && typeof tg.CloudStorage.getItem === "function") {
-        try {
-          tg.CloudStorage.getItem(STORAGE_KEY, function (err, value) {
-            if (!err && value) {
-              try {
-                const cloudParsed = JSON.parse(value);
-                if ((Number(cloudParsed.balance) || 0) >= state.balance) {
-                  state = normalizeAndSync(cloudParsed);
-                  writeLocal(JSON.stringify(state));
-                  render();
-                }
-              } catch (e) {}
-            }
-          });
-        } catch (e) {}
-      }
-
-      saveState();
-      render();
-    })();
-  </script>
-</body>
-</html>
+      
