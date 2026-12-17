@@ -5,78 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>AnMi Tap</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <script>
-    function switchTab(name) {
-      var pages = document.querySelectorAll('.page');
-      for (var i = 0; i < pages.length; i++) {
-        pages[i].classList.remove('active');
-      }
-      var tabs = document.querySelectorAll('.tab');
-      for (var j = 0; j < tabs.length; j++) {
-        tabs[j].classList.remove('active');
-      }
-      var p = document.getElementById('page-' + name);
-      var t = document.getElementById('tab-' + name);
-      if (p) p.classList.add('active');
-      if (t) t.classList.add('active');
-      window.currentTabName = name;
-      if (name === 'cases' && typeof window.onCasesTabOpened === 'function') {
-        try { window.onCasesTabOpened(); } catch (e) {}
-      }
-    }
-
-    function openProfileModal() {
-      if (typeof window.syncProfileUI === 'function') {
-        try { window.syncProfileUI(); } catch (e) {}
-      }
-      var m = document.getElementById('profileModal');
-      if (m) m.classList.add('open');
-    }
-
-    function closeProfileModal() {
-      var m = document.getElementById('profileModal');
-      if (m) m.classList.remove('open');
-    }
-
-    function openDonateModal() {
-      var m = document.getElementById('donateModal');
-      if (m) m.classList.add('open');
-    }
-
-    function closeDonateModal() {
-      var m = document.getElementById('donateModal');
-      if (m) m.classList.remove('open');
-    }
-
-    function closeItemModal() {
-      var m = document.getElementById('itemModal');
-      if (m) m.classList.remove('open');
-    }
-
-    function openBotDonate() {
-      var url = 'https://t.me/AnMitupbot?start=donate';
-      try {
-        if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openTelegramLink) {
-          window.Telegram.WebApp.openTelegramLink(url);
-          return;
-        }
-      } catch (e) {}
-      window.open(url, '_blank');
-    }
-
-    function copyGramWallet() {
-      var wallet = 'UQ_ANMI_TAP_GRAM_WALLET';
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(wallet).then(function () {
-          alert('Адресу GRAM / TON скопійовано:\n' + wallet);
-        }, function () {
-          prompt('Скопіюй адресу GRAM / TON:', wallet);
-        });
-      } else {
-        prompt('Скопіюй адресу GRAM / TON:', wallet);
-      }
-    }
-  </script>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
@@ -85,24 +13,27 @@
       min-height: 100%;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: #0e0e13;
-      color: #fff;
+      color: #ffffff;
     }
     .app {
       min-height: 100vh;
-      padding-bottom: 82px;
+      padding-bottom: 84px;
       background: radial-gradient(circle at top, #281f0b 0%, #0e0e13 65%);
     }
+
     .top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 12px 14px;
       gap: 8px;
+      position: relative;
+      z-index: 20;
     }
     .stats-right {
       display: flex;
-      gap: 8px;
       align-items: center;
+      gap: 8px;
     }
     .tag {
       background: rgba(255, 215, 64, 0.12);
@@ -111,23 +42,25 @@
       padding: 6px 11px;
       font-size: 13px;
       font-weight: 700;
-      white-space: nowrap;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      white-space: nowrap;
     }
     .plus-mini {
-      background: #f59e0b;
-      color: #121216;
-      border: none;
-      border-radius: 999px;
       width: 22px;
       height: 22px;
+      border-radius: 50%;
+      border: none;
+      background: #f59e0b;
+      color: #121216;
       font-size: 15px;
       font-weight: 900;
       line-height: 1;
       cursor: pointer;
-      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
     .avatar-btn {
       width: 38px;
@@ -136,14 +69,14 @@
       border: 2px solid rgba(255, 215, 64, 0.65);
       background: linear-gradient(135deg, #f59e0b, #7c6cf0);
       color: #121216;
-      font-weight: 900;
       font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
-      padding: 0;
       overflow: hidden;
+      padding: 0;
       flex-shrink: 0;
     }
     .avatar-btn img {
@@ -156,7 +89,7 @@
     .page.active { display: block; }
 
     .play-inner {
-      min-height: calc(100vh - 165px);
+      min-height: calc(100vh - 170px);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -183,18 +116,18 @@
     }
     .coin:active { transform: scale(0.95); }
 
-    .float {
+    .float-num {
       position: fixed;
       font-size: 22px;
       font-weight: 800;
       color: #ffe680;
       pointer-events: none;
-      z-index: 40;
+      z-index: 60;
     }
 
     .e-box { width: 100%; max-width: 430px; }
     .e-row { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
-    .bar { height: 10px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; }
+    .bar { height: 10px; background: rgba(255, 255, 255, 0.12); border-radius: 999px; overflow: hidden; }
     .fill { height: 100%; background: linear-gradient(90deg, #f59e0b, #fde047); width: 100%; }
 
     .wrap { width: 100%; max-width: 440px; margin: 0 auto; }
@@ -202,8 +135,8 @@
     h3 { margin: 16px 0 10px; font-size: 16px; color: #f5e6b3; }
 
     .box {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 14px;
       padding: 13px 14px;
       margin-bottom: 10px;
@@ -212,6 +145,7 @@
       align-items: center;
       gap: 10px;
     }
+
     .btn {
       background: #f59e0b;
       color: #121216;
@@ -225,14 +159,14 @@
     }
     .btn:disabled { opacity: 0.42; cursor: not-allowed; }
     .btn-sec {
-      background: rgba(255,255,255,0.12);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
     }
 
     .case-item {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.13);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.13);
       border-radius: 16px;
       padding: 13px;
       margin-bottom: 10px;
@@ -250,7 +184,7 @@
       width: 52px;
       height: 52px;
       border-radius: 14px;
-      background: rgba(255,255,255,0.08);
+      background: rgba(255, 255, 255, 0.08);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -270,8 +204,8 @@
     }
 
     .spinner-card {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,215,64,0.28);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 215, 64, 0.28);
       border-radius: 16px;
       padding: 14px;
       margin-top: 8px;
@@ -288,8 +222,8 @@
       position: relative;
       overflow: hidden;
       border-radius: 12px;
-      background: rgba(0,0,0,0.42);
-      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       padding: 10px 0;
     }
     .reel-mark {
@@ -309,8 +243,8 @@
       flex: 0 0 76px;
       height: 76px;
       border-radius: 10px;
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -324,8 +258,8 @@
 
     .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
     .prize {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 13px;
       padding: 11px 10px;
       text-align: center;
@@ -368,9 +302,9 @@
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      background: rgba(255,255,255,0.1);
-      border: 1px solid rgba(255,255,255,0.16);
-      color: #fff;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #ffffff;
       font-size: 16px;
       font-weight: 700;
       cursor: pointer;
@@ -391,7 +325,7 @@
       justify-content: center;
       font-size: 40px;
       flex-shrink: 0;
-      border: 1px solid rgba(255,255,255,0.18);
+      border: 1px solid rgba(255, 255, 255, 0.18);
     }
     .rar-common { background: rgba(59, 130, 246, 0.25); color: #93c5fd; }
     .rar-rare { background: rgba(168, 85, 247, 0.28); color: #d8b4fe; }
@@ -443,11 +377,11 @@
     .promo-box { display: flex; gap: 8px; margin-bottom: 10px; }
     .promo-inp {
       flex: 1;
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 10px;
       padding: 9px 11px;
-      color: #fff;
+      color: #ffffff;
       font-size: 13px;
       outline: none;
     }
@@ -462,12 +396,12 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       background: #141419;
-      border-top: 1px solid rgba(255,255,255,0.12);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
       padding: 8px;
       gap: 6px;
     }
     .tab {
-      background: rgba(255,255,255,0.04);
+      background: rgba(255, 255, 255, 0.04);
       color: #9b9ba8;
       border: 1px solid transparent;
       border-radius: 10px;
@@ -490,9 +424,9 @@
       <div class="stats-right">
         <div class="tag">
           <span id="uStars">⭐ 0</span>
-          <button id="topUpStarsBtn" class="plus-mini" type="button" onclick="openDonateModal()" title="Поповнити зірки">+</button>
+          <button class="plus-mini" type="button" onclick="AnMiApp.openDonate()" title="Поповнити зірки">+</button>
         </div>
-        <button id="profileBtn" class="avatar-btn" type="button" onclick="openProfileModal()" title="Профіль">
+        <button class="avatar-btn" id="profileBtn" type="button" onclick="AnMiApp.openProfile()" title="Профіль">
           <span id="avatarFallback">Г</span>
         </button>
       </div>
@@ -505,14 +439,14 @@
           <div class="muted" id="pow">Сила тапу: +1 за клік</div>
         </div>
 
-        <button id="coin" class="coin" type="button">A</button>
+        <button class="coin" id="coinBtn" type="button" onclick="AnMiApp.tapCoin(event)">A</button>
 
         <div class="e-box">
           <div class="e-row">
             <span id="enText">⚡ 500 / 500</span>
             <span id="regText">+2 / 5 хв</span>
           </div>
-          <div class="bar"><div id="enBar" class="fill"></div></div>
+          <div class="bar"><div class="fill" id="enBar"></div></div>
         </div>
       </div>
     </section>
@@ -525,21 +459,21 @@
             <strong>Сила тапу</strong>
             <div class="muted" id="mInfo">Зараз: +1 | Ціна: 50</div>
           </div>
-          <button id="bMult" class="btn" type="button">Купити</button>
+          <button class="btn" id="bMult" type="button" onclick="AnMiApp.buyBoost('mult')">Купити</button>
         </div>
         <div class="box">
           <div>
             <strong>Макс. енергія</strong>
             <div class="muted" id="cInfo">Ліміт: 500 | Ціна: 75</div>
           </div>
-          <button id="bCap" class="btn" type="button">Купити</button>
+          <button class="btn" id="bCap" type="button" onclick="AnMiApp.buyBoost('cap')">Купити</button>
         </div>
         <div class="box">
           <div>
             <strong>Швидкість енергії</strong>
             <div class="muted" id="rInfo">Зараз: +2/5 хв | Ціна: 100</div>
           </div>
-          <button id="bReg" class="btn" type="button">Купити</button>
+          <button class="btn" id="bReg" type="button" onclick="AnMiApp.buyBoost('reg')">Купити</button>
         </div>
       </div>
     </section>
@@ -554,7 +488,7 @@
               <strong id="activeCaseTitle">Щоденний кейс</strong>
               <div class="muted" id="activeCaseHint">Безкоштовно раз на 24 години</div>
             </div>
-            <button id="spinBtn" class="btn" type="button">Відкрити</button>
+            <button class="btn" id="spinBtn" type="button" onclick="AnMiApp.openCase()">Відкрити</button>
           </div>
           <div class="arrow">▼</div>
           <div class="reel-box" id="reelBox">
@@ -570,22 +504,22 @@
   </div>
 
   <nav class="nav">
-    <button id="tab-play" class="tab active" type="button" onclick="switchTab('play')">Грати</button>
-    <button id="tab-boosts" class="tab" type="button" onclick="switchTab('boosts')">Бусти</button>
-    <button id="tab-cases" class="tab" type="button" onclick="switchTab('cases')">Кейси</button>
+    <button class="tab active" id="tab-play" type="button" onclick="AnMiApp.switchTab('play')">Грати</button>
+    <button class="tab" id="tab-boosts" type="button" onclick="AnMiApp.switchTab('boosts')">Бусти</button>
+    <button class="tab" id="tab-cases" type="button" onclick="AnMiApp.switchTab('cases')">Кейси</button>
   </nav>
 
-  <!-- Картка предмета при натисканні на приз у блоці «Що може випасти» -->
-  <div class="modal-bg" id="itemModal">
+  <!-- Картка предмета -->
+  <div class="modal-bg" id="itemModal" onclick="if (event.target === this) AnMiApp.closeModal('itemModal')">
     <div class="modal">
       <div class="item-modal-head">
         <h3 class="item-modal-title">Предмет</h3>
-        <button class="close-x" type="button" onclick="closeItemModal()">✕</button>
+        <button class="close-x" type="button" onclick="AnMiApp.closeModal('itemModal')">✕</button>
       </div>
       <div class="item-hero">
         <div class="item-badge-box rar-common" id="itemBadgeBox">🎁</div>
         <div>
-          <div class="item-sub-name" id="itemModalName">Ведмідь</div>
+          <div class="item-sub-name" id="itemModalName">Мишка</div>
           <div class="item-rar-line" id="itemModalRarity">● Звичайний</div>
         </div>
       </div>
@@ -600,13 +534,13 @@
         </div>
       </div>
       <div class="modal-actions">
-        <button class="btn btn-sec" type="button" onclick="closeItemModal()">Закрити</button>
+        <button class="btn btn-sec" type="button" onclick="AnMiApp.closeModal('itemModal')">Закрити</button>
       </div>
     </div>
   </div>
 
   <!-- Меню профілю по кліку на аватарку справа вгорі -->
-  <div class="modal-bg" id="profileModal">
+  <div class="modal-bg" id="profileModal" onclick="if (event.target === this) AnMiApp.closeModal('profileModal')">
     <div class="modal">
       <div class="win-badge">ПРОФІЛЬ ГРАВЦЯ</div>
       <div class="win-kicker" id="pName">Гравець</div>
@@ -621,21 +555,52 @@
       </div>
 
       <div class="promo-box">
-        <input id="promoCodeInput" class="promo-inp" type="text" placeholder="Промокод (ANMI100)" />
-        <button id="applyPromoBtn" class="btn" type="button">ОК</button>
+        <input class="promo-inp" id="promoCodeInput" type="text" placeholder="Промокод (ANMI100)" />
+        <button class="btn" type="button" onclick="AnMiApp.applyPromo()">ОК</button>
       </div>
       <div class="muted" id="promoMsg" style="margin-bottom:10px;"></div>
 
       <div class="modal-actions">
-        <button class="btn" type="button" onclick="openBotDonate()">Підтримка / Донат (@AnMitupbot)</button>
-        <button class="btn btn-sec" type="button" onclick="closeProfileModal()">Закрити</button>
+        <button class="btn" type="button" onclick="AnMiApp.openBotDonate()">Підтримка / Донат (@AnMitupbot)</button>
+        <button class="btn btn-sec" type="button" onclick="AnMiApp.closeModal('profileModal')">Закрити</button>
       </div>
     </div>
   </div>
 
-  <!-- Модальне вікно виграшу -->
-  <div class="modal-bg" id="winModal">
+  <!-- Вікно виграшу -->
+  <div class="modal-bg" id="winModal" onclick="if (event.target === this) AnMiApp.claimWin()">
     <div class="modal">
       <div class="win-badge">ВИГРАШ!</div>
       <div class="win-kicker">ТВІЙ ПРИЗ</div>
-      <div cl
+      <div class="win-sub" id="winCaseSub">Щоденний кейс</div>
+      <div class="win-art-box" id="winEm">⚡</div>
+      <div class="win-title" id="winTitle">+50 енергії</div>
+      <div class="win-table">
+        <div class="win-row">
+          <span class="muted">Кейс</span>
+          <strong id="winCaseName">Щоденний кейс</strong>
+        </div>
+        <div class="win-row">
+          <span class="muted">Виграш</span>
+          <strong id="winPrizeName">+50 енергії</strong>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn" id="winClaimBtn" type="button" onclick="AnMiApp.claimWin()">ЗАБРАТИ ПРИЗ</button>
+        <button class="btn btn-sec" id="winSellBtn" type="button" onclick="AnMiApp.sellWin()" style="display:none;">Продати у зірки</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Вікно донату -->
+  <div class="modal-bg" id="donateModal" onclick="if (event.target === this) AnMiApp.closeModal('donateModal')">
+    <div class="modal">
+      <div class="win-badge">ДОНАТ / БАЛАНС ЗІРОК</div>
+      <div class="win-kicker">Поповнення ⭐ / GRAM</div>
+      <div class="win-sub">Обери спосіб поповнення або тестовий пакет для перевірки:</div>
+      <div class="modal-actions">
+        <button class="btn" type="button" onclick="AnMiApp.openBotDonate()">⭐ Оплатити в @AnMitupbot</button>
+        <button class="btn btn-sec" type="button" onclick="AnMiApp.copyGram()">💎 Скопіювати адресу GRAM / TON</button>
+        <button class="btn" type="button" onclick="AnMiApp.addStars(30)">Тест: +30 ⭐</button>
+        <button class="btn" type="button" onclick="AnMiApp.addStars(90)">Тест: +90 ⭐</button>
+        <button class="btn btn-sec" type="button" onclick="AnMiApp.closeModal('donateModal')">Закрити</bu
