@@ -514,7 +514,6 @@
     <button class="tab" id="tab-cases" data-tab="cases" type="button">Кейси</button>
   </nav>
 
-  <!-- Картка предмета -->
   <div class="modal-bg" id="itemModal">
     <div class="modal">
       <div class="item-modal-head">
@@ -544,7 +543,6 @@
     </div>
   </div>
 
-  <!-- Меню профілю по кліку на аватарку справа вгорі -->
   <div class="modal-bg" id="profileModal">
     <div class="modal">
       <div class="win-badge">ПРОФІЛЬ ГРАВЦЯ</div>
@@ -572,7 +570,6 @@
     </div>
   </div>
 
-  <!-- Вікно виграшу -->
   <div class="modal-bg" id="winModal">
     <div class="modal">
       <div class="win-badge">ВИГРАШ!</div>
@@ -597,7 +594,6 @@
     </div>
   </div>
 
-  <!-- Вікно донату -->
   <div class="modal-bg" id="donateModal">
     <div class="modal">
       <div class="win-badge">ДОНАТ / БАЛАНС ЗІРОК</div>
@@ -612,8 +608,7 @@
       </div>
     </div>
   </div>
-
-  <script>
+    <script>
     (function () {
       var STORAGE_KEY = 'anmi_tap_clean_v1';
       var STEP_MS = 5 * 60 * 1000;
@@ -630,8 +625,7 @@
           cost: 0,
           hint: 'Безкоштовно раз на 24 години',
           prizes: [
-            { id: 'd1', em: '⚡', label: '+10 енергія
-                          { id: 'd1', em: '⚡', label: '+10 енергії', short: '+10', type: 'energy', amount: 10, rarity: 'common', rarityLabel: 'Звичайний', priceText: 'Безкоштовно', w: 450 },
+            { id: 'd1', em: '⚡', label: '+10 енергії', short: '+10', type: 'energy', amount: 10, rarity: 'common', rarityLabel: 'Звичайний', priceText: 'Безкоштовно', w: 450 },
             { id: 'd2', em: '⚡', label: '+25 енергії', short: '+25', type: 'energy', amount: 25, rarity: 'common', rarityLabel: 'Звичайний', priceText: 'Безкоштовно', w: 300 },
             { id: 'd3', em: '⚡', label: '+50 енергії', short: '+50', type: 'energy', amount: 50, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: 'Безкоштовно', w: 170 },
             { id: 'd4', em: '⚡', label: '+100 енергії', short: '+100', type: 'energy', amount: 100, rarity: 'epic', rarityLabel: 'Епічний', priceText: 'Безкоштовно', w: 80 }
@@ -694,18 +688,9 @@
       var pendingWin = null;
       var userName = 'Гравець';
 
-      function $(id) {
-        return document.getElementById(id);
-      }
-
-      function setText(id, val) {
-        var el = $(id);
-        if (el) el.textContent = val;
-      }
-
-      function pad2(n) {
-        return n < 10 ? '0' + n : String(n);
-      }
+      function $(id) { return document.getElementById(id); }
+      function setText(id, val) { var el = $(id); if (el) el.textContent = val; }
+      function pad2(n) { return n < 10 ? '0' + n : String(n); }
 
       function fmtTimer(ms) {
         var s = Math.max(0, Math.floor(ms / 1000));
@@ -723,9 +708,7 @@
       }
 
       function save() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (e) {}
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
       }
 
       function load() {
@@ -736,9 +719,7 @@
           if (parsed && typeof parsed === 'object') {
             var base = defaultState();
             for (var k in base) {
-              if (Object.prototype.hasOwnProperty.call(parsed, k)) {
-                state[k] = parsed[k];
-              }
+              if (Object.prototype.hasOwnProperty.call(parsed, k)) state[k] = parsed[k];
             }
           }
           state.bal = Math.max(0, Number(state.bal) || 0);
@@ -953,9 +934,7 @@
         setText('regText', '+' + state.reg + ' / 5 хв');
 
         var bar = $('enBar');
-        if (bar) {
-          bar.style.width = Math.max(0, Math.min(100, (state.en / state.maxEn) * 100)) + '%';
-        }
+        if (bar) bar.style.width = Math.max(0, Math.min(100, (state.en / state.maxEn) * 100)) + '%';
 
         setText('mInfo', 'Зараз: +' + state.pow + ' | Ціна: ' + state.mCost);
         setText('cInfo', 'Ліміт: ' + state.maxEn + ' | Ціна: ' + state.cCost);
@@ -978,8 +957,7 @@
 
         renderCases();
       }
-
-      function switchTab(name) {
+            function switchTab(name) {
         if (!name) return;
         var pages = document.querySelectorAll('.page');
         for (var i = 0; i < pages.length; i++) pages[i].classList.remove('active');
@@ -990,20 +968,11 @@
         if (p) p.classList.add('active');
         if (t) t.classList.add('active');
         renderUI();
-        if (name === 'cases' && !isSpinning) {
-          renderReelPreview(getCase(selectedCaseId));
-        }
+        if (name === 'cases' && !isSpinning) renderReelPreview(getCase(selectedCaseId));
       }
 
-      function openModal(id) {
-        var m = $(id);
-        if (m) m.classList.add('open');
-      }
-
-      function closeModal(id) {
-        var m = $(id);
-        if (m) m.classList.remove('open');
-      }
+      function openModal(id) { var m = $(id); if (m) m.classList.add('open'); }
+      function closeModal(id) { var m = $(id); if (m) m.classList.remove('open'); }
 
       function openBotDonate() {
         var url = 'https://t.me/AnMitupbot?start=donate';
@@ -1056,9 +1025,7 @@
         if (nav) {
           nav.addEventListener('click', function (e) {
             var target = e.target;
-            while (target && target !== nav && !target.getAttribute('data-tab')) {
-              target = target.parentNode;
-            }
+            while (target && target !== nav && !target.getAttribute('data-tab')) target = target.parentNode;
             if (target && target.getAttribute) {
               var tabName = target.getAttribute('data-tab');
               if (tabName) switchTab(tabName);
@@ -1131,19 +1098,10 @@
         }
 
         var openDonateBtn = $('openDonateBtn');
-        if (openDonateBtn) {
-          openDonateBtn.addEventListener('click', function () {
-            openModal('donateModal');
-          });
-        }
+        if (openDonateBtn) openDonateBtn.addEventListener('click', function () { openModal('donateModal'); });
 
         var profileBtn = $('profileBtn');
-        if (profileBtn) {
-          profileBtn.addEventListener('click', function () {
-            renderUI();
-            openModal('profileModal');
-          });
-        }
+        if (profileBtn) profileBtn.addEventListener('click', function () { renderUI(); openModal('profileModal'); });
 
         var closeItemBtn = $('closeItemBtn');
         if (closeItemBtn) closeItemBtn.addEventListener('click', function () { closeModal('itemModal'); });
@@ -1203,9 +1161,7 @@
           caseCatalog.addEventListener('click', function (e) {
             if (isSpinning) return;
             var btn = e.target;
-            while (btn && btn !== caseCatalog && !btn.getAttribute('data-case-id')) {
-              btn = btn.parentNode;
-            }
+            while (btn && btn !== caseCatalog && !btn.getAttribute('data-case-id')) btn = btn.parentNode;
             if (btn && btn.getAttribute) {
               var cid = btn.getAttribute('data-case-id');
               if (cid) {
@@ -1221,9 +1177,7 @@
         if (dropsGrid) {
           dropsGrid.addEventListener('click', function (e) {
             var card = e.target;
-            while (card && card !== dropsGrid && !card.getAttribute('data-prize-idx')) {
-              card = card.parentNode;
-            }
+            while (card && card !== dropsGrid && !card.getAttribute('data-prize-idx')) card = card.parentNode;
             if (card && card.getAttribute) {
               var cid = card.getAttribute('data-case-id');
               var idx = Number(card.getAttribute('data-prize-idx'));
@@ -1342,5 +1296,3 @@
   </script>
 </body>
 </html>
-
-              
