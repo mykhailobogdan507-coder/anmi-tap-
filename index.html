@@ -38,6 +38,22 @@
       font-size: 13px;
       font-weight: 700;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .plus-mini {
+      background: #f59e0b;
+      color: #121216;
+      border: none;
+      border-radius: 999px;
+      width: 18px;
+      height: 18px;
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0;
     }
     .page { display: none; flex: 1; padding: 10px 14px 24px; overflow-y: auto; }
     .page.active { display: flex; flex-direction: column; align-items: center; }
@@ -111,7 +127,6 @@
       border: 1px solid rgba(255,255,255,0.18);
     }
 
-    /* Каталог кейсів */
     .case-item {
       background: rgba(255,255,255,0.06);
       border: 1px solid rgba(255,255,255,0.13);
@@ -154,7 +169,6 @@
       color: #fde047;
     }
 
-    /* Рулетка активного кейса */
     .spinner-card {
       background: rgba(255,255,255,0.06);
       border: 1px solid rgba(255,215,64,0.25);
@@ -234,7 +248,6 @@
     .prize-name { font-size: 14px; font-weight: 800; margin-top: 4px; }
     .prize-val { font-size: 12px; color: #fde047; margin-top: 2px; }
 
-    /* Модалка виграшу */
     .modal-bg {
       display: none;
       position: fixed;
@@ -295,7 +308,10 @@
   <div class="top">
     <div class="tag" id="uName">Гравець</div>
     <div class="stats-right">
-      <div class="tag" id="uStars">⭐ 100</div>
+      <div class="tag">
+        <span id="uStars">⭐ 0</span>
+        <button id="topUpStarsBtn" class="plus-mini" type="button" title="Поповнити зірки">+</button>
+      </div>
       <div class="tag" id="uLeague">Bronze</div>
     </div>
   </div>
@@ -385,6 +401,19 @@
     </div>
   </div>
 
+  <div class="modal-bg" id="donateModal">
+    <div class="modal">
+      <div class="win-badge">ДОНАТ / БАЛАНС ЗІРОК</div>
+      <div class="win-title">Поповнення ⭐</div>
+      <div class="win-meta">Зірки — донатна валюта (як GRAM або $). Обери пакет для тесту:</div>
+      <div class="modal-actions">
+        <button class="btn" data-add-stars="30" type="button">+30 ⭐ (на 1 кейс)</button>
+        <button class="btn" data-add-stars="90" type="button">+90 ⭐ (на 3 кейси)</button>
+        <button class="btn btn-sec" id="closeDonateBtn" type="button">Закрити</button>
+      </div>
+    </div>
+  </div>
+
   <nav class="nav">
     <button class="tab active" data-p="play" type="button">Грати</button>
     <button class="tab" data-p="boosts" type="button">Бусти</button>
@@ -393,7 +422,7 @@
 
   <script>
     (function () {
-      const KEY = "anmi_tap_cases3_v2";
+      const KEY = "anmi_tap_cases3_v3";
       const STEP_MS = 5 * 60 * 1000;
       const DAY_MS = 24 * 60 * 60 * 1000;
       const ENERGY_ICON_SRC = "energy-bolt.png";
@@ -440,184 +469,5 @@
           icon: "⭐",
           costType: "stars",
           cost: 30,
-          hint: "Вартість: 30 ⭐ — чесні призи з можливістю продажу",
-          prizes: [
-            { id: "s_bear", em: "🧸", label: "Ведмідь", short: "Ведмідь", type: "gift", sellStars: 24, w: 360 },
-            { id: "s_heart", em: "💖", label: "Серце", short: "Серце", type: "gift", sellStars: 32, w: 320 },
-            { id: "s_cake", em: "🎂", label: "Торт", short: "Торт", type: "gift", sellStars: 45, w: 200 },
-            { id: "s_rocket", em: "🚀", label: "Ракета", short: "Ракета", type: "gift", sellStars: 80, w: 120 }
-          ]
-        }
-      ];
-
-      const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-      if (tg) {
-        try { tg.ready(); tg.expand(); } catch (e) {}
-      }
-      const u = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
-      document.getElementById("uName").textContent = (u && u.first_name) ? u.first_name : "Гравець";
-
-      function initData() {
-        return {
-          bal: 0,
-          stars: 100,
-          pow: 1,
-          en: 500,
-          maxEn: 500,
-          reg: 2,
-          mCost: 50,
-          cCost: 75,
-          rCost: 100,
-          lastDaily: 0,
-          tickAt: Date.now()
-        };
-      }
-
-      let d = initData();
-      let selectedCaseId = "daily";
-      let spinning = false;
-      let pendingPrize = null;
-
-      function tickEnergy() {
-        const now = Date.now();
-        if (d.en < d.maxEn) {
-          const passed = now - (d.tickAt || now);
-          const steps = Math.floor(passed / STEP_MS);
-          if (steps > 0) {
-            d.en = Math.min(d.maxEn, d.en + steps * d.reg);
-            d.tickAt = (d.tickAt || now) + steps * STEP_MS;
-          }
-        } else {
-          d.tickAt = now;
-        }
-      }
-
-      function save() {
-        try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
-      }
-
-      function load() {
-        try {
-          const raw = localStorage.getItem(KEY);
-          if (!raw) return;
-          d = Object.assign(initData(), JSON.parse(raw));
-          d.bal = Math.max(0, Number(d.bal) || 0);
-          d.stars = Math.max(0, Number(d.stars) || 0);
-          d.pow = Math.max(1, Number(d.pow) || 1);
-          d.maxEn = Math.max(100, Number(d.maxEn) || 500);
-          d.reg = Math.max(2, Number(d.reg) || 2);
-          d.en = Math.max(0, Math.min(d.maxEn, Number(d.en) || d.maxEn));
-          tickEnergy();
-        } catch (e) {}
-      }
-
-      function leagueName(b) {
-        if (b >= 50000) return "Diamond";
-        if (b >= 10000) return "Gold";
-        if (b >= 1500) return "Silver";
-        return "Bronze";
-      }
-
-      function fmtTime(ms) {
-        const sec = Math.max(0, Math.floor(ms / 1000));
-        const h = String(Math.floor(sec / 3600)).padStart(2, "0");
-        const m = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
-        const s = String(sec % 60).padStart(2, "0");
-        return h + ":" + m + ":" + s;
-      }
-
-      function getActiveCase() {
-        return CASES.find(c => c.id === selectedCaseId) || CASES[0];
-      }
-
-      function dailyLeftMs() {
-        if (!d.lastDaily) return 0;
-        return Math.max(0, DAY_MS - (Date.now() - d.lastDaily));
-      }
-
-      function canAffordCase(c) {
-        if (spinning) return false;
-        if (c.costType === "free") return dailyLeftMs() <= 0;
-        if (c.costType === "energy") return d.en >= c.cost;
-        if (c.costType === "stars") return d.stars >= c.cost;
-        return false;
-      }
-
-      function pickPrize(c) {
-        const total = c.prizes.reduce((acc, p) => acc + p.w, 0);
-        let r = Math.random() * total;
-        for (let i = 0; i < c.prizes.length; i++) {
-          r -= c.prizes[i].w;
-          if (r <= 0) return c.prizes[i];
-        }
-        return c.prizes[0];
-      }
-
-      function renderReelPreview(c) {
-        const track = document.getElementById("reelTrack");
-        track.style.transition = "none";
-        track.style.transform = "translateX(0px)";
-        track.innerHTML = "";
-        const items = [...c.prizes, ...c.prizes, ...c.prizes];
-        items.forEach(p => {
-          const el = document.createElement("div");
-          el.className = "slot";
-          el.innerHTML = '<div class="slot-em">' + iconHtml(p, "slot-img") + '</div><div class="slot-txt">' + p.short + '</div>';
-          track.appendChild(el);
-        });
-      }
-
-      function spinReel(c, winPrize) {
-        const track = document.getElementById("reelTrack");
-        const box = document.getElementById("reelBox");
-        track.style.transition = "none";
-        track.style.transform = "translateX(0px)";
-        track.innerHTML = "";
-
-        const slotsCount = 26;
-        const winIdx = 20;
-        for (let i = 0; i < slotsCount; i++) {
-          const item = i === winIdx ? winPrize : c.prizes[Math.floor(Math.random() * c.prizes.length)];
-          const el = document.createElement("div");
-          el.className = "slot";
-          el.innerHTML = '<div class="slot-em">' + iconHtml(item, "slot-img") + '</div><div class="slot-txt">' + item.short + '</div>';
-          track.appendChild(el);
-        }
-
-        const step = 82;
-        const center = (box.clientWidth || 320) / 2 - 45;
-        const dist = Math.max(0, winIdx * step - center);
-
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            track.style.transition = "transform 1.9s cubic-bezier(0.14, 0.85, 0.22, 1)";
-            track.style.transform = "translateX(-" + dist + "px)";
-          });
-        });
-      }
-
-      function renderCasesSection() {
-        const catalog = document.getElementById("caseCatalog");
-        catalog.innerHTML = "";
-
-        CASES.forEach(c => {
-          const isSel = c.id === selectedCaseId;
-          let badgeText = "Безкоштовно";
-          let subText = "Раз на 24 години";
-          if (c.costType === "free") {
-            const left = dailyLeftMs();
-            subText = left > 0 ? "Оновиться через " + fmtTime(left) : "Доступний зараз";
-          } else if (c.costType === "energy") {
-            badgeText = c.cost + " ⚡";
-            subText = "Відкриття за енергію";
-          } else if (c.costType === "stars") {
-            badgeText = c.cost + " ⭐";
-            subText = "Подарунки з можливістю продажу";
-          }
-
-          const row = document.createElement("div");
-          row.className = "case-item" + (isSel ? " selected" : "");
-          row.innerHTML =
-            '<div class="case-left">' +
-              '<div class="case-icon">' + c.icon + '</div>' +
-              '<div>'
+          hint: "Д
+    
