@@ -10,556 +10,407 @@
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #2b2108 0%, #0d0d10 65%);
+      background: #111;
       color: #fff;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
-    .top-bar {
+    .top {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      padding: 14px 16px;
-      gap: 10px;
+      padding: 12px 16px;
+      gap: 8px;
     }
-    .pill {
-      background: rgba(255, 215, 64, 0.12);
-      border: 1px solid rgba(255, 215, 64, 0.35);
-      padding: 7px 14px;
-      border-radius: 999px;
+    .tag {
+      background: #242014;
+      border: 1px solid #5c4b18;
+      border-radius: 20px;
+      padding: 6px 12px;
       font-size: 14px;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 48vw;
+      font-weight: 700;
     }
-    .screen { display: none; flex: 1; padding: 10px 16px 24px; overflow-y: auto; }
-    .screen.active { display: flex; flex-direction: column; align-items: center; }
-    #screen-play.active { justify-content: space-between; }
-    #screen-boosts.active, #screen-cases.active { justify-content: flex-start; }
-    .balance-box { text-align: center; margin-top: 8px; }
-    .balance { font-size: 42px; font-weight: 800; line-height: 1.1; }
-    .sub { color: #cbbd8a; font-size: 14px; margin-top: 6px; }
-    .coin-wrap { position: relative; display: flex; align-items: center; justify-content: center; margin: 16px 0; }
+    .page { display: none; flex: 1; padding: 12px 16px 20px; }
+    .page.active { display: flex; flex-direction: column; align-items: center; }
+    #page-play.active { justify-content: space-between; }
+    .center { text-align: center; }
+    .bal { font-size: 40px; font-weight: 800; }
+    .muted { color: #b9ae8d; font-size: 14px; margin-top: 4px; }
     .coin {
-      width: 220px;
-      height: 220px;
+      width: 210px;
+      height: 210px;
       border-radius: 50%;
-      border: 8px solid #f7c948;
-      background: radial-gradient(circle at 30% 30%, #ffe680, #d69610 75%, #8c5a00);
-      box-shadow: 0 0 36px rgba(247, 201, 72, 0.35), inset 0 0 18px rgba(255, 255, 255, 0.35);
-      color: #3b2400;
-      font-size: 92px;
+      border: 7px solid #f5be2c;
+      background: radial-gradient(circle at 30% 30%, #ffe680, #b87b08);
+      color: #2c1a00;
+      font-size: 88px;
       font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       cursor: pointer;
-      transition: transform 0.08s ease;
     }
-    .coin:active { transform: scale(0.94); }
-    .float-num {
+    .coin:active { transform: scale(0.95); }
+    .float {
       position: fixed;
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 800;
       color: #ffe680;
       pointer-events: none;
-      animation: floatUp 0.75s ease-out forwards;
-      z-index: 30;
     }
-    @keyframes floatUp {
-      0% { opacity: 1; transform: translateY(0); }
-      100% { opacity: 0; transform: translateY(-65px); }
-    }
-    .energy-box { width: 100%; max-width: 420px; }
-    .energy-row { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 8px; gap: 8px; }
-    .bar { width: 100%; height: 12px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; }
-    .bar-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #f59e0b, #fde047); transition: width 0.2s ease; }
-    .card {
-      width: 100%;
-      max-width: 440px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 16px;
-      padding: 14px 16px;
+    .e-box { width: 100%; max-width: 420px; }
+    .e-row { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px; }
+    .bar { height: 10px; background: #26262c; border-radius: 10px; overflow: hidden; }
+    .fill { height: 100%; background: #f59e0b; width: 100%; }
+    .wrap { width: 100%; max-width: 430px; }
+    .box {
+      background: #1b1b20;
+      border: 1px solid #2e2e36;
+      border-radius: 14px;
+      padding: 14px;
       margin-bottom: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
     .btn {
       background: #f59e0b;
-      color: #141414;
+      color: #111;
       border: none;
-      border-radius: 12px;
+      border-radius: 10px;
       padding: 10px 14px;
       font-weight: 700;
       cursor: pointer;
-      flex-shrink: 0;
     }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .list-wrap { width: 100%; max-width: 440px; }
-    h2 { margin: 6px 0 14px; font-size: 22px; }
-    h3 { margin: 18px 0 10px; font-size: 17px; color: #f3e6b8; }
-
-    /* Щоденний кейс у стилі рулетки */
-    .case-panel {
-      width: 100%;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 215, 64, 0.2);
-      border-radius: 18px;
-      padding: 14px;
-    }
-    .case-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .pointer-row {
-      display: flex;
-      justify-content: center;
-      font-size: 12px;
-      color: #fde047;
-      line-height: 1;
-      height: 14px;
-      align-items: center;
-    }
-    .reel-viewport {
-      position: relative;
-      width: 100%;
-      overflow: hidden;
-      border-radius: 14px;
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 8px 0;
-    }
-    .reel-center-mark {
-      position: absolute;
-      top: 4px;
-      bottom: 4px;
-      left: 50%;
-      width: 86px;
-      transform: translateX(-50%);
-      border: 2px solid #f59e0b;
-      border-radius: 12px;
-      pointer-events: none;
-      z-index: 2;
-      box-shadow: 0 0 14px rgba(245, 158, 11, 0.28);
-    }
-    .reel-track {
-      display: flex;
-      gap: 8px;
-      padding: 0 8px;
-      will-change: transform;
-    }
-    .reel-item {
-      flex: 0 0 78px;
-      height: 78px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      gap: 3px;
-    }
-    .reel-bolt { font-size: 22px; }
-    .reel-val { font-size: 14px; color: #fde047; }
-    .cooldown-pill {
-      margin-top: 12px;
-      width: 100%;
-      text-align: center;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.06);
-      color: #d6c899;
-      font-size: 13px;
-      font-weight: 600;
-    }
-    .drops-grid {
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
+      margin-top: 8px;
     }
-    .drop-card {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 14px;
-      padding: 14px 12px;
+    .prize {
+      background: #1b1b20;
+      border: 1px solid #2e2e36;
+      border-radius: 12px;
+      padding: 12px;
       text-align: center;
+      font-weight: 700;
     }
-    .drop-icon { font-size: 28px; margin-bottom: 6px; }
-    .drop-title { font-size: 16px; font-weight: 800; color: #fde047; }
-    .drop-sub { font-size: 12px; color: #cbbd8a; margin-top: 2px; }
-
+    .prize span { display: block; color: #b9ae8d; font-size: 12px; font-weight: 400; margin-top: 3px; }
+    .out { text-align: center; color: #fde047; font-weight: 700; margin-top: 10px; min-height: 22px; }
     .nav {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      background: #141418;
-      border-top: 1px solid rgba(255,255,255,0.1);
+      background: #16161a;
+      border-top: 1px solid #26262e;
       padding: 8px;
       gap: 6px;
     }
-    .nav-btn {
-      background: transparent;
-      color: #aaa;
+    .tab {
+      background: none;
+      color: #999;
       border: none;
-      border-radius: 12px;
-      padding: 10px 6px;
-      font-size: 14px;
+      border-radius: 10px;
+      padding: 10px;
       font-weight: 700;
       cursor: pointer;
     }
-    .nav-btn.active { background: rgba(245, 158, 11, 0.2); color: #fde047; }
-    .msg { min-height: 22px; color: #fde047; font-size: 14px; font-weight: 700; text-align: center; margin-top: 10px; }
+    .tab.active { background: #2c230e; color: #fde047; }
   </style>
 </head>
 <body>
-  <div class="top-bar">
-    <div class="pill" id="userLabel">Гравець</div>
-    <div class="pill" id="leagueLabel">Bronze</div>
+  <div class="top">
+    <div class="tag" id="uName">Гравець</div>
+    <div class="tag" id="uLeague">Bronze</div>
   </div>
 
-  <section id="screen-play" class="screen active">
-    <div class="balance-box">
-      <div class="balance" id="balanceText">0</div>
-      <div class="sub" id="tapPowerText">Сила тапу: +1 за клік</div>
+  <section id="page-play" class="page active">
+    <div class="center">
+      <div class="bal" id="bal">0</div>
+      <div class="muted" id="pow">Сила тапу: +1 за клік</div>
     </div>
 
-    <div class="coin-wrap">
-      <button id="coinBtn" class="coin" type="button">A</button>
-    </div>
+    <button id="coin" class="coin" type="button">A</button>
 
-    <div class="energy-box">
-      <div class="energy-row">
-        <span id="energyText">⚡ 500 / 500</span>
-        <span id="regenText">+2 / 5 хв</span>
+    <div class="e-box">
+      <div class="e-row">
+        <span id="enText">⚡ 500 / 500</span>
+        <span id="regText">+2 / 5 хв</span>
       </div>
-      <div class="bar"><div id="energyBar" class="bar-fill"></div></div>
+      <div class="bar"><div id="enBar" class="fill"></div></div>
     </div>
   </section>
 
-  <section id="screen-boosts" class="screen">
-    <div class="list-wrap">
+  <section id="page-boosts" class="page">
+    <div class="wrap">
       <h2>Бусти</h2>
-      <div class="card">
+      <div class="box">
         <div>
-          <div><strong>Сила тапу</strong></div>
-          <div class="sub" id="multInfo">Поточне: +1 | Ціна: 50</div>
+          <strong>Сила тапу</strong>
+          <div class="muted" id="mInfo">Зараз: +1 | Ціна: 50</div>
         </div>
-        <button id="buyMultBtn" class="btn" type="button">Купити</button>
+        <button id="bMult" class="btn" type="button">Купити</button>
       </div>
-      <div class="card">
+      <div class="box">
         <div>
-          <div><strong>Макс. енергія</strong></div>
-          <div class="sub" id="capInfo">Ліміт: 500 | Ціна: 75</div>
+          <strong>Макс. енергія</strong>
+          <div class="muted" id="cInfo">Ліміт: 500 | Ціна: 75</div>
         </div>
-        <button id="buyCapBtn" class="btn" type="button">Купити</button>
+        <button id="bCap" class="btn" type="button">Купити</button>
       </div>
-      <div class="card">
+      <div class="box">
         <div>
-          <div><strong>Швидкість енергії</strong></div>
-          <div class="sub" id="regenInfo">Зараз: +2/5 хв | Ціна: 100</div>
+          <strong>Швидкість енергії</strong>
+          <div class="muted" id="rInfo">Зараз: +2/5 хв | Ціна: 100</div>
         </div>
-        <button id="buyRegenBtn" class="btn" type="button">Купити</button>
+        <button id="bReg" class="btn" type="button">Купити</button>
       </div>
     </div>
   </section>
 
-  <section id="screen-cases" class="screen">
-    <div class="list-wrap">
+  <section id="page-cases" class="page">
+    <div class="wrap">
       <h2>Кейси</h2>
-
-      <div class="case-panel">
-        <div class="case-header">
-          <div>
-            <div><strong>Щоденний кейс</strong></div>
-            <div class="sub" id="caseStatusText">Готовий до відкриття</div>
-          </div>
-          <button id="openCaseBtn" class="btn" type="button">Відкрити</button>
+      <div class="box">
+        <div>
+          <strong>Щоденний кейс</strong>
+          <div class="muted" id="cTimer">Доступний зараз</div>
         </div>
-
-        <div class="pointer-row">▼</div>
-        <div class="reel-viewport" id="reelViewport">
-          <div class="reel-center-mark"></div>
-          <div class="reel-track" id="reelTrack"></div>
-        </div>
-        <div class="pointer-row">▲</div>
-
-        <div class="cooldown-pill" id="caseTimer">Щоденне відкриття доступне зараз</div>
+        <button id="bCase" class="btn" type="button">Відкрити</button>
       </div>
 
-      <div class="msg" id="caseMsg"></div>
+      <div class="out" id="cOut"></div>
 
-      <h3>Що може випасти</h3>
-      <div class="drops-grid">
-        <div class="drop-card">
-          <div class="drop-icon">⚡</div>
-          <div class="drop-title">+10 енергії</div>
-          <div class="drop-sub">Швидкий заряд</div>
-        </div>
-        <div class="drop-card">
-          <div class="drop-icon">⚡</div>
-          <div class="drop-title">+20 енергії</div>
-          <div class="drop-sub">Стандартний заряд</div>
-        </div>
-        <div class="drop-card">
-          <div class="drop-icon">⚡</div>
-          <div class="drop-title">+50 енергії</div>
-          <div class="drop-sub">Посилений заряд</div>
-        </div>
-        <div class="drop-card">
-          <div class="drop-icon">⚡</div>
-          <div class="drop-title">+100 енергії</div>
-          <div class="drop-sub">Рідкісний джекпот</div>
-        </div>
+      <div class="muted" style="margin-top:14px;">Що може випасти:</div>
+      <div class="grid">
+        <div class="prize">⚡ +10 енергії<span>Базовий дроп</span></div>
+        <div class="prize">⚡ +20 енергії<span>Звичайний дроп</span></div>
+        <div class="prize">⚡ +50 енергії<span>Рідкісний дроп</span></div>
+        <div class="prize">⚡ +100 енергії<span>Ультра дроп</span></div>
       </div>
     </div>
   </section>
 
   <nav class="nav">
-    <button class="nav-btn active" data-tab="play" type="button">Грати</button>
-    <button class="nav-btn" data-tab="boosts" type="button">Бусти</button>
-    <button class="nav-btn" data-tab="cases" type="button">Кейси</button>
+    <button class="tab active" data-p="play" type="button">Грати</button>
+    <button class="tab" data-p="boosts" type="button">Бусти</button>
+    <button class="tab" data-p="cases" type="button">Кейси</button>
   </nav>
 
   <script>
     (function () {
-      const STORAGE_KEY = "anmi_tap_save_v4";
-      const REGEN_INTERVAL_MS = 5 * 60 * 1000;
-      const CASE_COOLDOWN_MS = 24 * 60 * 60 * 1000;
+      const KEY = "anmi_tap_simple_v1";
+      const STEP_MS = 5 * 60 * 1000;
+      const DAY_MS = 24 * 60 * 60 * 1000;
 
-      // Приховані шанси випадіння енергії (сума ваг = 1000)
-      const CASE_REWARDS = [
-        { energy: 10, weight: 520 },
-        { energy: 20, weight: 310 },
-        { energy: 50, weight: 140 },
-        { energy: 100, weight: 30 }
+      // Приховані шанси (сума = 1000)
+      const DROPS = [
+        { val: 10, w: 520 },
+        { val: 20, w: 310 },
+        { val: 50, w: 140 },
+        { val: 100, w: 30 }
       ];
 
       const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
       if (tg) {
-        try { tg.ready(); } catch (e) {}
-        try { tg.expand(); } catch (e) {}
+        try { tg.ready(); tg.expand(); } catch (e) {}
       }
 
-      const tgUser = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
-      const defaultName = tgUser && tgUser.first_name ? tgUser.first_name : "Гравець";
+      const u = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
+      document.getElementById("uName").textContent = (u && u.first_name) ? u.first_name : "Гравець";
 
-      function createDefaultState() {
-        const now = Date.now();
+      function initData() {
         return {
-          balance: 0,
-          tapPower: 1,
-          energy: 500,
-          maxEnergy: 500,
-          regen: 2,
-          multCost: 50,
-          capCost: 75,
-          regenCost: 100,
-          lastCaseTime: 0,
-          lastCaseReward: 0,
-          lastEnergyTick: now
+          bal: 0,
+          pow: 1,
+          en: 500,
+          maxEn: 500,
+          reg: 2,
+          mCost: 50,
+          cCost: 75,
+          rCost: 100,
+          lastCase: 0,
+          lastDrop: 0,
+          tickAt: Date.now()
         };
       }
 
-      let state = createDefaultState();
-      let isSpinning = false;
+      let d = initData();
 
-      function syncEnergyByTime(obj) {
+      function tickEnergy() {
         const now = Date.now();
-        const lastTick = Number(obj.lastEnergyTick) || now;
-        if (now > lastTick && obj.energy < obj.maxEnergy) {
-          const cycles = Math.floor((now - lastTick) / REGEN_INTERVAL_MS);
-          if (cycles > 0) {
-            obj.energy = Math.min(obj.maxEnergy, obj.energy + cycles * obj.regen);
-            obj.lastEnergyTick = lastTick + cycles * REGEN_INTERVAL_MS;
+        if (d.en < d.maxEn) {
+          const passed = now - (d.tickAt || now);
+          const steps = Math.floor(passed / STEP_MS);
+          if (steps > 0) {
+            d.en = Math.min(d.maxEn, d.en + steps * d.reg);
+            d.tickAt = (d.tickAt || now) + steps * STEP_MS;
           }
-        } else if (obj.energy >= obj.maxEnergy) {
-          obj.lastEnergyTick = now;
-        }
-        return obj;
-      }
-
-      function normalizeAndSync(rawObj) {
-        const now = Date.now();
-        const merged = Object.assign(createDefaultState(), rawObj || {});
-        merged.balance = Math.max(0, Number(merged.balance) || 0);
-        merged.tapPower = Math.max(1, Number(merged.tapPower) || 1);
-        merged.maxEnergy = Math.max(100, Number(merged.maxEnergy) || 500);
-        merged.regen = Math.max(2, Number(merged.regen) || 2);
-        merged.energy = Math.max(0, Math.min(merged.maxEnergy, Number(merged.energy) || merged.maxEnergy));
-        merged.multCost = Math.max(10, Number(merged.multCost) || 50);
-        merged.capCost = Math.max(10, Number(merged.capCost) || 75);
-        merged.regenCost = Math.max(10, Number(merged.regenCost) || 100);
-        merged.lastCaseTime = Number(merged.lastCaseTime) || 0;
-        merged.lastCaseReward = Number(merged.lastCaseReward) || 0;
-        merged.lastEnergyTick = Number(merged.lastEnergyTick) || now;
-        return syncEnergyByTime(merged);
-      }
-
-      function readLocal() {
-        try {
-          const raw = window.localStorage.getItem(STORAGE_KEY);
-          return raw ? JSON.parse(raw) : null;
-        } catch (e) {
-          return null;
+        } else {
+          d.tickAt = now;
         }
       }
 
-      function writeLocal(serialized) {
+      function save() {
+        try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
+      }
+
+      function load() {
         try {
-          window.localStorage.setItem(STORAGE_KEY, serialized);
+          const raw = localStorage.getItem(KEY);
+          if (!raw) return;
+          d = Object.assign(initData(), JSON.parse(raw));
+          d.bal = Math.max(0, Number(d.bal) || 0);
+          d.pow = Math.max(1, Number(d.pow) || 1);
+          d.maxEn = Math.max(100, Number(d.maxEn) || 500);
+          d.reg = Math.max(2, Number(d.reg) || 2);
+          d.en = Math.max(0, Math.min(d.maxEn, Number(d.en) || d.maxEn));
+          tickEnergy();
         } catch (e) {}
       }
 
-      function saveState() {
-        const serialized = JSON.stringify(state);
-        writeLocal(serialized);
-        if (tg && tg.CloudStorage && typeof tg.CloudStorage.setItem === "function") {
-          try {
-            tg.CloudStorage.setItem(STORAGE_KEY, serialized, function () {});
-          } catch (e) {}
-        }
-      }
-
-      const balanceText = document.getElementById("balanceText");
-      const tapPowerText = document.getElementById("tapPowerText");
-      const energyText = document.getElementById("energyText");
-      const regenText = document.getElementById("regenText");
-      const energyBar = document.getElementById("energyBar");
-      const coinBtn = document.getElementById("coinBtn");
-      const multInfo = document.getElementById("multInfo");
-      const capInfo = document.getElementById("capInfo");
-      const regenInfo = document.getElementById("regenInfo");
-      const buyMultBtn = document.getElementById("buyMultBtn");
-      const buyCapBtn = document.getElementById("buyCapBtn");
-      const buyRegenBtn = document.getElementById("buyRegenBtn");
-      const caseStatusText = document.getElementById("caseStatusText");
-      const caseTimer = document.getElementById("caseTimer");
-      const openCaseBtn = document.getElementById("openCaseBtn");
-      const caseMsg = document.getElementById("caseMsg");
-      const reelViewport = document.getElementById("reelViewport");
-      const reelTrack = document.getElementById("reelTrack");
-      const userLabel = document.getElementById("userLabel");
-      const leagueLabel = document.getElementById("leagueLabel");
-
-      userLabel.textContent = defaultName;
-
-      function getLeague(balance) {
-        if (balance >= 50000) return "Diamond";
-        if (balance >= 10000) return "Gold";
-        if (balance >= 1500) return "Silver";
+      function leagueName(b) {
+        if (b >= 50000) return "Diamond";
+        if (b >= 10000) return "Gold";
+        if (b >= 1500) return "Silver";
         return "Bronze";
       }
 
-      function formatDuration(ms) {
-        const totalSec = Math.max(0, Math.floor(ms / 1000));
-        const h = String(Math.floor(totalSec / 3600)).padStart(2, "0");
-        const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
-        const s = String(totalSec % 60).padStart(2, "0");
+      function fmtTime(ms) {
+        const sec = Math.max(0, Math.floor(ms / 1000));
+        const h = String(Math.floor(sec / 3600)).padStart(2, "0");
+        const m = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
+        const s = String(sec % 60).padStart(2, "0");
         return h + ":" + m + ":" + s;
       }
 
-      function pickWeightedEnergy() {
-        const total = CASE_REWARDS.reduce((acc, item) => acc + item.weight, 0);
-        let roll = Math.random() * total;
-        for (let i = 0; i < CASE_REWARDS.length; i++) {
-          roll -= CASE_REWARDS[i].weight;
-          if (roll <= 0) return CASE_REWARDS[i].energy;
+      function pickDrop() {
+        const sum = DROPS.reduce((a, b) => a + b.w, 0);
+        let r = Math.random() * sum;
+        for (let i = 0; i < DROPS.length; i++) {
+          r -= DROPS[i].w;
+          if (r <= 0) return DROPS[i].val;
         }
-        return CASE_REWARDS[0].energy;
+        return 10;
       }
 
-      function buildReel(winningEnergy) {
-        const totalSlots = 29;
-        const winIndex = 23;
-        const pool = [10, 20, 50, 100];
-        reelTrack.style.transition = "none";
-        reelTrack.style.transform = "translateX(0px)";
-        reelTrack.innerHTML = "";
+      function draw() {
+        document.getElementById("bal").textContent = String(d.bal);
+        document.getElementById("uLeague").textContent = leagueName(d.bal);
+        document.getElementById("pow").textContent = "Сила тапу: +" + d.pow + " за клік";
+        document.getElementById("enText").textContent = "⚡ " + d.en + " / " + d.maxEn;
+        document.getElementById("regText").textContent = "+" + d.reg + " / 5 хв";
+        document.getElementById("enBar").style.width = Math.max(0, Math.min(100, (d.en / d.maxEn) * 100)) + "%";
 
-        for (let i = 0; i < totalSlots; i++) {
-          const val = i === winIndex ? winningEnergy : pool[Math.floor(Math.random() * pool.length)];
-          const card = document.createElement("div");
-          card.className = "reel-item";
-          card.innerHTML = '<div class="reel-bolt">⚡</div><div class="reel-val">+' + val + '</div>';
-          reelTrack.appendChild(card);
-        }
+        document.getElementById("mInfo").textContent = "Зараз: +" + d.pow + " | Ціна: " + d.mCost;
+        document.getElementById("cInfo").textContent = "Ліміт: " + d.maxEn + " | Ціна: " + d.cCost;
+        document.getElementById("rInfo").textContent = "Зараз: +" + d.reg + "/5 хв | Ціна: " + d.rCost;
 
-        const itemStep = 86; // 78px ширина + 8px gap
-        const centerOffset = (reelViewport.clientWidth || 320) / 2 - 47;
-        const targetX = Math.max(0, winIndex * itemStep - centerOffset);
+        document.getElementById("bMult").disabled = d.bal < d.mCost;
+        document.getElementById("bCap").disabled = d.bal < d.cCost;
+        document.getElementById("bReg").disabled = d.bal < d.rCost;
 
-        requestAnimationFrame(function () {
-          requestAnimationFrame(function () {
-            reelTrack.style.transition = "transform 2.1s cubic-bezier(0.12, 0.85, 0.22, 1)";
-            reelTrack.style.transform = "translateX(-" + targetX + "px)";
-          });
-        });
-      }
-
-      function initStaticReel(highlightEnergy) {
-        const preview = [10, 20, highlightEnergy || 50, 100, 10, 20, 50, 100, 20];
-        reelTrack.style.transition = "none";
-        reelTrack.style.transform = "translateX(0px)";
-        reelTrack.innerHTML = "";
-        preview.forEach(function (val) {
-          const card = document.createElement("div");
-          card.className = "reel-item";
-          card.innerHTML = '<div class="reel-bolt">⚡</div><div class="reel-val">+' + val + '</div>';
-          reelTrack.appendChild(card);
-        });
-      }
-
-      function spawnFloat(x, y, text) {
-        const el = document.createElement("div");
-        el.className = "float-num";
-        el.textContent = text;
-        el.style.left = x + "px";
-        el.style.top = y + "px";
-        document.body.appendChild(el);
-        setTimeout(() => el.remove(), 750);
-      }
-
-      function render() {
-        balanceText.textContent = String(state.balance);
-        leagueLabel.textContent = getLeague(state.balance);
-        tapPowerText.textContent = "Сила тапу: +" + state.tapPower + " за клік";
-        energyText.textContent = "⚡ " + state.energy + " / " + state.maxEnergy;
-        regenText.textContent = "+" + state.regen + " / 5 хв";
-        const pct = Math.max(0, Math.min(100, (state.energy / state.maxEnergy) * 100));
-        energyBar.style.width = pct + "%";
-
-        multInfo.textContent = "Поточне: +" + state.tapPower + " | Ціна: " + state.multCost;
-        capInfo.textContent = "Ліміт: " + state.maxEnergy + " | Ціна: " + state.capCost;
-        regenInfo.textContent = "Зараз: +" + state.regen + "/5 хв | Ціна: " + state.regenCost;
-
-        buyMultBtn.disabled = state.balance < state.multCost;
-        buyCapBtn.disabled = state.balance < state.capCost;
-        buyRegenBtn.disabled = state.balance < state.regenCost;
-
-        const now = Date.now();
-        const left = CASE_COOLDOWN_MS - (now - state.lastCaseTime);
-        if (state.lastCaseTime === 0 || left <= 0) {
-          caseStatusText.textContent = "Доступний зараз";
-          caseTimer.textContent = "Щоденне відкриття доступне зараз";
-          openCaseBtn.disabled = isSpinning;
+        const left = DAY_MS - (Date.now() - d.lastCase);
+        const bCase = document.getElementById("bCase");
+        const cTimer = document.getElementById("cTimer");
+        if (d.lastCase === 0 || left <= 0) {
+          cTimer.textContent = "Доступний зараз";
+          bCase.disabled = false;
         } else {
-          caseStatusText.textContent = "Очікування оновлення";
-          caseTimer.textContent = "Наступне відкриття через " + formatDuration(left);
-          openCaseBtn.disabled = true;
+          cTimer.textContent = "Через " + fmtTime(left);
+          bCase.disabled = true;
         }
+      }
 
-        if (!isSpinning && state.lastCaseReward > 0) {
-          caseMsg.textContent = "Останній дроп: +" + state.lastCaseReward + " енергії ⚡";
-        }
-      
+      document.getElementById("coin").addEventListener("pointerdown", function (e) {
+        if (d.en <= 0) return;
+        const wasFull = d.en >= d.maxEn;
+        const gain = Math.min(d.pow, d.en);
+        d.en -= gain;
+        d.bal += gain;
+        if (wasFull && d.en < d.maxEn) d.tickAt = Date.now();
+
+        const f = document.createElement("div");
+        f.className = "float";
+        f.textContent = "+" + gain;
+        f.style.left = (e.clientX || 160) + "px";
+        f.style.top = (e.clientY || 260) + "px";
+        document.body.appendChild(f);
+        setTimeout(() => f.remove(), 600);
+
+        save();
+        draw();
+      });
+
+      document.getElementById("bMult").addEventListener("click", function () {
+        if (d.bal < d.mCost) return;
+        d.bal -= d.mCost;
+        d.pow += 1;
+        d.mCost = Math.round(d.mCost * 1.6);
+        save(); draw();
+      });
+
+      document.getElementById("bCap").addEventListener("click", function () {
+        if (d.bal < d.cCost) return;
+        d.bal -= d.cCost;
+        d.maxEn += 250;
+        d.en = d.maxEn;
+        d.tickAt = Date.now();
+        d.cCost = Math.round(d.cCost * 1.6);
+        save(); draw();
+      });
+
+      document.getElementById("bReg").addEventListener("click", function () {
+        if (d.bal < d.rCost) return;
+        d.bal -= d.rCost;
+        d.reg += 1;
+        d.rCost = Math.round(d.rCost * 1.7);
+        save(); draw();
+      });
+
+      document.getElementById("bCase").addEventListener("click", function () {
+        const now = Date.now();
+        if (d.lastCase !== 0 && now - d.lastCase < DAY_MS) return;
+        const prize = pickDrop();
+        d.lastCase = now;
+        d.lastDrop = prize;
+        d.en = Math.min(d.maxEn, d.en + prize);
+        if (d.en >= d.maxEn) d.tickAt = now;
+        document.getElementById("cOut").textContent = "Випало +" + prize + " енергії ⚡";
+        save(); draw();
+      });
+
+      document.querySelectorAll(".tab").forEach(function (t) {
+        t.addEventListener("click", function () {
+          const p = t.getAttribute("data-p");
+          document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+          t.classList.add("active");
+          document.querySelectorAll(".page").forEach(x => x.classList.remove("active"));
+          document.getElementById("page-" + p).classList.add("active");
+          draw();
+        });
+      });
+
+      setInterval(function () {
+        const prev = d.en;
+        tickEnergy();
+        if (d.en !== prev) save();
+        draw();
+      }, 1000);
+
+      document.addEventListener("visibilitychange", function () {
+        tickEnergy();
+        save();
+        draw();
+      });
+
+      load();
+      if (d.lastDrop > 0) {
+        document.getElementById("cOut").textContent = "Останній дроп: +" + d.lastDrop + " енергії ⚡";
+      }
+      save();
+      draw();
+    })();
+  </script>
+</body>
+</html>
