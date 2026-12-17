@@ -6,12 +6,16 @@
   <title>AnMi Tap</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
-    * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
-    body {
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
       margin: 0;
+      padding: 0;
+      height: 100%;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: radial-gradient(circle at top, #281f0b 0%, #0e0e13 65%);
       color: #fff;
+    }
+    .app {
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -24,6 +28,7 @@
       padding: 12px 14px;
       gap: 8px;
       flex-wrap: wrap;
+      background: rgba(14, 14, 19, 0.7);
     }
     .stats-right {
       display: flex;
@@ -55,27 +60,39 @@
       cursor: pointer;
       padding: 0;
     }
-    .page { display: none; flex: 1; padding: 10px 14px 24px; overflow-y: auto; }
-    .page.active { display: flex; flex-direction: column; align-items: center; }
-    #page-play.active { justify-content: space-between; }
-    #page-boosts.active, #page-cases.active { justify-content: flex-start; }
-
+    .page {
+      display: none;
+      flex: 1;
+      padding: 12px 14px 24px;
+      overflow-y: auto;
+    }
+    .page.active {
+      display: block;
+    }
+    .play-inner {
+      min-height: calc(100vh - 125px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
     .center { text-align: center; margin-top: 6px; }
     .bal { font-size: 42px; font-weight: 800; line-height: 1.1; }
     .muted { color: #c4b892; font-size: 13px; margin-top: 4px; }
 
     .coin {
-      width: 210px;
-      height: 210px;
+      width: 205px;
+      height: 205px;
       border-radius: 50%;
       border: 7px solid #f7c948;
       background: radial-gradient(circle at 30% 30%, #ffe680, #d4920b 75%, #7e4f00);
       box-shadow: 0 0 34px rgba(247, 201, 72, 0.32);
       color: #2c1a00;
-      font-size: 88px;
+      font-size: 86px;
       font-weight: 900;
       cursor: pointer;
-      margin: 14px 0;
+      user-select: none;
     }
     .coin:active { transform: scale(0.95); }
 
@@ -93,7 +110,7 @@
     .bar { height: 10px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; }
     .fill { height: 100%; background: linear-gradient(90deg, #f59e0b, #fde047); width: 100%; }
 
-    .wrap { width: 100%; max-width: 440px; }
+    .wrap { width: 100%; max-width: 440px; margin: 0 auto; }
     h2 { margin: 4px 0 12px; font-size: 22px; }
     h3 { margin: 16px 0 10px; font-size: 16px; color: #f5e6b3; }
 
@@ -253,7 +270,7 @@
       position: fixed;
       inset: 0;
       background: rgba(0,0,0,0.75);
-      z-index: 60;
+      z-index: 80;
       align-items: center;
       justify-content: center;
       padding: 16px;
@@ -285,111 +302,126 @@
     .modal-actions { display: flex; flex-direction: column; gap: 8px; }
 
     .nav {
-      position: relative;
-      z-index: 25;
+      position: sticky;
+      bottom: 0;
+      z-index: 50;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       background: #141419;
-      border-top: 1px solid rgba(255,255,255,0.1);
+      border-top: 1px solid rgba(255,255,255,0.12);
       padding: 8px;
       gap: 6px;
     }
     .tab {
-      background: none;
+      background: rgba(255,255,255,0.03);
       color: #9b9ba8;
-      border: none;
+      border: 1px solid transparent;
       border-radius: 10px;
-      padding: 10px;
+      padding: 11px 8px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      touch-action: manipulation;
     }
-    .tab.active { background: rgba(245, 158, 11, 0.2); color: #fde047; }
+    .tab.active {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fde047;
+    }
   </style>
 </head>
 <body>
-  <div class="top">
-    <div class="tag" id="uName">Гравець</div>
-    <div class="stats-right">
-      <div class="tag">
-        <span id="uStars">⭐ 0</span>
-        <button id="topUpStarsBtn" class="plus-mini" type="button" title="Поповнити зірки">+</button>
-      </div>
-      <div class="tag" id="uLeague">Bronze</div>
-    </div>
-  </div>
-
-  <section id="page-play" class="page active">
-    <div class="center">
-      <div class="bal" id="bal">0</div>
-      <div class="muted" id="pow">Сила тапу: +1 за клік</div>
-    </div>
-
-    <button id="coin" class="coin" type="button">A</button>
-
-    <div class="e-box">
-      <div class="e-row">
-        <span id="enText">⚡ 500 / 500</span>
-        <span id="regText">+2 / 5 хв</span>
-      </div>
-      <div class="bar"><div id="enBar" class="fill"></div></div>
-    </div>
-  </section>
-
-  <section id="page-boosts" class="page">
-    <div class="wrap">
-      <h2>Бусти</h2>
-      <div class="box">
-        <div>
-          <strong>Сила тапу</strong>
-          <div class="muted" id="mInfo">Зараз: +1 | Ціна: 50</div>
+  <div class="app">
+    <div class="top">
+      <div class="tag" id="uName">Гравець</div>
+      <div class="stats-right">
+        <div class="tag">
+          <span id="uStars">⭐ 0</span>
+          <button id="topUpStarsBtn" class="plus-mini" type="button" title="Поповнити зірки">+</button>
         </div>
-        <button id="bMult" class="btn" type="button">Купити</button>
-      </div>
-      <div class="box">
-        <div>
-          <strong>Макс. енергія</strong>
-          <div class="muted" id="cInfo">Ліміт: 500 | Ціна: 75</div>
-        </div>
-        <button id="bCap" class="btn" type="button">Купити</button>
-      </div>
-      <div class="box">
-        <div>
-          <strong>Швидкість енергії</strong>
-          <div class="muted" id="rInfo">Зараз: +2/5 хв | Ціна: 100</div>
-        </div>
-        <button id="bReg" class="btn" type="button">Купити</button>
+        <div class="tag" id="uLeague">Bronze</div>
       </div>
     </div>
-  </section>
 
-  <section id="page-cases" class="page">
-    <div class="wrap">
-      <h2>Кейси</h2>
+    <section id="page-play" class="page active">
+      <div class="play-inner">
+        <div class="center">
+          <div class="bal" id="bal">0</div>
+          <div class="muted" id="pow">Сила тапу: +1 за клік</div>
+        </div>
 
-      <div id="caseCatalog"></div>
+        <button id="coin" class="coin" type="button">A</button>
 
-      <div class="spinner-card">
-        <div class="spinner-top">
-          <div>
-            <strong id="activeCaseTitle">Щоденний кейс</strong>
-            <div class="muted" id="activeCaseHint">Раз на 24 години</div>
+        <div class="e-box">
+          <div class="e-row">
+            <span id="enText">⚡ 500 / 500</span>
+            <span id="regText">+2 / 5 хв</span>
           </div>
-          <button id="spinBtn" class="btn" type="button">Відкрити</button>
+          <div class="bar"><div id="enBar" class="fill"></div></div>
         </div>
-
-        <div class="arrow">▼</div>
-        <div class="reel-box" id="reelBox">
-          <div class="reel-mark"></div>
-          <div class="reel-track" id="reelTrack"></div>
-        </div>
-        <div class="arrow">▲</div>
       </div>
+    </section>
 
-      <h3>Що може випасти</h3>
-      <div class="grid" id="dropsGrid"></div>
-    </div>
-  </section>
+    <section id="page-boosts" class="page">
+      <div class="wrap">
+        <h2>Бусти</h2>
+        <div class="box">
+          <div>
+            <strong>Сила тапу</strong>
+            <div class="muted" id="mInfo">Зараз: +1 | Ціна: 50</div>
+          </div>
+          <button id="bMult" class="btn" type="button">Купити</button>
+        </div>
+        <div class="box">
+          <div>
+            <strong>Макс. енергія</strong>
+            <div class="muted" id="cInfo">Ліміт: 500 | Ціна: 75</div>
+          </div>
+          <button id="bCap" class="btn" type="button">Купити</button>
+        </div>
+        <div class="box">
+          <div>
+            <strong>Швидкість енергії</strong>
+            <div class="muted" id="rInfo">Зараз: +2/5 хв | Ціна: 100</div>
+          </div>
+          <button id="bReg" class="btn" type="button">Купити</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-cases" class="page">
+      <div class="wrap">
+        <h2>Кейси</h2>
+
+        <div id="caseCatalog"></div>
+
+        <div class="spinner-card">
+          <div class="spinner-top">
+            <div>
+              <strong id="activeCaseTitle">Щоденний кейс</strong>
+              <div class="muted" id="activeCaseHint">Раз на 24 години</div>
+            </div>
+            <button id="spinBtn" class="btn" type="button">Відкрити</button>
+          </div>
+
+          <div class="arrow">▼</div>
+          <div class="reel-box" id="reelBox">
+            <div class="reel-mark"></div>
+            <div class="reel-track" id="reelTrack"></div>
+          </div>
+          <div class="arrow">▲</div>
+        </div>
+
+        <h3>Що може випасти</h3>
+        <div class="grid" id="dropsGrid"></div>
+      </div>
+    </section>
+
+    <nav class="nav" id="mainNav">
+      <button id="tab-play" class="tab active" type="button" onclick="openGameTab('play')">Грати</button>
+      <button id="tab-boosts" class="tab" type="button" onclick="openGameTab('boosts')">Бусти</button>
+      <button id="tab-cases" class="tab" type="button" onclick="openGameTab('cases')">Кейси</button>
+    </nav>
+  </div>
 
   <div class="modal-bg" id="winModal">
     <div class="modal">
@@ -417,53 +449,12 @@
     </div>
   </div>
 
-  <nav class="nav" id="mainNav">
-    <button class="tab active" data-p="play" type="button">Грати</button>
-    <button class="tab" data-p="boosts" type="button">Бусти</button>
-    <button class="tab" data-p="cases" type="button">Кейси</button>
-  </nav>
-
   <script>
     (function () {
-      const KEY = "anmi_tap_cases3_v4";
+      const KEY = "anmi_tap_cases3_v5";
       const STEP_MS = 5 * 60 * 1000;
       const DAY_MS = 24 * 60 * 60 * 1000;
       const ENERGY_ICON_SRC = "energy-bolt.png";
-
-      let currentPage = "play";
-      let spinning = false;
-      let pendingPrize = null;
-
-      function switchTab(pageName) {
-        if (!pageName) return;
-        currentPage = pageName;
-        document.querySelectorAll("#mainNav .tab").forEach(function (btn) {
-          btn.classList.toggle("active", btn.getAttribute("data-p") === pageName);
-        });
-        document.querySelectorAll(".page").forEach(function (sec) {
-          sec.classList.toggle("active", sec.id === "page-" + pageName);
-        });
-        window.scrollTo(0, 0);
-        try {
-          draw();
-          if (pageName === "cases" && !spinning) {
-            renderReelPreview(getActiveCase());
-          }
-        } catch (err) {}
-      }
-
-      document.getElementById("mainNav").addEventListener("click", function (e) {
-        const btn = e.target.closest(".tab");
-        if (!btn) return;
-        switchTab(btn.getAttribute("data-p"));
-      });
-
-      function iconHtml(prize, cls) {
-        if (prize.type === "energy") {
-          return '<img class="' + cls + '" src="' + ENERGY_ICON_SRC + '" alt="Енергія" onerror="this.outerHTML=\'⚡\'" />';
-        }
-        return prize.em;
-      }
 
       const CASES = [
         {
@@ -510,13 +501,6 @@
         }
       ];
 
-      const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-      if (tg) {
-        try { tg.ready(); tg.expand(); } catch (e) {}
-      }
-      const u = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
-      document.getElementById("uName").textContent = (u && u.first_name) ? u.first_name : "Гравець";
-
       function initData() {
         return {
           bal: 0,
@@ -535,6 +519,23 @@
 
       let d = initData();
       let selectedCaseId = "daily";
+      let activeTabName = "play";
+      let spinning = false;
+      let pendingPrize = null;
+
+      const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+      if (tg) {
+        try { tg.ready(); tg.expand(); } catch (e) {}
+      }
+      const u = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
+      document.getElementById("uName").textContent = (u && u.first_name) ? u.first_name : "Гравець";
+
+      function iconHtml(prize, cls) {
+        if (prize.type === "energy") {
+          return '<img class="' + cls + '" src="' + ENERGY_ICON_SRC + '" alt="Енергія" onerror="this.outerHTML=\'⚡\'" />';
+        }
+        return prize.em;
+      }
 
       function tickEnergy() {
         const now = Date.now();
@@ -630,4 +631,10 @@
         const track = document.getElementById("reelTrack");
         const box = document.getElementById("reelBox");
         track.style.transition = "none";
-        tr
+        track.style.transform = "translateX(0px)";
+        track.innerHTML = "";
+
+        const slotsCount = 26;
+        const winIdx = 20;
+        for (let i = 0; i < slotsCount; i++) {
+          const item = i === winIdx ? winPrize : c.prizes
