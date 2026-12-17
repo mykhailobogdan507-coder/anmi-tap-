@@ -48,6 +48,11 @@
       if (m) m.classList.remove('open');
     }
 
+    function closeItemModal() {
+      var m = document.getElementById('itemModal');
+      if (m) m.classList.remove('open');
+    }
+
     function openBotDonate() {
       var url = 'https://t.me/AnMitupbot?start=donate';
       try {
@@ -324,7 +329,9 @@
       border-radius: 13px;
       padding: 11px 10px;
       text-align: center;
+      cursor: pointer;
     }
+    .prize:active { transform: scale(0.97); }
     .prize-em { font-size: 24px; display: flex; align-items: center; justify-content: center; height: 42px; }
     .prize-img { width: 42px; height: 42px; object-fit: contain; border-radius: 10px; }
     .prize-name { font-size: 14px; font-weight: 800; margin-top: 4px; }
@@ -350,6 +357,48 @@
       padding: 20px 18px;
       text-align: center;
     }
+    .item-modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .item-modal-title { font-size: 18px; font-weight: 800; margin: 0; }
+    .close-x {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.16);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .item-hero {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      margin-bottom: 14px;
+    }
+    .item-badge-box {
+      width: 74px;
+      height: 74px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    .rar-common { background: rgba(59, 130, 246, 0.25); color: #93c5fd; }
+    .rar-rare { background: rgba(168, 85, 247, 0.28); color: #d8b4fe; }
+    .rar-epic { background: rgba(245, 158, 11, 0.28); color: #fde047; }
+    .item-sub-name { font-size: 16px; font-weight: 800; }
+    .item-rar-line { font-size: 13px; margin-top: 4px; font-weight: 700; }
+
     .win-badge {
       display: inline-block;
       background: rgba(34, 197, 94, 0.22);
@@ -388,7 +437,7 @@
     .win-row {
       display: flex;
       justify-content: space-between;
-      padding: 5px 0;
+      padding: 6px 0;
     }
     .win-row + .win-row { border-top: 1px solid rgba(255, 255, 255, 0.08); }
     .promo-box { display: flex; gap: 8px; margin-bottom: 10px; }
@@ -526,6 +575,36 @@
     <button id="tab-cases" class="tab" type="button" onclick="switchTab('cases')">Кейси</button>
   </nav>
 
+  <!-- Картка предмета при натисканні на приз у блоці «Що може випасти» -->
+  <div class="modal-bg" id="itemModal">
+    <div class="modal">
+      <div class="item-modal-head">
+        <h3 class="item-modal-title">Предмет</h3>
+        <button class="close-x" type="button" onclick="closeItemModal()">✕</button>
+      </div>
+      <div class="item-hero">
+        <div class="item-badge-box rar-common" id="itemBadgeBox">🎁</div>
+        <div>
+          <div class="item-sub-name" id="itemModalName">Ведмідь</div>
+          <div class="item-rar-line" id="itemModalRarity">● Звичайний</div>
+        </div>
+      </div>
+      <div class="win-table">
+        <div class="win-row">
+          <span class="muted">Ціна</span>
+          <strong id="itemModalPrice">22 ★</strong>
+        </div>
+        <div class="win-row">
+          <span class="muted">Шанс</span>
+          <strong id="itemModalChance">36,00 %</strong>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-sec" type="button" onclick="closeItemModal()">Закрити</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Меню профілю по кліку на аватарку справа вгорі -->
   <div class="modal-bg" id="profileModal">
     <div class="modal">
@@ -559,64 +638,4 @@
     <div class="modal">
       <div class="win-badge">ВИГРАШ!</div>
       <div class="win-kicker">ТВІЙ ПРИЗ</div>
-      <div class="win-sub" id="winCaseSub">Щоденний кейс</div>
-      <div class="win-art-box" id="winEm">⚡</div>
-      <div class="win-title" id="winTitle">+50 енергії</div>
-      <div class="win-table">
-        <div class="win-row">
-          <span class="muted">Кейс</span>
-          <strong id="winCaseName">Щоденний кейс</strong>
-        </div>
-        <div class="win-row">
-          <span class="muted">Виграш</span>
-          <strong id="winPrizeName">+50 енергії</strong>
-        </div>
-      </div>
-      <div class="modal-actions">
-        <button class="btn" id="winClaimBtn" type="button">ЗАБРАТИ ПРИЗ</button>
-        <button class="btn btn-sec" id="winSellBtn" type="button" style="display:none;">Продати у зірки</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Модальне вікно донату -->
-  <div class="modal-bg" id="donateModal">
-    <div class="modal">
-      <div class="win-badge">ДОНАТ / БАЛАНС ЗІРОК</div>
-      <div class="win-kicker">Поповнення ⭐ / GRAM</div>
-      <div class="win-sub">Обери спосіб оплати або тестовий пакет для перевірки кейсу за 30 ⭐:</div>
-      <div class="modal-actions">
-        <button class="btn" type="button" onclick="openBotDonate()">⭐ Оплатити в @AnMitupbot</button>
-        <button class="btn btn-sec" type="button" onclick="copyGramWallet()">💎 Скопіювати адресу GRAM / TON</button>
-        <button class="btn" data-add-stars="30" type="button">Тест: +30 ⭐</button>
-        <button class="btn" data-add-stars="90" type="button">Тест: +90 ⭐</button>
-        <button class="btn btn-sec" type="button" onclick="closeDonateModal()">Закрити</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    (function () {
-      var KEY = 'anmi_tap_v10_fixed';
-      var STEP_MS = 5 * 60 * 1000;
-      var DAY_MS = 24 * 60 * 60 * 1000;
-      var ENERGY_ICON_SRC = 'energy-bolt.png';
-
-      var CASES = [
-        {
-          id: 'daily',
-          title: 'Щоденний кейс',
-          icon: '🎁',
-          iconType: 'emoji',
-          costType: 'free',
-          cost: 0,
-          hint: 'Безкоштовно раз на 24 години',
-          prizes: [
-            { id: 'e10', em: '⚡', label: '+10 енергії', short: '+10', type: 'energy', amount: 10, w: 450 },
-            { id: 'e25', em: '⚡', label: '+25 енергії', short: '+25', type: 'energy', amount: 25, w: 300 },
-            { id: 'e50', em: '⚡', label: '+50 енергії', short: '+50', type: 'energy', amount: 50, w: 170 },
-            { id: 'e100', em: '⚡', label: '+100 енергії', short: '+100', type: 'energy', amount: 100, w: 80 }
-          ]
-        },
-        {
-        
+      <div cl
