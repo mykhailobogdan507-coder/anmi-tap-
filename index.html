@@ -285,6 +285,8 @@
     .modal-actions { display: flex; flex-direction: column; gap: 8px; }
 
     .nav {
+      position: relative;
+      z-index: 25;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       background: #141419;
@@ -300,6 +302,7 @@
       padding: 10px;
       font-weight: 700;
       cursor: pointer;
+      touch-action: manipulation;
     }
     .tab.active { background: rgba(245, 158, 11, 0.2); color: #fde047; }
   </style>
@@ -414,7 +417,7 @@
     </div>
   </div>
 
-  <nav class="nav">
+  <nav class="nav" id="mainNav">
     <button class="tab active" data-p="play" type="button">Грати</button>
     <button class="tab" data-p="boosts" type="button">Бусти</button>
     <button class="tab" data-p="cases" type="button">Кейси</button>
@@ -422,10 +425,38 @@
 
   <script>
     (function () {
-      const KEY = "anmi_tap_cases3_v3";
+      const KEY = "anmi_tap_cases3_v4";
       const STEP_MS = 5 * 60 * 1000;
       const DAY_MS = 24 * 60 * 60 * 1000;
       const ENERGY_ICON_SRC = "energy-bolt.png";
+
+      let currentPage = "play";
+      let spinning = false;
+      let pendingPrize = null;
+
+      function switchTab(pageName) {
+        if (!pageName) return;
+        currentPage = pageName;
+        document.querySelectorAll("#mainNav .tab").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-p") === pageName);
+        });
+        document.querySelectorAll(".page").forEach(function (sec) {
+          sec.classList.toggle("active", sec.id === "page-" + pageName);
+        });
+        window.scrollTo(0, 0);
+        try {
+          draw();
+          if (pageName === "cases" && !spinning) {
+            renderReelPreview(getActiveCase());
+          }
+        } catch (err) {}
+      }
+
+      document.getElementById("mainNav").addEventListener("click", function (e) {
+        const btn = e.target.closest(".tab");
+        if (!btn) return;
+        switchTab(btn.getAttribute("data-p"));
+      });
 
       function iconHtml(prize, cls) {
         if (prize.type === "energy") {
@@ -469,5 +500,134 @@
           icon: "⭐",
           costType: "stars",
           cost: 30,
-          hint: "Д
-    
+          hint: "Донатний кейс за 30 ⭐ — призи з можливістю продажу",
+          prizes: [
+            { id: "s_bear", em: "🧸", label: "Ведмідь", short: "Ведмідь", type: "gift", sellStars: 24, w: 360 },
+            { id: "s_heart", em: "💖", label: "Серце", short: "Серце", type: "gift", sellStars: 32, w: 320 },
+            { id: "s_cake", em: "🎂", label: "Торт", short: "Торт", type: "gift", sellStars: 45, w: 200 },
+            { id: "s_rocket", em: "🚀", label: "Ракета", short: "Ракета", type: "gift", sellStars: 80, w: 120 }
+          ]
+        }
+      ];
+
+      const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+      if (tg) {
+        try { tg.ready(); tg.expand(); } catch (e) {}
+      }
+      const u = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
+      document.getElementById("uName").textContent = (u && u.first_name) ? u.first_name : "Гравець";
+
+      function initData() {
+        return {
+          bal: 0,
+          stars: 0,
+          pow: 1,
+          en: 500,
+          maxEn: 500,
+          reg: 2,
+          mCost: 50,
+          cCost: 75,
+          rCost: 100,
+          lastDaily: 0,
+          tickAt: Date.now()
+        };
+      }
+
+      let d = initData();
+      let selectedCaseId = "daily";
+
+      function tickEnergy() {
+        const now = Date.now();
+        if (d.en < d.maxEn) {
+          const passed = now - (d.tickAt || now);
+          const steps = Math.floor(passed / STEP_MS);
+          if (steps > 0) {
+            d.en = Math.min(d.maxEn, d.en + steps * d.reg);
+            d.tickAt = (d.tickAt || now) + steps * STEP_MS;
+          }
+        } else {
+          d.tickAt = now;
+        }
+      }
+
+      function save() {
+        try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
+      }
+
+      function load() {
+        try {
+          const raw = localStorage.getItem(KEY);
+          if (!raw) return;
+          d = Object.assign(initData(), JSON.parse(raw));
+          d.bal = Math.max(0, Number(d.bal) || 0);
+          d.stars = Math.max(0, Number(d.stars) || 0);
+          d.pow = Math.max(1, Number(d.pow) || 1);
+          d.maxEn = Math.max(100, Number(d.maxEn) || 500);
+          d.reg = Math.max(2, Number(d.reg) || 2);
+          d.en = Math.max(0, Math.min(d.maxEn, Number(d.en) || d.maxEn));
+          tickEnergy();
+        } catch (e) {}
+      }
+
+      function leagueName(b) {
+        if (b >= 50000) return "Diamond";
+        if (b >= 10000) return "Gold";
+        if (b >= 1500) return "Silver";
+        return "Bronze";
+      }
+
+      function fmtTime(ms) {
+        const sec = Math.max(0, Math.floor(ms / 1000));
+        const h = String(Math.floor(sec / 3600)).padStart(2, "0");
+        const m = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
+        const s = String(sec % 60).padStart(2, "0");
+        return h + ":" + m + ":" + s;
+      }
+
+      function getActiveCase() {
+        return CASES.find(c => c.id === selectedCaseId) || CASES[0];
+      }
+
+      function dailyLeftMs() {
+        if (!d.lastDaily) return 0;
+        return Math.max(0, DAY_MS - (Date.now() - d.lastDaily));
+      }
+
+      function canAffordCase(c) {
+        if (spinning) return false;
+        if (c.costType === "free") return dailyLeftMs() <= 0;
+        if (c.costType === "energy") return d.en >= c.cost;
+        if (c.costType === "stars") return d.stars >= c.cost;
+        return false;
+      }
+
+      function pickPrize(c) {
+        const total = c.prizes.reduce((acc, p) => acc + p.w, 0);
+        let r = Math.random() * total;
+        for (let i = 0; i < c.prizes.length; i++) {
+          r -= c.prizes[i].w;
+          if (r <= 0) return c.prizes[i];
+        }
+        return c.prizes[0];
+      }
+
+      function renderReelPreview(c) {
+        const track = document.getElementById("reelTrack");
+        if (!track) return;
+        track.style.transition = "none";
+        track.style.transform = "translateX(0px)";
+        track.innerHTML = "";
+        const items = [...c.prizes, ...c.prizes, ...c.prizes];
+        items.forEach(p => {
+          const el = document.createElement("div");
+          el.className = "slot";
+          el.innerHTML = '<div class="slot-em">' + iconHtml(p, "slot-img") + '</div><div class="slot-txt">' + p.short + '</div>';
+          track.appendChild(el);
+        });
+      }
+
+      function spinReel(c, winPrize) {
+        const track = document.getElementById("reelTrack");
+        const box = document.getElementById("reelBox");
+        track.style.transition = "none";
+        tr
