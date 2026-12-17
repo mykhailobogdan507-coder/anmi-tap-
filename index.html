@@ -5,21 +5,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>AnMi Tap</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script>
+    // Окремий простий скрипт для вкладок — працює завжди, навіть до завантаження гри
+    function switchTab(name) {
+      var pages = document.querySelectorAll('.page');
+      for (var i = 0; i < pages.length; i++) {
+        pages[i].classList.remove('active');
+      }
+      var tabs = document.querySelectorAll('.tab');
+      for (var j = 0; j < tabs.length; j++) {
+        tabs[j].classList.remove('active');
+      }
+      var p = document.getElementById('page-' + name);
+      var t = document.getElementById('tab-' + name);
+      if (p) p.classList.add('active');
+      if (t) t.classList.add('active');
+      window.activeTabName = name;
+      if (typeof window.onTabOpen === 'function') {
+        try { window.onTabOpen(name); } catch (e) {}
+      }
+    }
+  </script>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0;
       padding: 0;
-      height: 100%;
+      min-height: 100%;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #281f0b 0%, #0e0e13 65%);
+      background: #0e0e13;
       color: #fff;
     }
     .app {
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      padding-bottom: 76px;
+      background: radial-gradient(circle at top, #281f0b 0%, #0e0e13 65%);
     }
     .top {
       display: flex;
@@ -28,13 +48,8 @@
       padding: 12px 14px;
       gap: 8px;
       flex-wrap: wrap;
-      background: rgba(14, 14, 19, 0.7);
     }
-    .stats-right {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
+    .stats-right { display: flex; gap: 6px; align-items: center; }
     .tag {
       background: rgba(255, 215, 64, 0.12);
       border: 1px solid rgba(255, 215, 64, 0.35);
@@ -52,30 +67,24 @@
       color: #121216;
       border: none;
       border-radius: 999px;
-      width: 18px;
-      height: 18px;
-      font-size: 13px;
+      width: 20px;
+      height: 20px;
+      font-size: 14px;
       font-weight: 900;
       line-height: 1;
       cursor: pointer;
       padding: 0;
     }
-    .page {
-      display: none;
-      flex: 1;
-      padding: 12px 14px 24px;
-      overflow-y: auto;
-    }
-    .page.active {
-      display: block;
-    }
+    .page { display: none; padding: 12px 14px 24px; }
+    .page.active { display: block; }
+
     .play-inner {
-      min-height: calc(100vh - 125px);
+      min-height: calc(100vh - 160px);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
     }
     .center { text-align: center; margin-top: 6px; }
     .bal { font-size: 42px; font-weight: 800; line-height: 1.1; }
@@ -125,7 +134,6 @@
       align-items: center;
       gap: 10px;
     }
-
     .btn {
       background: #f59e0b;
       color: #121216;
@@ -159,11 +167,7 @@
       border-color: #f59e0b;
       background: rgba(245, 158, 11, 0.12);
     }
-    .case-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .case-left { display: flex; align-items: center; gap: 12px; }
     .case-icon {
       width: 52px;
       height: 52px;
@@ -200,12 +204,7 @@
       gap: 8px;
       margin-bottom: 10px;
     }
-    .arrow {
-      text-align: center;
-      font-size: 11px;
-      color: #fde047;
-      line-height: 1.2;
-    }
+    .arrow { text-align: center; font-size: 11px; color: #fde047; line-height: 1.2; }
     .reel-box {
       position: relative;
       overflow: hidden;
@@ -226,11 +225,7 @@
       pointer-events: none;
       z-index: 2;
     }
-    .reel-track {
-      display: flex;
-      gap: 8px;
-      padding: 0 8px;
-    }
+    .reel-track { display: flex; gap: 8px; padding: 0 8px; }
     .slot {
       flex: 0 0 74px;
       height: 74px;
@@ -248,11 +243,7 @@
     .slot-img { width: 34px; height: 34px; object-fit: contain; border-radius: 8px; }
     .slot-txt { font-size: 11px; color: #fde047; text-align: center; padding: 0 3px; }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 9px;
-    }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
     .prize {
       background: rgba(255,255,255,0.06);
       border: 1px solid rgba(255,255,255,0.12);
@@ -270,7 +261,7 @@
       position: fixed;
       inset: 0;
       background: rgba(0,0,0,0.75);
-      z-index: 80;
+      z-index: 10000;
       align-items: center;
       justify-content: center;
       padding: 16px;
@@ -302,9 +293,11 @@
     .modal-actions { display: flex; flex-direction: column; gap: 8px; }
 
     .nav {
-      position: sticky;
+      position: fixed;
+      left: 0;
+      right: 0;
       bottom: 0;
-      z-index: 50;
+      z-index: 9999;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       background: #141419;
@@ -313,11 +306,11 @@
       gap: 6px;
     }
     .tab {
-      background: rgba(255,255,255,0.03);
+      background: rgba(255,255,255,0.04);
       color: #9b9ba8;
       border: 1px solid transparent;
       border-radius: 10px;
-      padding: 11px 8px;
+      padding: 12px 8px;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
@@ -391,9 +384,7 @@
     <section id="page-cases" class="page">
       <div class="wrap">
         <h2>Кейси</h2>
-
         <div id="caseCatalog"></div>
-
         <div class="spinner-card">
           <div class="spinner-top">
             <div>
@@ -402,7 +393,6 @@
             </div>
             <button id="spinBtn" class="btn" type="button">Відкрити</button>
           </div>
-
           <div class="arrow">▼</div>
           <div class="reel-box" id="reelBox">
             <div class="reel-mark"></div>
@@ -410,18 +400,17 @@
           </div>
           <div class="arrow">▲</div>
         </div>
-
         <h3>Що може випасти</h3>
         <div class="grid" id="dropsGrid"></div>
       </div>
     </section>
-
-    <nav class="nav" id="mainNav">
-      <button id="tab-play" class="tab active" type="button" onclick="openGameTab('play')">Грати</button>
-      <button id="tab-boosts" class="tab" type="button" onclick="openGameTab('boosts')">Бусти</button>
-      <button id="tab-cases" class="tab" type="button" onclick="openGameTab('cases')">Кейси</button>
-    </nav>
   </div>
+
+  <nav class="nav">
+    <button id="tab-play" class="tab active" type="button" onclick="switchTab('play')">Грати</button>
+    <button id="tab-boosts" class="tab" type="button" onclick="switchTab('boosts')">Бусти</button>
+    <button id="tab-cases" class="tab" type="button" onclick="switchTab('cases')">Кейси</button>
+  </nav>
 
   <div class="modal-bg" id="winModal">
     <div class="modal">
@@ -451,12 +440,12 @@
 
   <script>
     (function () {
-      const KEY = "anmi_tap_cases3_v5";
-      const STEP_MS = 5 * 60 * 1000;
-      const DAY_MS = 24 * 60 * 60 * 1000;
-      const ENERGY_ICON_SRC = "energy-bolt.png";
+      var KEY = "anmi_tap_cases3_v6";
+      var STEP_MS = 5 * 60 * 1000;
+      var DAY_MS = 24 * 60 * 60 * 1000;
+      var ENERGY_ICON_SRC = "energy-bolt.png";
 
-      const CASES = [
+      var CASES = [
         {
           id: "daily",
           title: "Щоденний кейс",
@@ -503,32 +492,22 @@
 
       function initData() {
         return {
-          bal: 0,
-          stars: 0,
-          pow: 1,
-          en: 500,
-          maxEn: 500,
-          reg: 2,
-          mCost: 50,
-          cCost: 75,
-          rCost: 100,
-          lastDaily: 0,
-          tickAt: Date.now()
+          bal: 0, stars: 0, pow: 1, en: 500, maxEn: 500, reg: 2,
+          mCost: 50, cCost: 75, rCost: 100, lastDaily: 0, tickAt: Date.now()
         };
       }
 
-      let d = initData();
-      let selectedCaseId = "daily";
-      let activeTabName = "play";
-      let spinning = false;
-      let pendingPrize = null;
+      var d = initData();
+      var selectedCaseId = "daily";
+      var spinning = false;
+      var pendingPrize = null;
 
-      const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-      if (tg) {
-        try { tg.ready(); tg.expand(); } catch (e) {}
-      }
-      const u = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
-      document.getElementById("uName").textContent = (u && u.first_name) ? u.first_name : "Гравець";
+      try {
+        var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+        if (tg) { tg.ready(); tg.expand(); }
+        var u = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
+        if (u && u.first_name) document.getElementById("uName").textContent = u.first_name;
+      } catch (e) {}
 
       function iconHtml(prize, cls) {
         if (prize.type === "energy") {
@@ -538,10 +517,9 @@
       }
 
       function tickEnergy() {
-        const now = Date.now();
+        var now = Date.now();
         if (d.en < d.maxEn) {
-          const passed = now - (d.tickAt || now);
-          const steps = Math.floor(passed / STEP_MS);
+          var steps = Math.floor((now - (d.tickAt || now)) / STEP_MS);
           if (steps > 0) {
             d.en = Math.min(d.maxEn, d.en + steps * d.reg);
             d.tickAt = (d.tickAt || now) + steps * STEP_MS;
@@ -557,9 +535,10 @@
 
       function load() {
         try {
-          const raw = localStorage.getItem(KEY);
+          var raw = localStorage.getItem(KEY);
           if (!raw) return;
-          d = Object.assign(initData(), JSON.parse(raw));
+          var parsed = JSON.parse(raw);
+          d = Object.assign(initData(), parsed);
           d.bal = Math.max(0, Number(d.bal) || 0);
           d.stars = Math.max(0, Number(d.stars) || 0);
           d.pow = Math.max(1, Number(d.pow) || 1);
@@ -578,20 +557,22 @@
       }
 
       function fmtTime(ms) {
-        const sec = Math.max(0, Math.floor(ms / 1000));
-        const h = String(Math.floor(sec / 3600)).padStart(2, "0");
-        const m = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
-        const s = String(sec % 60).padStart(2, "0");
+        var sec = Math.max(0, Math.floor(ms / 1000));
+        var h = String(Math.floor(sec / 3600)).padStart(2, "0");
+        var m = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
+        var s = String(sec % 60).padStart(2, "0");
         return h + ":" + m + ":" + s;
       }
 
       function getActiveCase() {
-        return CASES.find(c => c.id === selectedCaseId) || CASES[0];
+        for (var i = 0; i < CASES.length; i++) {
+          if (CASES[i].id === selectedCaseId) return CASES[i];
+        }
+        return CASES[0];
       }
 
       function dailyLeftMs() {
-        if (!d.lastDaily) return 0;
-        return Math.max(0, DAY_MS - (Date.now() - d.lastDaily));
+        return d.lastDaily ? Math.max(0, DAY_MS - (Date.now() - d.lastDaily)) : 0;
       }
 
       function canAffordCase(c) {
@@ -603,38 +584,25 @@
       }
 
       function pickPrize(c) {
-        const total = c.prizes.reduce((acc, p) => acc + p.w, 0);
-        let r = Math.random() * total;
-        for (let i = 0; i < c.prizes.length; i++) {
-          r -= c.prizes[i].w;
-          if (r <= 0) return c.prizes[i];
+        var total = 0;
+        for (var i = 0; i < c.prizes.length; i++) total += c.prizes[i].w;
+        var r = Math.random() * total;
+        for (var j = 0; j < c.prizes.length; j++) {
+          r -= c.prizes[j].w;
+          if (r <= 0) return c.prizes[j];
         }
         return c.prizes[0];
       }
 
       function renderReelPreview(c) {
-        const track = document.getElementById("reelTrack");
+        var track = document.getElementById("reelTrack");
         if (!track) return;
         track.style.transition = "none";
         track.style.transform = "translateX(0px)";
         track.innerHTML = "";
-        const items = [...c.prizes, ...c.prizes, ...c.prizes];
-        items.forEach(p => {
-          const el = document.createElement("div");
+        var items = c.prizes.concat(c.prizes, c.prizes);
+        for (var i = 0; i < items.length; i++) {
+          var p = items[i];
+          var el = document.createElement("div");
           el.className = "slot";
-          el.innerHTML = '<div class="slot-em">' + iconHtml(p, "slot-img") + '</div><div class="slot-txt">' + p.short + '</div>';
-          track.appendChild(el);
-        });
-      }
-
-      function spinReel(c, winPrize) {
-        const track = document.getElementById("reelTrack");
-        const box = document.getElementById("reelBox");
-        track.style.transition = "none";
-        track.style.transform = "translateX(0px)";
-        track.innerHTML = "";
-
-        const slotsCount = 26;
-        const winIdx = 20;
-        for (let i = 0; i < slotsCount; i++) {
-          const item = i === winIdx ? winPrize : c.prizes
+          el.innerHTML = '<div class="slot-em">' + iconHtml(p, "slot-img") + '</div><div class="slot-txt">' + p.sh
