@@ -1175,7 +1175,7 @@
   </script>
   <script>
     (function () {
-      var STORAGE_KEY = 'anmi_tap_clean_v4';
+      var STORAGE_KEY = 'anmi_tap_clean_v6';
       var LEGACY_KEYS = ['anmi_tap_clean_v1', 'anmi_tap_clean_v2', 'anmi_tap_clean_v3'];
       var SCHEMA_VERSION = 2;
       var ENERGY_REGEN_MS = 60 * 1000;
@@ -2086,8 +2086,12 @@
         syncTonConverterUI();
         var tBtns = document.querySelectorAll('.test-star-btn');
         for (var tIdx = 0; tIdx < tBtns.length; tIdx++) {
-          var stVal = tBtns[tIdx].getAttribute('data-stars') || '0';
-          tBtns[tIdx].textContent = tr('testStars', { n: stVal });
+          var sVal = Number(tBtns[tIdx].getAttribute('data-stars')) || 0;
+          tBtns[tIdx].disabled = false;
+          tBtns[tIdx].style.opacity = '';
+          tBtns[tIdx].style.cursor = '';
+          tBtns[tIdx].textContent = tr('testStars', { n: sVal });
+        }
         }
         syncSoundBtn();
         syncLangBtn();
@@ -2182,7 +2186,7 @@
           if (!raw) return;
           var parsed = JSON.parse(raw);
           state = migrateState(parsed, defaultState());
-                    if (state.stars >= 1000000 || !isFinite(state.stars)) state.stars = 0;
+                    if (state.stars >= 1000000 || !isFinite(state.stars)) state.stars = Math.max(0, (Number(state.stars) || 0) + gainStars);
           if (state.maxStars >= 1000000 || !isFinite(state.maxStars)) state.maxStars = state.stars;
           save();
           syncEnergy();
@@ -2678,7 +2682,7 @@
           if (bBot) { bBot.disabled = !isSilverOrHigher || state.coins < TAP_BOT_COST; bBot.textContent = tr('buy'); }
         }
 
-        if (state.stars >= 1000000 || !isFinite(state.stars)) state.stars = 0; if (state.stars > state.maxStars) state.maxStars = state.stars;
+        if (state.stars >= 1000000 || !isFinite(state.stars)) state.stars = Math.max(0, (Number(state.stars) || 0) + gainStars); if (state.stars > state.maxStars) state.maxStars = state.stars;
         var lInfo = getLeagueInfo(state.bal);
         setText('pName', userName);
         setText('pLeagueSub', tr('leagueLabel', { icon: lInfo.cur.emoji, name: lInfo.cur.name }));
@@ -2793,16 +2797,15 @@
 
       function applyTonTopup(tonVal) {
         var ton = Math.max(0, Number(tonVal) || 0);
-        var stars = tonToStars(ton);
-        if (stars <= 0) return;
-        if (state.stars >= 1000000 || !isFinite(state.stars)) state.stars = 0; if (state.stars > state.maxStars) state.maxStars = state.stars;
-        if (state.stars >= 1000000 || !isFinite(state.stars)) state.stars = 0; if (state.stars > state.maxStars) state.maxStars = state.stars;
+        var addStars = tonToStars(ton);
+        if (addStars <= 0) return;
+        state.stars = Math.max(0, (Number(state.stars) || 0) + addStars);
+        if (state.stars > state.maxStars) state.maxStars = state.stars;
         SFX.buy();
         save();
-        closeModal('donateModal');
         renderUI();
-        setText('leagueToastTitle', '💎 TON → ⭐');
-        setText('leagueToastSub', tr('tonConvertedMsg', { ton: ton, stars: stars }));
+        setText('leagueToastTitle', '💎 TON');
+        setText('leagueToastSub', tr('tonConvertedMsg', { ton: ton, stars: addStars }));
         var toast = $('leagueToast');
         if (toast) {
           toast.classList.add('show');
@@ -3256,8 +3259,8 @@
             var item = list[selectedInvIndex];
             if (!item) return;
             var gainStars = Number(item.sellStars) || 0;
-            state.stars = 0;
-            if (state.stars >= 1000000 || !isFinite(state.stars)) state.stars = 0; if (state.stars > state.maxStars) state.maxStars = state.stars;
+            state.stars = Math.max(0, (Number(state.stars) || 0) + gainStars);
+            if (state.stars >= 1000000 || !isFinite(state.stars)) state.stars = Math.max(0, (Number(state.stars) || 0) + gainStars); if (state.stars > state.maxStars) state.maxStars = state.stars;
             if ((Number(item.count) || 1) > 1) {
               item.count = Number(item.count) - 1;
             } else {
@@ -3308,10 +3311,11 @@
         var starBtns = document.querySelectorAll('.test-star-btn');
         for (var s = 0; s < starBtns.length; s++) {
           starBtns[s].addEventListener('click', function () {
-            var add = Number(this.getAttribute('data-stars')) || 0;
-            if (state.stars >= 1000000 || !isFinite(state.stars)) state.stars = 0; if (state.stars > state.maxStars) state.maxStars = state.stars;
+            var addS = Number(this.getAttribute('data-stars')) || 0;
+            state.stars = Math.max(0, (Number(state.stars) || 0) + addS);
+            if (state.stars > state.maxStars) state.maxStars = state.stars;
+            SFX.buy();
             save();
-            closeModal('donateModal');
             renderUI();
           });
         }
@@ -3452,8 +3456,9 @@
         if (winSellBtn) {
           winSellBtn.addEventListener('click', function () {
             if (pendingWin && pendingWin.prize && pendingWin.prize.type === 'gift') {
-              state.stars = 0;
-              if (state.stars >= 1000000 || !isFinite(state.stars)) state.stars = 0; if (state.stars > state.maxStars) state.maxStars = state.stars;
+              var wStars = Number(pendingWin.prize.sellStars) || 0;
+              state.stars = Math.max(0, (Number(state.stars) || 0) + wStars);
+              if (state.stars >= 1000000 || !isFinite(state.stars)) state.stars = Math.max(0, (Number(state.stars) || 0) + gainStars); if (state.stars > state.maxStars) state.maxStars = state.stars;
               save();
             }
             pendingWin = null;
