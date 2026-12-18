@@ -85,6 +85,26 @@
       height: 100%;
       object-fit: cover;
     }
+    .sound-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 215, 64, 0.35);
+      background: rgba(255, 215, 64, 0.12);
+      color: #fde047;
+      font-size: 15px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      flex-shrink: 0;
+    }
+    .sound-btn.muted {
+      opacity: 0.55;
+      border-color: rgba(255, 255, 255, 0.18);
+      color: #9b9ba8;
+    }
 
     .page { display: none; padding: 12px 14px 24px; }
     .page.active { display: block; }
@@ -573,6 +593,7 @@
           <span id="uStars">⭐ 0</span>
           <button class="plus-mini" id="openDonateBtn" type="button" title="Поповнити зірки">+</button>
         </div>
+        <button class="sound-btn" id="soundBtn" type="button" title="Звукові ефекти">🔊</button>
         <button class="avatar-btn" id="profileBtn" type="button" title="Профіль">
           <span id="avatarFallback">Г</span>
         </button>
@@ -962,6 +983,80 @@
       var isSpinning = false;
       var pendingWin = null;
       var userName = 'Гравець';
+      var SOUND_KEY = 'anmi_tap_sound_v1';
+      var soundEnabled = true;
+      var audioCtx = null;
+
+      try {
+        var savedSound = localStorage.getItem(SOUND_KEY);
+        if (savedSound === '0') soundEnabled = false;
+      } catch (e) {}
+
+      function ensureAudio() {
+        if (!soundEnabled) return null;
+        try {
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          return audioCtx;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function playTone(freq, duration, type, gainVal, delaySec) {
+        var ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          var t = ctx.currentTime + (delaySec || 0);
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          osc.type = type || 'sine';
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.0001, t);
+          gain.gain.exponentialRampToValueAtTime(gainVal || 0.06, t + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + duration + 0.02);
+        } catch (e) {}
+      }
+
+      var SFX = {
+        tap: function () {
+          playTone(520, 0.055, 'triangle', 0.055, 0);
+        },
+        buy: function () {
+          playTone(587, 0.08, 'sine', 0.07, 0);
+          playTone(880, 0.13, 'triangle', 0.07, 0.07);
+        },
+        spin: function () {
+          for (var i = 0; i < 6; i++) {
+            playTone(340 + i * 45, 0.05, 'square', 0.025, i * 0.08);
+          }
+        },
+        win: function (rarity) {
+          if (rarity === 'epic') {
+            playTone(523.25, 0.14, 'triangle', 0.08, 0);
+            playTone(659.25, 0.14, 'triangle', 0.08, 0.11);
+            playTone(783.99, 0.18, 'triangle', 0.09, 0.22);
+            playTone(1046.5, 0.34, 'sine', 0.09, 0.34);
+          } else {
+            playTone(523.25, 0.12, 'triangle', 0.07, 0);
+            playTone(783.99, 0.22, 'triangle', 0.075, 0.11);
+          }
+        }
+      };
+
+      function syncSoundBtn() {
+        var btn = $('soundBtn');
+        if (!btn) return;
+        btn.textContent = soundEnabled ? '🔊' : '🔇';
+        if (soundEnabled) btn.classList.remove('muted');
+        else btn.classList.add('muted');
+      }
 
       function $(id) { return document.getElementById(id); }
       function setText(id, val) { var el = $(id); if (el) el.textContent = val; }
@@ -1215,6 +1310,7 @@
           if (state.en >= state.maxEn) state.tickAt = Date.now();
         }
 
+        SFX.spin();
         save();
         renderUI();
         animateReel(caseObj, win);
@@ -1239,6 +1335,7 @@
             }
           }
 
+          SFX.win(win.rarity);
           openModal('winModal');
           renderUI();
         }, 1850);
@@ -1444,12 +1541,14 @@
         var coinBtn = $('coinBtn');
         if (coinBtn) {
           coinBtn.addEventListener('click', function (ev) {
-            if (state.en <= 0) return;
+            if (state.en < state.pow) return;
             var wasFull = state.en >= state.maxEn;
-            var gain = Math.min(state.pow, state.en);
-            state.en -= gain;
+            var gain = state.pow;
+            var energyCost = Math.min(state.pow, state.en);
+            state.en -= energyCost;
             state.bal += gain;
             state.taps += 1;
+            SFX.tap();
             if (wasFull && state.en < state.maxEn) state.tickAt = Date.now();
 
             var fl = document.createElement('div');
@@ -1474,6 +1573,7 @@
             state.bal -= state.mCost;
             state.pow += 1;
             state.mCost = Math.round(state.mCost * 1.6);
+            SFX.buy();
             save();
             renderUI();
           });
@@ -1488,6 +1588,7 @@
             state.en = state.maxEn;
             state.tickAt = Date.now();
             state.cCost = Math.round(state.cCost * 1.6);
+            SFX.buy();
             save();
             renderUI();
           });
@@ -1500,8 +1601,19 @@
             state.bal -= state.rCost;
             state.reg += 1;
             state.rCost = Math.round(state.rCost * 1.7);
+            SFX.buy();
             save();
             renderUI();
+          });
+        }
+
+        var soundBtn = $('soundBtn');
+        if (soundBtn) {
+          soundBtn.addEventListener('click', function () {
+            soundEnabled = !soundEnabled;
+            try { localStorage.setItem(SOUND_KEY, soundEnabled ? '1' : '0'); } catch (e) {}
+            syncSoundBtn();
+            if (soundEnabled) SFX.tap();
           });
         }
 
@@ -1701,6 +1813,7 @@
 
       load();
       initTelegram();
+      syncSoundBtn();
       bindEvents();
       renderReelPreview(getCase(selectedCaseId));
       save();
