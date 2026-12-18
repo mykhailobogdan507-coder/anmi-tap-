@@ -122,20 +122,50 @@
     .muted { color: #c4b892; font-size: 13px; margin-top: 4px; }
 
     .coin {
-      width: 205px;
-      height: 205px;
+      position: relative;
+      width: 215px;
+      height: 215px;
       border-radius: 50%;
-      border: 7px solid #f7c948;
-      background: radial-gradient(circle at 30% 30%, #ffe680, #d4920b 75%, #7e4f00);
-      box-shadow: 0 0 34px rgba(247, 201, 72, 0.32);
-      color: #2c1a00;
-      font-size: 86px;
-      font-weight: 900;
+      border: 8px solid #f7c948;
+      background: radial-gradient(circle at 32% 28%, #fff1a8 0%, #f5b921 38%, #c97f06 78%, #6e4100 100%);
+      box-shadow:
+        0 0 40px rgba(247, 201, 72, 0.42),
+        inset 0 4px 12px rgba(255, 250, 205, 0.65),
+        inset 0 -10px 22px rgba(92, 52, 0, 0.72),
+        0 10px 24px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
       cursor: pointer;
       user-select: none;
       touch-action: manipulation;
+      transition: transform 0.06s ease, box-shadow 0.06s ease;
     }
-    .coin:active { transform: scale(0.95); }
+    .coin::before {
+      content: "";
+      position: absolute;
+      inset: 11px;
+      border-radius: 50%;
+      border: 2px solid rgba(110, 62, 0, 0.38);
+      box-shadow: inset 0 1px 3px rgba(255, 245, 180, 0.45), 0 1px 2px rgba(255, 245, 180, 0.35);
+      pointer-events: none;
+    }
+    .coin:active {
+      transform: scale(0.94);
+      box-shadow:
+        0 0 24px rgba(247, 201, 72, 0.32),
+        inset 0 4px 10px rgba(255, 250, 205, 0.5),
+        inset 0 -8px 18px rgba(92, 52, 0, 0.8),
+        0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+    .coin-symbol {
+      width: 68%;
+      height: 68%;
+      display: block;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 1px rgba(255, 242, 166, 0.65)) drop-shadow(0 -1px 2px rgba(68, 36, 0, 0.55));
+    }
 
     .float-num {
       position: fixed;
@@ -607,7 +637,23 @@
           <div class="muted" id="pow">Сила тапу: +1 за клік</div>
         </div>
 
-        <button class="coin" id="coinBtn" type="button">A</button>
+        <button class="coin" id="coinBtn" type="button" aria-label="Тапнути монету">
+          <svg class="coin-symbol" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="anmiSymbolGrad" x1="20" y1="10" x2="80" y2="90" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#3b2200" />
+                <stop offset="50%" stop-color="#5c3500" />
+                <stop offset="100%" stop-color="#2a1600" />
+              </linearGradient>
+            </defs>
+            <g stroke="url(#anmiSymbolGrad)" stroke-width="6.5" stroke-linecap="square" stroke-linejoin="miter">
+              <path d="M 27 32 L 50 10 L 73 32" />
+              <path d="M 27 32 L 50 84 L 73 32" />
+              <path d="M 27 78 L 50 28 L 73 78" />
+              <line x1="38" y1="57" x2="62" y2="57" />
+            </g>
+          </svg>
+        </button>
 
         <div class="e-box">
           <div class="e-row">
