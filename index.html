@@ -25,8 +25,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 14px;
-      gap: 8px;
+      padding: 10px 12px;
+      gap: 6px;
       position: relative;
       z-index: 20;
     }
@@ -602,6 +602,79 @@
       from { transform: scale(0.97); }
       to { transform: scale(1.04); }
     }
+    .league-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 215, 64, 0.25);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      text-align: left;
+    }
+    .league-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .league-bar {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 5px;
+    }
+    .league-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f59e0b, #fde047);
+      width: 0%;
+    }
+    .league-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #c4b892;
+    }
+    .sound-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .sound-row .sound-btn {
+      width: auto;
+      height: auto;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      gap: 6px;
+    }
+    .invite-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: none;
+      background: #f59e0b;
+      color: #121216;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .row-val-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
   </style>
 </head>
 <body>
@@ -623,7 +696,6 @@
           <span id="uStars">⭐ 0</span>
           <button class="plus-mini" id="openDonateBtn" type="button" title="Поповнити зірки">+</button>
         </div>
-        <button class="sound-btn" id="soundBtn" type="button" title="Звукові ефекти">🔊</button>
         <button class="avatar-btn" id="profileBtn" type="button" title="Профіль">
           <span id="avatarFallback">Г</span>
         </button>
@@ -758,13 +830,33 @@
       <div class="win-kicker" id="pName">Гравець</div>
       <div class="win-sub" id="pLeagueSub">Ліга: Bronze</div>
 
+      <div class="league-card">
+        <div class="league-head">
+          <span id="pLeagueTitle">🥉 Bronze</span>
+          <span class="muted" id="pLeagueNext">До Silver: 1 500</span>
+        </div>
+        <div class="league-bar"><div class="league-fill" id="pLeagueBar"></div></div>
+        <div class="league-meta">
+          <span id="pLeagueRange">Bronze · 0</span>
+          <span id="pLeagueTarget">Silver · 1 500</span>
+        </div>
+      </div>
+
       <div class="win-table">
         <div class="win-row"><span class="muted">Баланс</span><strong id="pBal">0</strong></div>
         <div class="win-row"><span class="muted">Ігрові монети</span><strong id="pCoins">0 🪙</strong></div>
         <div class="win-row"><span class="muted">Зірки</span><strong id="pStars">0 ⭐</strong></div>
+        <div class="win-row"><span class="muted">Макс. зірок</span><strong id="pMaxStars">0 ⭐</strong></div>
+        <div class="win-row"><span class="muted">Макс. виграш</span><strong id="pMaxWin">—</strong></div>
+        <div class="win-row"><span class="muted">Друзів запрошено</span><span class="row-val-group"><strong id="pFriends">0</strong><button class="invite-mini" id="inviteFriendBtn" type="button" title="Запросити друга">+ Друг</button></span></div>
         <div class="win-row"><span class="muted">Кліків зроблено</span><strong id="pTaps">0</strong></div>
         <div class="win-row"><span class="muted">Кейсів відкрито</span><strong id="pCases">0</strong></div>
         <div class="win-row"><span class="muted">Енергія</span><strong id="pReg">+2 / 5 хв</strong></div>
+      </div>
+
+      <div class="sound-row">
+        <span>Звукові ефекти</span>
+        <button class="sound-btn" id="soundBtn" type="button" title="Звукові ефекти">🔊 Увімк.</button>
       </div>
 
       <div class="promo-box">
@@ -1020,6 +1112,10 @@
           tickAt: Date.now(),
           taps: 0,
           casesCount: 0,
+          friends: 0,
+          maxStars: 0,
+          maxWinStars: 0,
+          maxWinLabel: '',
           promoDone: false
         };
       }
@@ -1099,7 +1195,7 @@
       function syncSoundBtn() {
         var btn = $('soundBtn');
         if (!btn) return;
-        btn.textContent = soundEnabled ? '🔊' : '🔇';
+        btn.textContent = soundEnabled ? '🔊 Увімк.' : '🔇 Вимк.';
         if (soundEnabled) btn.classList.remove('muted');
         else btn.classList.add('muted');
       }
@@ -1116,11 +1212,26 @@
         return pad2(h) + ':' + pad2(m) + ':' + pad2(sec);
       }
 
+      var LEAGUES = [
+        { name: 'Bronze', emoji: '🥉', min: 0 },
+        { name: 'Silver', emoji: '🥈', min: 1500 },
+        { name: 'Gold', emoji: '🥇', min: 10000 },
+        { name: 'Platinum', emoji: '🏆', min: 50000 },
+        { name: 'Diamond', emoji: '💎', min: 200000 }
+      ];
+
+      function getLeagueInfo(bal) {
+        var idx = 0;
+        for (var i = 0; i < LEAGUES.length; i++) {
+          if (bal >= LEAGUES[i].min) idx = i;
+        }
+        var cur = LEAGUES[idx];
+        var next = idx + 1 < LEAGUES.length ? LEAGUES[idx + 1] : null;
+        return { cur: cur, next: next, idx: idx };
+      }
+
       function getLeague(bal) {
-        if (bal >= 50000) return 'Diamond';
-        if (bal >= 10000) return 'Gold';
-        if (bal >= 1500) return 'Silver';
-        return 'Bronze';
+        return getLeagueInfo(bal).cur.name;
       }
 
       function save() {
@@ -1147,6 +1258,10 @@
           state.en = Math.max(0, Math.min(state.maxEn, Number(state.en) || state.maxEn));
           state.taps = Math.max(0, Number(state.taps) || 0);
           state.casesCount = Math.max(0, Number(state.casesCount) || 0);
+          state.friends = Math.max(0, Number(state.friends) || 0);
+          state.maxStars = Math.max(state.stars, Number(state.maxStars) || 0);
+          state.maxWinStars = Math.max(0, Number(state.maxWinStars) || 0);
+          state.maxWinLabel = state.maxWinLabel ? String(state.maxWinLabel) : '';
           syncEnergy();
         } catch (e) {}
       }
@@ -1354,6 +1469,12 @@
         } else if (win.type === 'energy') {
           state.en = Math.min(state.maxEn, state.en + win.amount);
           if (state.en >= state.maxEn) state.tickAt = Date.now();
+        } else if (win.type === 'gift') {
+          var valStars = Number(win.sellStars) || 0;
+          if (valStars > state.maxWinStars) {
+            state.maxWinStars = valStars;
+            state.maxWinLabel = win.label + ' (' + valStars + ' ★)';
+          }
         }
 
         SFX.spin();
@@ -1496,11 +1617,33 @@
         if (bCap) bCap.disabled = state.bal < state.cCost;
         if (bReg) bReg.disabled = state.bal < state.rCost;
 
+        if (state.stars > state.maxStars) state.maxStars = state.stars;
+        var lInfo = getLeagueInfo(state.bal);
         setText('pName', userName);
-        setText('pLeagueSub', 'Ліга: ' + lg);
+        setText('pLeagueSub', 'Ліга: ' + lInfo.cur.emoji + ' ' + lInfo.cur.name);
+        setText('pLeagueTitle', lInfo.cur.emoji + ' ' + lInfo.cur.name);
+        if (lInfo.next) {
+          var span = Math.max(1, lInfo.next.min - lInfo.cur.min);
+          var pct = Math.max(0, Math.min(100, ((state.bal - lInfo.cur.min) / span) * 100));
+          var left = Math.max(0, lInfo.next.min - state.bal);
+          setText('pLeagueNext', 'До ' + lInfo.next.name + ': ' + left);
+          setText('pLeagueRange', lInfo.cur.name + ' · ' + lInfo.cur.min);
+          setText('pLeagueTarget', lInfo.next.name + ' · ' + lInfo.next.min);
+          var lf = $('pLeagueBar');
+          if (lf) lf.style.width = pct + '%';
+        } else {
+          setText('pLeagueNext', 'Макс. ліга!');
+          setText('pLeagueRange', lInfo.cur.name + ' · ' + lInfo.cur.min);
+          setText('pLeagueTarget', 'MAX');
+          var lfMax = $('pLeagueBar');
+          if (lfMax) lfMax.style.width = '100%';
+        }
         setText('pBal', String(state.bal));
         setText('pCoins', state.coins + ' 🪙');
         setText('pStars', state.stars + ' ⭐');
+        setText('pMaxStars', state.maxStars + ' ⭐');
+        setText('pMaxWin', state.maxWinLabel ? state.maxWinLabel : (state.maxWinStars > 0 ? (state.maxWinStars + ' ★') : '—'));
+        setText('pFriends', String(state.friends));
         setText('pTaps', String(state.taps));
         setText('pCases', String(state.casesCount));
         setText('pReg', '+' + state.reg + ' / 5 хв');
@@ -1534,6 +1677,34 @@
           }
         } catch (e) {}
         window.open(url, '_blank');
+      }
+
+      function shareInviteLink() {
+        var uid = '';
+        try {
+          var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+          var u = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
+          if (u && u.id) uid = String(u.id);
+        } catch (e) {}
+        var refUrl = uid ? ('https://t.me/AnMitupbot?start=ref_' + uid) : 'https://t.me/AnMitupbot';
+        var shareText = 'Заходь у AnMi Tap — тапай, відкривай кейси та качай лігу!';
+        var shareUrl = 'https://t.me/share/url?url=' + encodeURIComponent(refUrl) + '&text=' + encodeURIComponent(shareText);
+        try {
+          var tg2 = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+          if (tg2 && typeof tg2.openTelegramLink === 'function') {
+            tg2.openTelegramLink(shareUrl);
+            return;
+          }
+        } catch (e) {}
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(refUrl).then(function () {
+            alert('Реферальне посилання скопійовано:\n' + refUrl);
+          }, function () {
+            prompt('Скопіюй реферальне посилання:', refUrl);
+          });
+        } else {
+          prompt('Скопіюй реферальне посилання:', refUrl);
+        }
       }
 
       function copyGram() {
@@ -1680,6 +1851,9 @@
 
         var closeDonateBtn = $('closeDonateBtn');
         if (closeDonateBtn) closeDonateBtn.addEventListener('click', function () { closeModal('donateModal'); });
+
+        var inviteFriendBtn = $('inviteFriendBtn');
+        if (inviteFriendBtn) inviteFriendBtn.addEventListener('click', shareInviteLink);
 
         var profileDonateBtn = $('profileDonateBtn');
         if (profileDonateBtn) profileDonateBtn.addEventListener('click', openBotDonate);
