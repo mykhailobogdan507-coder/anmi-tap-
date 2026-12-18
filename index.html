@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -680,7 +680,7 @@
 <body>
   <div class="splash-screen" id="splashScreen" aria-hidden="true">
     <div class="splash-logo"><span class="brand-white">AnMi</span> <span class="brand-red">Tap</span></div>
-    <div class="splash-sub">Завантаження...</div>
+    <div class="splash-sub">Загрузка...</div>
   </div>
   <div class="app">
     <div class="top">
@@ -739,24 +739,24 @@
 
     <section id="page-boosts" class="page">
       <div class="wrap">
-        <h2>Бусти</h2>
+        <h2 id="boostsHeading">Бусти</h2>
         <div class="box">
           <div>
-            <strong>Сила тапу</strong>
+            <strong id="boostTapTitle">Сила тапу</strong>
             <div class="muted" id="mInfo">Зараз: +1 | Ціна: 50</div>
           </div>
           <button class="btn" id="bMult" type="button">Купити</button>
         </div>
         <div class="box">
           <div>
-            <strong>Макс. енергія</strong>
+            <strong id="boostCapTitle">Макс. енергія</strong>
             <div class="muted" id="cInfo">Ліміт: 500 | Ціна: 75</div>
           </div>
           <button class="btn" id="bCap" type="button">Купити</button>
         </div>
         <div class="box">
           <div>
-            <strong>Швидкість енергії</strong>
+            <strong id="boostRegTitle">Швидкість енергії</strong>
             <div class="muted" id="rInfo">Зараз: +2/5 хв | Ціна: 100</div>
           </div>
           <button class="btn" id="bReg" type="button">Купити</button>
@@ -766,7 +766,7 @@
 
     <section id="page-cases" class="page">
       <div class="wrap">
-        <h2>Кейси</h2>
+        <h2 id="casesHeading">Кейси</h2>
         <div class="cases-grid" id="caseCatalog"></div>
         <div class="spinner-card">
           <div class="spinner-top">
@@ -783,7 +783,7 @@
           </div>
           <div class="arrow">▲</div>
         </div>
-        <h3>Що може випасти</h3>
+        <h3 id="dropsHeading">Що може випасти</h3>
         <div class="grid" id="dropsGrid"></div>
       </div>
     </section>
@@ -826,8 +826,8 @@
 
   <div class="modal-bg" id="profileModal">
     <div class="modal">
-      <div class="win-badge">ПРОФІЛЬ ГРАВЦЯ</div>
-      <div class="win-kicker" id="pName">Гравець</div>
+      <div class="win-badge" id="pBadge">ПРОФИЛЬ ИГРОКА</div>
+      <div class="win-kicker" id="pName">Игрок</div>
       <div class="win-sub" id="pLeagueSub">Ліга: Bronze</div>
 
       <div class="league-card">
@@ -843,20 +843,33 @@
       </div>
 
       <div class="win-table">
-        <div class="win-row"><span class="muted">Баланс</span><strong id="pBal">0</strong></div>
-        <div class="win-row"><span class="muted">Ігрові монети</span><strong id="pCoins">0 🪙</strong></div>
-        <div class="win-row"><span class="muted">Зірки</span><strong id="pStars">0 ⭐</strong></div>
-        <div class="win-row"><span class="muted">Макс. зірок</span><strong id="pMaxStars">0 ⭐</strong></div>
-        <div class="win-row"><span class="muted">Макс. виграш</span><strong id="pMaxWin">—</strong></div>
-        <div class="win-row"><span class="muted">Друзів запрошено</span><span class="row-val-group"><strong id="pFriends">0</strong><button class="invite-mini" id="inviteFriendBtn" type="button" title="Запросити друга">+ Друг</button></span></div>
-        <div class="win-row"><span class="muted">Кліків зроблено</span><strong id="pTaps">0</strong></div>
-        <div class="win-row"><span class="muted">Кейсів відкрито</span><strong id="pCases">0</strong></div>
-        <div class="win-row"><span class="muted">Енергія</span><strong id="pReg">+2 / 5 хв</strong></div>
+        <div class="win-row"><span class="muted" id="pBalLbl">Баланс</span><strong id="pBal">0</strong></div>
+        <div class="win-row"><span class="muted" id="pCoinsLbl">Ігрові монети</span><strong id="pCoins">0 🪙</strong></div>
+        <div class="win-row"><span class="muted" id="pStarsLbl">Зірки</span><strong id="pStars">0 ⭐</strong></div>
+        <div class="win-row"><span class="muted" id="pMaxStarsLbl">Макс. зірок</span><strong id="pMaxStars">0 ⭐</strong></div>
+        <div class="win-row"><span class="muted" id="pMaxWinLbl">Макс. виграш</span><strong id="pMaxWin">—</strong></div>
+        <div class="win-row"><span class="muted" id="pFriendsLbl">Друзів запрошено</span><span class="row-val-group"><strong id="pFriends">0</strong><button class="invite-mini" id="inviteFriendBtn" type="button" title="Запросити друга">+ Друг</button></span></div>
+        <div class="win-row"><span class="muted" id="pTapsLbl">Кліків зроблено</span><strong id="pTaps">0</strong></div>
+        <div class="win-row"><span class="muted" id="pCasesLbl">Кейсів відкрито</span><strong id="pCases">0</strong></div>
+        <div class="win-row"><span class="muted" id="pRegLbl">Енергія</span><strong id="pReg">+2 / 5 хв</strong></div>
       </div>
 
       <div class="sound-row">
-        <span>Звукові ефекти</span>
+        <span id="soundRowLabel">Звукові ефекти</span>
         <button class="sound-btn" id="soundBtn" type="button" title="Звукові ефекти">🔊 Увімк.</button>
+      </div>
+
+      <div class="sound-row">
+        <span id="langRowLabel">Мова / Language</span>
+        <button class="sound-btn" id="langBtn" type="button" title="Switch language">🇺🇦 УКР</button>
+      </div>
+
+      <div class="sound-row" id="langPickerRow">
+        <div style="display:flex;gap:6px;width:100%;">
+          <button class="btn" id="langRuBtn" type="button" style="flex:1;padding:8px 6px;">🇷🇺 РУС</button>
+          <button class="btn btn-sec" id="langUkBtn" type="button" style="flex:1;padding:8px 6px;">🇺🇦 УКР</button>
+          <button class="btn btn-sec" id="langEnBtn" type="button" style="flex:1;padding:8px 6px;">🇺🇸 EN</button>
+        </div>
       </div>
 
       <div class="promo-box">
@@ -1096,6 +1109,299 @@
         }
       ];
 
+
+      var LANG_KEY = 'anmi_tap_lang_v1';
+      var currentLang = 'uk';
+
+      function detectLang() {
+        try {
+          var saved = localStorage.getItem(LANG_KEY);
+          if (saved === 'uk' || saved === 'en' || saved === 'ru') return saved;
+        } catch (e) {}
+        try {
+          var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+          var u = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
+          var code = String((u && u.language_code) || navigator.language || 'ru').toLowerCase();
+          if (code.indexOf('en') === 0) return 'en';
+          if (code.indexOf('uk') === 0 || code.indexOf('ua') === 0) return 'uk';
+          if (code.indexOf('ru') === 0) return 'ru';
+          return 'ru';
+        } catch (e) {
+          return 'ru';
+        }
+      }
+
+      var I18N = {
+        uk: {
+          loading: 'Завантаження...',
+          play: 'Грати',
+          boosts: 'Бусти',
+          cases: 'Кейси',
+          tapPower: 'Сила тапу: +{n} за клік',
+          regPer5: '+{n} / 5 хв',
+          boostsTitle: 'Бусти',
+          buy: 'Купити',
+          tapForceTitle: 'Сила тапу',
+          tapForceInfo: 'Зараз: +{pow} | Ціна: {cost}',
+          maxEnergyTitle: 'Макс. енергія',
+          maxEnergyInfo: 'Ліміт: {cap} | Ціна: {cost}',
+          regSpeedTitle: 'Швидкість енергії',
+          regSpeedInfo: 'Зараз: +{reg}/5 хв | Ціна: {cost}',
+          casesTitle: 'Кейси',
+          openBtn: 'Відкрити',
+          dropsTitle: 'Що може випасти',
+          freeLabel: 'Безкоштовно',
+          nextOpenIn: 'Наступне відкриття через {t}',
+          profileBadge: 'ПРОФІЛЬ ГРАВЦЯ',
+          leagueLabel: 'Ліга: {icon} {name}',
+          toNextLeague: 'До {name}: {left}',
+          maxLeague: 'Макс. ліга!',
+          pBal: 'Баланс',
+          pCoins: 'Ігрові монети',
+          pStars: 'Зірки',
+          pMaxStars: 'Макс. зірок',
+          pMaxWin: 'Макс. виграш',
+          pFriends: 'Друзів запрошено',
+          addFriend: '+ Друг',
+          pTaps: 'Кліків зроблено',
+          pCases: 'Кейсів відкрито',
+          pReg: 'Енергія',
+          soundLabel: 'Звукові ефекти',
+          soundOn: '🔊 Увімк.',
+          soundOff: '🔇 Вимк.',
+          langLabel: 'Мова / Language',
+          promoPlaceholder: 'Промокод (ANMI100)',
+          promoUsed: 'Промокод уже використано.',
+          promoOk: 'Активовано! +100 до балансу.',
+          promoErr: 'Невірний код. Спробуй ANMI100.',
+          donateBtn: 'Підтримка / Донат (@AnMitupbot)',
+          closeBtn: 'Закрити',
+          winBadge: 'ВИГРАШ!',
+          winKicker: 'ТВІЙ ПРИЗ',
+          winCase: 'Кейс',
+          winPrize: 'Виграш',
+          claimBtn: 'ЗАБРАТИ ПРИЗ',
+          sellBtn: 'Продати за {n} ⭐',
+          itemTitle: 'Предмет',
+          priceLabel: 'Ціна',
+          chanceLabel: 'Шанс',
+          openCost: 'Відкрити за {cost}',
+          shareText: 'Заходь у AnMi Tap — тапай, відкривай кейси та качай лігу!',
+          copiedRef: 'Реферальне посилання скопійовано:\n',
+          promptRef: 'Скопіюй реферальне посилання:',
+          copiedGram: 'Адресу GRAM / TON скопійовано:\n',
+          promptGram: 'Скопіюй адресу GRAM / TON:',
+          caseTitles: {
+            daily: 'Щоденний кейс',
+            energy_box: 'Енерго-кейс',
+            stars30: 'Подарки телеграм',
+            nft: 'NFT-кейс',
+            snow_queen: 'Снежная королева',
+            ny_snowmen: 'Снеговики',
+            ny_frost: 'Мороз',
+            ny_toys: 'Ёлочные игрушки',
+            ny_snowball: 'Снежок'
+          },
+          caseHints: {
+            daily: 'Безкоштовно раз на 24 години',
+            energy_box: 'Вартість: 50 🪙 — виграй запас енергії!',
+            stars30: 'Донатний кейс за 30 ⭐ — призи з можливістю продажу',
+            nft: 'Рідкісні NFT-подарунки з високою ціною продажу',
+            snow_queen: 'Кейс «Снежная королева» за 440 ★ (RubUp)',
+            ny_snowmen: 'Новогодний кейс за 50 ★ (RubUp)',
+            ny_frost: 'Новогодний кейс за 65 ★ (RubUp)',
+            ny_toys: 'Новогодний кейс за 75 ★ (RubUp)',
+            ny_snowball: 'Новогодний кейс за 90 ★ (RubUp)'
+          }
+        },
+        en: {
+          loading: 'Loading...',
+          play: 'Play',
+          boosts: 'Boosts',
+          cases: 'Cases',
+          tapPower: 'Tap power: +{n} per click',
+          regPer5: '+{n} / 5 min',
+          boostsTitle: 'Boosts',
+          buy: 'Buy',
+          tapForceTitle: 'Tap power',
+          tapForceInfo: 'Now: +{pow} | Cost: {cost}',
+          maxEnergyTitle: 'Max energy',
+          maxEnergyInfo: 'Limit: {cap} | Cost: {cost}',
+          regSpeedTitle: 'Energy regen',
+          regSpeedInfo: 'Now: +{reg}/5 min | Cost: {cost}',
+          casesTitle: 'Cases',
+          openBtn: 'Open',
+          dropsTitle: 'Possible drops',
+          freeLabel: 'Free',
+          nextOpenIn: 'Next open in {t}',
+          profileBadge: 'PLAYER PROFILE',
+          leagueLabel: 'League: {icon} {name}',
+          toNextLeague: 'To {name}: {left}',
+          maxLeague: 'Max league!',
+          pBal: 'Balance',
+          pCoins: 'Game coins',
+          pStars: 'Stars',
+          pMaxStars: 'Max stars',
+          pMaxWin: 'Best win',
+          pFriends: 'Friends invited',
+          addFriend: '+ Friend',
+          pTaps: 'Total taps',
+          pCases: 'Cases opened',
+          pReg: 'Energy',
+          soundLabel: 'Sound effects',
+          soundOn: '🔊 On',
+          soundOff: '🔇 Off',
+          langLabel: 'Language / Мова',
+          promoPlaceholder: 'Promo code (ANMI100)',
+          promoUsed: 'Promo code already used.',
+          promoOk: 'Activated! +100 to balance.',
+          promoErr: 'Invalid code. Try ANMI100.',
+          donateBtn: 'Support / Donate (@AnMitupbot)',
+          closeBtn: 'Close',
+          winBadge: 'YOU WON!',
+          winKicker: 'YOUR PRIZE',
+          winCase: 'Case',
+          winPrize: 'Prize',
+          claimBtn: 'CLAIM PRIZE',
+          sellBtn: 'Sell for {n} ⭐',
+          itemTitle: 'Item',
+          priceLabel: 'Price',
+          chanceLabel: 'Chance',
+          openCost: 'Open for {cost}',
+          shareText: 'Join AnMi Tap — tap, open cases and climb leagues!',
+          copiedRef: 'Referral link copied:\n',
+          promptRef: 'Copy referral link:',
+          copiedGram: 'GRAM / TON address copied:\n',
+          promptGram: 'Copy GRAM / TON address:',
+          caseTitles: {
+            daily: 'Daily Case',
+            energy_box: 'Energy Case',
+            stars30: 'Telegram Gifts',
+            nft: 'NFT Case',
+            snow_queen: 'Snow Queen',
+            ny_snowmen: 'Snowmen',
+            ny_frost: 'Frost',
+            ny_toys: 'Christmas Toys',
+            ny_snowball: 'Snowball'
+          },
+          caseHints: {
+            daily: 'Free once every 24 hours',
+            energy_box: 'Cost: 50 🪙 — win extra energy!',
+            stars30: '30 ⭐ case — gifts with sell option',
+            nft: 'Rare NFT gifts with high sell value',
+            snow_queen: 'Snow Queen case for 440 ★ (RubUp)',
+            ny_snowmen: 'Holiday case for 50 ★ (RubUp)',
+            ny_frost: 'Holiday case for 65 ★ (RubUp)',
+            ny_toys: 'Holiday case for 75 ★ (RubUp)',
+            ny_snowball: 'Holiday case for 90 ★ (RubUp)'
+          }
+        }
+      ,
+        ru: {
+          loading: 'Загрузка...',
+          play: 'Играть',
+          boosts: 'Бусты',
+          cases: 'Кейсы',
+          tapPower: 'Сила тапа: +{n} за клик',
+          regPer5: '+{n} / 5 мин',
+          boostsTitle: 'Бусты',
+          buy: 'Купить',
+          tapForceTitle: 'Сила тапа',
+          tapForceInfo: 'Сейчас: +{pow} | Цена: {cost}',
+          maxEnergyTitle: 'Макс. энергия',
+          maxEnergyInfo: 'Лимит: {cap} | Цена: {cost}',
+          regSpeedTitle: 'Скорость энергии',
+          regSpeedInfo: 'Сейчас: +{reg}/5 мин | Цена: {cost}',
+          casesTitle: 'Кейсы',
+          openBtn: 'Открыть',
+          dropsTitle: 'Что может выпасть',
+          freeLabel: 'Бесплатно',
+          nextOpenIn: 'Следующее открытие через {t}',
+          profileBadge: 'ПРОФИЛЬ ИГРОКА',
+          leagueLabel: 'Лига: {icon} {name}',
+          toNextLeague: 'До {name}: {left}',
+          maxLeague: 'Макс. лига!',
+          pBal: 'Баланс',
+          pCoins: 'Игровые монеты',
+          pStars: 'Звёзды',
+          pMaxStars: 'Макс. звёзд',
+          pMaxWin: 'Макс. выигрыш',
+          pFriends: 'Друзей приглашено',
+          addFriend: '+ Друг',
+          pTaps: 'Кликов сделано',
+          pCases: 'Кейсов открыто',
+          pReg: 'Энергия',
+          soundLabel: 'Звуковые эффекты',
+          soundOn: '🔊 Вкл.',
+          soundOff: '🔇 Выкл.',
+          langLabel: 'Язык / Language',
+          promoPlaceholder: 'Промокод (ANMI100)',
+          promoUsed: 'Промокод уже использован.',
+          promoOk: 'Активировано! +100 к балансу.',
+          promoErr: 'Неверный код. Попробуй ANMI100.',
+          donateBtn: 'Поддержка / Донат (@AnMitupbot)',
+          closeBtn: 'Закрыть',
+          winBadge: 'ВЫИГРЫШ!',
+          winKicker: 'ТВОЙ ПРИЗ',
+          winCase: 'Кейс',
+          winPrize: 'Выигрыш',
+          claimBtn: 'ЗАБРАТЬ ПРИЗ',
+          sellBtn: 'Продать за {n} ⭐',
+          itemTitle: 'Предмет',
+          priceLabel: 'Цена',
+          chanceLabel: 'Шанс',
+          openCost: 'Открыть за {cost}',
+          shareText: 'Заходи в AnMi Tap — тапай, открывай кейсы и качай лигу!',
+          copiedRef: 'Реферальная ссылка скопирована:\n',
+          promptRef: 'Скопируй реферальную ссылку:',
+          copiedGram: 'Адрес GRAM / TON скопирован:\n',
+          promptGram: 'Скопируй адрес GRAM / TON:',
+          caseTitles: {
+            daily: 'Ежедневный кейс',
+            energy_box: 'Энерго-кейс',
+            stars30: 'Подарки Telegram',
+            nft: 'NFT-кейс',
+            snow_queen: 'Снежная королева',
+            ny_snowmen: 'Снеговики',
+            ny_frost: 'Мороз',
+            ny_toys: 'Ёлочные игрушки',
+            ny_snowball: 'Снежок'
+          },
+          caseHints: {
+            daily: 'Бесплатно раз в 24 часа',
+            energy_box: 'Стоимость: 50 🪙 — выиграй запас энергии!',
+            stars30: 'Донатный кейс за 30 ⭐ — призы с возможностью продажи',
+            nft: 'Редкие NFT-подарки с высокой ценой продажи',
+            snow_queen: 'Кейс «Снежная королева» за 440 ★ (RubUp)',
+            ny_snowmen: 'Новогодний кейс за 50 ★ (RubUp)',
+            ny_frost: 'Новогодний кейс за 65 ★ (RubUp)',
+            ny_toys: 'Новогодний кейс за 75 ★ (RubUp)',
+            ny_snowball: 'Новогодний кейс за 90 ★ (RubUp)'
+          }
+        }
+      };
+
+      function tr(key, vars) {
+        var dict = I18N[currentLang] || I18N.uk;
+        var s = dict[key] != null ? dict[key] : (I18N.ru[key] != null ? I18N.ru[key] : key);
+        if (vars) {
+          for (var k in vars) {
+            s = s.replace(new RegExp('\\{' + k + '\\}', 'g'), String(vars[k]));
+          }
+        }
+        return s;
+      }
+
+      function caseTitle(c) {
+        var d = (I18N[currentLang] && I18N[currentLang].caseTitles) || I18N.uk.caseTitles;
+        return (d && d[c.id]) || c.title;
+      }
+
+      function caseHint(c) {
+        var d = (I18N[currentLang] && I18N[currentLang].caseHints) || I18N.uk.caseHints;
+        return (d && d[c.id]) || c.hint;
+      }
+
       function defaultState() {
         return {
           bal: 0,
@@ -1124,7 +1430,7 @@
       var selectedCaseId = 'daily';
       var isSpinning = false;
       var pendingWin = null;
-      var userName = 'Гравець';
+      var userName = 'Игрок';
       var SOUND_KEY = 'anmi_tap_sound_v1';
       var soundEnabled = true;
       var audioCtx = null;
@@ -1195,9 +1501,77 @@
       function syncSoundBtn() {
         var btn = $('soundBtn');
         if (!btn) return;
-        btn.textContent = soundEnabled ? '🔊 Увімк.' : '🔇 Вимк.';
+        btn.textContent = soundEnabled ? tr('soundOn') : tr('soundOff');
         if (soundEnabled) btn.classList.remove('muted');
         else btn.classList.add('muted');
+      }
+
+      function syncLangBtn() {
+        var btn = $('langBtn');
+        if (btn) {
+          if (currentLang === 'en') btn.textContent = '🇺🇸 EN';
+          else if (currentLang === 'uk') btn.textContent = '🇺🇦 УКР';
+          else btn.textContent = '🇷🇺 РУС';
+        }
+        var map = { ru: 'langRuBtn', uk: 'langUkBtn', en: 'langEnBtn' };
+        for (var k in map) {
+          var el = $(map[k]);
+          if (!el) continue;
+          if (k === currentLang) el.className = 'btn';
+          else el.className = 'btn btn-sec';
+        }
+      }
+
+      function applyStaticLang() {
+        document.documentElement.lang = currentLang;
+        var spSub = document.querySelector('.splash-sub');
+        if (spSub) spSub.textContent = tr('loading');
+        setText('tab-play', tr('play'));
+        setText('tab-boosts', tr('boosts'));
+        setText('tab-cases', tr('cases'));
+        setText('boostsHeading', tr('boostsTitle'));
+        setText('boostTapTitle', tr('tapForceTitle'));
+        setText('boostCapTitle', tr('maxEnergyTitle'));
+        setText('boostRegTitle', tr('regSpeedTitle'));
+        var buyBtns = document.querySelectorAll('#page-boosts .btn');
+        for (var i = 0; i < buyBtns.length; i++) buyBtns[i].textContent = tr('buy');
+        setText('casesHeading', tr('casesTitle'));
+        setText('dropsHeading', tr('dropsTitle'));
+        setText('pBadge', tr('profileBadge'));
+        setText('pBalLbl', tr('pBal'));
+        setText('pCoinsLbl', tr('pCoins'));
+        setText('pStarsLbl', tr('pStars'));
+        setText('pMaxStarsLbl', tr('pMaxStars'));
+        setText('pMaxWinLbl', tr('pMaxWin'));
+        setText('pFriendsLbl', tr('pFriends'));
+        setText('inviteFriendBtn', tr('addFriend'));
+        setText('pTapsLbl', tr('pTaps'));
+        setText('pCasesLbl', tr('pCases'));
+        setText('pRegLbl', tr('pReg'));
+        setText('soundRowLabel', tr('soundLabel'));
+        setText('langRowLabel', tr('langLabel'));
+        var promoInp = $('promoCodeInput');
+        if (promoInp) promoInp.placeholder = tr('promoPlaceholder');
+        setText('profileDonateBtn', tr('donateBtn'));
+        setText('closeProfileBtn', tr('closeBtn'));
+        var winBadge = document.querySelector('#winModal .win-badge');
+        if (winBadge) winBadge.textContent = tr('winBadge');
+        var winKicker = document.querySelector('#winModal .win-kicker');
+        if (winKicker) winKicker.textContent = tr('winKicker');
+        var winRows = document.querySelectorAll('#winModal .win-row .muted');
+        if (winRows[0]) winRows[0].textContent = tr('winCase');
+        if (winRows[1]) winRows[1].textContent = tr('winPrize');
+        setText('winClaimBtn', tr('claimBtn'));
+        var itemTitle = document.querySelector('#itemModal .item-modal-title');
+        if (itemTitle) itemTitle.textContent = tr('itemTitle');
+        var itemRows = document.querySelectorAll('#itemModal .win-row .muted');
+        if (itemRows[0]) itemRows[0].textContent = tr('priceLabel');
+        if (itemRows[1]) itemRows[1].textContent = tr('chanceLabel');
+        setText('itemOkBtn', tr('closeBtn'));
+        syncSoundBtn();
+        syncLangBtn();
+        lastCatalogSig = '';
+        lastDropsSig = '';
       }
 
       function $(id) { return document.getElementById(id); }
@@ -1484,8 +1858,8 @@
 
         setTimeout(function () {
           isSpinning = false;
-          setText('winCaseSub', caseObj.title);
-          setText('winCaseName', caseObj.title);
+          setText('winCaseSub', caseTitle(caseObj));
+          setText('winCaseName', caseTitle(caseObj));
           setText('winPrizeName', win.label);
           setText('winTitle', win.label);
 
@@ -1496,7 +1870,7 @@
           if (sellBtn) {
             if (win.type === 'gift') {
               sellBtn.style.display = 'block';
-              sellBtn.textContent = 'Продати за ' + win.sellStars + ' ⭐';
+              sellBtn.textContent = tr('sellBtn', { n: win.sellStars });
             } else {
               sellBtn.style.display = 'none';
             }
@@ -1519,7 +1893,7 @@
           for (var i = 0; i < CASES.length; i++) {
             var c = CASES[i];
             var selected = c.id === selectedCaseId;
-            var btnText = 'Безкоштовно';
+            var btnText = tr('freeLabel');
             var isCooldown = false;
 
             if (c.costType === 'free') {
@@ -1528,7 +1902,7 @@
                 btnText = fmtTimer(rem);
                 isCooldown = true;
               } else {
-                btnText = 'Безкоштовно';
+                btnText = tr('freeLabel');
               }
             } else if (c.costType === 'coins') {
               btnText = c.cost + ' 🪙';
@@ -1546,7 +1920,7 @@
             html +=
               '<div class="case-card' + (selected ? ' selected' : '') + (isCooldown ? ' is-cooldown' : '') + '" data-case-id="' + c.id + '">' +
                 '<div class="case-card__media">' + caseMediaHtml(c) + '</div>' +
-                '<div class="case-card__title">' + c.title + '</div>' +
+                '<div class="case-card__title">' + caseTitle(c) + '</div>' +
                 '<button class="case-card__btn" type="button">' + btnText + '</button>' +
               '</div>';
           }
@@ -1558,18 +1932,18 @@
         }
 
         var active = getCase(selectedCaseId);
-        setText('activeCaseTitle', active.title);
+        setText('activeCaseTitle', caseTitle(active));
         setText(
           'activeCaseHint',
           active.costType === 'free' && dailyLeft() > 0
-            ? 'Наступне відкриття через ' + fmtTimer(dailyLeft())
-            : active.hint
+            ? tr('nextOpenIn', { t: fmtTimer(dailyLeft()) })
+            : caseHint(active)
         );
 
         var spinBtn = $('spinBtn');
         if (spinBtn) {
           spinBtn.disabled = !canOpenCase(active);
-          if (active.costType === 'free') spinBtn.textContent = dailyLeft() > 0 ? fmtTimer(dailyLeft()) : 'Відкрити';
+          if (active.costType === 'free') spinBtn.textContent = dailyLeft() > 0 ? fmtTimer(dailyLeft()) : tr('openBtn');
           else if (active.costType === 'coins') spinBtn.textContent = active.cost + ' 🪙';
           else if (active.costType === 'energy') spinBtn.textContent = active.cost + ' ⚡';
           else spinBtn.textContent = active.cost + ' ⭐';
@@ -1599,16 +1973,16 @@
         setText('uCoins', '🪙 ' + state.coins);
         setText('uStars', '⭐ ' + state.stars);
         setText('uLeague', lg);
-        setText('pow', 'Сила тапу: +' + state.pow + ' за клік');
+        setText('pow', tr('tapPower', { n: state.pow }));
         setText('enText', '⚡ ' + state.en + ' / ' + state.maxEn);
-        setText('regText', '+' + state.reg + ' / 5 хв');
+        setText('regText', tr('regPer5', { n: state.reg }));
 
         var bar = $('enBar');
         if (bar) bar.style.width = Math.max(0, Math.min(100, (state.en / state.maxEn) * 100)) + '%';
 
-        setText('mInfo', 'Зараз: +' + state.pow + ' | Ціна: ' + state.mCost);
-        setText('cInfo', 'Ліміт: ' + state.maxEn + ' | Ціна: ' + state.cCost);
-        setText('rInfo', 'Зараз: +' + state.reg + '/5 хв | Ціна: ' + state.rCost);
+        setText('mInfo', tr('tapForceInfo', { pow: state.pow, cost: state.mCost }));
+        setText('cInfo', tr('maxEnergyInfo', { cap: state.maxEn, cost: state.cCost }));
+        setText('rInfo', tr('regSpeedInfo', { reg: state.reg, cost: state.rCost }));
 
         var bMult = $('bMult');
         var bCap = $('bCap');
@@ -1620,19 +1994,19 @@
         if (state.stars > state.maxStars) state.maxStars = state.stars;
         var lInfo = getLeagueInfo(state.bal);
         setText('pName', userName);
-        setText('pLeagueSub', 'Ліга: ' + lInfo.cur.emoji + ' ' + lInfo.cur.name);
+        setText('pLeagueSub', tr('leagueLabel', { icon: lInfo.cur.emoji, name: lInfo.cur.name }));
         setText('pLeagueTitle', lInfo.cur.emoji + ' ' + lInfo.cur.name);
         if (lInfo.next) {
           var span = Math.max(1, lInfo.next.min - lInfo.cur.min);
           var pct = Math.max(0, Math.min(100, ((state.bal - lInfo.cur.min) / span) * 100));
           var left = Math.max(0, lInfo.next.min - state.bal);
-          setText('pLeagueNext', 'До ' + lInfo.next.name + ': ' + left);
+          setText('pLeagueNext', tr('toNextLeague', { name: lInfo.next.name, left: left }));
           setText('pLeagueRange', lInfo.cur.name + ' · ' + lInfo.cur.min);
           setText('pLeagueTarget', lInfo.next.name + ' · ' + lInfo.next.min);
           var lf = $('pLeagueBar');
           if (lf) lf.style.width = pct + '%';
         } else {
-          setText('pLeagueNext', 'Макс. ліга!');
+          setText('pLeagueNext', tr('maxLeague'));
           setText('pLeagueRange', lInfo.cur.name + ' · ' + lInfo.cur.min);
           setText('pLeagueTarget', 'MAX');
           var lfMax = $('pLeagueBar');
@@ -1646,7 +2020,7 @@
         setText('pFriends', String(state.friends));
         setText('pTaps', String(state.taps));
         setText('pCases', String(state.casesCount));
-        setText('pReg', '+' + state.reg + ' / 5 хв');
+        setText('pReg', tr('regPer5', { n: state.reg }));
 
         renderCases();
       }
@@ -1687,7 +2061,7 @@
           if (u && u.id) uid = String(u.id);
         } catch (e) {}
         var refUrl = uid ? ('https://t.me/AnMitupbot?start=ref_' + uid) : 'https://t.me/AnMitupbot';
-        var shareText = 'Заходь у AnMi Tap — тапай, відкривай кейси та качай лігу!';
+        var shareText = tr('shareText');
         var shareUrl = 'https://t.me/share/url?url=' + encodeURIComponent(refUrl) + '&text=' + encodeURIComponent(shareText);
         try {
           var tg2 = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
@@ -1698,9 +2072,9 @@
         } catch (e) {}
         if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
           navigator.clipboard.writeText(refUrl).then(function () {
-            alert('Реферальне посилання скопійовано:\n' + refUrl);
+            alert(tr('copiedRef') + refUrl);
           }, function () {
-            prompt('Скопіюй реферальне посилання:', refUrl);
+            prompt(tr('promptRef'), refUrl);
           });
         } else {
           prompt('Скопіюй реферальне посилання:', refUrl);
@@ -1711,9 +2085,9 @@
         var addr = 'UQ_ANMI_TAP_GRAM_WALLET';
         if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
           navigator.clipboard.writeText(addr).then(function () {
-            alert('Адресу GRAM / TON скопійовано:\n' + addr);
+            alert(tr('copiedGram') + addr);
           }, function () {
-            prompt('Скопіюй адресу GRAM / TON:', addr);
+            prompt(tr('promptGram'), addr);
           });
         } else {
           prompt('Скопіюй адресу GRAM / TON:', addr);
@@ -1834,6 +2208,36 @@
           });
         }
 
+        var langBtn = $('langBtn');
+        if (langBtn) {
+          langBtn.addEventListener('click', function () {
+            if (currentLang === 'uk') currentLang = 'en';
+            else if (currentLang === 'en') currentLang = 'ru';
+            else currentLang = 'uk';
+            try { localStorage.setItem(LANG_KEY, currentLang); } catch (e) {}
+            applyStaticLang();
+            renderUI();
+            if (!isSpinning) renderReelPreview(getCase(selectedCaseId));
+            if (soundEnabled) SFX.tap();
+          });
+        }
+
+        function setLangChoice(code) {
+          if (code !== 'ru' && code !== 'uk' && code !== 'en') return;
+          currentLang = code;
+          try { localStorage.setItem(LANG_KEY, currentLang); } catch (e) {}
+          applyStaticLang();
+          renderUI();
+          if (!isSpinning) renderReelPreview(getCase(selectedCaseId));
+          if (soundEnabled) SFX.tap();
+        }
+        var langRuBtn = $('langRuBtn');
+        var langUkBtn = $('langUkBtn');
+        var langEnBtn = $('langEnBtn');
+        if (langRuBtn) langRuBtn.addEventListener('click', function () { setLangChoice('ru'); });
+        if (langUkBtn) langUkBtn.addEventListener('click', function () { setLangChoice('uk'); });
+        if (langEnBtn) langEnBtn.addEventListener('click', function () { setLangChoice('en'); });
+
         var openDonateBtn = $('openDonateBtn');
         if (openDonateBtn) openDonateBtn.addEventListener('click', function () { openModal('donateModal'); });
 
@@ -1881,17 +2285,17 @@
             var inp = $('promoCodeInput');
             var code = inp && inp.value ? inp.value.replace(/^\s+|\s+$/g, '').toUpperCase() : '';
             if (state.promoDone) {
-              setText('promoMsg', 'Промокод уже використано.');
+              setText('promoMsg', tr('promoUsed'));
               return;
             }
             if (code === 'ANMI100') {
               state.bal += 100;
               state.promoDone = true;
-              setText('promoMsg', 'Активовано! +100 до балансу.');
+              setText('promoMsg', tr('promoOk'));
               save();
               renderUI();
             } else {
-              setText('promoMsg', 'Невірний код. Спробуй ANMI100.');
+              setText('promoMsg', tr('promoErr'));
             }
           });
         }
@@ -1902,15 +2306,15 @@
           renderReelPreview(caseObj);
           renderUI();
 
-          setText('previewCaseTitle', caseObj.title);
-          var costLabel = 'Безкоштовно';
-          if (caseObj.costType === 'coins') costLabel = 'Ціна: ' + caseObj.cost + ' 🪙';
-          else if (caseObj.costType === 'energy') costLabel = 'Ціна: ' + caseObj.cost + ' ⚡';
-          else if (caseObj.costType === 'stars') costLabel = 'Ціна: ' + caseObj.cost + ' ⭐';
-          else if (dailyLeft() > 0) costLabel = 'Кулдаун: ' + fmtTimer(dailyLeft());
+          setText('previewCaseTitle', caseTitle(caseObj));
+          var costLabel = tr('freeLabel');
+          if (caseObj.costType === 'coins') costLabel = tr('priceLabel') + ': ' + caseObj.cost + ' 🪙';
+          else if (caseObj.costType === 'energy') costLabel = tr('priceLabel') + ': ' + caseObj.cost + ' ⚡';
+          else if (caseObj.costType === 'stars') costLabel = tr('priceLabel') + ': ' + caseObj.cost + ' ⭐';
+          else if (dailyLeft() > 0) costLabel = tr('nextOpenIn', { t: fmtTimer(dailyLeft()) });
 
           setText('previewCaseCost', costLabel);
-          setText('previewCaseHint', caseObj.hint);
+          setText('previewCaseHint', caseHint(caseObj));
 
           var art = $('previewCaseArt');
           if (art) art.innerHTML = caseMediaHtml(caseObj);
@@ -1935,10 +2339,10 @@
           var openBtn = $('previewOpenBtn');
           if (openBtn) {
             openBtn.disabled = !canOpenCase(caseObj);
-            if (caseObj.costType === 'free') openBtn.textContent = dailyLeft() > 0 ? fmtTimer(dailyLeft()) : 'Відкрити';
-            else if (caseObj.costType === 'coins') openBtn.textContent = 'Відкрити за ' + caseObj.cost + ' 🪙';
-            else if (caseObj.costType === 'energy') openBtn.textContent = 'Відкрити за ' + caseObj.cost + ' ⚡';
-            else openBtn.textContent = 'Відкрити за ' + caseObj.cost + ' ⭐';
+            if (caseObj.costType === 'free') openBtn.textContent = dailyLeft() > 0 ? fmtTimer(dailyLeft()) : tr('openBtn');
+            else if (caseObj.costType === 'coins') openBtn.textContent = tr('openCost', { cost: caseObj.cost + ' 🪙' });
+            else if (caseObj.costType === 'energy') openBtn.textContent = tr('openCost', { cost: caseObj.cost + ' ⚡' });
+            else openBtn.textContent = tr('openCost', { cost: caseObj.cost + ' ⭐' });
           }
 
           openModal('casePreviewModal');
@@ -2033,7 +2437,8 @@
 
       load();
       initTelegram();
-      syncSoundBtn();
+      currentLang = detectLang();
+      applyStaticLang();
       bindEvents();
       renderReelPreview(getCase(selectedCaseId));
       save();
