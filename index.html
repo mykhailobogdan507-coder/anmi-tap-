@@ -216,6 +216,11 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      color: transparent;
+    }
+    .case-card__emoji {
+      font-size: 56px;
+      line-height: 1;
     }
     .case-card__title {
       font-size: 14px;
@@ -1094,12 +1099,19 @@
         return prize ? prize.em : '🎁';
       }
 
+      var brokenImgs = {};
       function caseMediaHtml(c) {
-        if (c && c.img) {
-          return '<img class="case-card__img" src="' + c.img + '" alt="' + c.title + '" onerror="this.outerHTML=\'' + c.icon + '\'" />';
+        if (c && c.img && !brokenImgs[c.img]) {
+          return '<img class="case-card__img" src="' + c.img + '" alt="" loading="eager" decoding="async" onerror="window.__markBrokenImg && window.__markBrokenImg(this, \'' + c.img + '\', \'' + c.icon + '\')" />';
         }
-        return c ? c.icon : '🎁';
+        return '<span class="case-card__emoji">' + (c ? c.icon : '🎁') + '</span>';
       }
+      window.__markBrokenImg = function (imgEl, src, fallbackIcon) {
+        brokenImgs[src] = true;
+        if (imgEl && imgEl.parentNode) {
+          imgEl.parentNode.innerHTML = '<span class="case-card__emoji">' + fallbackIcon + '</span>';
+        }
+      };
 
       function getCase(id) {
         for (var i = 0; i < CASES.length; i++) {
@@ -1232,9 +1244,13 @@
         }, 1850);
       }
 
+      var lastCatalogSig = '';
+      var lastDropsSig = '';
+
       function renderCases() {
         var catalog = $('caseCatalog');
         if (catalog) {
+          var sigParts = [selectedCaseId, state.coins, state.en, state.stars];
           var html = '';
           for (var i = 0; i < CASES.length; i++) {
             var c = CASES[i];
@@ -1261,6 +1277,8 @@
               isCooldown = state.stars < c.cost;
             }
 
+            sigParts.push(c.id + ':' + (selected ? 1 : 0) + ':' + (isCooldown ? 1 : 0) + ':' + btnText);
+
             html +=
               '<div class="case-card' + (selected ? ' selected' : '') + (isCooldown ? ' is-cooldown' : '') + '" data-case-id="' + c.id + '">' +
                 '<div class="case-card__media">' + caseMediaHtml(c) + '</div>' +
@@ -1268,7 +1286,11 @@
                 '<button class="case-card__btn" type="button">' + btnText + '</button>' +
               '</div>';
           }
-          catalog.innerHTML = html;
+          var sig = sigParts.join('|');
+          if (sig !== lastCatalogSig) {
+            lastCatalogSig = sig;
+            catalog.innerHTML = html;
+          }
         }
 
         var active = getCase(selectedCaseId);
@@ -1290,7 +1312,8 @@
         }
 
         var grid = $('dropsGrid');
-        if (grid) {
+        if (grid && active.id !== lastDropsSig) {
+          lastDropsSig = active.id;
           var gHtml = '';
           for (var j = 0; j < active.prizes.length; j++) {
             var p = active.prizes[j];
