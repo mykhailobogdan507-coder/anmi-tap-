@@ -761,6 +761,13 @@
           </div>
           <button class="btn" id="bReg" type="button">Купити</button>
         </div>
+        <div class="box">
+          <div>
+            <strong id="boostBotTitle">Tap Bot (Автоклікер)</strong>
+            <div class="muted" id="botInfo">Відкривається з Silver | Ціна: 20 000</div>
+          </div>
+          <button class="btn" id="bBot" type="button">Купити</button>
+        </div>
       </div>
     </section>
 
@@ -960,12 +967,16 @@
           img: 'img/case-daily.png',
           costType: 'free',
           cost: 0,
-          hint: 'Безкоштовно раз на 24 години',
+          hint: '50% монети (100–1000) / 50% енергія (50–500)',
           prizes: [
-            { id: 'd1', em: '🪙', label: '+25 монет', short: '+25 🪙', type: 'coins', amount: 25, rarity: 'common', rarityLabel: 'Звичайний', priceText: '25 🪙', w: 450 },
-            { id: 'd2', em: '🪙', label: '+50 монет', short: '+50 🪙', type: 'coins', amount: 50, rarity: 'common', rarityLabel: 'Звичайний', priceText: '50 🪙', w: 300 },
-            { id: 'd3', em: '🪙', label: '+100 монет', short: '+100 🪙', type: 'coins', amount: 100, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '100 🪙', w: 170 },
-            { id: 'd4', em: '🪙', label: '+200 монет', short: '+200 🪙', type: 'coins', amount: 200, rarity: 'epic', rarityLabel: 'Епічний', priceText: '200 🪙', w: 80 }
+            { id: 'd1', em: '🪙', label: '+100 монет', short: '+100 🪙', type: 'coins', amount: 100, rarity: 'common', rarityLabel: 'Звичайний', priceText: '100 🪙', w: 240 },
+            { id: 'd2', em: '🪙', label: '+250 монет', short: '+250 🪙', type: 'coins', amount: 250, rarity: 'common', rarityLabel: 'Звичайний', priceText: '250 🪙', w: 150 },
+            { id: 'd3', em: '🪙', label: '+500 монет', short: '+500 🪙', type: 'coins', amount: 500, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '500 🪙', w: 80 },
+            { id: 'd4', em: '🪙', label: '+1000 монет', short: '+1000 🪙', type: 'coins', amount: 1000, rarity: 'epic', rarityLabel: 'Епічний', priceText: '1000 🪙', w: 30 },
+            { id: 'd5', em: '⚡', label: '+50 енергії', short: '+50 ⚡', type: 'energy', amount: 50, rarity: 'common', rarityLabel: 'Звичайний', priceText: '50 ⚡', w: 240 },
+            { id: 'd6', em: '⚡', label: '+150 енергії', short: '+150 ⚡', type: 'energy', amount: 150, rarity: 'common', rarityLabel: 'Звичайний', priceText: '150 ⚡', w: 150 },
+            { id: 'd7', em: '⚡', label: '+300 енергії', short: '+300 ⚡', type: 'energy', amount: 300, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '300 ⚡', w: 80 },
+            { id: 'd8', em: '⚡', label: '+500 енергії', short: '+500 ⚡', type: 'energy', amount: 500, rarity: 'epic', rarityLabel: 'Епічний', priceText: '500 ⚡', w: 30 }
           ]
         },
         {
@@ -1146,7 +1157,11 @@
           maxEnergyTitle: 'Макс. енергія',
           maxEnergyInfo: 'Ліміт: {cap} | Ціна: {cost}',
           regSpeedTitle: 'Швидкість енергії',
-          regSpeedInfo: 'Зараз: +{reg}/5 хв | Ціна: {cost}',
+          regSpeedInfo: 'Зараз: +{reg}/сек | Ціна: {cost}',
+          botTitle: 'Tap Bot (Автоклікер)',
+          botLocked: 'Відкривається з Silver | Ціна: 20 000',
+          botReady: 'Майнить офлайн до 12 год | Ціна: 20 000',
+          botBought: 'Активний (майнить до 12 год)',
           casesTitle: 'Кейси',
           openBtn: 'Відкрити',
           dropsTitle: 'Що може випасти',
@@ -1203,7 +1218,7 @@
             ny_snowball: 'Снежок'
           },
           caseHints: {
-            daily: 'Безкоштовно раз на 24 години',
+            daily: '50% монети (100–1000) / 50% енергія (50–500)',
             energy_box: 'Вартість: 50 🪙 — виграй запас енергії!',
             stars30: 'Донатний кейс за 30 ⭐ — призи з можливістю продажу',
             nft: 'Рідкісні NFT-подарунки з високою ціною продажу',
@@ -1228,7 +1243,11 @@
           maxEnergyTitle: 'Max energy',
           maxEnergyInfo: 'Limit: {cap} | Cost: {cost}',
           regSpeedTitle: 'Energy regen',
-          regSpeedInfo: 'Now: +{reg}/5 min | Cost: {cost}',
+          regSpeedInfo: 'Now: +{reg}/sec | Cost: {cost}',
+          botTitle: 'Tap Bot (Auto-Clicker)',
+          botLocked: 'Unlocks at Silver | Cost: 20,000',
+          botReady: 'Mines offline up to 12h | Cost: 20,000',
+          botBought: 'Active (mines up to 12h)',
           casesTitle: 'Cases',
           openBtn: 'Open',
           dropsTitle: 'Possible drops',
@@ -1285,7 +1304,7 @@
             ny_snowball: 'Snowball'
           },
           caseHints: {
-            daily: 'Free once every 24 hours',
+            daily: '50% coins (100–1000) / 50% energy (50–500)',
             energy_box: 'Cost: 50 🪙 — win extra energy!',
             stars30: '30 ⭐ case — gifts with sell option',
             nft: 'Rare NFT gifts with high sell value',
@@ -1311,7 +1330,11 @@
           maxEnergyTitle: 'Макс. энергия',
           maxEnergyInfo: 'Лимит: {cap} | Цена: {cost}',
           regSpeedTitle: 'Скорость энергии',
-          regSpeedInfo: 'Сейчас: +{reg}/5 мин | Цена: {cost}',
+          regSpeedInfo: 'Сейчас: +{reg}/сек | Цена: {cost}',
+          botTitle: 'Tap Bot (Автокликер)',
+          botLocked: 'Открывается с Silver | Цена: 20 000',
+          botReady: 'Майнит офлайн до 12 ч | Цена: 20 000',
+          botBought: 'Активен (майнит до 12 ч)',
           casesTitle: 'Кейсы',
           openBtn: 'Открыть',
           dropsTitle: 'Что может выпасть',
@@ -1368,7 +1391,7 @@
             ny_snowball: 'Снежок'
           },
           caseHints: {
-            daily: 'Бесплатно раз в 24 часа',
+            daily: '50% монеты (100–1000) / 50% энергия (50–500)',
             energy_box: 'Стоимость: 50 🪙 — выиграй запас энергии!',
             stars30: 'Донатный кейс за 30 ⭐ — призы с возможностью продажи',
             nft: 'Редкие NFT-подарки с высокой ценой продажи',
@@ -1402,18 +1425,32 @@
         return (d && d[c.id]) || c.hint;
       }
 
+      var BOOST_PRICES = [100, 2000, 4000, 8000, 16000, 32000, 64000, 128000, 256000, 512000, 1024000, 2048000];
+      var TAP_BOT_COST = 20000;
+      var TAP_BOT_MAX_MS = 12 * 60 * 60 * 1000;
+
+      function getBoostPrice(lvl) {
+        var idx = Math.max(0, (Number(lvl) || 1) - 1);
+        if (idx < BOOST_PRICES.length) return BOOST_PRICES[idx];
+        var last = BOOST_PRICES[BOOST_PRICES.length - 1];
+        for (var i = BOOST_PRICES.length; i <= idx; i++) last *= 2;
+        return last;
+      }
+
       function defaultState() {
         return {
           bal: 0,
           coins: 50,
           stars: 0,
           pow: 1,
-          en: 500,
-          maxEn: 500,
-          reg: 2,
-          mCost: 50,
-          cCost: 75,
+          en: 1000,
+          maxEn: 1000,
+          reg: 1,
+          mCost: 100,
+          cCost: 100,
           rCost: 100,
+          hasTapBot: false,
+          tapBotLastClaim: Date.now(),
           lastDaily: 0,
           tickAt: Date.now(),
           taps: 0,
@@ -1627,9 +1664,11 @@
           state.coins = Math.max(0, Number(state.coins) || 0);
           state.stars = Math.max(0, Number(state.stars) || 0);
           state.pow = Math.max(1, Number(state.pow) || 1);
-          state.maxEn = Math.max(100, Number(state.maxEn) || 500);
-          state.reg = Math.max(2, Number(state.reg) || 2);
-          state.en = Math.max(0, Math.min(state.maxEn, Number(state.en) || state.maxEn));
+          state.maxEn = Math.max(1000, Number(state.maxEn) || 1000);
+          state.reg = Math.max(1, Math.min(4, Number(state.reg) || 1));
+          state.hasTapBot = Boolean(state.hasTapBot);
+          state.tapBotLastClaim = Number(state.tapBotLastClaim) || Date.now();
+          state.en = Math.max(0, Number(state.en) || state.maxEn);
           state.taps = Math.max(0, Number(state.taps) || 0);
           state.casesCount = Math.max(0, Number(state.casesCount) || 0);
           state.friends = Math.max(0, Number(state.friends) || 0);
@@ -1642,14 +1681,36 @@
 
       function syncEnergy() {
         var now = Date.now();
+        var regRate = Math.max(1, Math.min(4, Number(state.reg) || 1));
         if (state.en < state.maxEn) {
-          var steps = Math.floor((now - (state.tickAt || now)) / STEP_MS);
-          if (steps > 0) {
-            state.en = Math.min(state.maxEn, state.en + steps * state.reg);
-            state.tickAt = (state.tickAt || now) + steps * STEP_MS;
+          var rawTick = Number(state.tickAt);
+          if (!rawTick || rawTick > now) {
+            state.tickAt = now;
+          } else {
+            var elapsedSec = Math.floor((now - rawTick) / 1000);
+            if (elapsedSec > 0) {
+              var cappedSec = Math.min(elapsedSec, 43200);
+              state.en = Math.min(state.maxEn, state.en + cappedSec * regRate);
+              state.tickAt = now - ((now - rawTick) % 1000);
+            }
           }
         } else {
           state.tickAt = now;
+        }
+
+        if (state.hasTapBot) {
+          var lastBot = Number(state.tapBotLastClaim) || now;
+          if (lastBot > now) {
+            state.tapBotLastClaim = now;
+          } else {
+            var botElapsed = Math.min(TAP_BOT_MAX_MS, Math.max(0, now - lastBot));
+            var botMins = Math.floor(botElapsed / 60000);
+            if (botMins > 0) {
+              var botGain = botMins * Math.max(1, state.pow) * 2;
+              state.bal += botGain;
+              state.tapBotLastClaim = lastBot + botMins * 60000;
+            }
+          }
         }
       }
 
@@ -1847,7 +1908,7 @@
         if (win.type === 'coins') {
           state.coins += win.amount;
         } else if (win.type === 'energy') {
-          state.en = Math.min(state.maxEn, state.en + win.amount);
+          state.en = state.en + win.amount;
           if (state.en >= state.maxEn) state.tickAt = Date.now();
         } else if (win.type === 'gift') {
           var valStars = Number(win.sellStars) || 0;
@@ -1986,16 +2047,36 @@
         var bar = $('enBar');
         if (bar) bar.style.width = Math.max(0, Math.min(100, (state.en / state.maxEn) * 100)) + '%';
 
+        state.mCost = getBoostPrice(state.pow);
+        var capLvl = Math.max(1, Math.round((state.maxEn - 1000) / 500) + 1);
+        state.cCost = getBoostPrice(capLvl);
+        var isMaxReg = state.reg >= 4;
+        state.rCost = isMaxReg ? 0 : getBoostPrice(state.reg);
+
         setText('mInfo', tr('tapForceInfo', { pow: state.pow, cost: state.mCost }));
         setText('cInfo', tr('maxEnergyInfo', { cap: state.maxEn, cost: state.cCost }));
-        setText('rInfo', tr('regSpeedInfo', { reg: state.reg, cost: state.rCost }));
+        setText('rInfo', isMaxReg ? (tr('regSpeedInfo', { reg: state.reg, cost: 'MAX' })) : tr('regSpeedInfo', { reg: state.reg, cost: state.rCost }));
+        setText('regText', '+' + state.reg + '/сек');
 
         var bMult = $('bMult');
         var bCap = $('bCap');
         var bReg = $('bReg');
+        var bBot = $('bBot');
         if (bMult) bMult.disabled = state.bal < state.mCost;
         if (bCap) bCap.disabled = state.bal < state.cCost;
-        if (bReg) bReg.disabled = state.bal < state.rCost;
+        if (bReg) {
+          bReg.disabled = isMaxReg || state.bal < state.rCost;
+          bReg.textContent = isMaxReg ? 'MAX' : tr('buy');
+        }
+
+        var isSilverOrHigher = getLeagueInfo(state.bal).idx >= 1;
+        if (state.hasTapBot) {
+          setText('botInfo', tr('botBought'));
+          if (bBot) { bBot.disabled = true; bBot.textContent = '✓'; }
+        } else {
+          setText('botInfo', isSilverOrHigher ? tr('botReady') : tr('botLocked'));
+          if (bBot) { bBot.disabled = !isSilverOrHigher || state.bal < TAP_BOT_COST; bBot.textContent = tr('buy'); }
+        }
 
         if (state.stars > state.maxStars) state.maxStars = state.stars;
         var lInfo = getLeagueInfo(state.bal);
@@ -2169,7 +2250,7 @@
             if (state.bal < state.mCost) return;
             state.bal -= state.mCost;
             state.pow += 1;
-            state.mCost = Math.round(state.mCost * 1.6);
+            state.mCost = getBoostPrice(state.pow);
             SFX.buy();
             save();
             renderUI();
@@ -2181,10 +2262,11 @@
           bCap.addEventListener('click', function () {
             if (state.bal < state.cCost) return;
             state.bal -= state.cCost;
-            state.maxEn += 250;
-            state.en = state.maxEn;
+            state.maxEn += 500;
+            state.en = Math.max(state.en, state.maxEn);
             state.tickAt = Date.now();
-            state.cCost = Math.round(state.cCost * 1.6);
+            var newCapLvl = Math.max(1, Math.round((state.maxEn - 1000) / 500) + 1);
+            state.cCost = getBoostPrice(newCapLvl);
             SFX.buy();
             save();
             renderUI();
@@ -2194,10 +2276,27 @@
         var bReg = $('bReg');
         if (bReg) {
           bReg.addEventListener('click', function () {
-            if (state.bal < state.rCost) return;
-            state.bal -= state.rCost;
-            state.reg += 1;
-            state.rCost = Math.round(state.rCost * 1.7);
+            if (state.reg >= 4) return;
+            var cost = getBoostPrice(state.reg);
+            if (state.bal < cost) return;
+            state.bal -= cost;
+            state.reg = Math.min(4, state.reg + 1);
+            state.rCost = state.reg >= 4 ? 0 : getBoostPrice(state.reg);
+            SFX.buy();
+            save();
+            renderUI();
+          });
+        }
+
+        var bBot = $('bBot');
+        if (bBot) {
+          bBot.addEventListener('click', function () {
+            if (state.hasTapBot) return;
+            if (getLeagueInfo(state.bal).idx < 1) return;
+            if (state.bal < TAP_BOT_COST) return;
+            state.bal -= TAP_BOT_COST;
+            state.hasTapBot = true;
+            state.tapBotLastClaim = Date.now();
             SFX.buy();
             save();
             renderUI();
