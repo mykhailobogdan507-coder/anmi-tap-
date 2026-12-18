@@ -216,7 +216,7 @@
       border: 1px solid rgba(255, 255, 255, 0.18);
     }
 
-    /* Сітка кейсів 2x2 у стилі RubUp */
+    /* Сітка кейсів 2x2 у стилі AnMi Tap */
     .cases-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -1175,8 +1175,8 @@
   </script>
   <script>
     (function () {
-      var STORAGE_KEY = 'anmi_tap_clean_v2';
-      var LEGACY_KEYS = ['anmi_tap_clean_v1'];
+      var STORAGE_KEY = 'anmi_tap_clean_v3';
+      var LEGACY_KEYS = ['anmi_tap_clean_v1', 'anmi_tap_clean_v2'];
       var SCHEMA_VERSION = 2;
       var ENERGY_REGEN_MS = 60 * 1000;
       var ENERGY_REGEN_PER_MIN = 3;
@@ -1256,7 +1256,7 @@
           img: '7000.jpg',
           costType: 'stars',
           cost: 440,
-          hint: 'Кейс «Снежная королева» за 440 ★ (RubUp)',
+          hint: 'Кейс «Снежная королева» за 440 ★',
           prizes: [
             { id: 'sq1', em: '👑', label: 'Bling Binky · Ice Queen', short: 'Bling Binky', type: 'gift', sellStars: 8647, rarity: 'epic', rarityLabel: 'Легендарний', priceText: '8647 ★', w: 200 },
             { id: 'sq2', em: '💍', label: 'Signet Ring · Ice Queen', short: 'Signet Ring', type: 'gift', sellStars: 4075, rarity: 'epic', rarityLabel: 'Міфічний', priceText: '4075 ★', w: 900 },
@@ -1275,7 +1275,7 @@
           img: 'img/case-nft.png',
           costType: 'stars',
           cost: 50,
-          hint: 'Новогодний кейс за 50 ★ (RubUp)',
+          hint: 'Новогодний кейс за 50 ★',
           prizes: [
             { id: 's1', em: '🧦', label: 'Xmas Stocking · Translucent', short: 'Stocking', type: 'gift', sellStars: 647, rarity: 'epic', rarityLabel: 'Епічний', priceText: '647 ★', w: 2 },
             { id: 's2', em: '🍨', label: 'Vice Cream · Iceman', short: 'Iceman', type: 'gift', sellStars: 529, rarity: 'epic', rarityLabel: 'Епічний', priceText: '529 ★', w: 4 },
@@ -1293,7 +1293,7 @@
           img: 'img/case-nft.png',
           costType: 'stars',
           cost: 65,
-          hint: 'Новогодний кейс за 65 ★ (RubUp)',
+          hint: 'Новогодний кейс за 65 ★',
           prizes: [
             { id: 'f0', em: '🎂', label: 'Homemade Cake · Frosty', short: 'Frosty Cake', type: 'gift', sellStars: 1064, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '1064 ★', w: 2401 },
             { id: 'f1', em: '🍰', label: 'Homemade Cake · Frosty Mocha', short: 'Cake', type: 'gift', sellStars: 686, rarity: 'epic', rarityLabel: 'Епічний', priceText: '686 ★', w: 800 },
@@ -1312,7 +1312,7 @@
           img: 'img/ny-toys.png',
           costType: 'stars',
           cost: 75,
-          hint: 'Новогодний кейс за 75 ★ (RubUp)',
+          hint: 'Новогодний кейс за 75 ★',
           prizes: [
             { id: 't1', em: '🎃', label: 'Mad Pumpkin · Green Grins', short: 'Pumpkin', type: 'gift', sellStars: 1118, rarity: 'epic', rarityLabel: 'Епічний', priceText: '1118 ★', w: 100 },
             { id: 't2', em: '🍭', label: 'Hypno Lollipop · Frozen', short: 'Lollipop', type: 'gift', sellStars: 1068, rarity: 'epic', rarityLabel: 'Епічний', priceText: '1068 ★', w: 100 },
@@ -1332,7 +1332,7 @@
           img: 'img/case-nft.png',
           costType: 'stars',
           cost: 90,
-          hint: 'Новогодний кейс за 90 ★ (RubUp)',
+          hint: 'Новогодний кейс за 90 ★',
           prizes: [
             { id: 'b1', em: '🍬', label: 'Candy Cane · Silver Frost', short: 'Silver Frost', type: 'gift', sellStars: 502, rarity: 'common', rarityLabel: 'Незвичайний', priceText: '502 ★', w: 8553 },
             { id: 'b2', em: '🍨', label: 'Vice Cream · Bamboo Ice', short: 'Bamboo Ice', type: 'gift', sellStars: 489, rarity: 'common', rarityLabel: 'Незвичайний', priceText: '489 ★', w: 8930 },
@@ -1447,11 +1447,11 @@
             energy_box: 'Вартість: 50 🪙 — виграй запас енергії!',
             stars30: 'Донатний кейс за 30 ⭐ — призи з можливістю продажу',
             nft: 'Рідкісні NFT-подарунки з високою ціною продажу',
-            snow_queen: 'Кейс «Снежная королева» за 440 ★ (RubUp)',
-            ny_snowmen: 'Новогодний кейс за 50 ★ (RubUp)',
-            ny_frost: 'Новогодний кейс за 65 ★ (RubUp)',
-            ny_toys: 'Новогодний кейс за 75 ★ (RubUp)',
-            ny_snowball: 'Новогодний кейс за 90 ★ (RubUp)'
+            snow_queen: 'Кейс «Снежная королева» за 440 ★',
+            ny_snowmen: 'Новогодний кейс за 50 ★',
+            ny_frost: 'Новогодний кейс за 65 ★',
+            ny_toys: 'Новогодний кейс за 75 ★',
+            ny_snowball: 'Новогодний кейс за 90 ★'
           },
           perMin: '+{n} / хв',
           refillReady: '⚡ Фулл енергія (1/день)',
@@ -1606,11 +1606,11 @@
             energy_box: 'Cost: 50 🪙 — win extra energy!',
             stars30: '30 ⭐ case — gifts with sell option',
             nft: 'Rare NFT gifts with high sell value',
-            snow_queen: 'Snow Queen case for 440 ★ (RubUp)',
-            ny_snowmen: 'Holiday case for 50 ★ (RubUp)',
-            ny_frost: 'Holiday case for 65 ★ (RubUp)',
-            ny_toys: 'Holiday case for 75 ★ (RubUp)',
-            ny_snowball: 'Holiday case for 90 ★ (RubUp)'
+            snow_queen: 'Snow Queen case for 440 ★',
+            ny_snowmen: 'Holiday case for 50 ★',
+            ny_frost: 'Holiday case for 65 ★',
+            ny_toys: 'Holiday case for 75 ★',
+            ny_snowball: 'Holiday case for 90 ★'
           },
           perMin: '+{n} / min',
           refillReady: '⚡ Full energy (1/day)',
@@ -1766,11 +1766,11 @@
             energy_box: 'Стоимость: 50 🪙 — выиграй запас энергии!',
             stars30: 'Донатный кейс за 30 ⭐ — призы с возможностью продажи',
             nft: 'Редкие NFT-подарки с высокой ценой продажи',
-            snow_queen: 'Кейс «Снежная королева» за 440 ★ (RubUp)',
-            ny_snowmen: 'Новогодний кейс за 50 ★ (RubUp)',
-            ny_frost: 'Новогодний кейс за 65 ★ (RubUp)',
-            ny_toys: 'Новогодний кейс за 75 ★ (RubUp)',
-            ny_snowball: 'Новогодний кейс за 90 ★ (RubUp)'
+            snow_queen: 'Кейс «Снежная королева» за 440 ★',
+            ny_snowmen: 'Новогодний кейс за 50 ★',
+            ny_frost: 'Новогодний кейс за 65 ★',
+            ny_toys: 'Новогодний кейс за 75 ★',
+            ny_snowball: 'Новогодний кейс за 90 ★'
           },
           perMin: '+{n} / мин',
           refillReady: '⚡ Фулл энергия (1/день)',
@@ -2148,7 +2148,7 @@
         // Keep existing player energy & progress untouched on updates; only normalize invalid types/bounds
         out.bal = Math.max(0, Number(out.bal) || 0);
         out.coins = Math.max(0, Number(out.coins) || 0);
-        out.stars = Math.max(0, Number(out.stars) || 0);
+        out.stars = 0;
         out.pow = Math.max(1, Number(out.pow) || 1);
         out.maxEn = Math.max(1000, Number(out.maxEn) || 1000);
         out.reg = Math.max(3, Number(out.reg) || ENERGY_REGEN_PER_MIN);
@@ -2160,9 +2160,9 @@
         out.taps = Math.max(0, Number(out.taps) || 0);
         out.casesCount = Math.max(0, Number(out.casesCount) || 0);
         out.friends = Math.max(0, Number(out.friends) || 0);
-        out.maxStars = Math.max(out.stars, Number(out.maxStars) || 0);
-        out.maxWinStars = Math.max(0, Number(out.maxWinStars) || 0);
-        out.maxWinLabel = out.maxWinLabel ? String(out.maxWinLabel) : '';
+        out.maxStars = 0;
+        out.maxWinStars = 0;
+        out.maxWinLabel = '';
         if (!Array.isArray(out.claimedLeagues)) out.claimedLeagues = [];
         if (!Array.isArray(out.collection)) out.collection = [];
         if (!Array.isArray(out.withdrawals)) out.withdrawals = [];
@@ -2182,6 +2182,10 @@
           if (!raw) return;
           var parsed = JSON.parse(raw);
           state = migrateState(parsed, defaultState());
+          state.stars = 0;
+          state.maxStars = 0;
+          state.maxWinStars = 0;
+          state.maxWinLabel = "";
           save();
           syncEnergy();
         } catch (e) {}
@@ -2676,7 +2680,7 @@
           if (bBot) { bBot.disabled = !isSilverOrHigher || state.coins < TAP_BOT_COST; bBot.textContent = tr('buy'); }
         }
 
-        if (state.stars > state.maxStars) state.maxStars = state.stars;
+        state.stars = 0; state.maxStars = 0;
         var lInfo = getLeagueInfo(state.bal);
         setText('pName', userName);
         setText('pLeagueSub', tr('leagueLabel', { icon: lInfo.cur.emoji, name: lInfo.cur.name }));
@@ -2793,8 +2797,8 @@
         var ton = Math.max(0, Number(tonVal) || 0);
         var stars = tonToStars(ton);
         if (stars <= 0) return;
-        state.stars += stars;
-        if (state.stars > state.maxStars) state.maxStars = state.stars;
+        state.stars = 0; state.maxStars = 0;
+        state.stars = 0; state.maxStars = 0;
         SFX.buy();
         save();
         closeModal('donateModal');
@@ -3254,8 +3258,8 @@
             var item = list[selectedInvIndex];
             if (!item) return;
             var gainStars = Number(item.sellStars) || 0;
-            state.stars += gainStars;
-            if (state.stars > state.maxStars) state.maxStars = state.stars;
+            state.stars = 0;
+            state.stars = 0; state.maxStars = 0;
             if ((Number(item.count) || 1) > 1) {
               item.count = Number(item.count) - 1;
             } else {
@@ -3307,7 +3311,7 @@
         for (var s = 0; s < starBtns.length; s++) {
           starBtns[s].addEventListener('click', function () {
             var add = Number(this.getAttribute('data-stars')) || 0;
-            state.stars += add;
+            state.stars = 0; state.maxStars = 0;
             save();
             closeModal('donateModal');
             renderUI();
@@ -3450,8 +3454,8 @@
         if (winSellBtn) {
           winSellBtn.addEventListener('click', function () {
             if (pendingWin && pendingWin.prize && pendingWin.prize.type === 'gift') {
-              state.stars += Number(pendingWin.prize.sellStars) || 0;
-              if (state.stars > state.maxStars) state.maxStars = state.stars;
+              state.stars = 0;
+              state.stars = 0; state.maxStars = 0;
               save();
             }
             pendingWin = null;
