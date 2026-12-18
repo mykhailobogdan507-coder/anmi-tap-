@@ -379,15 +379,30 @@
       justify-content: center;
       padding: 16px;
     }
-    .modal-bg.open { display: flex; }
+    .modal-bg.open { display: flex; overflow-y: auto; align-items: flex-start; }
     .modal {
       width: 100%;
       max-width: 360px;
+      max-height: calc(100vh - 32px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: auto;
       background: linear-gradient(180deg, #241d38 0%, #161522 100%);
       border: 1px solid rgba(255, 215, 64, 0.35);
       border-radius: 20px;
-      padding: 20px 18px;
+      padding: 18px;
       text-align: center;
+    }
+    .profile-top-bar {
+      position: sticky;
+      top: -18px;
+      z-index: 5;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0 12px;
+      margin: -6px 0 6px;
+      background: linear-gradient(180deg, #241d38 72%, rgba(36, 29, 56, 0));
     }
     .item-modal-head {
       display: flex;
@@ -670,6 +685,82 @@
       font-weight: 800;
       cursor: pointer;
     }
+
+    .league-card.clickable {
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .league-card.clickable:active {
+      transform: scale(0.98);
+      border-color: #f59e0b;
+    }
+    .league-row-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 8px;
+      text-align: left;
+    }
+    .league-row-item.unlocked {
+      border-color: rgba(255, 215, 64, 0.35);
+    }
+    .league-toast {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-140%);
+      z-index: 25000;
+      width: calc(100% - 28px);
+      max-width: 390px;
+      background: linear-gradient(135deg, #2d1f47 0%, #1b1729 100%);
+      border: 1.5px solid #f59e0b;
+      border-radius: 16px;
+      padding: 12px 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.25, 1);
+      cursor: pointer;
+    }
+    .league-toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+    .league-toast-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: #fde047;
+    }
+    .league-toast-sub {
+      font-size: 12px;
+      color: #e5e2f5;
+      margin-top: 2px;
+    }
+
+
+    .refill-btn {
+      margin-top: 8px;
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 215, 64, 0.45);
+      background: rgba(245, 158, 11, 0.16);
+      color: #fde047;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .refill-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
     .row-val-group {
       display: inline-flex;
       align-items: center;
@@ -682,11 +773,18 @@
     <div class="splash-logo"><span class="brand-white">AnMi</span> <span class="brand-red">Tap</span></div>
     <div class="splash-sub">Загрузка...</div>
   </div>
+  <div class="league-toast" id="leagueToast" role="status" aria-live="polite">
+    <div>
+      <div class="league-toast-title" id="leagueToastTitle">🏆 Нова ліга!</div>
+      <div class="league-toast-sub" id="leagueToastSub">Натисни, щоб забрати монети</div>
+    </div>
+    <button class="btn" id="leagueToastBtn" type="button" style="padding:7px 11px;font-size:12px;">Ліги</button>
+  </div>
   <div class="app">
     <div class="top">
       <div style="display:flex;align-items:center;gap:8px;">
         <div class="brand-logo"><span class="brand-white">AnMi</span> <span class="brand-red">Tap</span></div>
-        <div class="tag" id="uLeague">Bronze</div>
+        <div class="tag" id="uLeague" style="cursor:pointer;" title="Ліги">Bronze</div>
       </div>
       <div class="stats-right">
         <div class="tag" title="Ігрова валюта">
@@ -730,9 +828,10 @@
         <div class="e-box">
           <div class="e-row">
             <span id="enText">⚡ 500 / 500</span>
-            <span id="regText">+2 / 5 хв</span>
+            <span id="regText">+3 / хв</span>
           </div>
           <div class="bar"><div class="fill" id="enBar"></div></div>
+          <button class="refill-btn" id="freeRefillBtn" type="button">⚡ Фулл енергія (1/день)</button>
         </div>
       </div>
     </section>
@@ -833,11 +932,14 @@
 
   <div class="modal-bg" id="profileModal">
     <div class="modal">
-      <div class="win-badge" id="pBadge">ПРОФИЛЬ ИГРОКА</div>
+      <div class="profile-top-bar">
+        <div class="win-badge" id="pBadge" style="margin-bottom:0;">ПРОФИЛЬ ИГРОКА</div>
+        <button class="close-x" id="topCloseProfileBtn" type="button" title="Закрити">✕</button>
+      </div>
       <div class="win-kicker" id="pName">Игрок</div>
       <div class="win-sub" id="pLeagueSub">Ліга: Bronze</div>
 
-      <div class="league-card">
+      <div class="league-card clickable" id="openLeaguesCard">
         <div class="league-head">
           <span id="pLeagueTitle">🥉 Bronze</span>
           <span class="muted" id="pLeagueNext">До Silver: 1 500</span>
@@ -937,6 +1039,20 @@
     </div>
   </div>
 
+  <div class="modal-bg" id="leaguesModal">
+    <div class="modal">
+      <div class="profile-top-bar">
+        <div class="win-badge" id="leaguesBadge" style="margin-bottom:0;">ЛІГИ ТА НАГОРОДИ</div>
+        <button class="close-x" id="closeLeaguesBtn" type="button" title="Закрити">✕</button>
+      </div>
+      <div class="win-sub" id="leaguesSub">Забирай монети за досягнення нових ліг</div>
+      <div id="leaguesList"></div>
+      <div class="modal-actions">
+        <button class="btn btn-sec" id="leaguesOkBtn" type="button">Закрити</button>
+      </div>
+    </div>
+  </div>
+
   <div class="modal-bg" id="donateModal">
     <div class="modal">
       <div class="win-badge">ДОНАТ / БАЛАНС ЗІРОК</div>
@@ -954,7 +1070,11 @@
 
   <script>
     (function () {
-      var STORAGE_KEY = 'anmi_tap_clean_v1';
+      var STORAGE_KEY = 'anmi_tap_clean_v2';
+      var LEGACY_KEYS = ['anmi_tap_clean_v1'];
+      var SCHEMA_VERSION = 2;
+      var ENERGY_REGEN_MS = 60 * 1000;
+      var ENERGY_REGEN_PER_MIN = 3;
       var STEP_MS = 5 * 60 * 1000;
       var DAY_MS = 24 * 60 * 60 * 1000;
       var BOLT_SRC = 'energy-bolt.png';
@@ -967,16 +1087,16 @@
           img: 'img/case-daily.png',
           costType: 'free',
           cost: 0,
-          hint: '50% монети (100–1000) / 50% енергія (50–500)',
+          hint: '50% монети (10–100) / 50% енергія (20–100)',
           prizes: [
-            { id: 'd1', em: '🪙', label: '+100 монет', short: '+100 🪙', type: 'coins', amount: 100, rarity: 'common', rarityLabel: 'Звичайний', priceText: '100 🪙', w: 240 },
-            { id: 'd2', em: '🪙', label: '+250 монет', short: '+250 🪙', type: 'coins', amount: 250, rarity: 'common', rarityLabel: 'Звичайний', priceText: '250 🪙', w: 150 },
-            { id: 'd3', em: '🪙', label: '+500 монет', short: '+500 🪙', type: 'coins', amount: 500, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '500 🪙', w: 80 },
-            { id: 'd4', em: '🪙', label: '+1000 монет', short: '+1000 🪙', type: 'coins', amount: 1000, rarity: 'epic', rarityLabel: 'Епічний', priceText: '1000 🪙', w: 30 },
-            { id: 'd5', em: '⚡', label: '+50 енергії', short: '+50 ⚡', type: 'energy', amount: 50, rarity: 'common', rarityLabel: 'Звичайний', priceText: '50 ⚡', w: 240 },
-            { id: 'd6', em: '⚡', label: '+150 енергії', short: '+150 ⚡', type: 'energy', amount: 150, rarity: 'common', rarityLabel: 'Звичайний', priceText: '150 ⚡', w: 150 },
-            { id: 'd7', em: '⚡', label: '+300 енергії', short: '+300 ⚡', type: 'energy', amount: 300, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '300 ⚡', w: 80 },
-            { id: 'd8', em: '⚡', label: '+500 енергії', short: '+500 ⚡', type: 'energy', amount: 500, rarity: 'epic', rarityLabel: 'Епічний', priceText: '500 ⚡', w: 30 }
+            { id: 'd1', em: '🪙', label: '+10 монет', short: '+10 🪙', type: 'coins', amount: 10, rarity: 'common', rarityLabel: 'Звичайний', priceText: '10 🪙', w: 240 },
+            { id: 'd2', em: '🪙', label: '+25 монет', short: '+25 🪙', type: 'coins', amount: 25, rarity: 'common', rarityLabel: 'Звичайний', priceText: '25 🪙', w: 150 },
+            { id: 'd3', em: '🪙', label: '+50 монет', short: '+50 🪙', type: 'coins', amount: 50, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '50 🪙', w: 80 },
+            { id: 'd4', em: '🪙', label: '+100 монет', short: '+100 🪙', type: 'coins', amount: 100, rarity: 'epic', rarityLabel: 'Епічний', priceText: '100 🪙', w: 30 },
+            { id: 'd5', em: '⚡', label: '+20 енергії', short: '+20 ⚡', type: 'energy', amount: 20, rarity: 'common', rarityLabel: 'Звичайний', priceText: '20 ⚡', w: 240 },
+            { id: 'd6', em: '⚡', label: '+40 енергії', short: '+40 ⚡', type: 'energy', amount: 40, rarity: 'common', rarityLabel: 'Звичайний', priceText: '40 ⚡', w: 150 },
+            { id: 'd7', em: '⚡', label: '+70 енергії', short: '+70 ⚡', type: 'energy', amount: 70, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '70 ⚡', w: 80 },
+            { id: 'd8', em: '⚡', label: '+100 енергії', short: '+100 ⚡', type: 'energy', amount: 100, rarity: 'epic', rarityLabel: 'Епічний', priceText: '100 ⚡', w: 30 }
           ]
         },
         {
@@ -1218,7 +1338,7 @@
             ny_snowball: 'Снежок'
           },
           caseHints: {
-            daily: '50% монети (100–1000) / 50% енергія (50–500)',
+            daily: '50% монети (10–100) / 50% енергія (20–100)',
             energy_box: 'Вартість: 50 🪙 — виграй запас енергії!',
             stars30: 'Донатний кейс за 30 ⭐ — призи з можливістю продажу',
             nft: 'Рідкісні NFT-подарунки з високою ціною продажу',
@@ -1304,7 +1424,7 @@
             ny_snowball: 'Snowball'
           },
           caseHints: {
-            daily: '50% coins (100–1000) / 50% energy (50–500)',
+            daily: '50% coins (10–100) / 50% energy (20–100)',
             energy_box: 'Cost: 50 🪙 — win extra energy!',
             stars30: '30 ⭐ case — gifts with sell option',
             nft: 'Rare NFT gifts with high sell value',
@@ -1391,7 +1511,7 @@
             ny_snowball: 'Снежок'
           },
           caseHints: {
-            daily: '50% монеты (100–1000) / 50% энергия (50–500)',
+            daily: '50% монеты (10–100) / 50% энергия (20–100)',
             energy_box: 'Стоимость: 50 🪙 — выиграй запас энергии!',
             stars30: 'Донатный кейс за 30 ⭐ — призы с возможностью продажи',
             nft: 'Редкие NFT-подарки с высокой ценой продажи',
@@ -1439,19 +1559,21 @@
 
       function defaultState() {
         return {
+          schemaVersion: SCHEMA_VERSION,
           bal: 0,
           coins: 50,
           stars: 0,
           pow: 1,
           en: 1000,
           maxEn: 1000,
-          reg: 1,
+          reg: 3,
           mCost: 100,
           cCost: 100,
           rCost: 100,
           hasTapBot: false,
           tapBotLastClaim: Date.now(),
           lastDaily: 0,
+          lastEnergyRefill: 0,
           tickAt: Date.now(),
           taps: 0,
           casesCount: 0,
@@ -1459,7 +1581,9 @@
           maxStars: 0,
           maxWinStars: 0,
           maxWinLabel: '',
-          promoDone: false
+          promoDone: false,
+          claimedLeagues: [],
+          highestLeagueIdx: 0
         };
       }
 
@@ -1624,11 +1748,11 @@
       }
 
       var LEAGUES = [
-        { name: 'Bronze', emoji: '🥉', min: 0 },
-        { name: 'Silver', emoji: '🥈', min: 1500 },
-        { name: 'Gold', emoji: '🥇', min: 10000 },
-        { name: 'Platinum', emoji: '🏆', min: 50000 },
-        { name: 'Diamond', emoji: '💎', min: 200000 }
+        { name: 'Bronze', emoji: '🥉', min: 0, rewardCoins: 0, refNormal: 2500, refPremium: 50000 },
+        { name: 'Silver', emoji: '🥈', min: 5000, rewardCoins: 150, refNormal: 12500, refPremium: 125000 },
+        { name: 'Gold', emoji: '🥇', min: 200000, rewardCoins: 500, refNormal: 25000, refPremium: 250000 },
+        { name: 'Platinum', emoji: '🏆', min: 2000000, rewardCoins: 1500, refNormal: 50000, refPremium: 500000 },
+        { name: 'Diamond', emoji: '💎', min: 10000000, rewardCoins: 5000, refNormal: 100000, refPremium: 1000000 }
       ];
 
       function getLeagueInfo(bal) {
@@ -1649,49 +1773,84 @@
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
       }
 
+      function migrateState(parsed, base) {
+        var out = {};
+        for (var k in base) {
+          if (Object.prototype.hasOwnProperty.call(base, k)) out[k] = base[k];
+        }
+        if (!parsed || typeof parsed !== 'object') return out;
+        for (var key in parsed) {
+          if (Object.prototype.hasOwnProperty.call(base, key)) {
+            out[key] = parsed[key];
+          }
+        }
+        out.schemaVersion = SCHEMA_VERSION;
+        // Keep existing player energy & progress untouched on updates; only normalize invalid types/bounds
+        out.bal = Math.max(0, Number(out.bal) || 0);
+        out.coins = Math.max(0, Number(out.coins) || 0);
+        out.stars = Math.max(0, Number(out.stars) || 0);
+        out.pow = Math.max(1, Number(out.pow) || 1);
+        out.maxEn = Math.max(1000, Number(out.maxEn) || 1000);
+        out.reg = Math.max(3, Number(out.reg) || ENERGY_REGEN_PER_MIN);
+        out.hasTapBot = Boolean(out.hasTapBot);
+        out.tapBotLastClaim = Number(out.tapBotLastClaim) || Date.now();
+        out.lastDaily = Math.max(0, Number(out.lastDaily) || 0);
+        out.lastEnergyRefill = Math.max(0, Number(out.lastEnergyRefill) || 0);
+        out.en = (out.en === 0) ? 0 : Math.max(0, Number(out.en) || out.maxEn);
+        out.taps = Math.max(0, Number(out.taps) || 0);
+        out.casesCount = Math.max(0, Number(out.casesCount) || 0);
+        out.friends = Math.max(0, Number(out.friends) || 0);
+        out.maxStars = Math.max(out.stars, Number(out.maxStars) || 0);
+        out.maxWinStars = Math.max(0, Number(out.maxWinStars) || 0);
+        out.maxWinLabel = out.maxWinLabel ? String(out.maxWinLabel) : '';
+        if (!Array.isArray(out.claimedLeagues)) out.claimedLeagues = [];
+        out.highestLeagueIdx = Math.max(0, Math.min(LEAGUES.length - 1, Number(out.highestLeagueIdx) || 0));
+        return out;
+      }
+
       function load() {
         try {
           var raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return;
-          var parsed = JSON.parse(raw);
-          if (parsed && typeof parsed === 'object') {
-            var base = defaultState();
-            for (var k in base) {
-              if (Object.prototype.hasOwnProperty.call(parsed, k)) state[k] = parsed[k];
+          if (!raw && LEGACY_KEYS && LEGACY_KEYS.length) {
+            for (var i = 0; i < LEGACY_KEYS.length; i++) {
+              raw = localStorage.getItem(LEGACY_KEYS[i]);
+              if (raw) break;
             }
           }
-          state.bal = Math.max(0, Number(state.bal) || 0);
-          state.coins = Math.max(0, Number(state.coins) || 0);
-          state.stars = Math.max(0, Number(state.stars) || 0);
-          state.pow = Math.max(1, Number(state.pow) || 1);
-          state.maxEn = Math.max(1000, Number(state.maxEn) || 1000);
-          state.reg = Math.max(1, Math.min(4, Number(state.reg) || 1));
-          state.hasTapBot = Boolean(state.hasTapBot);
-          state.tapBotLastClaim = Number(state.tapBotLastClaim) || Date.now();
-          state.en = Math.max(0, Number(state.en) || state.maxEn);
-          state.taps = Math.max(0, Number(state.taps) || 0);
-          state.casesCount = Math.max(0, Number(state.casesCount) || 0);
-          state.friends = Math.max(0, Number(state.friends) || 0);
-          state.maxStars = Math.max(state.stars, Number(state.maxStars) || 0);
-          state.maxWinStars = Math.max(0, Number(state.maxWinStars) || 0);
-          state.maxWinLabel = state.maxWinLabel ? String(state.maxWinLabel) : '';
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          state = migrateState(parsed, defaultState());
+          save();
           syncEnergy();
         } catch (e) {}
       }
 
+      function getEnergyRegenPerMin() {
+        var bonus = Math.max(0, (Number(state.reg) || ENERGY_REGEN_PER_MIN) - ENERGY_REGEN_PER_MIN);
+        return ENERGY_REGEN_PER_MIN + bonus;
+      }
+
+      function energyRefillLeft() {
+        return state.lastEnergyRefill ? Math.max(0, DAY_MS - (Date.now() - state.lastEnergyRefill)) : 0;
+      }
+
+      function canFreeRefillEnergy() {
+        return energyRefillLeft() <= 0 && state.en < state.maxEn;
+      }
+
       function syncEnergy() {
         var now = Date.now();
-        var regRate = Math.max(1, Math.min(4, Number(state.reg) || 1));
+        var perMin = getEnergyRegenPerMin();
         if (state.en < state.maxEn) {
           var rawTick = Number(state.tickAt);
           if (!rawTick || rawTick > now) {
             state.tickAt = now;
           } else {
-            var elapsedSec = Math.floor((now - rawTick) / 1000);
-            if (elapsedSec > 0) {
-              var cappedSec = Math.min(elapsedSec, 43200);
-              state.en = Math.min(state.maxEn, state.en + cappedSec * regRate);
-              state.tickAt = now - ((now - rawTick) % 1000);
+            var elapsedMin = Math.floor((now - rawTick) / ENERGY_REGEN_MS);
+            if (elapsedMin > 0) {
+              var cappedMin = Math.min(elapsedMin, 720);
+              state.en = Math.min(state.maxEn, state.en + cappedMin * perMin);
+              state.tickAt = now - ((now - rawTick) % ENERGY_REGEN_MS);
             }
           }
         } else {
@@ -2034,7 +2193,70 @@
         }
       }
 
+
+      var leagueToastTimer = null;
+      function showLeagueToast(leagueObj, rewardCoins) {
+        var toast = $('leagueToast');
+        if (!toast) return;
+        setText('leagueToastTitle', leagueObj.emoji + ' Нова ліга: ' + leagueObj.name + '!');
+        setText('leagueToastSub', rewardCoins > 0 ? ('Нагорода: +' + rewardCoins + ' 🪙 — натисни, щоб забрати') : 'Натисни, щоб переглянути ліги');
+        toast.classList.add('show');
+        SFX.win('epic');
+        if (leagueToastTimer) clearTimeout(leagueToastTimer);
+        leagueToastTimer = setTimeout(function () {
+          toast.classList.remove('show');
+        }, 5500);
+      }
+
+      function checkLeagueProgress() {
+        var info = getLeagueInfo(state.bal);
+        var prevMax = Math.max(0, Number(state.highestLeagueIdx) || 0);
+        if (info.idx > prevMax) {
+          var newLg = LEAGUES[info.idx];
+          state.highestLeagueIdx = info.idx;
+          save();
+          showLeagueToast(newLg, newLg.rewardCoins || 0);
+        }
+      }
+
+      function renderLeaguesModal() {
+        var list = $('leaguesList');
+        if (!list) return;
+        var curInfo = getLeagueInfo(state.bal);
+        var claimed = Array.isArray(state.claimedLeagues) ? state.claimedLeagues : [];
+        var html = '';
+        for (var i = 0; i < LEAGUES.length; i++) {
+          var lg = LEAGUES[i];
+          var unlocked = state.bal >= lg.min;
+          var isClaimed = claimed.indexOf(lg.name) !== -1;
+          var reward = lg.rewardCoins || 0;
+          var btnHtml = '';
+          if (reward <= 0) {
+            btnHtml = '<button class="btn btn-sec" type="button" disabled>Старт</button>';
+          } else if (isClaimed) {
+            btnHtml = '<button class="btn btn-sec" type="button" disabled>✓ Забрано</button>';
+          } else if (unlocked) {
+            btnHtml = '<button class="btn claim-league-btn" data-league-name="' + lg.name + '" type="button">Забрати +' + reward + ' 🪙</button>';
+          } else {
+            btnHtml = '<button class="btn btn-sec" type="button" disabled>' + lg.min + '</button>';
+          }
+          var badge = (curInfo.idx === i) ? ' · поточна' : '';
+          var refText = 'Друг: +' + lg.refNormal.toLocaleString('ru-RU') + ' · Premium: +' + lg.refPremium.toLocaleString('ru-RU');
+          html +=
+            '<div class="league-row-item' + (unlocked ? ' unlocked' : '') + '">' +
+              '<div>' +
+                '<strong>' + lg.emoji + ' ' + lg.name + badge + '</strong>' +
+                '<div class="muted">Від ' + lg.min.toLocaleString('ru-RU') + ' балансу · +' + reward + ' 🪙</div>' +
+                '<div class="muted" style="font-size:11px;color:#fde047;">' + refText + '</div>' +
+              '</div>' +
+              btnHtml +
+            '</div>';
+        }
+        list.innerHTML = html;
+      }
+
       function renderUI() {
+        checkLeagueProgress();
         var lg = getLeague(state.bal);
         setText('bal', String(state.bal));
         setText('uCoins', '🪙 ' + state.coins);
@@ -2042,7 +2264,18 @@
         setText('uLeague', lg);
         setText('pow', tr('tapPower', { n: state.pow }));
         setText('enText', '⚡ ' + state.en + ' / ' + state.maxEn);
-        setText('regText', tr('regPer5', { n: state.reg }));
+        setText('regText', '+' + getEnergyRegenPerMin() + ' / хв');
+        var refillBtn = $('freeRefillBtn');
+        if (refillBtn) {
+          var leftRef = energyRefillLeft();
+          if (leftRef > 0) {
+            refillBtn.disabled = true;
+            refillBtn.textContent = '⚡ Фулл енергія через ' + fmtTimer(leftRef);
+          } else {
+            refillBtn.disabled = state.en >= state.maxEn;
+            refillBtn.textContent = '⚡ Фулл енергія (1/день)';
+          }
+        }
 
         var bar = $('enBar');
         if (bar) bar.style.width = Math.max(0, Math.min(100, (state.en / state.maxEn) * 100)) + '%';
@@ -2056,7 +2289,20 @@
         setText('mInfo', tr('tapForceInfo', { pow: state.pow, cost: state.mCost }));
         setText('cInfo', tr('maxEnergyInfo', { cap: state.maxEn, cost: state.cCost }));
         setText('rInfo', isMaxReg ? (tr('regSpeedInfo', { reg: state.reg, cost: 'MAX' })) : tr('regSpeedInfo', { reg: state.reg, cost: state.rCost }));
-        setText('regText', '+' + state.reg + '/сек');
+        setText('regText', '+' + getEnergyRegenPerMin() + ' / хв');
+
+        var freeRefillBtn = $('freeRefillBtn');
+        if (freeRefillBtn) {
+          freeRefillBtn.addEventListener('click', function () {
+            if (!canFreeRefillEnergy()) return;
+            state.en = state.maxEn;
+            state.lastEnergyRefill = Date.now();
+            state.tickAt = Date.now();
+            SFX.buy();
+            save();
+            renderUI();
+          });
+        }
 
         var bMult = $('bMult');
         var bCap = $('bCap');
@@ -2355,8 +2601,57 @@
         var itemOkBtn = $('itemOkBtn');
         if (itemOkBtn) itemOkBtn.addEventListener('click', function () { closeModal('itemModal'); });
 
+
+        function openLeaguesView() {
+          renderLeaguesModal();
+          openModal('leaguesModal');
+        }
+        var openLeaguesCard = $('openLeaguesCard');
+        if (openLeaguesCard) openLeaguesCard.addEventListener('click', openLeaguesView);
+        var topLeagueTag = $('uLeague');
+        if (topLeagueTag) topLeagueTag.addEventListener('click', openLeaguesView);
+        var closeLeaguesBtn = $('closeLeaguesBtn');
+        if (closeLeaguesBtn) closeLeaguesBtn.addEventListener('click', function () { closeModal('leaguesModal'); });
+        var leaguesOkBtn = $('leaguesOkBtn');
+        if (leaguesOkBtn) leaguesOkBtn.addEventListener('click', function () { closeModal('leaguesModal'); });
+
+        var leagueToast = $('leagueToast');
+        if (leagueToast) {
+          leagueToast.addEventListener('click', function () {
+            leagueToast.classList.remove('show');
+            openLeaguesView();
+          });
+        }
+
+        var leaguesList = $('leaguesList');
+        if (leaguesList) {
+          leaguesList.addEventListener('click', function (e) {
+            var btn = e.target;
+            while (btn && btn !== leaguesList && !btn.classList.contains('claim-league-btn')) btn = btn.parentNode;
+            if (!btn || !btn.getAttribute) return;
+            var lgName = btn.getAttribute('data-league-name');
+            if (!lgName) return;
+            var found = null;
+            for (var i = 0; i < LEAGUES.length; i++) {
+              if (LEAGUES[i].name === lgName) { found = LEAGUES[i]; break; }
+            }
+            if (!found) return;
+            if (state.bal < found.min) return;
+            if (!Array.isArray(state.claimedLeagues)) state.claimedLeagues = [];
+            if (state.claimedLeagues.indexOf(found.name) !== -1) return;
+            state.claimedLeagues.push(found.name);
+            state.coins += (found.rewardCoins || 0);
+            SFX.buy();
+            save();
+            renderUI();
+            renderLeaguesModal();
+          });
+        }
+
         var closeProfileBtn = $('closeProfileBtn');
         if (closeProfileBtn) closeProfileBtn.addEventListener('click', function () { closeModal('profileModal'); });
+        var topCloseProfileBtn = $('topCloseProfileBtn');
+        if (topCloseProfileBtn) topCloseProfileBtn.addEventListener('click', function () { closeModal('profileModal'); });
 
         var closeDonateBtn = $('closeDonateBtn');
         if (closeDonateBtn) closeDonateBtn.addEventListener('click', function () { closeModal('donateModal'); });
