@@ -1160,6 +1160,20 @@
   </div>
 
   <script>
+    window.addEventListener('error', function () {
+      var sp = document.getElementById('splashScreen');
+      if (sp) sp.classList.add('hide');
+    });
+    window.addEventListener('unhandledrejection', function () {
+      var sp = document.getElementById('splashScreen');
+      if (sp) sp.classList.add('hide');
+    });
+    setTimeout(function () {
+      var sp = document.getElementById('splashScreen');
+      if (sp) sp.classList.add('hide');
+    }, 2500);
+  </script>
+  <script>
     (function () {
       var STORAGE_KEY = 'anmi_tap_clean_v2';
       var LEGACY_KEYS = ['anmi_tap_clean_v1'];
@@ -1460,7 +1474,7 @@
           copyGramBtn: '💎 Скопіювати адресу GRAM / TON',
           testStars: 'Тест: +{n} ⭐',
           sellLabel: 'Продаж: {n} ⭐',
-          energyLabel: 'Енергія',,
+          energyLabel: 'Енергія',
           invBtn: '🎒 Інвентар ({n})',
           invBadge: 'ІНВЕНТАР / КОЛЕКЦІЯ',
           invSub: 'Натисни на іграшку або NFT, щоб вивести (комісія 30 ⭐)',
@@ -1472,13 +1486,13 @@
           invWithdrawBtn: '📤 Вивести (30 ⭐)',
           invWithdrawNeedPay: 'Не вистачає 30 ⭐ — відкрий оплату Telegram',
           invWithdrawDone: 'Заявку на вивід «{name}» створено! Списано 30 ⭐.',
-          invSoldMsg: 'Продано «{name}» за +{n} ⭐.'
+          invSoldMsg: 'Продано «{name}» за +{n} ⭐.',
           tonRateLbl: 'Курс',
           tonRateVal: '1 TON = 40 ⭐',
           tonConvertBtn: 'Конвертувати',
           tonPreview: '{ton} TON = {stars} ⭐',
           tonTopupBtn: '💎 Поповнити {ton} TON → +{stars} ⭐',
-          tonConvertedMsg: 'Зараховано {ton} TON → +{stars} ⭐'
+          tonConvertedMsg: 'Зараховано {ton} TON → +{stars} ⭐',
           prizeNames: {
             '+10 монет': '+10 монет',
             '+25 монет': '+25 монет',
@@ -1619,7 +1633,7 @@
           copyGramBtn: '💎 Copy GRAM / TON address',
           testStars: 'Test: +{n} ⭐',
           sellLabel: 'Sell: {n} ⭐',
-          energyLabel: 'Energy',,
+          energyLabel: 'Energy',
           invBtn: '🎒 Inventory ({n})',
           invBadge: 'INVENTORY / COLLECTION',
           invSub: 'Tap a gift or NFT to withdraw (30 ⭐ transfer fee)',
@@ -1631,13 +1645,13 @@
           invWithdrawBtn: '📤 Withdraw (30 ⭐)',
           invWithdrawNeedPay: 'Not enough 30 ⭐ — open Telegram payment',
           invWithdrawDone: 'Withdrawal request for "{name}" created! -30 ⭐.',
-          invSoldMsg: 'Sold "{name}" for +{n} ⭐.'
+          invSoldMsg: 'Sold "{name}" for +{n} ⭐.',
           tonRateLbl: 'Rate',
           tonRateVal: '1 TON = 40 ⭐',
           tonConvertBtn: 'Convert',
           tonPreview: '{ton} TON = {stars} ⭐',
           tonTopupBtn: '💎 Top up {ton} TON → +{stars} ⭐',
-          tonConvertedMsg: 'Credited {ton} TON → +{stars} ⭐'
+          tonConvertedMsg: 'Credited {ton} TON → +{stars} ⭐',
           prizeNames: {
             '+10 монет': '+10 coins',
             '+25 монет': '+25 coins',
@@ -1779,7 +1793,7 @@
           copyGramBtn: '💎 Скопировать адрес GRAM / TON',
           testStars: 'Тест: +{n} ⭐',
           sellLabel: 'Продажа: {n} ⭐',
-          energyLabel: 'Энергия',,
+          energyLabel: 'Энергия',
           invBtn: '🎒 Инвентарь ({n})',
           invBadge: 'ИНВЕНТАРЬ / КОЛЛЕКЦИЯ',
           invSub: 'Нажми на игрушку или NFT для вывода (комиссия 30 ⭐)',
@@ -1791,13 +1805,13 @@
           invWithdrawBtn: '📤 Вывести (30 ⭐)',
           invWithdrawNeedPay: 'Не хватает 30 ⭐ — откройте оплату Telegram',
           invWithdrawDone: 'Заявка на вывод «{name}» создана! Списано 30 ⭐.',
-          invSoldMsg: 'Продано «{name}» за +{n} ⭐.'
+          invSoldMsg: 'Продано «{name}» за +{n} ⭐.',
           tonRateLbl: 'Курс',
           tonRateVal: '1 TON = 40 ⭐',
           tonConvertBtn: 'Конвертировать',
           tonPreview: '{ton} TON = {stars} ⭐',
           tonTopupBtn: '💎 Пополнить {ton} TON → +{stars} ⭐',
-          tonConvertedMsg: 'Зачислено {ton} TON → +{stars} ⭐'
+          tonConvertedMsg: 'Зачислено {ton} TON → +{stars} ⭐',
           prizeNames: {
             '+10 монет': '+10 монет',
             '+25 монет': '+25 монет',
