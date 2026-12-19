@@ -3978,7 +3978,393 @@
       function openInfoModal(key) {
         var cfg = INFO_CONTENT[key] || INFO_CONTENT.fair;
         setText('infoModalTitle', cfg.title);
-        setText('infoModalBody', cfg.body);
+      var INFO_CONTENT_BY_LANG = {
+        ru: {
+          support: {
+            title: '🎧 Поддержка',
+            body: 'Вопросы об игре, пополнении и выводе призов направляйте в @Anmihelpbot.',
+            actionText: 'Открыть @Anmihelpbot',
+            actionUrl: 'https://t.me/Anmihelpbot'
+          },
+          rules: {
+            title: '📜 Правила #2',
+            body: [
+              'AnMi Bot — ПОЛЬЗОВАТЕЛЬСКОЕ СОГЛАШЕНИЕ',
+              'Версия документа: 1.0',
+              'Дата вступления в силу: 19.12.2026',
+              '',
+              'Настоящее Пользовательское соглашение (далее — «Соглашение») определяет правила использования AnMi Bot, его игровых функций, внутренней валюты AnMi Coin, системы энергии, кейсов, подарков, заданий и других возможностей.',
+              'Используя AnMi Bot, пользователь подтверждает, что ознакомился с настоящим Соглашением и согласен соблюдать его положения.',
+              '',
+              '1. Общие положения',
+              '1.1. AnMi Bot — это интерактивная игра в формате Telegram Mini App, которая позволяет пользователям зарабатывать внутреннюю валюту, выполнять задания, улучшать игровые показатели и получать различные награды.',
+              '1.2. Основной валютой игры является AnMi Coin (далее — «Монеты»).',
+              '1.3. Участие в игре является добровольным.',
+              '1.4. Пользователь обязуется использовать игру исключительно законными способами.',
+              '1.5. Администрация AnMi Bot обеспечивает работу игры, её техническую поддержку и развитие.',
+              '1.6. Администрация имеет право изменять функционал, дизайн, игровые механики и условия игры.',
+              '1.7. Все изменения настоящего Соглашения публикуются в доступном для пользователей месте.',
+              '',
+              '2. Учётная запись и баланс',
+              '2.1. Для использования AnMi Bot пользователь должен иметь Telegram-аккаунт.',
+              '2.2. Каждому пользователю создаётся индивидуальный игровой профиль.',
+              '2.3. В профиле могут отображаться: баланс AnMi Coin; количество Telegram Stars; уровень пользователя; сила тапа; количество энергии; количество полученных подарков; статистика и достижения.',
+              '2.4. Пользователь самостоятельно несёт ответственность за безопасность своего Telegram-аккаунта.',
+              '2.5. Запрещается продавать, передавать или сдавать в аренду игровой аккаунт без разрешения администрации.',
+              '2.6. В случае технической ошибки администрация имеет право исправить неправильно начисленный баланс после соответствующей проверки.',
+              '',
+              '3. Задания и заработок',
+              '3.1. В игре могут быть доступны ежедневные, обычные, специальные и партнёрские задания.',
+              '3.2. За выполнение заданий пользователь может получать AnMi Coin, энергию, опыт или другие награды.',
+              '3.3. Награда начисляется после успешного подтверждения выполнения задания.',
+              '3.4. Пользователь должен выполнять задания в соответствии с указанными условиями.',
+              '3.5. Запрещается использовать фальшивые подписки, поддельные аккаунты или другие способы обмана системы.',
+              '3.6. Администрация имеет право отказать в начислении награды, если задание не было выполнено надлежащим образом.',
+              '',
+              '4. Друзья и реферальная система',
+              '4.1. AnMi Bot может содержать реферальную систему для приглашения друзей.',
+              '4.2. Пользователь может приглашать других участников с помощью персональной реферальной ссылки.',
+              '4.3. За приглашение друзей пользователь может получать бонусы в соответствии с условиями реферальной программы.',
+              '4.4. Размер бонусов и условия их получения определяются администрацией.',
+              '4.5. Запрещается создавать фальшивые аккаунты или искусственно увеличивать количество приглашённых пользователей.',
+              '4.6. Администрация имеет право отменить неправомерно полученные реферальные бонусы.',
+              '',
+              '5. Игровой процесс и честная игра',
+              '5.1. Основной механикой AnMi Bot является нажатие на центральную игровую монету.',
+              '5.2. За каждое нажатие пользователь получает AnMi Coin в соответствии со своей силой тапа.',
+              '5.3. Сила тапа может улучшаться с помощью специальных игровых возможностей.',
+              '5.4. Для совершения нажатий используется энергия.',
+              '5.5. Энергия может восстанавливаться автоматически или пополняться с помощью доступных игровых функций.',
+              '5.6. В игре могут быть доступны ежедневные бесплатные кейсы и кейсы, которые открываются за внутреннюю валюту или Telegram Stars.',
+              '5.7. Результат открытия кейса определяется случайным образом в соответствии с установленными условиями.',
+              '5.8. Перед открытием платного кейса пользователю должна быть доступна информация о возможных наградах, вероятности их получения и условиях.',
+              '5.9. Запрещается использовать ботов, автокликеры, скрипты, эксплойты и другие средства для получения нечестного преимущества.',
+              '5.10. Администрация имеет право проверять подозрительную игровую активность.',
+              '',
+              '6. Подарки, предметы и кейсы',
+              '6.1. В AnMi Bot могут быть доступны различные подарки, коллекционные предметы, скины и другие награды.',
+              '6.2. Подарки могут получаться через открытие кейсов, выполнение заданий, участие в акциях и другие игровые механики.',
+              '6.3. Каждый кейс может содержать собственный список наград и вероятностей их получения.',
+              '6.4. Некоторые предметы могут быть редкими или доступными только в течение ограниченного времени.',
+              '6.5. Внутриигровые подарки AnMi Bot автоматически не являются настоящими Telegram Gifts.',
+              '6.6. Передача настоящих Telegram Gifts возможна только при наличии соответствующей официальной технической интеграции.',
+              '6.7. Возможность обмена, продажи или передачи предметов зависит от фактически реализованного функционала игры.',
+              '',
+              '7. Пополнение и платежи',
+              '7.1. В игре могут использоваться AnMi Coin и Telegram Stars.',
+              '7.2. AnMi Coin — это внутренняя игровая валюта, предназначенная для использования в рамках AnMi Bot.',
+              '7.3. Внутренние монеты могут получаться за нажатия, выполнение заданий, участие в событиях и другими способами.',
+              '7.4. Оплата цифровых товаров и услуг внутри Telegram Mini App осуществляется с помощью Telegram Stars в соответствии с правилами Telegram.',
+              '7.5. Пополнение баланса происходит после подтверждения успешного платежа.',
+              '7.6. Пользователь должен использовать только собственные или надлежащим образом разрешённые платёжные средства.',
+              '7.7. AnMi Coin не является официальной криптовалютой, электронными деньгами или банковским депозитом.',
+              '7.8. Возможность вывода средств или обмена внутренних монет на другие активы не гарантируется, если такая функция отдельно не реализована и не объявлена администрацией.',
+              '',
+              '8. Возврат платежей',
+              '8.1. Возврат платежей осуществляется в соответствии с правилами платёжной платформы и действующим законодательством.',
+              '8.2. Если пользователь совершил оплату, но не получил приобретённый товар из-за технической ошибки, он может обратиться в службу поддержки.',
+              '8.3. Для проверки платежа администрация может запросить идентификатор транзакції или другую информацию, необходимую для её поиска.',
+              '8.4. Администрация рассматривает обращения по ошибочным платежам в разумные сроки.',
+              '8.5. Настоящий раздел не ограничивает права пользователя на возврат средств, предусмотренные законодательством.',
+              '',
+              '9. Мультиаккаунты и нарушения',
+              '9.1. Запрещается использовать сторонние программы для автоматизации игрового процесса.',
+              '9.2. Запрещается использовать ошибки игры для получения неправомерной выгоды.',
+              '9.3. Запрещается вмешиваться в работу серверов, баз данных или программного кода AnMi Bot.',
+              '9.4. Запрещается использовать фальшивые аккаунты для манипуляций с реферальной системой.',
+              '9.5. Запрещается продавать или покупать игровые аккаунты с целью обхода игровых ограничений.',
+              '9.6. В случае нарушения правил администрация может применить предупреждение, временное ограничение функций или блокировку аккаунта.',
+              '9.7. В случае блокировки пользователь имеет право обратиться в службу поддержки для пересмотра решения.',
+              '',
+              '10. Проверка и безопасность',
+              '10.1. Администрация может использовать автоматизированные системы для выявления мошенничества и подозрительной активности.',
+              '10.2. Для обеспечения безопасности могут проверяться игровые действия, история платежей и необходимые технические данные.',
+              '10.3. Пользователь обязан не передавать третьим лицам пароли, коды подтверждения и другие конфиденциальные данные.',
+              '10.4. Администрация никогда не должна запрашивать пароль от Telegram-аккаунта пользователя.',
+              '10.5. При обнаружении подозрительной активности администрация может временно ограничить отдельные функции для проведения проверки.',
+              '10.6. Персональные данные пользователей обрабатываются в соответствии с Политикой конфиденциальности AnMi Bot.',
+              '',
+              '11. Заключительные положения',
+              '11.1. Администрация имеет право вносить изменения в настоящее Соглашение.',
+              '11.2. Обновлённая редакция Соглашения публикуется в AnMi Bot.',
+              '11.3. Пользователь самостоятельно несёт ответственность за ознакомление с актуальной редакцией Соглашения.',
+              '11.4. Если какое-либо положение Соглашения противоречит действующему законодательству, применяются соответствующие нормы законодательства.',
+              '11.5. Все спорные вопросы решаются путём обращения в службу поддержки или в порядке, предусмотренном законодательством.',
+              '11.6. Используя AnMi Bot, пользователь подтверждает своё согласие с настоящим Соглашением.',
+              '',
+              'СПАСИБО, ЧТО ТЫ С НАМИ! ❤️',
+              'Играй, зарабатывай AnMi Coin, открывай кейсы и собирай подарки вместе с AnMi Bot! 🎁'
+            ].join('\n'),
+            actionText: ''
+          },
+          fair: {
+            title: '🛡️ Честная игра',
+            body: 'Каждый спин кейса использует взвешенный случайный выбор призов. Client Seed: ' + clientId + '.',
+            actionText: ''
+          }
+        },
+        uk: {
+          support: {
+            title: '🎧 Підтримка',
+            body: 'Питання щодо гри, поповнення та виведення призів надсилайте в @Anmihelpbot.',
+            actionText: 'Відкрити @Anmihelpbot',
+            actionUrl: 'https://t.me/Anmihelpbot'
+          },
+          rules: {
+            title: '📜 Правила #2',
+            body: [
+              'AnMi Bot — КОРИСТУВАЦЬКА УГОДА',
+              'Версія документа: 1.0',
+              'Дата набрання чинності: 19.12.2026',
+              '',
+              'Ця Користувацька угода (далі — «Угода») визначає правила використання AnMi Bot, його ігрових функцій, внутрішньої валюти AnMi Coin, системи енергії, кейсів, подарунків, завдань та інших можливостей.',
+              'Використовуючи AnMi Bot, користувач підтверджує, що ознайомився з цією Угодою та погоджується дотримуватися її положень.',
+              '',
+              '1. Загальні положення',
+              '1.1. AnMi Bot — це інтерактивна гра у форматі Telegram Mini App, яка дозволяє користувачам заробляти внутрішню валюту, виконувати завдання, покращувати ігрові показники та отримувати різноманітні нагороди.',
+              '1.2. Основною валютою гри є AnMi Coin (далі — «Монети»).',
+              '1.3. Участь у грі є добровільною.',
+              '1.4. Користувач зобов\'язується використовувати гру виключно законними способами.',
+              '1.5. Адміністрація AnMi Bot забезпечує роботу гри, її технічну підтримку та розвиток.',
+              '1.6. Адміністрація має право змінювати функціонал, дизайн, механіки та умови гри.',
+              '1.7. Усі зміни цієї Угоди публікуються в доступному для користувачів місці.',
+              '',
+              '2. Обліковий запис та баланс',
+              '2.1. Для використання AnMi Bot користувач повинен мати Telegram-акаунт.',
+              '2.2. Кожному користувачу створюється індивідуальний ігровий профіль.',
+              '2.3. У профілі можуть відображатися: баланс AnMi Coin; кількість Telegram Stars; рівень користувача; сила тапу; кількість енергії; кількість отриманих подарунків; статистика та досягнення.',
+              '2.4. Користувач самостійно відповідає за безпеку свого Telegram-акаунта.',
+              '2.5. Забороняється продавати, передавати або здавати в оренду ігровий акаунт без дозволу адміністрації.',
+              '2.6. У разі технічної помилки адміністрація має право виправити неправильно нарахований баланс із належною перевіркою.',
+              '',
+              '3. Завдання та заробіток',
+              '3.1. У грі можуть бути доступні щоденні, звичайні, спеціальні та партнерські завдання.',
+              '3.2. За виконання завдань користувач може отримувати AnMi Coin, енергію, досвід або інші нагороди.',
+              '3.3. Нагорода нараховується після успішного підтвердження виконання завдання.',
+              '3.4. Користувач повинен виконувати завдання відповідно до зазначених умов.',
+              '3.5. Забороняється використовувати фальшиві підписки, підроблені акаунти або інші способи обману системи.',
+              '3.6. Адміністрація має право відмовити в нарахуванні нагороди, якщо завдання не було виконано належним чином.',
+              '',
+              '4. Друзі та реферальна система',
+              '4.1. AnMi Bot може містити реферальну систему для запрошення друзів.',
+              '4.2. Користувач може запрошувати інших учасників за допомогою персонального реферального посилання.',
+              '4.3. За запрошення друзів користувач може отримувати бонуси відповідно до умов реферальної програми.',
+              '4.4. Розмір бонусів та умови їх отримання визначаються адміністрацією.',
+              '4.5. Забороняється створювати фальшиві акаунти або штучно збільшувати кількість запрошених користувачів.',
+              '4.6. Адміністрація має право скасувати неправомірно отримані реферальні бонуси.',
+              '',
+              '5. Ігровий процес та чесна гра',
+              '5.1. Основною механікою AnMi Bot є натискання на центральну ігрову монету.',
+              '5.2. За кожне натискання користувач отримує AnMi Coin відповідно до своєї сили тапу.',
+              '5.3. Сила тапу може покращуватися за допомогою спеціальних ігрових можливостей.',
+              '5.4. Для здійснення натискань використовується енергія.',
+              '5.5. Енергія може відновлюватися автоматично або поповнюватися за допомогою доступних ігрових функцій.',
+              '5.6. У грі можуть бути доступні щоденні безкоштовні кейси та кейси, які відкриваються за внутрішню валюту або Telegram Stars.',
+              '5.7. Результат відкриття кейса визначається випадковим способом відповідно до встановлених умов.',
+              '5.8. Перед відкриттям платного кейса користувачу повинна бути доступна інформація про можливі нагороди, їхню ймовірність та умови отримання.',
+              '5.9. Забороняється використовувати ботів, автоклікери, скрипти, експлойти та інші засоби для отримання нечесної переваги.',
+              '5.10. Адміністрація має право перевіряти підозрілу ігрову активність.',
+              '',
+              '6. Подарунки, предмети та кейси',
+              '6.1. У AnMi Bot можуть бути доступні різноманітні подарунки, колекційні предмети, скіни та інші нагороди.',
+              '6.2. Подарунки можуть отримуватися через відкриття кейсів, виконання завдань, участь в акціях та інші ігрові механіки.',
+              '6.3. Кожен кейс може містити власний перелік нагород та ймовірностей їх отримання.',
+              '6.4. Деякі предмети можуть бути рідкісними або доступними лише протягом обмеженого часу.',
+              '6.5. Внутрішньоігрові подарунки AnMi Bot не є автоматично справжніми Telegram Gifts.',
+              '6.6. Передача справжніх Telegram Gifts можлива лише за наявності відповідної офіційної технічної інтеграції.',
+              '6.7. Можливість обміну, продажу або передачі предметів залежить від фактично реалізованого функціоналу гри.',
+              '',
+              '7. Поповнення та платежі',
+              '7.1. У грі можуть використовуватися AnMi Coin та Telegram Stars.',
+              '7.2. AnMi Coin — це внутрішня ігрова валюта, призначена для використання в межах AnMi Bot.',
+              '7.3. Внутрішні монети можуть отримуватися за натискання, виконання завдань, участь у подіях та іншими способами.',
+              '7.4. Оплата цифрових товарів і послуг усередині Telegram Mini App здійснюється за допомогою Telegram Stars відповідно до правил Telegram.',
+              '7.5. Поповнення балансу відбувається після підтвердження успішного платежу.',
+              '7.6. Користувач повинен використовувати лише власні або належним чином дозволені платіжні засоби.',
+              '7.7. AnMi Coin не є офіційною криптовалютою, електронними грошима або банківським депозитом.',
+              '7.8. Можливість виведення коштів або обміну внутрішніх монет на інші активи не гарантується, якщо така функція окремо не реалізована та не оголошена адміністрацією.',
+              '',
+              '8. Повернення платежів',
+              '8.1. Повернення платежів здійснюється відповідно до правил платформи оплати та чинного законодавства.',
+              '8.2. Якщо користувач здійснив оплату, але не отримав придбаний товар через технічну помилку, він може звернутися до служби підтримки.',
+              '8.3. Для перевірки платежу адміністрація може попросити ідентифікатор транзакції або іншу інформацію, необхідну для її пошуку.',
+              '8.4. Адміністрація розглядає звернення щодо помилкових платежів у розумний строк.',
+              '8.5. Цей розділ не обмежує права користувача на повернення коштів, передбачені законодавством.',
+              '',
+              '9. Мультиакаунти та порушення',
+              '9.1. Забороняється використовувати сторонні програми для автоматизації ігрового процесу.',
+              '9.2. Забороняється використовувати помилки гри для отримання неправомірної вигоди.',
+              '9.3. Забороняється втручатися в роботу серверів, баз даних або програмного коду AnMi Bot.',
+              '9.4. Забороняється використовувати фальшиві акаунти для маніпуляцій із реферальною системою.',
+              '9.5. Забороняється продавати або купувати ігрові акаунти з метою обходу обмежень гри.',
+              '9.6. У разі порушення правил адміністрація може застосувати попередження, тимчасове обмеження функцій або блокування акаунта.',
+              '9.7. У разі блокування користувач має право звернутися до підтримки для перегляду рішення.',
+              '',
+              '10. Перевірка та безпека',
+              '10.1. Адміністрація може використовувати автоматизовані системи для виявлення шахрайства та підозрілої активності.',
+              '10.2. Для забезпечення безпеки можуть перевірятися ігрові дії, історія платежів та необхідні технічні дані.',
+              '10.3. Користувач зобов\'язаний не передавати стороннім особам паролі, коди підтвердження та інші конфіденційні дані.',
+              '10.4. Адміністрація ніколи не повинна вимагати пароль від Telegram-акаунта користувача.',
+              '10.5. У разі виявлення підозрілої активності адміністрація може тимчасово обмежити окремі функції для проведення перевірки.',
+                            '10.6. Персональні дані користувачів обробляються відповідно до Політики конфіденційності AnMi Bot.',
+              '',
+              '11. Заключні положення',
+              '11.1. Адміністрація має право вносити зміни до цієї Угоди.',
+              '11.2. Оновлена редакція Угоди публікується в AnMi Bot.',
+              '11.3. Користувач самостійно відповідає за ознайомлення з актуальною редакцією Угоди.',
+              '11.4. Якщо будь-яке положення Угоди суперечить чинному законодавству, застосовуються відповідні норми законодавства.',
+              '11.5. Усі спірні питання вирішуються шляхом звернення до служби підтримки або в порядку, передбаченому законодавством.',
+              '11.6. Використовуючи AnMi Bot, користувач підтверджує свою згоду з цією Угодою.',
+              '',
+              'ДЯКУЄМО, ЩО ТИ З НАМИ! ❤️',
+              'Грай, заробляй AnMi Coin, відкривай кейси та збирай подарунки разом з AnMi Bot! 🎁'
+            ].join('\n'),
+            actionText: ''
+          },
+          fair: {
+            title: '🛡️ Чесна гра',
+            body: 'Кожен спін кейса використовує зважений випадковий вибір призів. Client Seed: ' + clientId + '.',
+            actionText: ''
+          }
+        },
+        en: {
+          support: {
+            title: '🎧 Support',
+            body: 'Send questions about gameplay, top-ups, and prize withdrawals to @Anmihelpbot.',
+            actionText: 'Open @Anmihelpbot',
+            actionUrl: 'https://t.me/Anmihelpbot'
+          },
+          rules: {
+            title: '📜 Rules #2',
+            body: [
+              'AnMi Bot — TERMS OF SERVICE',
+              'Document version: 1.0',
+              'Effective date: 19.12.2026',
+              '',
+              'These Terms of Service (the "Agreement") govern the use of AnMi Bot, its game features, internal currency AnMi Coin, energy system, cases, gifts, quests, and other functionality.',
+              'By using AnMi Bot, the user confirms that they have read this Agreement and agree to comply with its terms.',
+              '',
+              '1. General Provisions',
+              '1.1. AnMi Bot is an interactive Telegram Mini App game that allows users to earn internal currency, complete quests, upgrade stats, and receive rewards.',
+              '1.2. The primary in-game currency is AnMi Coin ("Coins").',
+              '1.3. Participation in the game is voluntary.',
+              '1.4. The user agrees to use the game strictly by lawful means.',
+              '1.5. The AnMi Bot administration provides game operations, technical support, and development.',
+              '1.6. The administration reserves the right to change features, design, mechanics, and game terms.',
+              '1.7. All updates to this Agreement are published in a place accessible to users.',
+              '',
+              '2. Account and Balance',
+              '2.1. A Telegram account is required to use AnMi Bot.',
+              '2.2. Each user receives an individual game profile.',
+              '2.3. The profile may display: AnMi Coin balance; Telegram Stars balance; user level; tap power; energy; gifts received; statistics and achievements.',
+              '2.4. The user is solely responsible for the security of their Telegram account.',
+              '2.5. Selling, transferring, or leasing a game account without administration approval is prohibited.',
+              '2.6. In the event of a technical error, the administration may correct an inaccurately credited balance after verification.',
+              '',
+              '3. Quests and Earnings',
+              '3.1. Daily, standard, special, and partner quests may be available.',
+              '3.2. Completing quests may grant AnMi Coin, energy, experience, or other rewards.',
+              '3.3. Rewards are credited after successful quest verification.',
+              '3.4. Users must complete quests according to the stated conditions.',
+              '3.5. Fake subscriptions, bots, or other exploits are prohibited.',
+              '3.6. The administration may deny a reward if a quest was not completed properly.',
+              '',
+              '4. Friends and Referral System',
+              '4.1. AnMi Bot may include a referral system to invite friends.',
+              '4.2. Users may invite others using a personal referral link.',
+              '4.3. Inviting friends may grant bonuses under the referral program terms.',
+              '4.4. Bonus amounts and eligibility rules are determined by the administration.',
+              '4.5. Creating fake accounts or artificially inflating referrals is prohibited.',
+              '4.6. The administration may revoke unlawfully obtained referral bonuses.',
+              '',
+              '5. Gameplay and Fair Play',
+              '5.1. The core mechanic of AnMi Bot is tapping the central game coin.',
+              '5.2. Each tap grants AnMi Coin based on the user\'s tap power.',
+              '5.3. Tap power can be upgraded via in-game features.',
+              '5.4. Tapping consumes energy.',
+              '5.5. Energy regenerates automatically or can be refilled via available features.',
+              '5.6. Daily free cases and cases unlocked with coins or Telegram Stars may be available.',
+              '5.7. Case outcomes are determined randomly according to established rules.',
+              '5.8. Information on possible rewards, probabilities, and terms should be accessible before opening a paid case.',
+              '5.9. Auto-clickers, scripts, exploits, and unfair advantage tools are prohibited.',
+              '5.10. The administration may review suspicious activity.',
+              '',
+              '6. Gifts, Items, and Cases',
+              '6.1. AnMi Bot may offer gifts, collectibles, skins, and other rewards.',
+              '6.2. Gifts may be obtained from cases, quests, events, and other mechanics.',
+              '6.3. Each case may have its own reward pool and drop weights.',
+              '6.4. Some items may be rare or available for a limited time.',
+              '6.5. In-game gifts in AnMi Bot are not automatically real Telegram Gifts.',
+              '6.6. Transferring real Telegram Gifts is only possible with official technical integration.',
+              '6.7. Trading, selling, or transferring items depends on implemented game features.',
+              '',
+              '7. Top-Ups and Payments',
+              '7.1. The game may use AnMi Coin and Telegram Stars.',
+              '7.2. AnMi Coin is an internal game currency for use within AnMi Bot.',
+              '7.3. Coins can be earned through taps, quests, events, and other activities.',
+              '7.4. Digital goods and services inside the Mini App are paid with Telegram Stars under Telegram rules.',
+              '7.5. Balances are topped up after payment confirmation.',
+              '7.6. Users must use only their own or properly authorized payment methods.',
+              '7.7. AnMi Coin is not an official cryptocurrency, e-money, or bank deposit.',
+              '7.8. Cashouts or conversions of internal coins into external assets are not guaranteed unless explicitly implemented and announced.',
+              '',
+              '8. Refunds',
+              '8.1. Refunds follow payment platform rules and applicable law.',
+              '8.2. If a payment succeeded but an item was not delivered due to a technical error, contact support.',
+              '8.3. Support may request a transaction ID or other details to locate the payment.',
+              '8.4. Erroneous payment inquiries are reviewed within a reasonable timeframe.',
+              '8.5. This section does not limit statutory consumer refund rights.',
+              '',
+              '9. Multi-Accounts and Violations',
+              '9.1. Third-party automation tools are prohibited.',
+              '9.2. Exploiting bugs for unfair gain is prohibited.',
+              '9.3. Interfering with servers, databases, or AnMi Bot code is prohibited.',
+              '9.4. Using fake accounts to manipulate referrals is prohibited.',
+              '9.5. Buying or selling accounts to bypass restrictions is prohibited.',
+              '9.6. Violations may result in warnings, feature limits, or account suspension.',
+              '9.7. Suspended users may contact support to request a review.',
+              '',
+              '10. Verification and Security',
+              '10.1. Automated checks may be used to detect fraud and abuse.',
+              '10.2. Gameplay logs, payment history, and technical data may be reviewed for security.',
+              '10.3. Users must never share passwords, verification codes, or sensitive data.',
+              '10.4. Administration will never ask for your Telegram password.',
+              '10.5. Suspicious activity may trigger temporary restrictions during review.',
+              '10.6. Personal data is processed in accordance with the AnMi Bot Privacy Policy.',
+              '',
+              '11. Final Provisions',
+              '11.1. Administration may amend this Agreement.',
+              '11.2. Updated versions are published inside AnMi Bot.',
+              '11.3. Users are responsible for reviewing the current Agreement.',
+              '11.4. If any clause conflicts with applicable law, statutory rules prevail.',
+              '11.5. Disputes are addressed via support or as provided by law.',
+              '11.6. Continued use of AnMi Bot constitutes acceptance of this Agreement.',
+              '',
+              'THANK YOU FOR BEING WITH US! ❤️',
+              'Play, earn AnMi Coin, open cases, and collect gifts with AnMi Bot! 🎁'
+            ].join('\n'),
+            actionText: ''
+          },
+          fair: {
+            title: '🛡️ Fair Play',
+            body: 'Each case spin uses weighted random selection. Client Seed: ' + clientId + '.',
+            actionText: ''
+          }
+        }
+      };
+
+      function openInfoModal(key) {
+        var langPack = INFO_CONTENT_BY_LANG[currentLang] || INFO_CONTENT_BY_LANG.ru;
+        var cfg = langPack[key] || langPack.fair;
+        setText('infoModalTitle', cfg.title);
+        var bodyEl = $('infoModalBody');
+        if (bodyEl) {
+          bodyEl.textContent = cfg.body;
+          bodyEl.style.whiteSpace = 'pre-line';
+          bodyEl.style.textAlign = 'left';
+          bodyEl.style.maxHeight = '55vh';
+          bodyEl.style.overflowY = 'auto';
+        }
         var actBtn = $('infoActionBtn');
         if (actBtn) {
           if (cfg.actionText && cfg.actionUrl) {
@@ -4040,6 +4426,103 @@
       function openProfilePage() {
         renderUI();
         syncProfilePage();
+        var pg = $('profilePage');
+        if (pg) {
+          pg.classList.add('open');
+          pg.setAttribute('aria-hidden', 'false');
+          pg.scrollTop = 0;
+        }
+      }
+
+      function closeProfilePage() {
+        var pg = $('profilePage');
+        if (pg) {
+          pg.classList.remove('open');
+          pg.setAttribute('aria-hidden', 'true');
+        }
+      }
+
+      var origRenderUI2 = renderUI;
+      renderUI = function () {
+        origRenderUI2();
+        syncProfilePage();
+      };
+
+      var hdrAvatar = $('profileBtn');
+      if (hdrAvatar) {
+        hdrAvatar.onclick = function (e) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          openProfilePage();
+        };
+      }
+
+      var closeProfilePageBtn = $('closeProfilePageBtn');
+      if (closeProfilePageBtn) closeProfilePageBtn.addEventListener('click', closeProfilePage);
+
+      var pageInviteBtn = $('pageInviteBtn');
+      if (pageInviteBtn) pageInviteBtn.addEventListener('click', shareInviteLink);
+
+      var pageTopupBtn = $('pageTopupBtn');
+      if (pageTopupBtn) pageTopupBtn.addEventListener('click', function () { syncTonConverterUI(); openModal('donateModal'); });
+
+      var pageWithdrawBtn = $('pageWithdrawBtn');
+      if (pageWithdrawBtn) pageWithdrawBtn.addEventListener('click', function () { renderInventoryModal(); openModal('inventoryModal'); });
+
+      var pageLeagueCard = $('pageLeagueCard');
+      if (pageLeagueCard) pageLeagueCard.addEventListener('click', function () { renderLeaguesModal(); openModal('leaguesModal'); });
+
+      var pageInvAllBtn = $('pageInvAllBtn');
+      if (pageInvAllBtn) pageInvAllBtn.addEventListener('click', function () { renderInventoryModal(); openModal('inventoryModal'); });
+
+      var pageFairBtn = $('pageFairBtn');
+      if (pageFairBtn) pageFairBtn.addEventListener('click', function () { openInfoModal('fair'); });
+
+      var pagePromoBtn = $('pagePromoBtn');
+      if (pagePromoBtn) {
+        pagePromoBtn.addEventListener('click', function () {
+          var inp = $('pagePromoInput');
+          var code = inp && inp.value ? inp.value.trim().toUpperCase() : '';
+          if (state.promoDone) { setText('pagePromoMsg', tr('promoUsed')); return; }
+          if (code === 'ANMI100') {
+            state.bal += 100;
+            state.promoDone = true;
+            setText('pagePromoMsg', tr('promoOk'));
+            save();
+            renderUI();
+          } else {
+            setText('pagePromoMsg', tr('promoErr'));
+          }
+        });
+      }
+
+      var profileScreen = $('profilePage');
+      if (profileScreen) {
+        profileScreen.addEventListener('click', function (e) {
+          var btn = e.target;
+          while (btn && btn !== profileScreen && !btn.getAttribute('data-info') && !btn.getAttribute('data-set-lang')) {
+            btn = btn.parentNode;
+          }
+          if (!btn || btn === profileScreen) return;
+          var infoKey = btn.getAttribute('data-info');
+          if (infoKey) { openInfoModal(infoKey); return; }
+          var langCode = btn.getAttribute('data-set-lang');
+          if (langCode) {
+            currentLang = langCode;
+            try { localStorage.setItem(LANG_KEY, langCode); } catch (err) {}
+            applyStaticLang();
+            renderUI();
+          }
+        });
+      }
+
+      var closeInfoModalBtn = $('closeInfoModalBtn');
+      if (closeInfoModalBtn) closeInfoModalBtn.addEventListener('click', function () { closeModal('infoModal'); });
+      var closeInfoModalOk = $('closeInfoModalOk');
+      if (closeInfoModalOk) closeInfoModalOk.addEventListener('click', function () { closeModal('infoModal'); });
+
+      syncProfilePage();
+        
         var pg = $('profilePage');
         if (pg) {
           pg.classList.add('open');
