@@ -990,6 +990,413 @@
     .age-pill { padding: 2px 6px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.15); font-weight: 700; color: #fff; }
     .footer-link { color: #d1d5db; text-decoration: underline; cursor: pointer; }
 
+  
+
+    :root {
+      --bg: #0f1014;
+      --surface: #17181f;
+      --card: #1d1f28;
+      --card-hover: #252733;
+      --border: rgba(255, 255, 255, 0.08);
+      --gold: #eab308;
+      --gold-soft: rgba(234, 179, 8, 0.14);
+      --gold-border: rgba(234, 179, 8, 0.45);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --danger: #ef4444;
+      --success: #22c55e;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* Кнопка у правому верхньому куті */
+    .docs-top-btn {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: rgba(29, 31, 40, 0.92);
+      border: 1px solid var(--gold-border);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .docs-top-btn:active { transform: scale(0.96); }
+
+    /* Overlay & Bottom Sheet */
+    .sheet-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .sheet-overlay.open { display: flex; }
+
+    .sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      background: var(--surface);
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: slideUp 0.22s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      margin: 10px auto 6px;
+      flex-shrink: 0;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 18px 12px;
+      flex-shrink: 0;
+    }
+
+    .sheet-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .sheet-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      padding: 0 18px 14px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex-shrink: 0;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      white-space: nowrap;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tab-btn.active {
+      color: var(--gold);
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+    }
+
+    /* Body */
+    .sheet-body {
+      padding: 0 18px 26px;
+      overflow-y: auto;
+      flex: 1;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .updated-text {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0 0 10px;
+    }
+
+    .list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.15s;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .list-item:last-child { border-bottom: none; }
+    .list-item:active { background: var(--card-hover); }
+
+    .item-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 0 0 3px;
+      color: var(--text);
+    }
+
+    .item-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.35;
+    }
+
+    .chevron {
+      color: var(--muted);
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    /* Agreement Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .toc-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .toc-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Article */
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .article-h1 {
+      font-size: 24px;
+      font-weight: 800;
+      margin: 0 0 10px;
+      line-height: 1.2;
+    }
+
+    .article-h2 {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 18px 0 8px;
+    }
+
+    .article-p {
+      font-size: 14px;
+      line-height: 1.55;
+      color: #d1d5db;
+      margin: 0 0 10px;
+    }
+
+    .article-ul {
+      padding-left: 18px;
+      margin: 6px 0 12px;
+      color: #d1d5db;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .article-ul li { margin-bottom: 6px; }
+
+    .callout {
+      margin: 16px 0;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(234, 179, 8, 0.08);
+      border: 1px solid var(--gold-border);
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #fef08a;
+    }
+
+    /* Withdraw Form */
+    .wd-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .wd-methods {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .wd-method {
+      padding: 12px 10px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .wd-method.active {
+      border-color: var(--gold-border);
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 0 0 6px;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      margin-bottom: 12px;
+    }
+    .field-input:focus { border-color: var(--gold-border); }
+
+    .primary-btn {
+      width: 100%;
+      padding: 13px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, #eab308, #f59e0b);
+      color: #111827;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .primary-btn:active { transform: scale(0.98); }
+
+    .wd-msg {
+      margin-top: 10px;
+      font-size: 13px;
+      line-height: 1.4;
+      padding: 10px 12px;
+      border-radius: 12px;
+      display: none;
+    }
+    .wd-msg.error { display: block; background: rgba(239,68,68,0.14); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
+    .wd-msg.success { display: block; background: rgba(34,197,94,0.14); color: #86efac; border: 1px solid rgba(34,197,94,0.35); }
+
+    /* Footer */
+    .sheet-footer {
+      padding: 12px 18px 18px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+    .age-pill {
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-weight: 700;
+      color: var(--text);
+    }
+    .footer-link {
+      color: #d1d5db;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+  
   </style>
 </head>
 <body>
@@ -1220,7 +1627,7 @@
 
       <div class="modal-actions">
         <button class="btn" id="openInventoryBtn" type="button">🎒 Інвентар (0)</button>
-        <button class="btn" id="profileDonateBtn" type="button">Підтримка / Донат (@AnMitupbot)</button>
+        <button class="btn" id="profileDonateBtn" type="button">Підтримка / Донат (@Anmihelpbot)</button>
         <button class="btn btn-sec" id="closeProfileBtn" type="button">Закрыть</button>
       </div>
     </div>
@@ -1360,7 +1767,7 @@
           <div class="muted" id="tonPreviewText">2 TON = 80 ⭐</div>
         </div>
         <button class="btn" id="buyTon2Btn" type="button">💎 Поповнити 2 TON → +80 ⭐</button>
-        <button class="btn" id="donateBotBtn" type="button">⭐ Оплатити в @AnMitupbot</button>
+        <button class="btn" id="donateBotBtn" type="button">⭐ Оплатити в @Anmihelpbot</button>
         <button class="btn btn-sec" id="copyGramBtn" type="button">💎 Скопіювати адресу GRAM / TON</button>
         <button class="btn test-star-btn" data-stars="30" type="button">Тест: +30 ⭐</button>
         <button class="btn test-star-btn" data-stars="90" type="button">Тест: +90 ⭐</button>
@@ -1645,7 +2052,7 @@
           promoUsed: 'Промокод уже використано.',
           promoOk: 'Активовано! +100 до балансу.',
           promoErr: 'Невірний код. Спробуй ANMI100.',
-          donateBtn: 'Підтримка / Донат (@AnMitupbot)',
+          donateBtn: 'Підтримка / Донат (@Anmihelpbot)',
           closeBtn: 'Закрыть',
           winBadge: 'ВЫИГРЫШ!',
           winKicker: 'ТВОЙ ПРИЗ',
@@ -1711,7 +2118,7 @@
           donateBadge: 'ДОНАТ / БАЛАНС ЗІРОК',
           donateKicker: 'Поповнення ⭐ / GRAM',
           donateSub: 'Обери спосіб поповнення або тестовий пакет для перевірки:',
-          donateBotBtn: '⭐ Оплатити в @AnMitupbot',
+          donateBotBtn: '⭐ Оплатити в @Anmihelpbot',
           copyGramBtn: '💎 Скопіювати адресу GRAM / TON',
           testStars: 'Тест: +{n} ⭐',
           sellLabel: 'Продаж: {n} ⭐',
@@ -1824,7 +2231,7 @@
           promoUsed: 'Promo code already used.',
           promoOk: 'Activated! +100 to balance.',
           promoErr: 'Invalid code. Try ANMI100.',
-          donateBtn: 'Support / Donate (@AnMitupbot)',
+          donateBtn: 'Support / Donate (@Anmihelpbot)',
           closeBtn: 'Close',
           winBadge: 'YOU WON!',
           winKicker: 'YOUR PRIZE',
@@ -1885,7 +2292,7 @@
           donateBadge: 'DONATE / STARS BALANCE',
           donateKicker: 'Top up ⭐ / GRAM',
           donateSub: 'Choose a payment method or a test pack:',
-          donateBotBtn: '⭐ Pay in @AnMitupbot',
+          donateBotBtn: '⭐ Pay in @Anmihelpbot',
           copyGramBtn: '💎 Copy GRAM / TON address',
           testStars: 'Test: +{n} ⭐',
           sellLabel: 'Sell: {n} ⭐',
@@ -1990,7 +2397,7 @@
           promoUsed: 'Промокод уже использован.',
           promoOk: 'Активировано! +100 к балансу.',
           promoErr: 'Неверный код. Попробуй ANMI100.',
-          donateBtn: 'Поддержка / Донат (@AnMitupbot)',
+          donateBtn: 'Поддержка / Донат (@Anmihelpbot)',
           closeBtn: 'Закрыть',
           winBadge: 'ВЫИГРЫШ!',
           winKicker: 'ТВОЙ ПРИЗ',
@@ -2051,7 +2458,7 @@
           donateBadge: 'ДОНАТ / БАЛАНС ЗВЁЗД',
           donateKicker: 'Пополнение ⭐ / GRAM',
           donateSub: 'Выбери способ пополнения или тестовый пакет:',
-          donateBotBtn: '⭐ Оплатить в @AnMitupbot',
+          donateBotBtn: '⭐ Оплатить в @Anmihelpbot',
           copyGramBtn: '💎 Скопировать адрес GRAM / TON',
           testStars: 'Тест: +{n} ⭐',
           sellLabel: 'Продажа: {n} ⭐',
@@ -3103,7 +3510,7 @@
       function closeModal(id) { var m = $(id); if (m) m.classList.remove('open'); }
 
       function openBotDonate() {
-        var url = 'https://t.me/AnMitupbot?start=donate';
+        var url = 'https://t.me/Anmihelpbot?start=donate';
         try {
           if (window.Telegram && window.Telegram.WebApp && typeof window.Telegram.WebApp.openTelegramLink === 'function') {
             window.Telegram.WebApp.openTelegramLink(url);
@@ -3120,7 +3527,7 @@
           var u = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
           if (u && u.id) uid = String(u.id);
         } catch (e) {}
-        var refUrl = uid ? ('https://t.me/AnMitupbot?start=ref_' + uid) : 'https://t.me/AnMitupbot';
+        var refUrl = uid ? ('https://t.me/Anmihelpbot?start=ref_' + uid) : 'https://t.me/Anmihelpbot';
         var shareText = tr('shareText');
         var shareUrl = 'https://t.me/share/url?url=' + encodeURIComponent(refUrl) + '&text=' + encodeURIComponent(shareText);
         try {
@@ -4129,5 +4536,521 @@
     })();
   </script>
 
+
+  <button class="docs-top-btn" onclick="openDocs('docs')">
+    📄 Документы
+  </button>
+  <div class="sheet-overlay" id="docsOverlay" onclick="handleOverlayClick(event)">
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title" id="sheetTitle">Документы и статьи</h2>
+        <button class="sheet-close" onclick="closeDocs()" aria-label="Закрыть">×</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="docs" onclick="switchTab('docs')">Все</button>
+        <button class="tab-btn" data-tab="withdraw" onclick="switchTab('withdraw')">💸 Вывод</button>
+        <button class="tab-btn" data-tab="agreement" onclick="switchTab('agreement')">Соглашение</button>
+        <button class="tab-btn" data-tab="policy" onclick="switchTab('policy')">Политика</button>
+        <button class="tab-btn" data-tab="contacts" onclick="switchTab('contacts')">Контакты</button>
+        <button class="tab-btn" data-tab="articles" onclick="switchTab('articles')">Статьи</button>
+      </div>
+
+      <div class="sheet-body" id="sheetBody"></div>
+
+      <div class="sheet-footer">
+        <span class="age-pill">18+</span>
+        <span>AnMi Tap</span> ·
+        <span class="footer-link" onclick="switchTab('withdraw')">Вывод</span> ·
+        <span class="footer-link" onclick="switchTab('agreement')">Соглашение</span> ·
+        <span class="footer-link" onclick="switchTab('policy')">Политика</span> ·
+        <span class="footer-link" onclick="switchTab('contacts')">Контакты</span> ·
+        <span class="footer-link" onclick="switchTab('docs')">Все документы</span>
+      </div>
+    </div>
+  </div>
+  <script>
+
+    const tg = window.Telegram?.WebApp;
+    let selectedWithdrawType = 'gift';
+
+    const tabsContent = {
+      docs: () => `
+        <p class="updated-text">Обновлено 19 декабря 2026 года</p>
+
+        <div class="section-card">
+          <div class="section-heading">📄 Важное</div>
+          <div class="list-item" onclick="switchTab('withdraw')">
+            <div>
+              <p class="item-title">💸 Вывод средств</p>
+              <p class="item-sub">Подарки (без мин. суммы) и Telegram Stars (от 200)</p>
+            </div>
+            <span class="chevron">›</span>
+          </div>
+          <div class="list-item" onclick="switchTab('agreement')">
+            <div>
+              <p class="item-title">Пользовательское соглашение</p>
+              <p class="item-sub">Аккаунт, баланс, игры, вывод и возврат</p>
+            </div>
+            <span class="chevron">›</span>
+          </div>
+          <div class="list-item" onclick="switchTab('policy')">
+            <div>
+              <p class="item-title">Политика конфиденциальности</p>
+              <p class="item-sub">Какие данные мы получаем и зачем</p>
+            </div>
+            <span class="chevron">›</span>
+          </div>
+          <div class="list-item" onclick="switchTab('contacts')">
+            <div>
+              <p class="item-title">Контакты</p>
+              <p class="item-sub">Поддержка @Anmihelpbot и официальные каналы</p>
+            </div>
+            <span class="chevron">›</span>
+          </div>
+          <div class="list-item" onclick="openArticle('multi')">
+            <div>
+              <p class="item-title">Один человек, один аккаунт</p>
+              <p class="item-sub">Что считается мультиаккаунтом и что за это будет</p>
+            </div>
+            <span class="chevron">›</span>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-heading">🎲 Честно об играх</div>
+          <div class="list-item" onclick="openArticle('fair')">
+            <div>
+              <p class="item-title">Проверка честности</p>
+              <p class="item-sub">Хеш, сид и пересчёт своей игры в приложении</p>
+            </div>
+            <span class="chevron">›</span>
+          </div>
+          <div class="list-item" onclick="openArticle('random')">
+            <div>
+              <p class="item-title">Доверяй рандому</p>
+              <p class="item-sub">Почему итог известен до ставки и не зависит от баланса</p>
+            </div>
+            <span class="chevron">›</span>
+          </div>
+          <div class="list-item" onclick="openArticle('nohidden')">
+            <div>
+              <p class="item-title">Без скрытых механик</p>
+              <p class="item-sub">Чего мы не делаем и как это проверить</p>
+            </div>
+            <span class="chevron">›</span>
+          </div>
+          <div class="list-item" onclick="openArticle('antibot')">
+            <div>
+              <p class="item-title">Против скриптов и ферм</p>
+              <p class="item-sub">Почему боты и фермы мешают всем</p>
+            </div>
+            <span class="chevron">›</span>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-heading">🙂 Игра с головой</div>
+          <div class="list-item" onclick="openArticle('myth')">
+            <div>
+              <p class="item-title">Миф об отыгрыше</p>
+              <p class="item-sub">Игра не помнит прошлый раунд</p>
+            </div>
+            <span class="chevron">›</span>
+          </div>
+          <div class="list-item" onclick="openArticle('balance')">
+            <div>
+              <p class="item-title">Баланс под контролем</p>
+              <p class="item-sub">Простые правила, чтобы игра оставалась игрой</p>
+            </div>
+            <span class="chevron">›</span>
+          </div>
+          <div class="list-item" onclick="openArticle('ads')">
+            <div>
+              <p class="item-title">Честная реклама</p>
+              <p class="item-sub">Правила для авторов роликов</p>
+            </div>
+            <span class="chevron">›</span>
+          </div>
+        </div>
+      `,
+
+      withdraw: () => `
+        <span class="badge">Заявка на вывод</span>
+        <h1 class="article-h1">Вывод средств</h1>
+        <p class="article-p">Выберите способ вывода. Заявка сразу отправится администраторам AnMi Tap в поддержку <b>@Anmihelpbot</b>.</p>
+
+        <div class="wd-card">
+          <div class="wd-methods">
+            <button type="button" class="wd-method ${selectedWithdrawType === 'gift' ? 'active' : ''}" onclick="setWithdrawType('gift')">
+              🎁 Подарки<br><small style="opacity:.75">Без мин. суммы</small>
+            </button>
+            <button type="button" class="wd-method ${selectedWithdrawType === 'stars' ? 'active' : ''}" onclick="setWithdrawType('stars')">
+              ⭐ Звёзды<br><small style="opacity:.75">От 200 Stars</small>
+            </button>
+          </div>
+
+          <div id="wdFields">
+            ${renderWithdrawFields()}
+          </div>
+
+          <button type="button" class="primary-btn" onclick="submitWithdraw()">Отправить заявку</button>
+          <div id="wdMsg" class="wd-msg"></div>
+        </div>
+
+        <div class="callout">
+          Вывод обрабатывается вручную администраторами. Убедитесь, что указали правильный <b>@username</b>, чтобы мы могли отправить подарок или звёзды.
+        </div>
+      `,
+
+      agreement: () => `
+        <p class="article-p">При входе Пользователь отдельно подтверждает, что ему есть 18 лет и в стране его проживания разрешено пользоваться AnMi Tap, и принимает Соглашение.</p>
+
+        <div class="grid-2">
+          <button class="toc-btn" onclick="scrollToId('ag1')"><span class="toc-num">1</span>Общие положения</button>
+          <button class="toc-btn" onclick="scrollToId('ag2')"><span class="toc-num">2</span>Аккаунт и баланс</button>
+          <button class="toc-btn" onclick="scrollToId('ag3')"><span class="toc-num">3</span>Задания</button>
+          <button class="toc-btn" onclick="scrollToId('ag4')"><span class="toc-num">4</span>Друзья и акции</button>
+          <button class="toc-btn" onclick="scrollToId('ag5')"><span class="toc-num">5</span>Игры и честная игра</button>
+          <button class="toc-btn" onclick="scrollToId('ag6')"><span class="toc-num">6</span>Подарки и скины</button>
+          <button class="toc-btn" onclick="scrollToId('ag7')"><span class="toc-num">7</span>Пополнение и вывод</button>
+          <button class="toc-btn" onclick="scrollToId('ag8')"><span class="toc-num">8</span>Возврат средств</button>
+          <button class="toc-btn" onclick="scrollToId('ag9')"><span class="toc-num">9</span>Мультиаккаунты</button>
+          <button class="toc-btn" onclick="scrollToId('ag10')"><span class="toc-num">10</span>Безопасность</button>
+          <button class="toc-btn" onclick="scrollToId('ag11')"><span class="toc-num">11</span>Заключительные</button>
+        </div>
+
+        <div class="section-card" id="ag1">
+          <h3 class="section-heading"><span class="toc-num">1</span>Общие положения</h3>
+          <p class="article-p"><b>1.1.</b> AnMi Tap: бот и мини-приложение Telegram с заданиями партнёров, играми, кейсами и подарками.</p>
+          <p class="article-p"><b>1.2.</b> Использование сервиса означает полное согласие с настоящими правилами.</p>
+        </div>
+        <div class="section-card" id="ag2">
+          <h3 class="section-heading"><span class="toc-num">2</span>Аккаунт и баланс</h3>
+          <p class="article-p">Один пользователь может иметь только один аккаунт Telegram для участия в проекте.</p>
+        </div>
+        <div class="section-card" id="ag3">
+          <h3 class="section-heading"><span class="toc-num">3</span>Задания</h3>
+          <p class="article-p">Награда начисляется после проверки выполнения условий партнёрского задания.</p>
+        </div>
+        <div class="section-card" id="ag4">
+          <h3 class="section-heading"><span class="toc-num">4</span>Друзья и акции</h3>
+          <p class="article-p">Реферальные бонусы начисляются только за живых приглашённых пользователей без накруток.</p>
+        </div>
+        <div class="section-card" id="ag5">
+          <h3 class="section-heading"><span class="toc-num">5</span>Игры и честная игра</h3>
+          <p class="article-p">Каждый раунд рассчитывается независимо и не зависит от прошлых попыток или размера баланса.</p>
+        </div>
+        <div class="section-card" id="ag6">
+          <h3 class="section-heading"><span class="toc-num">6</span>Подарки и скины</h3>
+          <p class="article-p">Вывод подарков доступен без минимальной суммы при наличии предмета в инвентаре.</p>
+        </div>
+        <div class="section-card" id="ag7">
+          <h3 class="section-heading"><span class="toc-num">7</span>Пополнение и вывод</h3>
+          <p class="article-p">Минимальный вывод для Telegram Stars составляет <b>200 Stars</b>. Заявки проверяются администрацией.</p>
+        </div>
+        <div class="section-card" id="ag8">
+          <h3 class="section-heading"><span class="toc-num">8</span>Возврат средств</h3>
+          <p class="article-p">Ошибочные операции рассматриваются через бот поддержки @Anmihelpbot.</p>
+        </div>
+        <div class="section-card" id="ag9">
+          <h3 class="section-heading"><span class="toc-num">9</span>Мультиаккаунты и нарушения</h3>
+          <p class="article-p">Фермы, автокликеры и скрипты запрещены и ведут к блокировке и обнулению баланса.</p>
+        </div>
+        <div class="section-card" id="ag10">
+          <h3 class="section-heading"><span class="toc-num">10</span>Проверка и безопасность</h3>
+          <p class="article-p">Администрация вправе запросить проверку активности перед крупным выводом.</p>
+        </div>
+        <div class="section-card" id="ag11">
+          <h3 class="section-heading"><span class="toc-num">11</span>Заключительные положения</h3>
+          <p class="article-p">Условия могут обновляться с указанием даты последней редакции вверху окна.</p>
+        </div>
+      `,
+
+      policy: () => `
+        <h1 class="article-h1">Политика конфиденциальности</h1>
+        <p class="article-p">Мы получаем только базовые данные из Telegram WebApp (ID, username, имя), необходимые для сохранения баланса, истории игр, заявок на вывод и работы поддержки.</p>
+        <p class="article-p">Мы не передаём личные данные третьим лицам и не запрашиваем пароли от аккаунта Telegram.</p>
+      `,
+
+      contacts: () => `
+        <h1 class="article-h1">Контакты</h1>
+        <div class="section-card">
+          <p class="item-title">Бот поддержки</p>
+          <p class="item-sub" style="margin-bottom:10px">@Anmihelpbot — ответы на вопросы, тикеты и проверка выводов.</p>
+          <button class="primary-btn" onclick="openSupportBot()">Открыть @Anmihelpbot</button>
+        </div>
+      `,
+
+      articles: () => `
+        <div class="section-card">
+          <div class="section-heading">🙂 Игра с головой</div>
+          <div class="list-item" onclick="openArticle('myth')">
+            <div><p class="item-title">Миф об отыгрыше</p><p class="item-sub">Игра не помнит прошлый раунд</p></div>
+            <span class="chevron">›</span>
+          </div>
+          <div class="list-item" onclick="openArticle('balance')">
+            <div><p class="item-title">Баланс под контролем</p><p class="item-sub">Простые правила, чтобы игра оставалась игрой</p></div>
+            <span class="chevron">›</span>
+          </div>
+          <div class="list-item" onclick="openArticle('ads')">
+            <div><p class="item-title">Честная реклама</p><p class="item-sub">Правила для авторов роликов</p></div>
+            <span class="chevron">›</span>
+          </div>
+        </div>
+      `
+    };
+
+    const articles = {
+      myth: {
+        badge: 'Игра с головой',
+        title: 'Миф об отыгрыше',
+        html: `
+          <p class="article-p">Самая дорогая мысль в любой игре: «сейчас проиграл, значит, скоро должно повезти». Кажется, что после серии неудач удача обязана вернуться и проигранное можно отыграть, если поднять ставку. Это не так.</p>
+          <h2 class="article-h2">Игра не помнит прошлый раунд</h2>
+          <p class="article-p">Каждый раунд в AnMi Tap считается отдельно, по своему сиду. После пяти проигрышей подряд шанс в шестом раунде такой же, как в первом. «Должно повезти» существует только в голове игрока.</p>
+          <h2 class="article-h2">Почему догонять опасно</h2>
+          <p class="article-p">Когда игрок пытается вернуть проигранное, он обычно поднимает ставку, играет быстрее и перестаёт замечать, сколько уже потрачено. Так небольшая неудачная сессия превращается в большую.</p>
+          <h2 class="article-h2">Что делать вместо этого</h2>
+          <ul class="article-ul">
+            <li>Решите заранее, сколько готовы потратить за вечер, и не пополняйте баланс сверх этого.</li>
+            <li>Проиграли лимит: закончите на сегодня. Следующая сессия начинается с чистого листа, а не с долга.</li>
+            <li>Не повышайте ставку после проигрыша, чтобы «вернуть».</li>
+            <li>Делайте перерывы. Пять минут без игры помогают трезво решить, стоит ли продолжать.</li>
+          </ul>
+          <div class="callout">Проигрыш не создаёт долг перед игроком, а выигрыш не создаёт долг перед игрой. Кешбэк, рейкбек и бонусы работают по своим условиям и не превращают игру в заработок.</div>
+        `
+      },
+      fair: {
+        badge: 'Честно об играх',
+        title: 'Проверка честности',
+        html: `<p class="article-p">Каждый раунд формируется заранее на основе случайного сида и хеша. Итог нельзя подменить во время игры.</p>`
+      },
+      random: {
+        badge: 'Честно об играх',
+        title: 'Доверяй рандому',
+        html: `<p class="article-p">Результат не зависит от вашего баланса, истории побед или времени суток.</p>`
+      },
+      nohidden: {
+        badge: 'Честно об играх',
+        title: 'Без скрытых механик',
+        html: `<p class="article-p">Мы не используем «подкрутку» под конкретного игрока или скрытые штрафы.</p>`
+      },
+      antibot: {
+        badge: 'Честно об играх',
+        title: 'Против скриптов и ферм',
+        html: `<p class="article-p">Автокликеры, боты и мультиаккаунты нарушают баланс для честных игроков и блокируются системой.</p>`
+      },
+      multi: {
+        badge: 'Важное',
+        title: 'Один человек, один аккаунт',
+        html: `<p class="article-p">Создавать несколько аккаунтов для получения бонусов и фарма наград запрещено. Все связанные аккаунты могут быть ограничены.</p>`
+      },
+      balance: {
+        badge: 'Игра с головой',
+        title: 'Баланс под контролем',
+        html: `<p class="article-p">Относитесь к мини-приложению как к развлечению, задавайте лимит времени и не играйте на последние средства.</p>`
+      },
+      ads: {
+        badge: 'Игра с головой',
+        title: 'Честная реклама',
+        html: `<p class="article-p">Авторам роликов запрещено обещать «гарантированный выигрыш» или «рабочую схему». При нарушении партнёрские начисления могут быть отменены.</p>`
+      }
+    };
+
+    function renderWithdrawFields() {
+      if (selectedWithdrawType === 'gift') {
+        return `
+          <label class="field-label">Название подарка и ваш @username</label>
+          <input type="text" id="wdGiftInput" class="field-input" placeholder="Например: Мишка, @username" />
+        `;
+      }
+      return `
+        <label class="field-label">Количество звёзд (минимум 200 Stars)</label>
+        <input type="number" id="wdStarsAmount" class="field-input" min="200" placeholder="200" />
+        <label class="field-label">Ваш @username для зачисления</label>
+        <input type="text" id="wdStarsUser" class="field-input" placeholder="@username" />
+      `;
+    }
+
+    function setWithdrawType(type) {
+      selectedWithdrawType = type;
+      switchTab('withdraw');
+    }
+
+    function submitWithdraw() {
+      const msg = document.getElementById('wdMsg');
+      msg.className = 'wd-msg';
+
+      let payload = { action: 'withdraw', type: selectedWithdrawType };
+
+      if (selectedWithdrawType === 'gift') {
+        const val = (document.getElementById('wdGiftInput')?.value || '').trim();
+        if (!val) {
+          msg.textContent = 'Укажите название подарка и ваш @username.';
+          msg.className = 'wd-msg error';
+          return;
+        }
+        payload.details = val;
+      } else {
+        const amount = parseInt(document.getElementById('wdStarsAmount')?.value || '0', 10);
+        const user = (document.getElementById('wdStarsUser')?.value || '').trim();
+        if (!amount || amount < 200) {
+          msg.textContent = 'Минимальная сумма вывода звёзд — 200 Stars.';
+          msg.className = 'wd-msg error';
+          return;
+        }
+        if (!user) {
+          msg.textContent = 'Укажите ваш @username для зачисления звёзд.';
+          msg.className = 'wd-msg error';
+          return;
+        }
+        payload.amount = amount;
+        payload.details = user;
+      }
+
+      if (tg && typeof tg.sendData === 'function') {
+        tg.sendData(JSON.stringify(payload));
+      }
+
+      msg.textContent = '✅ Заявка сформирована! Если она не открылась автоматически, отправьте её в @Anmihelpbot.';
+      msg.className = 'wd-msg success';
+    }
+
+    function openDocs(tab = 'docs') {
+      document.getElementById('docsOverlay').classList.add('open');
+      switchTab(tab);
+    }
+
+    function closeDocs() {
+      document.getElementById('docsOverlay').classList.remove('open');
+    }
+
+    function handleOverlayClick(e) {
+      if (e.target.id === 'docsOverlay') closeDocs();
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tab);
+      });
+      const titles = {
+        docs: 'Документы и статьи',
+        withdraw: 'Вывод средств',
+        agreement: 'Пользовательское соглашение',
+        policy: 'Политика конфиденциальности',
+        contacts: 'Контакты',
+        articles: 'Статьи'
+      };
+      document.getElementById('sheetTitle').textContent = titles[tab] || 'Документы и статьи';
+      document.getElementById('sheetBody').innerHTML = tabsContent[tab]();
+      document.getElementById('sheetBody').scrollTop = 0;
+    }
+
+    function openArticle(id) {
+      const a = articles[id];
+      if (!a) return;
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === 'articles');
+      });
+      document.getElementById('sheetTitle').textContent = a.title;
+      document.getElementById('sheetBody').innerHTML = `
+        <span class="badge">${a.badge}</span>
+        <h1 class="article-h1">${a.title}</h1>
+        ${a.html}
+        <div class="section-card" style="margin-top:18px">
+          <div class="section-heading">Читайте также</div>
+          <div class="list-item" onclick="openArticle('balance')">
+            <div><p class="item-title">Баланс под контролем</p><p class="item-sub">Чтобы игра оставалась игрой</p></div>
+            <span class="chevron">›</span>
+          </div>
+          <div class="list-item" onclick="openArticle('random')">
+            <div><p class="item-title">Доверяй рандому</p><p class="item-sub">Почему итог известен до ставки</p></div>
+            <span class="chevron">›</span>
+          </div>
+        </div>
+      `;
+      document.getElementById('sheetBody').scrollTop = 0;
+    }
+
+    function scrollToId(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function openSupportBot() {
+      const url = 'https://t.me/Anmihelpbot';
+      if (tg && typeof tg.openTelegramLink === 'function') tg.openTelegramLink(url);
+      else window.open(url, '_blank');
+    }
+  
+  </script>
+
+  <script>window.ANMI_RULES_V2 = (function(){ var RULES_DATA = {
+        uk: {
+          docTitle: 'AnMi Bot — КОРИСТУВАЦЬКА УГОДА',
+          version: 'Версія документа: 1.0',
+          effective: 'Дата набрання чинності: 19.12.2026',
+          intro: 'Ця Користувацька угода (далі — «Угода») визначає правила використання AnMi Bot, його ігрових функцій, внутрішньої валюти AnMi Coin, системи енергії, кейсів, подарунків, завдань та інших можливостей. Використовуючи AnMi Bot, користувач підтверджує, що ознайомився з цією Угодою та погоджується дотримуватися її положень.',
+          thanksTitle: 'ДЯКУЄМО, ЩО ТИ З НАМИ! ❤️',
+          thanksSub: 'Грай, заробляй AnMi Coin, відкривай кейси та збирай подарунки разом з AnMi Bot! 🎁',
+          sections: [
+            { n: '1', t: 'Загальні положення', p: ['1.1. AnMi Bot — це інтерактивна гра у форматі Telegram Mini App, яка дозволяє користувачам заробляти внутрішню валюту, виконувати завдання, покращувати ігрові показники та отримувати різноманітні нагороди.', '1.2. Основною валютою гри є AnMi Coin (далі — «Монети»).', '1.3. Участь у грі є добровільною.', '1.4. Користувач зобов\'язується використовувати гру виключно законними способами.', '1.5. Адміністрація AnMi Bot забезпечує роботу гри, її технічну підтримку та розвиток.', '1.6. Адміністрація має право змінювати функціонал, дизайн, механіки та умови гри.', '1.7. Усі зміни цієї Угоди публікуються в доступному для користувачів місці.'] },
+            { n: '2', t: 'Обліковий запис та баланс', p: ['2.1. Для використання AnMi Bot користувач повинен мати Telegram-акаунт.', '2.2. Кожному користувачу створюється індивідуальний ігровий профіль.', '2.3. У профілі можуть відображатися:'], list: ['баланс AnMi Coin;', 'кількість Telegram Stars;', 'рівень користувача;', 'сила тапу;', 'кількість енергії;', 'кількість отриманих подарунків;', 'статистика та досягнення.'], p2: ['2.4. Користувач самостійно відповідає за безпеку свого Telegram-акаунта.', '2.5. Забороняється продавати, передавати або здавати в оренду ігровий акаунт без дозволу адміністрації.', '2.6. У разі технічної помилки адміністрація має право виправити неправильно нарахований баланс із належною перевіркою.'] },
+            { n: '3', t: 'Завдання та заробіток', p: ['3.1. У грі можуть бути доступні щоденні, звичайні, спеціальні та партнерські завдання.', '3.2. За виконання завдань користувач може отримувати AnMi Coin, енергію, досвід або інші нагороди.', '3.3. Нагорода нараховується після успішного підтвердження виконання завдання.', '3.4. Користувач повинен виконувати завдання відповідно до зазначених умов.', '3.5. Забороняється використовувати фальшиві підписки, підроблені акаунти або інші способи обману системи.', '3.6. Адміністрація має право відмовити в нарахуванні нагороди, якщо завдання не було виконано належним чином.'] },
+            { n: '4', t: 'Друзі та реферальна система', p: ['4.1. AnMi Bot може містити реферальну систему для запрошення друзів.', '4.2. Користувач може запрошувати інших учасників за допомогою персонального реферального посилання.', '4.3. За запрошення друзів користувач може отримувати бонуси відповідно до умов реферальної програми.', '4.4. Розмір бонусів та умови їх отримання визначаються адміністрацією.', '4.5. Забороняється створювати фальшиві акаунти або штучно збільшувати кількість запрошених користувачів.', '4.6. Адміністрація має право скасувати неправомірно отримані реферальні бонуси.'] },
+            { n: '5', t: 'Ігровий процес та чесна гра', p: ['5.1. Основною механікою AnMi Bot є натискання на центральну ігрову монету.', '5.2. За кожне натискання користувач отримує AnMi Coin відповідно до своєї сили тапу.', '5.3. Сила тапу може покращуватися за допомогою спеціальних ігрових можливостей.', '5.4. Для здійснення натискань використовується енергія.', '5.5. Енергія може відновлюватися автоматично або поповнюватися за допомогою доступних ігрових функцій.', '5.6. У грі можуть бути доступні щоденні безкоштовні кейси та кейси, які відкриваються за внутрішню валюту або Telegram Stars.', '5.7. Результат відкриття кейса визначається випадковим способом відповідно до встановлених умов.', '5.8. Перед відкриттям платного кейса користувачу повинна бути доступна інформація про можливі нагороди, їхню ймовірність та умови отримання.', '5.9. Забороняється використовувати ботів, автоклікери, скрипти, експлойти та інші засоби для отримання нечесної переваги.', '5.10. Адміністрація має право перевіряти підозрілу ігрову активність.'] },
+            { n: '6', t: 'Подарунки, предмети та кейси', p: ['6.1. У AnMi Bot можуть бути доступні різноманітні подарунки, колекційні предмети, скіни та інші нагороди.', '6.2. Подарунки можуть отримуватися через відкриття кейсів, виконання завдань, участь в акціях та інші ігрові механіки.', '6.3. Кожен кейс може містити власний перелік нагород та ймовірностей їх отримання.', '6.4. Деякі предмети можуть бути рідкісними або доступними лише протягом обмеженого часу.', '6.5. Внутрішньоігрові подарунки AnMi Bot не є автоматично справжніми Telegram Gifts.', '6.6. Передача справжніх Telegram Gifts можлива лише за наявності відповідної офіційної технічної інтеграції.', '6.7. Можливість обміну, продажу або передачі предметів залежить від фактично реалізованого функціоналу гри.'] },
+            { n: '7', t: 'Поповнення та платежі', p: ['7.1. У грі можуть використовуватися AnMi Coin та Telegram Stars.', '7.2. AnMi Coin — це внутрішня ігрова валюта, призначена для використання в межах AnMi Bot.', '7.3. Внутрішні монети можуть отримуватися за натискання, виконання завдань, участь у подіях та іншими способами.', '7.4. Оплата цифрових товарів і послуг усередині Telegram Mini App здійснюється за допомогою Telegram Stars відповідно до правил Telegram.', '7.5. Поповнення балансу відбувається після підтвердження успішного платежу.', '7.6. Користувач повинен використовувати лише власні або належним чином дозволені платіжні засоби.', '7.7. AnMi Coin не є офіційною криптовалютою, електронними грошима або банківським депозитом.', '7.8. Можливість виведення коштів або обміну внутрішніх монет на інші активи не гарантується, якщо така функція окремо не реалізована та не оголошена адміністрацією.'] },
+            { n: '8', t: 'Повернення платежів', p: ['8.1. Повернення платежів здійснюється відповідно до правил платформи оплати та чинного законодавства.', '8.2. Якщо користувач здійснив оплату, але не отримав придбаний товар через технічну помилку, він може звернутися до служби підтримки.', '8.3. Для перевірки платежу адміністрація може запросити ідентифікатор транзакції або іншу інформацію, необхідну для її пошуку.', '8.4. Адміністрація розглядає звернення щодо помилкових платежів у розумний строк.', '8.5. Цей розділ не обмежує права користувача на повернення коштів, передбачені законодавством.'] },
+            { n: '9', t: 'Мультиакаунти та порушення', p: ['9.1. Забороняється використовувати сторонні програми для автоматизації ігрового процесу.', '9.2. Забороняється використовувати помилки гри для отримання неправомірної вигоди.', '9.3. Забороняється втручатися в роботу серверів, баз даних або програмного коду AnMi Bot.', '9.4. Забороняється використовувати фальшиві акаунти для маніпуляцій із реферальною системою.', '9.5. Забороняється продавати або купувати ігрові акаунти з метою обходу обмежень гри.', '9.6. У разі порушення правил адміністрація може застосувати попередження, тимчасове обмеження функцій або блокування акаунта.', '9.7. У разі блокування користувач має право звернутися до підтримки для перегляду рішення.'] },
+            { n: '10', t: 'Перевірка та безпека', p: ['10.1. Адміністрація може використовувати автоматизовані системи для виявлення шахрайства та підозрілої активності.', '10.2. Для забезпечення безпеки можуть перевірятися ігрові дії, історія платежів та необхідні технічні дані.', '10.3. Користувач зобов\'язаний не передавати стороннім особам паролі, коди підтвердження та інші конфіденційні дані.', '10.4. Адміністрація ніколи не повинна вимагати пароль від Telegram-акаунта користувача.', '10.5. У разі виявлення підозрілої активності адміністрація може тимчасово обмежити окремі функції для проведення перевірки.', '10.6. Персональні дані користувачів обробляються відповідно до Політики конфіденційності AnMi Bot.'] },
+            { n: '11', t: 'Заключні положення', p: ['11.1. Адміністрація має право вносити зміни до цієї Угоди.', '11.2. Оновлена редакція Угоди публікується в AnMi Bot.', '11.3. Користувач самостійно відповідає за ознайомлення з актуальною редакцією Угоди.', '11.4. Якщо будь-яке положення Угоди суперечить чинному законодавству, застосовуються відповідні норми законодавства.', '11.5. Усі спірні питання вирішуються шляхом звернення до служби підтримки або в порядку, передбаченому законодавством.', '11.6. Використовуючи AnMi Bot, користувач підтверджує свою згоду з цією Угодою.'] }
+          ]
+        },
+        ru: {
+          docTitle: 'AnMi Bot — ПОЛЬЗОВАТЕЛЬСКОЕ СОГЛАШЕНИЕ',
+          version: 'Версия документа: 1.0',
+          effective: 'Дата вступления в силу: 19.12.2026',
+          intro: 'Настоящее Пользовательское соглашение (далее — «Соглашение») определяет правила использования AnMi Bot, его игровых функций, внутренней валюты AnMi Coin, системы энергии, кейсов, подарков, заданий и других возможностей. Используя AnMi Bot, пользователь подтверждает, что ознакомился с настоящим Соглашением и согласен соблюдать его положения.',
+          thanksTitle: 'СПАСИБО, ЧТО ТЫ С НАМИ! ❤️',
+          thanksSub: 'Играй, зарабатывай AnMi Coin, открывай кейсы и собирай подарки вместе с AnMi Bot! 🎁',
+          sections: [
+            { n: '1', t: 'Общие положения', p: ['1.1. AnMi Bot — это интерактивная игра в формате Telegram Mini App, которая позволяет пользователям зарабатывать внутреннюю валюту, выполнять задания, улучшать игровые показатели и получать различные награды.', '1.2. Основной валютой игры является AnMi Coin (далее — «Монеты»).', '1.3. Участие в игре является добровольным.', '1.4. Пользователь обязуется использовать игру исключительно законными способами.', '1.5. Администрация AnMi Bot обеспечивает работу игры, её техническую поддержку и развитие.', '1.6. Администрация имеет право изменять функционал, дизайн, игровые механики и условия игры.', '1.7. Все изменения настоящего Соглашения публикуются в доступном для пользователей месте.'] },
+            { n: '2', t: 'Учётная запись и баланс', p: ['2.1. Для использования AnMi Bot пользователь должен иметь Telegram-аккаунт.', '2.2. Каждому пользователю создаётся индивидуальный игровой профиль.', '2.3. В профиле могут отображаться:'], list: ['баланс AnMi Coin;', 'количество Telegram Stars;', 'уровень пользователя;', 'сила тапа;', 'количество энергии;', 'количество полученных подарков;', 'статистика и достижения.'], p2: ['2.4. Пользователь самостоятельно несёт ответственность за безопасность своего Telegram-аккаунта.', '2.5. Запрещается продавать, передавать или сдавать в аренду игровой аккаунт без разрешения администрации.', '2.6. В случае технической ошибки администрация имеет право исправить неправильно начисленный баланс после соответствующей проверки.'] },
+            { n: '3', t: 'Задания и заработок', p: ['3.1. В игре могут быть доступны ежедневные, обычные, специальные и партнёрские задания.', '3.2. За выполнение заданий пользователь может получать AnMi Coin, энергию, опыт или другие награды.', '3.3. Награда начисляется после успешного подтверждения выполнения задания.', '3.4. Пользователь должен выполнять задания в соответствии с указанными условиями.', '3.5. Запрещается использовать фальшивые подписки, поддельные аккаунты или другие способы обмана системы.', '3.6. Администрация имеет право отказать в начислении награды, если задание не было выполнено надлежащим образом.'] },
+            { n: '4', t: 'Друзья и реферальная система', p: ['4.1. AnMi Bot может содержать реферальную систему для приглашения друзей.', '4.2. Пользователь может приглашать других участников с помощью персональной реферальной ссылки.', '4.3. За приглашение друзей пользователь может получать бонусы в соответствии с условиями реферальной программы.', '4.4. Размер бонусов и условия их получения определяются администрацией.', '4.5. Запрещается создавать фальшивые аккаунты или искусственно увеличивать количество приглашённых пользователей.', '4.6. Администрация имеет право отменить неправомерно полученные реферальные бонусы.'] },
+            { n: '5', t: 'Игровой процесс и честная игра', p: ['5.1. Основной механикой AnMi Bot является нажатие на центральную игровую монету.', '5.2. За каждое нажатие пользователь получает AnMi Coin в соответствии со своей силой тапа.', '5.3. Сила тапа может улучшаться с помощью специальных игровых возможностей.', '5.4. Для совершения нажатий используется энергия.', '5.5. Энергия может восстанавливаться автоматически или пополняться с помощью доступных игровых функций.', '5.6. В игре могут быть доступны ежедневные бесплатные кейсы и кейсы, которые открываются за внутреннюю валюту или Telegram Stars.', '5.7. Результат открытия кейса определяется случайным образом в соответствии с установленными условиями.', '5.8. Перед открытием платного кейса пользователю должна быть доступна информация о возможных наградах, вероятности их получения и условиях.', '5.9. Запрещается использовать ботов, автокликеры, скрипты, эксплойты и другие средства для получения нечестного преимущества.', '5.10. Администрация имеет право проверять подозрительную игровую активность.'] },
+            { n: '6', t: 'Подарки, предметы и кейсы', p: ['6.1. В AnMi Bot могут быть доступны различные подарки, коллекционные предметы, скины и другие награды.', '6.2. Подарки могут получаться через открытие кейсов, выполнение заданий, участие в акциях и другие игровые механики.', '6.3. Каждый кейс может содержать собственный список наград и вероятностей их получения.', '6.4. Некоторые предметы могут быть редкими или доступными только в течение ограниченного времени.', '6.5. Внутриигровые подарки AnMi Bot автоматически не являются настоящими Telegram Gifts.', '6.6. Передача настоящих Telegram Gifts возможна только при наличии соответствующей официальной технической интеграции.', '6.7. Возможность обмена, продажи или передачи предметов зависит от фактически реализованного функционала игры.'] },
+            { n: '7', t: 'Пополнение и платежи', p: ['7.1. В игре могут использоваться AnMi Coin и Telegram Stars.', '7.2. AnMi Coin — это внутренняя игровая валюта, предназначенная для использования в рамках AnMi Bot.', '7.3. Внутренние монеты могут получаться за нажатия, выполнение заданий, участие в событиях и другими способами.', '7.4. Оплата цифровых товаров и услуг внутри Telegram Mini App осуществляется с помощью Telegram Stars в соответствии с правилами Telegram.', '7.5. Пополнение баланса происходит после подтверждения успешного платежа.', '7.6. Пользователь должен использовать только собственные или надлежащим образом разрешённые платёжные средства.', '7.7. AnMi Coin не является официальной криптовалютой, электронными деньгами или банковским депозитом.', '7.8. Возможность вывода средств или обмена внутренних монет на другие активы не гарантируется, если такая функція отдельно не реализована и не объявлена администрацией.'] },
+            { n: '8', t: 'Возврат платежей', p: ['8.1. Возврат платежей осуществляется в соответствии с правилами платёжной платформы и действующим законодательством.', '8.2. Если пользователь совершил оплату, но не получил приобретённый товар из-за технической ошибки, он может обратиться в службу поддержки.', '8.3. Для проверки платежа администрация может запросить идентификатор транзакції или другую информацию, необходимую для её поиска.', '8.4. Администрация рассматривает обращения по ошибочным платежам в разумные сроки.', '8.5. Настоящий раздел не ограничивает права пользователя на возврат средств, предусмотренные законодательством.'] },
+            { n: '9', t: 'Мультиаккаунты и нарушения', p: ['9.1. Запрещается использовать сторонние программы для автоматизации игрового процесса.', '9.2. Запрещается использовать ошибки игры для получения неправомерной выгоды.', '9.3. Запрещается вмешиваться в работу серверов, баз данных или программного кода AnMi Bot.', '9.4. Запрещается использовать фальшивые аккаунты для манипуляций с реферальной системой.', '9.5. Запрещается продавать или покупать игровые аккаунты с целью обхода игровых ограничений.', '9.6. В случае нарушения правил администрация может применить предупреждение, временное ограничение функций или блокировку аккаунта.', '9.7. В случае блокировки пользователь имеет право обратиться в службу поддержки для пересмотра решения.'] },
+            { n: '10', t: 'Проверка и безопасность', p: ['10.1. Администрация может использовать автоматизированные системы для выявления мошенничества и подозрительной активности.', '10.2. Для обеспечения безопасности могут проверяться игровые действия, история платежей и необходимые технические данные.', '10.3. Пользователь обязан не передавать третьим лицам пароли, коды подтверждения и другие конфиденциальные данные.', '10.4. Администрация никогда не должна запрашивать пароль от Telegram-аккаунта пользователя.', '10.5. При обнаружении подозрительной активности администрация может временно ограничить отдельные функции для проведения проверки.', '10.6. Персональные данные пользователей обрабатываются в соответствии с Политикой конфиденциальности AnMi Bot.'] },
+            { n: '11', t: 'Заключительные положения', p: ['11.1. Администрация имеет право вносить изменения в настоящее Соглашение.', '11.2. Обновлённая редакция Соглашения публикуется в AnMi Bot.', '11.3. Пользователь самостоятельно несёт ответственность за ознакомление с актуальной редакцией Соглашения.', '11.4. Если какое-либо положение Соглашения противоречит действующему законодательству, применяются соответствующие нормы законодательства.', '11.5. Все спорные вопросы решаются путём обращения в службу поддержки или в порядке, предусмотренном законодательством.', '11.6. Используя AnMi Bot, пользователь подтверждает своё согласие с настоящим Соглашением.'] }
+          ]
+        },
+        en: {
+          docTitle: 'AnMi Bot — USER AGREEMENT',
+          version: 'Document version: 1.0',
+          effective: 'Effective date: 19.12.2026',
+          intro: 'This User Agreement (hereinafter referred to as the "Agreement") establishes the rules for using AnMi Bot, its gaming features, the internal currency AnMi Coin, the energy system, cases, gifts, tasks, and other available features. By using AnMi Bot, the user confirms that they have read this Agreement and agree to comply with its provisions.',
+          thanksTitle: 'THANK YOU FOR BEING WITH US! ❤️',
+          thanksSub: 'Play, earn AnMi Coin, open cases, and collect gifts together with AnMi Bot! 🎁',
+          sections: [
+            { n: '1', t: 'General Provisions', p: ['1.1. AnMi Bot is an interactive game in the form of a Telegram Mini App that allows users to earn in-game currency, complete tasks, improve their game statistics, and receive various rewards.', '1.2. The main currency of the game is AnMi Coin (hereinafter referred to as "Coins").', '1.3. Participation in the game is voluntary.', '1.4. The user agrees to use the game only for lawful purposes.', '1.5. The AnMi Bot Administration is responsible for operating, maintaining, and developing the game.', '1.6. The Administration reserves the right to modify the functionality, design, game mechanics, and terms of the game.', '1.7. All changes to this Agreement will be published in a place accessible to users.'] },
+            { n: '2', t: 'Account and Balance', p: ['2.1. To use AnMi Bot, the user must have a Telegram account.', '2.2. Each user is provided with an individual gaming profile.', '2.3. The profile may display:'], list: ['AnMi Coin balance;', 'Telegram Stars balance;', 'user level;', 'tap power;', 'energy amount;', 'number of received gifts;', 'statistics and achievements.'], p2: ['2.4. The user is solely responsible for the security of their Telegram account.', '2.5. Selling, transferring, or renting out a gaming account without the Administration\'s permission is prohibited.', '2.6. In the event of a technical error, the Administration reserves the right to correct an incorrectly credited balance after an appropriate review.'] },
+            { n: '3', t: 'Tasks and Earnings', p: ['3.1. The game may offer daily, regular, special, and partner tasks.', '3.2. By completing tasks, users may receive AnMi Coin, energy, experience points, or other rewards.', '3.3. Rewards are credited after successful verification of task completion.', '3.4. Users must complete tasks in accordance with the specified requirements.', '3.5. Using fake subscriptions, fraudulent accounts, or other methods of deceiving the system is prohibited.', '3.6. The Administration reserves the right to refuse to issue a reward if a task has not been properly completed.'] },
+            { n: '4', t: 'Friends and Referral System', p: ['4.1. AnMi Bot may include a referral system that allows users to invite friends.', '4.2. Users may invite other participants using their personal referral link.', '4.3. Users may receive bonuses for inviting friends in accordance with the terms of the referral program.', '4.4. The amount of bonuses and the conditions for receiving them are determined by the Administration.', '4.5. Creating fake accounts or artificially increasing the number of invited users is prohibited.', '4.6. The Administration reserves the right to revoke improperly obtained referral bonuses.'] },
+            { n: '5', t: 'Gameplay and Fair Play', p: ['5.1. The main mechanic of AnMi Bot is tapping the central in-game coin.', '5.2. For each tap, the user receives AnMi Coin according to their tap power.', '5.3. Tap power can be upgraded using special in-game features.', '5.4. Energy is required to perform taps.', '5.5. Energy may regenerate automatically or be replenished using available in-game features.', '5.6. The game may offer daily free cases and cases that can be opened using internal currency or Telegram Stars.', '5.7. Case-opening results are determined randomly in accordance with the established conditions.', '5.8. Before opening a paid case, users must be provided with information about possible rewards, their probabilities, and the conditions for obtaining them.', '5.9. Using bots, auto-clickers, scripts, exploits, or other tools to gain an unfair advantage is prohibited.', '5.10. The Administration reserves the right to investigate suspicious gaming activity.'] },
+            { n: '6', t: 'Gifts, Items, and Cases', p: ['6.1. AnMi Bot may offer various gifts, collectible items, skins, and other rewards.', '6.2. Gifts may be obtained by opening cases, completing tasks, participating in promotions, and using other game mechanics.', '6.3. Each case may contain its own list of rewards and their respective probabilities.', '6.4. Some items may be rare or available only for a limited period.', '6.5. In-game gifts in AnMi Bot are not automatically considered actual Telegram Gifts.', '6.6. The transfer of actual Telegram Gifts is possible only if the appropriate official technical integration is available.', '6.7. The possibility of exchanging, selling, or transferring items depends on the functionality actually implemented in the game.'] },
+            { n: '7', t: 'Top-Ups and Payments', p: ['7.1. AnMi Bot may use AnMi Coin and Telegram Stars.', '7.2. AnMi Coin is an internal in-game currency intended for use within AnMi Bot.', '7.3. Internal coins may be earned through tapping, completing tasks, participating in events, and other available activities.', '7.4. Payments for digital goods and services within the Telegram Mini App are made using Telegram Stars in accordance with Telegram\'s rules.', '7.5. The balance is credited after successful payment confirmation.', '7.6. Users must use only their own payment methods or payment methods they are properly authorized to use.', '7.7. AnMi Coin is not an official cryptocurrency, electronic money, or a bank deposit.', '7.8. The ability to withdraw funds or exchange internal coins for other assets is not guaranteed unless such a feature is separately implemented and announced by the Administration.'] },
+            { n: '8', t: 'Payment Refunds', p: ['8.1. Refunds are processed in accordance with the payment platform\'s rules and applicable law.', '8.2. If a user makes a payment but does not receive the purchased item due to a technical error, they may contact customer support.', '8.3. To verify a payment, the Administration may request a transaction ID or other information necessary to locate it.', '8.4. The Administration reviews requests concerning incorrect payments within a reasonable period of time.', '8.5. This section does not restrict the user\'s right to refunds as provided by applicable law.'] },
+            { n: '9', t: 'Multiple Accounts and Violations', p: ['9.1. Using third-party programs to automate gameplay is prohibited.', '9.2. Exploiting game errors to obtain an unfair benefit is prohibited.', '9.3. Interfering with the operation of AnMi Bot servers, databases, or source code is prohibited.', '9.4. Using fake accounts to manipulate the referral system is prohibited.', '9.5. Selling or purchasing gaming accounts to bypass game restrictions is prohibited.', '9.6. In the event of a violation of the rules, the Administration may issue a warning, temporarily restrict certain features, or suspend the account.', '9.7. If an account is suspended, the user has the right to contact customer support to request a review of the decision.'] },
+            { n: '10', t: 'Verification and Security', p: ['10.1. The Administration may use automated systems to detect fraud and suspicious activity.', '10.2. To ensure security, in-game actions, payment history, and necessary technical data may be reviewed.', '10.3. Users must not share their passwords, verification codes, or other confidential information with third parties.', '10.4. The Administration must never request a user\'s Telegram account password.', '10.5. If suspicious activity is detected, the Administration may temporarily restrict certain features while an investigation is conducted.', '10.6. Users\' personal data is processed in accordance with the AnMi Bot Privacy Policy.'] },
+            { n: '11', t: 'Final Provisions', p: ['11.1. The Administration reserves the right to make changes to this Agreement.', '11.2. The updated version of the Agreement will be published in AnMi Bot.', '11.3. Users are responsible for familiarizing themselves with the current version of the Agreement.', '11.4. If any provision of this Agreement conflicts with applicable law, the relevant legal provisions shall apply.', '11.5. All disputes shall be resolved by contacting customer support or in accordance with the procedures established by applicable law.', '11.6. By using AnMi Bot, the user confirms their agreement with these terms.'] }
+          ]
+        }
+      }; return RULES_DATA; })();</script>
 </body>
 </html>
