@@ -427,13 +427,13 @@
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.82);
-      z-index: 10000;
+      z-index: 22000;
       align-items: center;
       justify-content: center;
       padding: 16px;
     }
     .modal-bg.open { display: flex; overflow-y: auto; align-items: flex-start; }
-    #infoModal { z-index: 20000; }
+    #infoModal { z-index: 24000; }
     .modal {
       width: 100%;
       max-width: 360px;
@@ -547,6 +547,7 @@
     .promo-box { display: flex; gap: 8px; margin-bottom: 10px; }
     .promo-inp {
       flex: 1;
+      min-width: 0;
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 10px;
@@ -603,6 +604,8 @@
       right: 0;
       bottom: 0;
       z-index: 9999;
+      pointer-events: auto;
+      touch-action: manipulation;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       background: #141419;
@@ -619,6 +622,9 @@
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
+      pointer-events: auto;
+      touch-action: manipulation;
+      user-select: none;
     }
     .tab.active {
       background: rgba(245, 158, 11, 0.22);
@@ -768,7 +774,7 @@
       top: 14px;
       left: 50%;
       transform: translateX(-50%) translateY(-140%);
-      z-index: 25000;
+      z-index: 26000;
       width: calc(100% - 28px);
       max-width: 390px;
       background: linear-gradient(135deg, #2d1f47 0%, #1b1729 100%);
@@ -1039,6 +1045,13 @@
       color: #121216;
       border-color: #f59e0b;
     }
+
+    .p-user-left { min-width: 0; flex: 1; }
+    .p-user-row .btn { flex-shrink: 0; white-space: nowrap; }
+    .p-balance-card { width: 100%; }
+    .p-actions-2 { width: 100%; }
+    .p-menu-left { min-width: 0; flex: 1; }
+    .p-menu-title, .p-menu-sub { overflow-wrap: anywhere; }
   </style>
 </head>
 <body>
@@ -1432,6 +1445,146 @@
       if (sp) sp.classList.add('hide');
     }, 2500);
   </script>
+<div class="profile-screen" id="profilePage" aria-hidden="true">
+    <div class="profile-wrap">
+      <div class="profile-header-row">
+        <div class="profile-header-left">
+          <button class="close-x" id="closeProfilePageBtn" type="button" title="Назад">✕</button>
+          <h2 style="margin:0;">Профиль</h2>
+        </div>
+        <button class="fair-pill" id="pageFairBtn" type="button">🛡️ Честная игра</button>
+      </div>
+
+      <div class="p-panel">
+        <div class="p-user-row">
+          <div class="p-user-left">
+            <div class="p-avatar-lg" id="pageProfileAvatar">Г</div>
+            <div>
+              <div style="font-size:18px;font-weight:900;" id="pageProfileName">Игрок</div>
+              <div class="muted" id="pageProfileFriends">Друзей: 0</div>
+            </div>
+          </div>
+          <button class="btn btn-sec" id="pageInviteBtn" type="button">+ Друг</button>
+        </div>
+
+        <div class="p-balance-card">
+          <div class="muted" style="margin-top:0;">Баланс</div>
+          <div class="p-balance-stars" id="pageStarsVal">⭐ 0</div>
+          <div class="muted" id="pageCoinsTapsVal">🪙 50 · Тапов: 0</div>
+        </div>
+
+        <div class="promo-box">
+          <input class="promo-inp" id="pagePromoInput" type="text" placeholder="Промокод (ANMI100)" />
+          <button class="btn" id="pagePromoBtn" type="button">Промокод</button>
+        </div>
+        <div class="muted" id="pagePromoMsg" style="margin-bottom:10px;"></div>
+
+        <div class="p-actions-2">
+          <button class="btn" id="pageTopupBtn" type="button">+ Пополнить</button>
+          <button class="p-btn-withdraw" id="pageWithdrawBtn" type="button">📤 Вывести</button>
+        </div>
+
+        <button class="p-menu-item" id="pageLeagueCard" type="button">
+          <div class="p-menu-left">
+            <div class="p-menu-icon" id="pageLeagueIcon">🥉</div>
+            <div>
+              <div class="p-menu-title" id="pageLeagueTitle">Bronze</div>
+              <div class="p-menu-sub" id="pageLeagueSub">До Silver: 5 000</div>
+            </div>
+          </div>
+          <span class="p-chev">›</span>
+        </button>
+      </div>
+
+      <div class="p-panel">
+        <button class="p-menu-item" data-info="support" type="button">
+          <div class="p-menu-left">
+            <div class="p-menu-icon">🎧</div>
+            <div>
+              <div class="p-menu-title">Поддержка</div>
+              <div class="p-menu-sub">@Anmihelpbot · Вопросы об игре, пополнении и выводе</div>
+            </div>
+          </div>
+          <span class="p-chev">›</span>
+        </button>
+
+        <button class="p-menu-item" data-info="rules" type="button">
+          <div class="p-menu-left">
+            <div class="p-menu-icon">📜</div>
+            <div>
+              <div class="p-menu-title">Правила #2</div>
+              <div class="p-menu-sub">Пользовательское соглашение AnMi Bot (v1.0)</div>
+            </div>
+          </div>
+          <span class="p-chev">›</span>
+        </button>
+
+        <button class="p-menu-item" data-info="fair" type="button">
+          <div class="p-menu-left">
+            <div class="p-menu-icon">🛡️</div>
+            <div>
+              <div class="p-menu-title">Честная игра</div>
+              <div class="p-menu-sub">Сиды клиента и проверка кейсов</div>
+            </div>
+          </div>
+          <span class="p-chev">›</span>
+        </button>
+      </div>
+
+      <div class="p-panel">
+        <div class="p-sec-head">
+          <div style="font-size:16px;font-weight:900;">🎒 Инвентарь</div>
+          <button class="p-all-pill" id="pageInvAllBtn" type="button">Все ›</button>
+        </div>
+        <div class="muted" id="pageInvPreview">Хранилище пусто</div>
+
+        <div style="font-size:15px;font-weight:800;margin-top:14px;">📊 Рекорды и кейсы</div>
+        <div class="p-records-grid">
+          <div class="p-rec-card">
+            <div class="p-rec-lbl">Макс. звёзд</div>
+            <div class="p-rec-val" id="pageRecStars">0 ⭐</div>
+          </div>
+          <div class="p-rec-card">
+            <div class="p-rec-lbl">Макс. монет</div>
+            <div class="p-rec-val" id="pageRecCoins">50 🪙</div>
+          </div>
+          <div class="p-rec-card">
+            <div class="p-rec-lbl">Макс. тапов</div>
+            <div class="p-rec-val" id="pageRecTaps">0</div>
+          </div>
+          <div class="p-rec-card">
+            <div class="p-rec-lbl">Любимый кейс</div>
+            <div class="p-rec-val" id="pageFavCase">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-panel">
+        <div style="font-size:15px;font-weight:800;">🌐 Язык игры / Правил</div>
+        <div class="p-lang-grid">
+          <button class="p-lang-btn" data-set-lang="uk" type="button">🇺🇦 УКР</button>
+          <button class="p-lang-btn active" data-set-lang="ru" type="button">🇷🇺 РУС</button>
+          <button class="p-lang-btn" data-set-lang="en" type="button">🇺🇸 EN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  </div>
+  <div class="modal-bg" id="infoModal">
+    <div class="modal">
+      <div class="item-modal-head">
+        <h3 class="item-modal-title" id="infoModalTitle">Информация</h3>
+        <button class="close-x" id="closeInfoModalBtn" type="button">✕</button>
+      </div>
+      <div class="muted" id="infoModalBody" style="text-align:left;line-height:1.5;margin-bottom:14px;"></div>
+      <div class="modal-actions">
+        <button class="btn" id="infoActionBtn" type="button" style="display:none;">Открыть @Anmihelpbot</button>
+        <button class="btn btn-sec" id="closeInfoModalOk" type="button">Закрыть</button>
+      </div>
+    </div>
+  </div>
   <script>
     (function () {
       var STORAGE_KEY = 'anmi_tap_clean_v4';
@@ -1663,7 +1816,7 @@
           regSpeedTitle: 'Скорость энергии',
           regSpeedInfo: 'Зараз: +{reg}/сек | Ціна: {cost} 🪙',
           botTitle: 'Tap Bot (Автоклікер)',
-          botLocked: 'Відкривається з Silver | Ціна: 20 000 🪙 🪙',
+          botLocked: 'Відкривається з Silver | Ціна: 20 000 🪙',
           botReady: 'Майнить офлайн до 12 год | Ціна: 20 000 🪙',
           botBought: 'Активний (майнить до 12 год)',
           casesTitle: 'Кейсы',
@@ -2402,6 +2555,10 @@
         }
         syncSoundBtn();
         syncLangBtn();
+        var pLangBtns = document.querySelectorAll('#profilePage [data-set-lang]');
+        for (var pIdx = 0; pIdx < pLangBtns.length; pIdx++) {
+          pLangBtns[pIdx].classList.toggle('active', pLangBtns[pIdx].getAttribute('data-set-lang') === currentLang);
+        }
         lastCatalogSig = '';
         lastDropsSig = '';
       }
@@ -3950,7 +4107,7 @@
       load();
       initTelegram();
       initOnlinePresence();
-      currentLang = 'ru'; try { localStorage.setItem(LANG_KEY, 'ru'); } catch (e) {}
+      currentLang = detectLang(); try { localStorage.setItem(LANG_KEY, currentLang); } catch (e) {}
       applyStaticLang();
       bindEvents();
       renderReelPreview(getCase(selectedCaseId));
@@ -4416,6 +4573,7 @@
         syncProfilePage();
         var pg = $('profilePage');
         if (pg) {
+          pg.style.display = 'block';
           pg.classList.add('open');
           pg.setAttribute('aria-hidden', 'false');
           pg.scrollTop = 0;
@@ -4426,6 +4584,7 @@
         var pg = $('profilePage');
         if (pg) {
           pg.classList.remove('open');
+          pg.style.display = 'none';
           pg.setAttribute('aria-hidden', 'true');
         }
       }
@@ -4436,17 +4595,44 @@
         syncProfilePage();
       };
 
-      var hdrAvatar = $('profileBtn');
-      if (hdrAvatar) {
-        hdrAvatar.onclick = function (e) {
+      document.addEventListener('click', function (e) {
+        var pBtn = e.target && e.target.closest ? e.target.closest('#profileBtn') : null;
+        if (pBtn) {
           e.preventDefault();
-          e.stopImmediatePropagation();
+          e.stopPropagation();
           openProfilePage();
-        };
-      }
+          return;
+        }
+        var cBtn = e.target && e.target.closest ? e.target.closest('#closeProfilePageBtn') : null;
+        if (cBtn) {
+          e.preventDefault();
+          e.stopPropagation();
+          closeProfilePage();
+        }
+      }, true);
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          var infoM = $('infoModal');
+          if (infoM && infoM.classList.contains('open')) {
+            closeModal('infoModal');
+            return;
+          }
+          var profPage = $('profilePage');
+          if (profPage && profPage.classList.contains('open')) {
+            closeProfilePage();
+          }
+        }
+      });
 
       var closeProfilePageBtn = $('closeProfilePageBtn');
       if (closeProfilePageBtn) closeProfilePageBtn.addEventListener('click', closeProfilePage);
+      var profPageBackdrop = $('profilePage');
+      if (profPageBackdrop) {
+        profPageBackdrop.addEventListener('click', function (e) {
+          if (e.target === profPageBackdrop) closeProfilePage();
+        });
+      }
 
       var pageInviteBtn = $('pageInviteBtn');
       if (pageInviteBtn) pageInviteBtn.addEventListener('click', shareInviteLink);
@@ -4519,143 +4705,5 @@
       }, 1000);
     })();
   </script>
-  <div class="profile-screen" id="profilePage" aria-hidden="true">
-    <div class="profile-wrap">
-      <div class="profile-header-row">
-        <div class="profile-header-left">
-          <button class="close-x" id="closeProfilePageBtn" type="button" title="Назад">✕</button>
-          <h2 style="margin:0;">Профиль</h2>
-        </div>
-        <button class="fair-pill" id="pageFairBtn" type="button">🛡️ Честная игра</button>
-      </div>
-
-      <div class="p-panel">
-        <div class="p-user-row">
-          <div class="p-user-left">
-            <div class="p-avatar-lg" id="pageProfileAvatar">Г</div>
-            <div>
-              <div style="font-size:18px;font-weight:900;" id="pageProfileName">Игрок</div>
-              <div class="muted" id="pageProfileFriends">Друзей: 0</div>
-            </div>
-          </div>
-          <button class="btn btn-sec" id="pageInviteBtn" type="button">+ Друг</button>
-        </div>
-
-        <div class="p-balance-card">
-          <div class="muted" style="margin-top:0;">Баланс</div>
-          <div class="p-balance-stars" id="pageStarsVal">⭐ 0</div>
-          <div class="muted" id="pageCoinsTapsVal">🪙 50 · Тапов: 0</div>
-        </div>
-
-        <div class="promo-box">
-          <input class="promo-inp" id="pagePromoInput" type="text" placeholder="Промокод (ANMI100)" />
-          <button class="btn" id="pagePromoBtn" type="button">Промокод</button>
-        </div>
-        <div class="muted" id="pagePromoMsg" style="margin-bottom:10px;"></div>
-
-        <div class="p-actions-2">
-          <button class="btn" id="pageTopupBtn" type="button">+ Пополнить</button>
-          <button class="p-btn-withdraw" id="pageWithdrawBtn" type="button">📤 Вывести</button>
-        </div>
-
-        <button class="p-menu-item" id="pageLeagueCard" type="button">
-          <div class="p-menu-left">
-            <div class="p-menu-icon" id="pageLeagueIcon">🥉</div>
-            <div>
-              <div class="p-menu-title" id="pageLeagueTitle">Bronze</div>
-              <div class="p-menu-sub" id="pageLeagueSub">До Silver: 5 000</div>
-            </div>
-          </div>
-          <span class="p-chev">›</span>
-        </button>
-      </div>
-
-      <div class="p-panel">
-        <button class="p-menu-item" data-info="support" type="button">
-          <div class="p-menu-left">
-            <div class="p-menu-icon">🎧</div>
-            <div>
-              <div class="p-menu-title">Поддержка</div>
-              <div class="p-menu-sub">@Anmihelpbot · Вопросы об игре, пополнении и выводе</div>
-            </div>
-          </div>
-          <span class="p-chev">›</span>
-        </button>
-
-        <button class="p-menu-item" data-info="rules" type="button">
-          <div class="p-menu-left">
-            <div class="p-menu-icon">📜</div>
-            <div>
-              <div class="p-menu-title">Правила #2</div>
-              <div class="p-menu-sub">Пользовательское соглашение AnMi Bot (v1.0)</div>
-            </div>
-          </div>
-          <span class="p-chev">›</span>
-        </button>
-
-        <button class="p-menu-item" data-info="fair" type="button">
-          <div class="p-menu-left">
-            <div class="p-menu-icon">🛡️</div>
-            <div>
-              <div class="p-menu-title">Честная игра</div>
-              <div class="p-menu-sub">Сиды клиента и проверка кейсов</div>
-            </div>
-          </div>
-          <span class="p-chev">›</span>
-        </button>
-      </div>
-
-      <div class="p-panel">
-        <div class="p-sec-head">
-          <div style="font-size:16px;font-weight:900;">🎒 Инвентарь</div>
-          <button class="p-all-pill" id="pageInvAllBtn" type="button">Все ›</button>
-        </div>
-        <div class="muted" id="pageInvPreview">Хранилище пусто</div>
-
-        <div style="font-size:15px;font-weight:800;margin-top:14px;">📊 Рекорды и кейсы</div>
-        <div class="p-records-grid">
-          <div class="p-rec-card">
-            <div class="p-rec-lbl">Макс. звёзд</div>
-            <div class="p-rec-val" id="pageRecStars">0 ⭐</div>
-          </div>
-          <div class="p-rec-card">
-            <div class="p-rec-lbl">Макс. монет</div>
-            <div class="p-rec-val" id="pageRecCoins">50 🪙</div>
-          </div>
-          <div class="p-rec-card">
-            <div class="p-rec-lbl">Макс. тапов</div>
-            <div class="p-rec-val" id="pageRecTaps">0</div>
-          </div>
-          <div class="p-rec-card">
-            <div class="p-rec-lbl">Любимый кейс</div>
-            <div class="p-rec-val" id="pageFavCase">—</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="p-panel">
-        <div style="font-size:15px;font-weight:800;">🌐 Язык игры / Правил</div>
-        <div class="p-lang-grid">
-          <button class="p-lang-btn" data-set-lang="uk" type="button">🇺🇦 УКР</button>
-          <button class="p-lang-btn active" data-set-lang="ru" type="button">🇷🇺 РУС</button>
-          <button class="p-lang-btn" data-set-lang="en" type="button">🇺🇸 EN</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal-bg" id="infoModal">
-    <div class="modal">
-      <div class="item-modal-head">
-        <h3 class="item-modal-title" id="infoModalTitle">Информация</h3>
-        <button class="close-x" id="closeInfoModalBtn" type="button">✕</button>
-      </div>
-      <div class="muted" id="infoModalBody" style="text-align:left;line-height:1.5;margin-bottom:14px;"></div>
-      <div class="modal-actions">
-        <button class="btn" id="infoActionBtn" type="button" style="display:none;">Открыть @Anmihelpbot</button>
-        <button class="btn btn-sec" id="closeInfoModalOk" type="button">Закрыть</button>
-      </div>
-    </div>
-  </div>
 </body>
 </html>
