@@ -1080,7 +1080,7 @@
       </div>
       <div class="stats-right">
         <div class="tag" title="Ігрова валюта">
-          <span id="uCoins" style="display:inline-flex;align-items:center;gap:4px;"><img src="file_00000000094821088bf49180dceb941.png" alt="🪙" style="width:15px;height:15px;border-radius:50%;object-fit:cover;display:inline-block;" onerror="this.outerHTML='<span style=\"font-size:84px;line-height:1;\">🪙</span>'" />0</span>
+          <span id="uCoins">🪙 0</span>
         </div>
         <div class="tag">
           <span id="uStars">⭐ 0</span>
@@ -1099,8 +1099,8 @@
           <div class="muted" id="pow">Сила тапа: +1 за клік</div>
         </div>
 
-        <button class="coin" id="coinBtn" type="button" aria-label="Тапнути монету">
-          <img src="file_00000000094821088bf49180dceb941.png" alt="AnMi Coin" class="coin-symbol" style="width:86%;height:86%;object-fit:contain;border-radius:50%;display:block;pointer-events:none;" onerror="this.outerHTML='<span style=\"font-size:84px;line-height:1;\">🪙</span>'" />
+        <button class="coin" id="coinBtn" type="button" aria-label="Тапнути монету" style="border:none;background:transparent;box-shadow:none;">
+          <img src="file_00000000094821088bf49180dceb941.png" alt="AnMi Coin" style="width:100%;height:100%;object-fit:contain;border-radius:50%;display:block;pointer-events:none;" />
         </button>
 
         <div class="e-box">
@@ -1555,6 +1555,9 @@
       </div>
     </div>
   </div>
+
+
+  </div>
   <div class="modal-bg" id="infoModal">
     <div class="modal">
       <div class="item-modal-head">
@@ -1618,7 +1621,7 @@
           id: 'stars30',
           title: 'Подарки телеграм',
           icon: '⭐',
-          img: 'file_00000000585c82109dded2926168fa4e.png',
+          img: 'img/case-30.png',
           costType: 'stars',
           cost: 30,
           hint: 'Донатний кейс за 30 ⭐ — призи з можливістю продажу',
@@ -1652,7 +1655,7 @@
           id: 'ny_snowmen',
           title: 'Снежная сказка',
           icon: '❄️',
-          img: 'ny-snowmen.png',
+          img: 'img/case-nft.png',
           costType: 'stars',
           cost: 50,
           hint: 'Зимний кейс за 50 ★',
@@ -1670,7 +1673,7 @@
           id: 'ny_frost',
           title: 'Морозный сюрприз',
           icon: '🌨️',
-          img: 'ny-frost.png',
+          img: 'img/case-nft.png',
           costType: 'stars',
           cost: 65,
           hint: 'Зимний кейс за 65 ★',
@@ -1936,7 +1939,7 @@
             'Льодяник': 'Льодяник',
             'Кава': 'Кава',
             'Фламінго': 'Фламінго',
-            'Діамант': 'Diamond',
+            'Діамант': 'Алмаз',
             'Алмаз': 'Алмаз',
             'Кубок': 'Кубок',
             'Шампанське': 'Шампанське',
@@ -2110,7 +2113,7 @@
             'Льодяник': 'Lollipop',
             'Кава': 'Coffee',
             'Фламінго': 'Flamingo',
-            'Діамант': 'Diamond',
+            'Діамант': 'Алмаз',
             'Алмаз': 'Алмаз',
             'Кубок': 'Trophy',
             'Шампанське': 'Champagne',
@@ -2276,7 +2279,7 @@
             'Льодяник': 'Леденец',
             'Кава': 'Кофе',
             'Фламінго': 'Фламинго',
-            'Діамант': 'Diamond',
+            'Діамант': 'Алмаз',
             'Алмаз': 'Алмаз',
             'Кубок': 'Кубок',
             'Шампанське': 'Шампанское',
@@ -3032,7 +3035,7 @@
       function renderCases() {
         var catalog = $('caseCatalog');
         if (catalog) {
-          var sigParts = [selectedCaseId, state.coins, state.en, state.stars, state.friends, state.nftCaseOpensUsed, currentLang];
+          var sigParts = [selectedCaseId, state.coins, state.en, state.stars];
           var html = '';
           for (var i = 0; i < CASES.length; i++) {
             var c = CASES[i];
@@ -3188,10 +3191,7 @@
         checkLeagueProgress();
         var lg = getLeague(state.bal);
         setText('bal', String(state.bal));
-        var uCoinsEl = $('uCoins');
-        if (uCoinsEl) {
-          uCoinsEl.innerHTML = '<img src="file_00000000094821088bf49180dceb941.png" alt="🪙" style="width:15px;height:15px;border-radius:50%;object-fit:cover;display:inline-block;vertical-align:middle;margin-right:3px;" onerror="this.style.display=\'none\'" />' + state.coins;
-        }
+        setText('uCoins', '🪙 ' + state.coins);
         setText('uStars', '⭐ ' + state.stars);
         setText('uLeague', lg);
         setText('pow', tr('tapPower', { n: state.pow }));
@@ -3210,7 +3210,7 @@
         }
 
         var bar = $('enBar');
-        if (bar) bar.style.width = Math.max(0, Math.min(100, (state.en / Math.max(1, state.maxEn)) * 100)) + '%';
+        if (bar) bar.style.width = Math.max(0, Math.min(100, (state.en / state.maxEn) * 100)) + '%';
 
         state.mCost = getBoostPrice(state.pow);
         var capLvl = Math.max(1, Math.round((state.maxEn - 1500) / 500) + 1);
@@ -3221,7 +3221,7 @@
         setText('mInfo', tr('tapForceInfo', { pow: state.pow, cost: state.mCost }));
         setText('cInfo', tr('maxEnergyInfo', { cap: state.maxEn, cost: state.cCost }));
         setText('rInfo', isMaxReg ? (tr('regSpeedInfo', { reg: state.reg, cost: 'MAX' })) : tr('regSpeedInfo', { reg: state.reg, cost: state.rCost }));
-        setText('regText', tr('perMin', { n: getEnergyRegenPerMin() }));
+        setText('regText', '+' + getEnergyRegenPerMin() + ' / хв');
 
 
 
@@ -3570,7 +3570,7 @@
             var wasFull = state.en >= state.maxEn;
             var gain = state.pow;
             var energyCost = Math.min(state.pow, state.en);
-            state.en = Math.max(0, state.en - energyCost);
+            state.en -= energyCost;
             state.bal += gain;
             state.taps += 1;
             SFX.tap();
