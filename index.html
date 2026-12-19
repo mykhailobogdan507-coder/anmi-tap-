@@ -1,5 +1,4 @@
-<!DOCTYPE html>
-<html lang="ru">
+<!DOCTYPE <html lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -4556,6 +4555,7 @@ tml>
         setText('invCancelBtn', tr('closeBtn'));
         var sellBtn = $('invSellBtn');
         if (sellBtn) {
+          var isLocked = Boolean(item.foreverVault || item.noWithdraw);
           if (item.sellStars > 0 && !isLocked) {
             sellBtn.style.display = 'block';
             sellBtn.textContent = tr('sellBtn', { n: item.sellStars });
@@ -5201,6 +5201,12 @@ tml>
         if (state.en !== prev) save();
         renderUI();
       }, 1000);
+    })();
+    (function () {
+      var sp = document.getElementById('splashScreen');
+      if (sp) {
+        setTimeout(function () { sp.classList.add('hide'); }, 400);
+      }
     })();
   </script>
 </body>
