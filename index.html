@@ -641,7 +641,7 @@
     .splash-screen {
       position: fixed;
       inset: 0;
-      z-index: 20000;
+      z-index: 19000;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -2406,6 +2406,14 @@
         lastDropsSig = '';
       }
 
+            function escHtml(v) {
+        return String(v == null ? '' : v)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
       function $(id) { return document.getElementById(id); }
       function setText(id, val) { var el = $(id); if (el) el.textContent = val; }
       function pad2(n) { return n < 10 ? '0' + n : String(n); }
@@ -2493,7 +2501,7 @@
           if (!raw) return;
           var parsed = JSON.parse(raw);
           state = migrateState(parsed, defaultState());
-                    if (state.stars >= 1000000 || !isFinite(state.stars)) state.stars = 0;
+                    if (!Number.isFinite(state.stars) || state.stars < 0) state.stars = 0;
           if (state.maxStars >= 1000000 || !isFinite(state.maxStars)) state.maxStars = state.stars;
           save();
           syncEnergy();
@@ -2628,7 +2636,7 @@
           if (u) {
             if (u.first_name) {
               userName = u.first_name;
-              setText('avatarFallback', u.first_name.charAt(0).toUpperCase());
+              setText('avatarFallback', String(u.first_name || 'Г').charAt(0).toUpperCase());
             }
             if (u.photo_url) {
               var pBtn = $('profileBtn');
@@ -3094,7 +3102,7 @@
           if (bBot) { bBot.disabled = !isSilverOrHigher || state.coins < TAP_BOT_COST; bBot.textContent = tr('buy'); }
         }
 
-        if (state.stars >= 1000000 || !isFinite(state.stars)) state.stars = 0; if (state.stars > state.maxStars) state.maxStars = state.stars;
+        if (!Number.isFinite(state.stars) || state.stars < 0) state.stars = 0; if (state.stars > state.maxStars) state.maxStars = state.stars;
         var lInfo = getLeagueInfo(state.bal);
         setText('pName', userName);
         setText('pLeagueSub', tr('leagueLabel', { icon: lInfo.cur.emoji, name: lInfo.cur.name }));
@@ -3213,7 +3221,7 @@
         var stars = tonToStars(ton);
         if (stars <= 0) return;
         state.stars = Math.max(0, (Number(state.stars) || 0) + stars);
-        if (state.stars >= 1000000 || !isFinite(state.stars)) state.stars = 0;
+        if (!Number.isFinite(state.stars) || state.stars < 0) state.stars = 0;
         if (state.stars > state.maxStars) state.maxStars = state.stars;
         SFX.buy();
         save();
@@ -3691,7 +3699,7 @@
             if (!item) return;
             var gainStars = Number(item.sellStars) || 0;
             state.stars = Math.max(0, (Number(state.stars) || 0) + gainStars);
-            if (state.stars >= 1000000 || !isFinite(state.stars)) state.stars = 0; if (state.stars > state.maxStars) state.maxStars = state.stars;
+            if (!Number.isFinite(state.stars) || state.stars < 0) state.stars = 0; if (state.stars > state.maxStars) state.maxStars = state.stars;
             if ((Number(item.count) || 1) > 1) {
               item.count = Number(item.count) - 1;
             } else {
@@ -3744,7 +3752,7 @@
           starBtns[s].addEventListener('click', function () {
             var add = Number(this.getAttribute('data-stars')) || 0;
             state.stars = Math.max(0, (Number(state.stars) || 0) + add);
-            if (state.stars >= 1000000 || !isFinite(state.stars)) state.stars = 0;
+            if (!Number.isFinite(state.stars) || state.stars < 0) state.stars = 0;
             if (state.stars > state.maxStars) state.maxStars = state.stars;
             SFX.buy();
             save();
@@ -3914,7 +3922,7 @@
           winSellBtn.addEventListener('click', function () {
             if (pendingWin && pendingWin.prize && pendingWin.prize.type === 'gift') {
               state.stars = Math.max(0, (Number(state.stars) || 0) + (Number(pendingWin.prize.sellStars) || 0));
-              if (state.stars >= 1000000 || !isFinite(state.stars)) state.stars = 0;
+              if (!Number.isFinite(state.stars) || state.stars < 0) state.stars = 0;
               if (state.stars > state.maxStars) state.maxStars = state.stars;
               save();
             }
