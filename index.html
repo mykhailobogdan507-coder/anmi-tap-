@@ -1721,8 +1721,7 @@
             ny_frost: 'Мороз',
             ny_toys: 'Ёлочные игрушки',
             ny_snowball: 'Снежок',
-            all_or_nothing: 'Всё или ничего',
-            nft_referral_5_once: 'NFT-кейс (5 друзей)'
+            all_or_nothing: 'Всё или ничего'
           },
           caseHints: {
             daily: '50% монети (10–100) / 50% енергія (20–100)',
@@ -1739,8 +1738,7 @@
             ny_frost: 'Новогодний кейс за 65 ★',
             ny_toys: 'Новогодний кейс за 75 ★',
             ny_snowball: 'Новогодний кейс за 90 ★',
-            all_or_nothing: '70% Мишка (15 ★) / 30% Instant Ramen (280 ★)',
-            nft_referral_5_once: 'Нужно пригласить 5 друзей (1 открытие).',
+            all_or_nothing: '70% Мишка (15 ★) / 30% Instant Ramen (280 ★)'
           },
           perMin: '+{n} / хв',
           refillReady: '⚡ Фулл енергія (1/день)',
@@ -3318,7 +3316,7 @@
         setText('invCancelBtn', tr('closeBtn'));
         var sellBtn = $('invSellBtn');
         if (sellBtn) {
-          if (item.sellStars > 0 && !isLocked) {
+          if (item.sellStars > 0) {
             sellBtn.style.display = 'block';
             sellBtn.textContent = tr('sellBtn', { n: item.sellStars });
           } else {
@@ -3956,28 +3954,6 @@
           splash.classList.add('hide');
         }, 900);
       }
-      var INFO_CONTENT = {
-        support: {
-          title: '🎧 Поддержка',
-          body: 'Вопросы об игре, пополнении и выводе призов направляйте в @Anmihelpbot.',
-          actionText: 'Открыть @Anmihelpbot',
-          actionUrl: 'https://t.me/Anmihelpbot'
-        },
-        rules: {
-          title: '📜 Правила #2',
-          body: 'Пользовательское соглашение AnMi Bot (v1.0): запрещён автокликер в браузере, мультиаккаунты и эксплуатация ошибок. Награды и вывод регулируются условиями бота.',
-          actionText: ''
-        },
-        fair: {
-          title: '🛡️ Честная игра',
-          body: 'Каждый спин кейса использует взвешенный случайный выбор призов. Client Seed: ' + clientId + '.',
-          actionText: ''
-        }
-      };
-
-      function openInfoModal(key) {
-        var cfg = INFO_CONTENT[key] || INFO_CONTENT.fair;
-        setText('infoModalTitle', cfg.title);
       var INFO_CONTENT_BY_LANG = {
         ru: {
           support: {
@@ -4522,104 +4498,7 @@
       if (closeInfoModalOk) closeInfoModalOk.addEventListener('click', function () { closeModal('infoModal'); });
 
       syncProfilePage();
-        
-        var pg = $('profilePage');
-        if (pg) {
-          pg.classList.add('open');
-          pg.setAttribute('aria-hidden', 'false');
-          pg.scrollTop = 0;
-        }
-      }
 
-      function closeProfilePage() {
-        var pg = $('profilePage');
-        if (pg) {
-          pg.classList.remove('open');
-          pg.setAttribute('aria-hidden', 'true');
-        }
-      }
-
-      var origRenderUI2 = renderUI;
-      renderUI = function () {
-        origRenderUI2();
-        syncProfilePage();
-      };
-
-      var hdrAvatar = $('profileBtn');
-      if (hdrAvatar) {
-        hdrAvatar.onclick = function (e) {
-          e.preventDefault();
-          e.stopImmediatePropagation();
-          openProfilePage();
-        };
-      }
-
-      var closeProfilePageBtn = $('closeProfilePageBtn');
-      if (closeProfilePageBtn) closeProfilePageBtn.addEventListener('click', closeProfilePage);
-
-      var pageInviteBtn = $('pageInviteBtn');
-      if (pageInviteBtn) pageInviteBtn.addEventListener('click', shareInviteLink);
-
-      var pageTopupBtn = $('pageTopupBtn');
-      if (pageTopupBtn) pageTopupBtn.addEventListener('click', function () { syncTonConverterUI(); openModal('donateModal'); });
-
-      var pageWithdrawBtn = $('pageWithdrawBtn');
-      if (pageWithdrawBtn) pageWithdrawBtn.addEventListener('click', function () { renderInventoryModal(); openModal('inventoryModal'); });
-
-      var pageLeagueCard = $('pageLeagueCard');
-      if (pageLeagueCard) pageLeagueCard.addEventListener('click', function () { renderLeaguesModal(); openModal('leaguesModal'); });
-
-      var pageInvAllBtn = $('pageInvAllBtn');
-      if (pageInvAllBtn) pageInvAllBtn.addEventListener('click', function () { renderInventoryModal(); openModal('inventoryModal'); });
-
-      var pageFairBtn = $('pageFairBtn');
-      if (pageFairBtn) pageFairBtn.addEventListener('click', function () { openInfoModal('fair'); });
-
-      var pagePromoBtn = $('pagePromoBtn');
-      if (pagePromoBtn) {
-        pagePromoBtn.addEventListener('click', function () {
-          var inp = $('pagePromoInput');
-          var code = inp && inp.value ? inp.value.trim().toUpperCase() : '';
-          if (state.promoDone) { setText('pagePromoMsg', tr('promoUsed')); return; }
-          if (code === 'ANMI100') {
-            state.bal += 100;
-            state.promoDone = true;
-            setText('pagePromoMsg', tr('promoOk'));
-            save();
-            renderUI();
-          } else {
-            setText('pagePromoMsg', tr('promoErr'));
-          }
-        });
-      }
-
-      var profileScreen = $('profilePage');
-      if (profileScreen) {
-        profileScreen.addEventListener('click', function (e) {
-          var btn = e.target;
-          while (btn && btn !== profileScreen && !btn.getAttribute('data-info') && !btn.getAttribute('data-set-lang')) {
-            btn = btn.parentNode;
-          }
-          if (!btn || btn === profileScreen) return;
-          var infoKey = btn.getAttribute('data-info');
-          if (infoKey) { openInfoModal(infoKey); return; }
-          var langCode = btn.getAttribute('data-set-lang');
-          if (langCode) {
-            currentLang = langCode;
-            try { localStorage.setItem(LANG_KEY, langCode); } catch (err) {}
-            applyStaticLang();
-            renderUI();
-          }
-        });
-      }
-
-      var closeInfoModalBtn = $('closeInfoModalBtn');
-      if (closeInfoModalBtn) closeInfoModalBtn.addEventListener('click', function () { closeModal('infoModal'); });
-      var closeInfoModalOk = $('closeInfoModalOk');
-      if (closeInfoModalOk) closeInfoModalOk.addEventListener('click', function () { closeModal('infoModal'); });
-
-      syncProfilePage();
-                            
       setInterval(function () {
         var prev = state.en;
         syncEnergy();
