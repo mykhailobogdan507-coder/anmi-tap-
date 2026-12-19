@@ -12,7 +12,7 @@ from aiogram.types import (
     WebAppInfo,
 )
 
-BOT_TOKEN = os.getenv("BOT_TOKEN") or "ВСТАВ_НОВИЙ_ТОКЕН_З_BOTFATHER"
+BOT_TOKEN = os.getenv("BOT_TOKEN") or "9206516842:AAEtcvmMN6E1cuIo364mz7hPWp17pI9KAcQ"
 WEBAPP_URL = "https://mykhailobogdan507-coder.github.io/anmi-tap-/"
 SUPPORT_BOT_USERNAME = "Anmihelpbot"
 STARS_PRICE = 10  # Ціна пакета в Telegram Stars (XTR)
