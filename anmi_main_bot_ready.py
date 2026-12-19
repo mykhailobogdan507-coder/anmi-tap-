@@ -1,9 +1,11 @@
 import asyncio
 import os
+from aiohttp import web
 from aiogram import Bot, Dispatcher, F
+from aiogram.client.default import DefaultBotProperties
+from aiogram.enums import ParseMode
 from aiogram.filters import Command
 from aiogram.types import (
-    CallbackQuery,
     InlineKeyboardButton,
     InlineKeyboardMarkup,
     LabeledPrice,
@@ -13,12 +15,17 @@ from aiogram.types import (
 )
 
 BOT_TOKEN = os.getenv("BOT_TOKEN")
-WEBAPP_URL = "https://mykhailobogdan507-coder.github.io/anmi-tap-/"
-SUPPORT_BOT_USERNAME = "Anmihelpbot"
-STARS_PRICE = 10  # Ціна пакета в Telegram Stars (XTR)
+MINI_APP_URL = "https://mykhailobogdan507-coder.github.io/anmi-tap-/"
+SUPPORT_USERNAME = "@Anmihelpbot"
+ADMIN_ID = 7587884159
+PORT = int(os.getenv("PORT", "10000"))
 
-bot = Bot(token=BOT_TOKEN)
-dp = Dispatcher()
+HELP_TEXT = """🎮 <b>Как играть в AnMi Tap:</b>
+
+1. <b>Запуск:</b> нажми <b>«Заходи на AnMi»</b> или открой меню возле поля ввода.
+2. <b>Оплата:</b> используй <b>/pay</b> или кнопку <b>«Оплата»</b> (Telegram Stars).
+3. <b>Поддержка:</b> напиши в <b>@Anmihelpbot</b> — отвечаем в порядке очереди.
+4. <b>Команды:</b> /start — меню, /help — инструкция, /pay — оплата."""
 
 
 def main_keyboard() -> InlineKeyboardMarkup:
@@ -27,104 +34,118 @@ def main_keyboard() -> InlineKeyboardMarkup:
             [
                 InlineKeyboardButton(
                     text="🚀 Заходи на AnMi",
-                    web_app=WebAppInfo(url=WEBAPP_URL),
+                    web_app=WebAppInfo(url=MINI_APP_URL),
                 )
             ],
             [
-                InlineKeyboardButton(
-                    text=f"💳 Оплата ({STARS_PRICE} Stars)",
-                    callback_data="open_pay",
-                )
+                InlineKeyboardButton(text="⭐ Оплата (50 Stars)", callback_data="pay_stars"),
+                InlineKeyboardButton(text="❓ Помощь", callback_data="show_help"),
             ],
             [
                 InlineKeyboardButton(
-                    text="❓ Допомога",
-                    callback_data="cmd_help",
-                ),
-                InlineKeyboardButton(
-                    text="💬 Підтримка",
-                    url=f"https://t.me/{SUPPORT_BOT_USERNAME}",
-                ),
+                    text="💬 Поддержка",
+                    url=f"https://t.me/{SUPPORT_USERNAME.lstrip('@')}",
+                )
             ],
         ]
     )
 
 
-async def send_pay_invoice(chat_id: int) -> None:
-    await bot.send_invoice(
-        chat_id=chat_id,
-        title="AnMi Tap — поповнення",
-        description="Підтримка проєкту та бонус в AnMi Tap",
-        payload="anmi_stars_pack_1",
+async def send_stars_invoice(message: Message) -> None:
+    await message.answer_invoice(
+        title="AnMi Tap — Буст / Пакет",
+        description="Покупка цифрового пакета в AnMi Tap за Telegram Stars.",
+        payload="anmi_pack_50",
         currency="XTR",
-        prices=[LabeledPrice(label="Пакет Stars", amount=STARS_PRICE)],
+        prices=[LabeledPrice(label="Пакет AnMi Tap", amount=50)],
     )
- HELP_TEXT = """🎮 <b>Как играть в AnMi Tap:</b>
-1. <b>Запуск:</b> нажми <b>«Заходи на AnMi»</b> или открой меню возле поля ввода.
-2. <b>Оплата:</b> используй <b>/pay</b> или кнопку <b>«Оплата»</b> (Telegram Stars).
-3. <b>Поддержка:</b> напиши в <b>@Anmihelpbot</b> — отвечаем в порядке очереди.
-4. <b>Команды:</b> /start — меню, /help — инструкция, /pay — оплата."""
-@dp.message(Command("start"))
+
+
 async def cmd_start(message: Message) -> None:
     await message.answer(
-        "Вітаю в <b>AnMi Tap</b>! Обирай дію нижче:",
-        parse_mode="HTML",
+        "👋 Привет! Это <b>AnMi Tap</b>. Выбирай действие ниже:",
         reply_markup=main_keyboard(),
     )
-@dp.message(Command("help"))
+
+
 async def cmd_help(message: Message) -> None:
-    await message.answer(
-        HELP_TEXT,
-        parse_mode="HTML",
-        reply_markup=main_keyboard(),
-    )
+    await message.answer(HELP_TEXT, reply_markup=main_keyboard())
 
 
-@dp.message(Command("pay"))
 async def cmd_pay(message: Message) -> None:
-    await send_pay_invoice(message.chat.id)
+    await send_stars_invoice(message)
 
 
-@dp.callback_query(F.data == "cmd_help")
-async def cb_help(callback: CallbackQuery) -> None:
+async def on_pay_button(callback) -> None:
     await callback.answer()
     if callback.message:
-        await callback.message.answer(
-            HELP_TEXT,
-            parse_mode="HTML",
-            reply_markup=main_keyboard(),
-        )
+        await send_stars_invoice(callback.message)
 
 
-@dp.callback_query(F.data == "open_pay")
-async def cb_open_pay(callback: CallbackQuery) -> None:
+async def on_help_button(callback) -> None:
     await callback.answer()
     if callback.message:
-        await send_pay_invoice(callback.message.chat.id)
+        await callback.message.answer(HELP_TEXT, reply_markup=main_keyboard())
 
 
-@dp.pre_checkout_query()
 async def on_pre_checkout(pre_checkout_query: PreCheckoutQuery) -> None:
     await pre_checkout_query.answer(ok=True)
 
 
-@dp.message(F.successful_payment)
 async def on_successful_payment(message: Message) -> None:
-    amount = (
-        message.successful_payment.total_amount
-        if message.successful_payment
-        else STARS_PRICE
-    )
+    payment = message.successful_payment
+    total = payment.total_amount if payment else 0
     await message.answer(
-        f"Оплата пройшла: <b>{amount} Stars</b>. Дякуємо за підтримку AnMi!",
-        parse_mode="HTML",
-        reply_markup=main_keyboard(),
+        f"✅ Оплата прошла успешно ({total} Stars)! Спасибо за поддержку AnMi Tap."
     )
+    if message.from_user:
+        await message.bot.send_message(
+            ADMIN_ID,
+            f"⭐ Новая оплата: user_id={message.from_user.id}, сумма={total} XTR",
+        )
+
+
+async def handle_health(request: web.Request) -> web.Response:
+    return web.Response(text="OK")
+
+
+async def start_web_server() -> web.AppRunner:
+    app = web.Application()
+    app.router.add_get("/", handle_health)
+    app.router.add_get("/health", handle_health)
+    runner = web.AppRunner(app)
+    await runner.setup()
+    site = web.TCPSite(runner, "0.0.0.0", PORT)
+    await site.start()
+    return runner
 
 
 async def main() -> None:
-    await dp.start_polling(bot)
+    if not BOT_TOKEN:
+        raise RuntimeError("Не задана переменная окружения BOT_TOKEN")
+
+    bot = Bot(
+        token=BOT_TOKEN,
+        default=DefaultBotProperties(parse_mode=ParseMode.HTML),
+    )
+    dp = Dispatcher()
+
+    dp.message.register(cmd_start, Command("start"))
+    dp.message.register(cmd_help, Command("help"))
+    dp.message.register(cmd_pay, Command("pay"))
+    dp.callback_query.register(on_pay_button, F.data == "pay_stars")
+    dp.callback_query.register(on_help_button, F.data == "show_help")
+    dp.pre_checkout_query.register(on_pre_checkout)
+    dp.message.register(on_successful_payment, F.successful_payment)
+
+    runner = await start_web_server()
+    try:
+        await dp.start_polling(bot)
+    finally:
+        await runner.cleanup()
+        await bot.session.close()
 
 
 if __name__ == "__main__":
     asyncio.run(main())
+    
