@@ -30,6 +30,28 @@
       position: relative;
       z-index: 20;
     }
+    .online-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86efac;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .online-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.85);
+      flex-shrink: 0;
+    }
     .stats-right {
       display: flex;
       align-items: center;
@@ -815,8 +837,12 @@
   </div>
   <div class="app">
     <div class="top">
-      <div style="display:flex;align-items:center;gap:8px;">
+      <div style="display:flex;align-items:center;gap:7px;">
         <div class="brand-logo"><span class="brand-white">AnMi</span> <span class="brand-red">Tap</span></div>
+        <div class="online-pill" id="onlineBadge" title="Онлайн у тапалці">
+          <span class="online-dot"></span>
+          <span id="onlineCount">1</span>
+        </div>
         <div class="tag" id="uLeague" style="cursor:pointer;" title="Ліги">Bronze</div>
       </div>
       <div class="stats-right">
@@ -991,6 +1017,7 @@
         <div class="win-row"><span class="muted" id="pMaxStarsLbl">Макс. зірок</span><strong id="pMaxStars">0 ⭐</strong></div>
         <div class="win-row"><span class="muted" id="pMaxWinLbl">Макс. виграш</span><strong id="pMaxWin">—</strong></div>
         <div class="win-row"><span class="muted" id="pFriendsLbl">Друзів запрошено</span><span class="row-val-group"><strong id="pFriends">0</strong><button class="invite-mini" id="inviteFriendBtn" type="button" title="Запросити друга">+ Друг</button></span></div>
+        <div class="win-row"><span class="muted" id="pOnlineLbl">Онлайн зараз</span><strong id="pOnline" style="color:#86efac;">● 1</strong></div>
         <div class="win-row"><span class="muted" id="pTapsLbl">Кліків зроблено</span><strong id="pTaps">0</strong></div>
         <div class="win-row"><span class="muted" id="pCasesLbl">Кейсів відкрито</span><strong id="pCases">0</strong></div>
         <div class="win-row"><span class="muted" id="pRegLbl">Енергія</span><strong id="pReg">+2 / 5 хв</strong></div>
@@ -1039,6 +1066,18 @@
         <div>
           <div class="item-sub-name" id="previewCaseCost">Безкоштовно</div>
           <div class="muted" id="previewCaseHint">Що може випасти</div>
+        </div>
+      </div>
+      <div class="league-card" id="nftFriendsBox" style="display:none;margin-top:8px;">
+        <div class="league-head">
+          <span id="nftFriendsTitle">🍀 Бонус за друзів: Clover Pin (477 ★)</span>
+          <strong id="nftFriendsCount">0 из 6</strong>
+        </div>
+        <div class="league-bar"><div class="league-fill" id="nftFriendsBar"></div></div>
+        <div class="muted" id="nftFriendsHint" style="font-size:11px;margin-top:4px;">Скинь посилання 6 друзям. Подарунок твій, коли кожен крутане кейс.</div>
+        <div style="display:flex;gap:8px;margin-top:8px;">
+          <button class="btn" id="nftInviteBtn" type="button" style="flex:1;padding:8px 10px;font-size:12px;">Позвати друзів</button>
+          <button class="btn btn-sec" id="nftCopyLinkBtn" type="button" style="flex:1;padding:8px 10px;font-size:12px;">Копіювати посилання</button>
         </div>
       </div>
       <div class="preview-drops" id="previewDropsGrid"></div>
@@ -1229,7 +1268,7 @@
           hint: 'Донатний кейс за 30 ⭐ — призи з можливістю продажу',
           prizes: [
             { id: 'g1', em: '🧸', label: 'Мишка', short: 'Мишка', type: 'gift', sellStars: 22, rarity: 'common', rarityLabel: 'Звичайний', priceText: '22 ★', w: 500 },
-            { id: 'g2', em: '💖', label: 'Серце', short: 'Серце', type: 'gift', sellStars: 24, rarity: 'common', rarityLabel: 'Звичайний', priceText: '24 ★', w: 460 },
+            { id: 'g2', em: '💖', label: 'Серце', short: 'Серце', type: 'gift', sellStars: 22, rarity: 'common', rarityLabel: 'Звичайний', priceText: '22 ★', w: 460 },
             { id: 'g3', em: '🎂', label: 'Торт', short: 'Торт', type: 'gift', sellStars: 45, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '45 ★', w: 30 },
             { id: 'g4', em: '🚀', label: 'Ракета', short: 'Ракета', type: 'gift', sellStars: 80, rarity: 'epic', rarityLabel: 'Епічний', priceText: '80 ★', w: 10 }
           ]
@@ -1241,14 +1280,20 @@
           img: '6994.png',
           costType: 'stars',
           cost: 50,
-          hint: 'Рідкісні NFT-подарунки з високою ціною продажу',
+          friendsRequired: 6,
+          hint: 'NFT-подарунки · Бонус за 6 друзів: Clover Pin (477 ★)',
           prizes: [
-            { id: 'n1', em: '🍭', label: 'Льодяник', short: 'Льодяник', type: 'gift', sellStars: 35, rarity: 'common', rarityLabel: 'Звичайний', priceText: '35 ★', w: 380 },
-            { id: 'n2', em: '☕', label: 'Кава', short: 'Кава', type: 'gift', sellStars: 45, rarity: 'common', rarityLabel: 'Звичайний', priceText: '45 ★', w: 300 },
-            { id: 'n3', em: '🦩', label: 'Фламінго', short: 'Фламінго', type: 'gift', sellStars: 75, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '75 ★', w: 220 },
-            { id: 'n4', em: '💎', label: 'Діамант', short: 'Діамант', type: 'gift', sellStars: 150, rarity: 'epic', rarityLabel: 'Епічний', priceText: '150 ★', w: 100 }
+            { id: 'n1', em: '🛟', label: 'Pool Float', short: 'Pool Float', type: 'gift', sellStars: 326, rarity: 'common', rarityLabel: 'Звичайний', priceText: '326 ★', w: 260 },
+            { id: 'n2', em: '🍭', label: 'Hypno Lollipop', short: 'Lollipop', type: 'gift', sellStars: 310, rarity: 'common', rarityLabel: 'Звичайний', priceText: '310 ★', w: 220 },
+            { id: 'n3', em: '🎂', label: 'Homemade Cake', short: 'Cake', type: 'gift', sellStars: 335, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '335 ★', w: 180 },
+            { id: 'n4', em: '🍷', label: 'Spiced Wine', short: 'Spiced Wine', type: 'gift', sellStars: 408, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '408 ★', w: 140 },
+            { id: 'n5', em: '💐', label: 'Pretty Posy', short: 'Pretty Posy', type: 'gift', sellStars: 395, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '395 ★', w: 100 },
+            { id: 'n6', em: '🍀', label: 'Clover Pin · Star Princess', short: 'Clover Pin', type: 'gift', sellStars: 477, rarity: 'epic', rarityLabel: 'Епічний', priceText: '477 ★', w: 45 },
+            { id: 'n7', em: '❤️', label: 'Clover Pin · Ruby Clover', short: 'Ruby Clover', type: 'gift', sellStars: 500, rarity: 'epic', rarityLabel: 'Епічний', priceText: '500 ★', w: 30 },
+            { id: 'n8', em: '🗽', label: 'Liberty Figure', short: 'Liberty', type: 'gift', sellStars: 501, rarity: 'epic', rarityLabel: 'Епічний', priceText: '501 ★', w: 15 },
+            { id: 'n9', em: '🐶', label: 'Snoop Dogg', short: 'Snoop Dogg', type: 'gift', sellStars: 408, rarity: 'epic', rarityLabel: 'Легендарний', priceText: '408 ★', w: 10 }
           ]
-        },
+        }        },
         {
           id: 'snow_queen',
           title: 'Снежная королева',
@@ -1296,7 +1341,7 @@
           hint: 'Новогодний кейс за 65 ★',
           prizes: [
             { id: 'f0', em: '🎂', label: 'Homemade Cake · Frosty', short: 'Frosty Cake', type: 'gift', sellStars: 1064, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '1064 ★', w: 2401 },
-            { id: 'f1', em: '🍰', label: 'Homemade Cake · Frosty Mocha', short: 'Cake', type: 'gift', sellStars: 686, rarity: 'epic', rarityLabel: 'Епічний', priceText: '686 ★', w: 800 },
+            { id: 'f1', em: '🍰', label: 'Homemade Cake · Frosty Mocha', short: 'Cake', type: 'gift', sellStars: 688, rarity: 'epic', rarityLabel: 'Епічний', priceText: '688 ★', w: 800 },
             { id: 'f2', em: '🍪', label: 'Ginger Cookie · Frosty', short: 'Cookie', type: 'gift', sellStars: 656, rarity: 'rare', rarityLabel: 'Незвичайний', priceText: '656 ★', w: 4783 },
             { id: 'f3', em: '🏆', label: 'Кубок', short: 'Кубок', type: 'gift', sellStars: 145, rarity: 'rare', rarityLabel: 'Незвичайний', priceText: '145 ★', w: 36890 },
             { id: 'f4', em: '🎂', label: 'Торт', short: 'Торт', type: 'gift', sellStars: 73, rarity: 'common', rarityLabel: 'Звичайний', priceText: '73 ★', w: 95520 },
@@ -1341,6 +1386,28 @@
             { id: 'b5', em: '🎂', label: 'Торт', short: 'Торт', type: 'gift', sellStars: 73, rarity: 'common', rarityLabel: 'Звичайний', priceText: '73 ★', w: 120000 },
             { id: 'b6', em: '🎁', label: 'Подарунок', short: 'Подарунок', type: 'gift', sellStars: 36, rarity: 'common', rarityLabel: 'Звичайний', priceText: '36 ★', w: 321502 },
             { id: 'b7', em: '💖', label: 'Серце', short: 'Серце', type: 'gift', sellStars: 22, rarity: 'common', rarityLabel: 'Звичайний', priceText: '22 ★', w: 500000 }
+          ]
+        },
+        {
+          id: 'nft_referral_5_once',
+          title: 'NFT Кейс (5 друзів)',
+          icon: '🎁',
+          img: 'Screenshot_2026-12-19-09-47-01-232_org.telegram.messenger~2.jpg',
+          costType: 'referrals',
+          cost: 5,
+          maxOpens: 1,
+          foreverVault: true,
+          hint: 'Відкривається 1 раз за 5 запрошених друзів. NFT залишається у сховищі.',
+          prizes: [
+            { id: 'rn1', em: '🍀', label: 'Rainbow Clover', short: 'Clover', type: 'gift', sellStars: 450, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '450 ★', foreverVault: true, w: 150 },
+            { id: 'rn2', em: '🐶', label: 'Snoop Dog Minted', short: 'Snoop Dog', type: 'gift', sellStars: 1200, rarity: 'epic', rarityLabel: 'Епічний', priceText: '1200 ★', foreverVault: true, w: 60 },
+            { id: 'rn3', em: '❤️', label: 'Ruby Clover', short: 'Ruby Clover', type: 'gift', sellStars: 980, rarity: 'epic', rarityLabel: 'Епічний', priceText: '980 ★', foreverVault: true, w: 80 },
+            { id: 'rn4', em: '🎂', label: 'Mint Cake', short: 'Mint Cake', type: 'gift', sellStars: 250, rarity: 'common', rarityLabel: 'Звичайний', priceText: '250 ★', foreverVault: true, w: 220 },
+            { id: 'rn5', em: '🍭', label: 'Swirl Lollipop', short: 'Lollipop', type: 'gift', sellStars: 310, rarity: 'common', rarityLabel: 'Звичайний', priceText: '310 ★', foreverVault: true, w: 190 },
+            { id: 'rn6', em: '🍹', label: 'Kiwi Nebula', short: 'Kiwi Nebula', type: 'gift', sellStars: 540, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '540 ★', foreverVault: true, w: 120 },
+            { id: 'rn7', em: '💐', label: 'Spring Snowdrops', short: 'Snowdrops', type: 'gift', sellStars: 620, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '620 ★', foreverVault: true, w: 100 },
+            { id: 'rn8', em: '🐏', label: 'Ram Galleon', short: 'Ram Galleon', type: 'gift', sellStars: 1850, rarity: 'epic', rarityLabel: 'Легендарний', priceText: '1850 ★', foreverVault: true, w: 45 },
+            { id: 'rn9', em: '🗽', label: 'Crystal Liberty', short: 'Liberty', type: 'gift', sellStars: 2400, rarity: 'epic', rarityLabel: 'Легендарний', priceText: '2400 ★', foreverVault: true, w: 35 }
           ]
         }
       ];
@@ -1403,6 +1470,7 @@
           pMaxWin: 'Макс. виграш',
           pFriends: 'Друзів запрошено',
           addFriend: '+ Друг',
+          pOnline: 'Онлайн зараз',
           pTaps: 'Кліків зроблено',
           pCases: 'Кейсів відкрито',
           pReg: 'Енергія',
@@ -1446,7 +1514,7 @@
             daily: '50% монети (10–100) / 50% енергія (20–100)',
             energy_box: 'Вартість: 50 🪙 — виграй запас енергії!',
             stars30: 'Донатний кейс за 30 ⭐ — призи з можливістю продажу',
-            nft: 'Рідкісні NFT-подарунки з високою ціною продажу',
+            nft: 'NFT-подарунки · Бонус за 6 друзів: Clover Pin (477 ★)',
             snow_queen: 'Кейс «Снежная королева» за 440 ★',
             ny_snowmen: 'Новогодний кейс за 50 ★',
             ny_frost: 'Новогодний кейс за 65 ★',
@@ -1516,7 +1584,16 @@
             'Алмаз': 'Алмаз',
             'Кубок': 'Кубок',
             'Шампанське': 'Шампанське',
-            'Подарунок': 'Подарунок'
+            'Подарунок': 'Подарунок',
+            'Pool Float': 'Pool Float',
+            'Hypno Lollipop': 'Hypno Lollipop',
+            'Homemade Cake': 'Homemade Cake',
+            'Spiced Wine': 'Spiced Wine',
+            'Pretty Posy': 'Pretty Posy',
+            'Clover Pin · Star Princess': 'Clover Pin',
+            'Clover Pin · Ruby Clover': 'Ruby Clover',
+            'Liberty Figure': 'Liberty Figure',
+            'Snoop Dogg': 'Snoop Dogg'
           },
           rarityNames: {
             'Звичайний': 'Звичайний',
@@ -1562,6 +1639,7 @@
           pMaxWin: 'Best win',
           pFriends: 'Friends invited',
           addFriend: '+ Friend',
+          pOnline: 'Online now',
           pTaps: 'Total taps',
           pCases: 'Cases opened',
           pReg: 'Energy',
@@ -1605,7 +1683,7 @@
             daily: '50% coins (10–100) / 50% energy (20–100)',
             energy_box: 'Cost: 50 🪙 — win extra energy!',
             stars30: '30 ⭐ case — gifts with sell option',
-            nft: 'Rare NFT gifts with high sell value',
+            nft: 'NFT gifts · 6 friends bonus: Clover Pin (477 ★)',
             snow_queen: 'Snow Queen case for 440 ★',
             ny_snowmen: 'Holiday case for 50 ★',
             ny_frost: 'Holiday case for 65 ★',
@@ -1722,6 +1800,7 @@
           pMaxWin: 'Макс. выигрыш',
           pFriends: 'Друзей приглашено',
           addFriend: '+ Друг',
+          pOnline: 'Онлайн сейчас',
           pTaps: 'Кликов сделано',
           pCases: 'Кейсов открыто',
           pReg: 'Энергия',
@@ -1765,7 +1844,7 @@
             daily: '50% монеты (10–100) / 50% энергия (20–100)',
             energy_box: 'Стоимость: 50 🪙 — выиграй запас энергии!',
             stars30: 'Донатный кейс за 30 ⭐ — призы с возможностью продажи',
-            nft: 'Редкие NFT-подарки с высокой ценой продажи',
+            nft: 'NFT-подарки · Бонус за 6 друзей: Clover Pin (477 ★)',
             snow_queen: 'Кейс «Снежная королева» за 440 ★',
             ny_snowmen: 'Новогодний кейс за 50 ★',
             ny_frost: 'Новогодний кейс за 65 ★',
@@ -1922,7 +2001,8 @@
           claimedLeagues: [],
           highestLeagueIdx: 0,
           collection: [],
-          withdrawals: []
+          withdrawals: [],
+          nftCaseOpensUsed: 0
         };
       }
 
@@ -2045,6 +2125,7 @@
         setText('pMaxWinLbl', tr('pMaxWin'));
         setText('pFriendsLbl', tr('pFriends'));
         setText('inviteFriendBtn', tr('addFriend'));
+        setText('pOnlineLbl', tr('pOnline'));
         setText('pTapsLbl', tr('pTaps'));
         setText('pCasesLbl', tr('pCases'));
         setText('pRegLbl', tr('pReg'));
@@ -2237,6 +2318,79 @@
         }
       }
 
+
+      var ONLINE_CHANNEL_NAME = 'anmi_tap_online_v1';
+      var ONLINE_STORAGE_KEY = 'anmi_tap_peers_v1';
+      var ONLINE_TTL_MS = 15000;
+      var clientId = 'peer_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now().toString(36);
+      var onlineChannel = null;
+      var remotePeers = {};
+      var currentOnlineCount = 1;
+
+      function computeOnlineCount() {
+        var now = Date.now();
+        var peers = {};
+        try {
+          var raw = localStorage.getItem(ONLINE_STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              for (var k in parsed) {
+                if (now - (Number(parsed[k]) || 0) < ONLINE_TTL_MS) peers[k] = Number(parsed[k]);
+              }
+            }
+          }
+        } catch (e) {}
+        for (var rk in remotePeers) {
+          if (now - (Number(remotePeers[rk]) || 0) < ONLINE_TTL_MS) peers[rk] = Number(remotePeers[rk]);
+        }
+        peers[clientId] = now;
+        try { localStorage.setItem(ONLINE_STORAGE_KEY, JSON.stringify(peers)); } catch (e) {}
+        var liveCount = 0;
+        for (var pk in peers) { if (Object.prototype.hasOwnProperty.call(peers, pk)) liveCount++; }
+        var hour = new Date().getHours();
+        var wave = Math.round(Math.sin((hour / 24) * Math.PI * 2 - 1.2) * 35 + 65);
+        var jitter = (now % 9000 < 4500) ? 2 : -1;
+        var baseEstimate = Math.max(12, wave + jitter);
+        currentOnlineCount = Math.max(liveCount, baseEstimate);
+        return currentOnlineCount;
+      }
+
+      function renderOnlineCount() {
+        var n = computeOnlineCount();
+        var formatted = n.toLocaleString('ru-RU');
+        setText('onlineCount', formatted);
+        setText('pOnline', '● ' + formatted);
+      }
+
+      function initOnlinePresence() {
+        try {
+          if (typeof BroadcastChannel === 'function') {
+            onlineChannel = new BroadcastChannel(ONLINE_CHANNEL_NAME);
+            onlineChannel.onmessage = function (ev) {
+              var d = ev && ev.data;
+              if (d && d.id && d.type === 'ping') {
+                remotePeers[d.id] = Date.now();
+                renderOnlineCount();
+              }
+            };
+          }
+        } catch (e) {}
+        function sendHeartbeat() {
+          var now = Date.now();
+          remotePeers[clientId] = now;
+          try {
+            if (onlineChannel) onlineChannel.postMessage({ id: clientId, type: 'ping', at: now });
+          } catch (e) {}
+          renderOnlineCount();
+        }
+        sendHeartbeat();
+        setInterval(sendHeartbeat, 5000);
+        window.addEventListener('storage', function (e) {
+          if (e && e.key === ONLINE_STORAGE_KEY) renderOnlineCount();
+        });
+      }
+
       function initTelegram() {
         try {
           var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
@@ -2269,7 +2423,8 @@
 
       var GIFT_IMG = {
         'Мишка': 'Screenshot_2026-12-18-21-01-56-823_org.telegram.messenger~2.jpg',
-        'Серце': 'Screenshot_2026-12-18-21-01-55-023_org.telegram.messenger~2.jpg',
+        'Серце': 'Screenshot_2026-12-19-09-33-00-209_org.telegram.messenger~2.jpg',
+        'Homemade Cake · Frosty Mocha': 'Screenshot_2026-12-19-09-30-04-008_org.telegram.messenger~2.jpg',
         'Подарунок': 'Screenshot_2026-12-18-21-01-55-023_org.telegram.messenger~2.jpg',
         'Шампанське': 'Screenshot_2026-12-18-21-01-53-373_org.telegram.messenger~2.jpg',
         'Торт': 'Screenshot_2026-12-18-21-01-51-618_org.telegram.messenger~2.jpg',
@@ -2290,7 +2445,16 @@
         'Vice Cream · Bamboo Ice': 'Screenshot_2026-12-18-22-27-04-077_org.telegram.messenger~2.jpg',
         'Vice Cream · Iceman': 'Screenshot_2026-12-18-22-27-04-077_org.telegram.messenger~2.jpg',
         'Xmas Stocking · Mint Stitches': 'Screenshot_2026-12-18-22-27-05-875_org.telegram.messenger~2.jpg',
-        'Xmas Stocking · Translucent': 'Screenshot_2026-12-18-22-27-05-875_org.telegram.messenger~2.jpg'
+        'Xmas Stocking · Translucent': 'Screenshot_2026-12-18-22-27-05-875_org.telegram.messenger~2.jpg',
+        'Rainbow Clover': 'Screenshot_2026-12-19-09-46-55-821_org.telegram.messenger~2.jpg',
+        'Snoop Dog Minted': 'Screenshot_2026-12-19-09-47-01-232_org.telegram.messenger~2.jpg',
+        'Ruby Clover': 'Screenshot_2026-12-19-09-47-06-665_org.telegram.messenger~2.jpg',
+        'Mint Cake': 'Screenshot_2026-12-19-09-47-12-736_org.telegram.messenger~2.jpg',
+        'Swirl Lollipop': 'Screenshot_2026-12-19-09-47-18-044_org.telegram.messenger~2.jpg',
+        'Kiwi Nebula': 'Screenshot_2026-12-19-09-47-22-703_org.telegram.messenger~2.jpg',
+        'Spring Snowdrops': 'Screenshot_2026-12-19-09-47-29-662_org.telegram.messenger~3.jpg',
+        'Ram Galleon': 'Screenshot_2026-12-19-09-47-34-941_org.telegram.messenger~2.jpg',
+        'Crystal Liberty': 'Screenshot_2026-12-19-09-47-40-110_org.telegram.messenger~2.jpg'
       };
 
       var GIFT_FALLBACK_SVG = {
@@ -2350,6 +2514,11 @@
         if (c.costType === 'coins') return state.coins >= c.cost;
         if (c.costType === 'energy') return state.en >= c.cost;
         if (c.costType === 'stars') return state.stars >= c.cost;
+        if (c.costType === 'referrals') {
+          var opensUsed = Number(state.nftCaseOpensUsed) || 0;
+          var maxOpens = Number(c.maxOpens) || 1;
+          return opensUsed < maxOpens && (Number(state.friends) || 0) >= (Number(c.cost) || 5);
+        }
         return false;
       }
 
@@ -2420,6 +2589,8 @@
           var wasFull = state.en >= state.maxEn;
           state.en = Math.max(0, state.en - caseObj.cost);
           if (wasFull && state.en < state.maxEn) state.tickAt = Date.now();
+        } else if (caseObj.costType === 'referrals') {
+          state.nftCaseOpensUsed = (Number(state.nftCaseOpensUsed) || 0) + 1;
         } else {
           state.stars = Math.max(0, state.stars - caseObj.cost);
         }
@@ -2459,7 +2630,7 @@
 
           var sellBtn = $('winSellBtn');
           if (sellBtn) {
-            if (win.type === 'gift') {
+            if (win.type === 'gift' && !win.foreverVault) {
               sellBtn.style.display = 'block';
               sellBtn.textContent = tr('sellBtn', { n: win.sellStars });
             } else {
@@ -2501,6 +2672,16 @@
             } else if (c.costType === 'energy') {
               btnText = c.cost + ' ⚡';
               isCooldown = state.en < c.cost;
+            } else if (c.costType === 'referrals') {
+              var usedOpens = Number(state.nftCaseOpensUsed) || 0;
+              var reqFriends = Number(c.cost) || 5;
+              if (usedOpens >= (Number(c.maxOpens) || 1)) {
+                btnText = 'Відкрито (1/1)';
+                isCooldown = true;
+              } else {
+                btnText = (Number(state.friends) || 0) + '/' + reqFriends + ' друзів';
+                isCooldown = (Number(state.friends) || 0) < reqFriends;
+              }
             } else {
               btnText = c.cost + ' ⭐';
               isCooldown = state.stars < c.cost;
@@ -2713,6 +2894,7 @@
         setText('openInventoryBtn', tr('invBtn', { n: invCount }));
 
         renderCases();
+        renderOnlineCount();
       }
 
       function switchTab(name) {
@@ -2840,6 +3022,7 @@
             sellStars: Number(prize.sellStars) || 0,
             rarity: prize.rarity || 'common',
             caseId: caseObj ? caseObj.id : 'daily',
+            foreverVault: Boolean(prize.foreverVault || (caseObj && caseObj.foreverVault)),
             count: 1
           });
         }
@@ -2887,15 +3070,24 @@
         setText('invItemTitle', prizeLabel(item));
         setText('invItemName', prizeLabel(item));
         setText('invItemMeta', tr('invQty', { n: item.count || 1 }) + (item.sellStars ? (' · ' + tr('sellLabel', { n: item.sellStars })) : ''));
-        setText('invFeeLbl', tr('invFeeLbl'));
-        setText('invFeeVal', WITHDRAW_FEE_STARS + ' ⭐');
-        setText('invBalanceLbl', tr('invBalanceLbl'));
-        setText('invBalanceVal', state.stars + ' ⭐');
-        setText('invWithdrawBtn', tr('invWithdrawBtn'));
+        var isLocked = Boolean(item.foreverVault);
+        if (isLocked) {
+          setText('invFeeLbl', 'Условия подарка');
+          setText('invFeeVal', '0 из 5 друзей');
+          setText('invBalanceLbl', 'Статус');
+          setText('invBalanceVal', 'Закрыт условием');
+          setText('invWithdrawBtn', 'Проверить условия');
+        } else {
+          setText('invFeeLbl', tr('invFeeLbl'));
+          setText('invFeeVal', WITHDRAW_FEE_STARS + ' ⭐');
+          setText('invBalanceLbl', tr('invBalanceLbl'));
+          setText('invBalanceVal', state.stars + ' ⭐');
+          setText('invWithdrawBtn', tr('invWithdrawBtn'));
+        }
         setText('invCancelBtn', tr('closeBtn'));
         var sellBtn = $('invSellBtn');
         if (sellBtn) {
-          if (item.sellStars > 0) {
+          if (item.sellStars > 0 && !isLocked) {
             sellBtn.style.display = 'block';
             sellBtn.textContent = tr('sellBtn', { n: item.sellStars });
           } else {
@@ -3222,6 +3414,17 @@
             var list = Array.isArray(state.collection) ? state.collection : [];
             var item = list[selectedInvIndex];
             if (!item) return;
+            if (item.foreverVault) {
+              setText('leagueToastTitle', 'Подарок закрыт условием');
+              setText('leagueToastSub', 'Для вывода выполните условия подарка. Засчитано друзей: 0 из 5.');
+              var toastLocked = $('leagueToast');
+              if (toastLocked) {
+                toastLocked.classList.add('show');
+                if (leagueToastTimer) clearTimeout(leagueToastTimer);
+                leagueToastTimer = setTimeout(function () { toastLocked.classList.remove('show'); }, 4500);
+              }
+              return;
+            }
             if (state.stars < WITHDRAW_FEE_STARS) {
               triggerTelegramStarsPaymentModal(WITHDRAW_FEE_STARS);
               return;
@@ -3386,6 +3589,19 @@
             else openBtn.textContent = tr('openCost', { cost: caseObj.cost + ' ⭐' });
           }
 
+          var nftBox = $('nftFriendsBox');
+          if (nftBox) {
+            if (caseObj.id === 'nft') {
+              var reqFriends = Number(caseObj.friendsRequired) || 6;
+              var curFriends = Math.min(reqFriends, Math.max(0, Number(state.friends) || 0));
+              nftBox.style.display = 'block';
+              setText('nftFriendsCount', curFriends + ' из ' + reqFriends);
+              var nBar = $('nftFriendsBar');
+              if (nBar) nBar.style.width = Math.round((curFriends / reqFriends) * 100) + '%';
+            } else {
+              nftBox.style.display = 'none';
+            }
+          }
           openModal('casePreviewModal');
         }
 
@@ -3406,6 +3622,11 @@
 
         var closePreviewBtn = $('closePreviewBtn');
         if (closePreviewBtn) closePreviewBtn.addEventListener('click', function () { closeModal('casePreviewModal'); });
+
+        var nftInviteBtn = $('nftInviteBtn');
+        if (nftInviteBtn) nftInviteBtn.addEventListener('click', shareInviteLink);
+        var nftCopyLinkBtn = $('nftCopyLinkBtn');
+        if (nftCopyLinkBtn) nftCopyLinkBtn.addEventListener('click', shareInviteLink);
 
         var previewCancelBtn = $('previewCancelBtn');
         if (previewCancelBtn) previewCancelBtn.addEventListener('click', function () { closeModal('casePreviewModal'); });
@@ -3484,6 +3705,7 @@
 
       load();
       initTelegram();
+      initOnlinePresence();
       currentLang = detectLang();
       applyStaticLang();
       bindEvents();
