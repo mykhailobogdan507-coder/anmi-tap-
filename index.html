@@ -1080,7 +1080,7 @@
       </div>
       <div class="stats-right">
         <div class="tag" title="Ігрова валюта">
-          <span id="uCoins" style="display:inline-flex;align-items:center;gap:4px;"><img src="file_00000000094821088bf49180dceb941.png" alt="🪙" style="width:15px;height:15px;border-radius:50%;object-fit:cover;display:inline-block;" onerror="this.style.display='none'" />0</span>
+          <span id="uCoins" style="display:inline-flex;align-items:center;gap:4px;"><img src="file_00000000094821088bf49180dceb941.png" alt="🪙" style="width:15px;height:15px;border-radius:50%;object-fit:cover;display:inline-block;" onerror="this.outerHTML='<span style=\"font-size:84px;line-height:1;\">🪙</span>'" />0</span>
         </div>
         <div class="tag">
           <span id="uStars">⭐ 0</span>
@@ -1100,7 +1100,7 @@
         </div>
 
         <button class="coin" id="coinBtn" type="button" aria-label="Тапнути монету">
-          <img src="file_00000000094821088bf49180dceb941.png" alt="AnMi Coin" class="coin-symbol" style="width:86%;height:86%;object-fit:contain;border-radius:50%;display:block;pointer-events:none;" onerror="this.style.display='none'" />
+          <img src="file_00000000094821088bf49180dceb941.png" alt="AnMi Coin" class="coin-symbol" style="width:86%;height:86%;object-fit:contain;border-radius:50%;display:block;pointer-events:none;" onerror="this.outerHTML='<span style=\"font-size:84px;line-height:1;\">🪙</span>'" />
         </button>
 
         <div class="e-box">
@@ -1555,9 +1555,6 @@
       </div>
     </div>
   </div>
-
-
-  </div>
   <div class="modal-bg" id="infoModal">
     <div class="modal">
       <div class="item-modal-head">
@@ -1939,7 +1936,7 @@
             'Льодяник': 'Льодяник',
             'Кава': 'Кава',
             'Фламінго': 'Фламінго',
-            'Діамант': 'Алмаз',
+            'Діамант': 'Diamond',
             'Алмаз': 'Алмаз',
             'Кубок': 'Кубок',
             'Шампанське': 'Шампанське',
@@ -2113,7 +2110,7 @@
             'Льодяник': 'Lollipop',
             'Кава': 'Coffee',
             'Фламінго': 'Flamingo',
-            'Діамант': 'Алмаз',
+            'Діамант': 'Diamond',
             'Алмаз': 'Алмаз',
             'Кубок': 'Trophy',
             'Шампанське': 'Champagne',
@@ -2279,7 +2276,7 @@
             'Льодяник': 'Леденец',
             'Кава': 'Кофе',
             'Фламінго': 'Фламинго',
-            'Діамант': 'Алмаз',
+            'Діамант': 'Diamond',
             'Алмаз': 'Алмаз',
             'Кубок': 'Кубок',
             'Шампанське': 'Шампанское',
@@ -3035,7 +3032,7 @@
       function renderCases() {
         var catalog = $('caseCatalog');
         if (catalog) {
-          var sigParts = [selectedCaseId, state.coins, state.en, state.stars];
+          var sigParts = [selectedCaseId, state.coins, state.en, state.stars, state.friends, state.nftCaseOpensUsed, currentLang];
           var html = '';
           for (var i = 0; i < CASES.length; i++) {
             var c = CASES[i];
@@ -3213,7 +3210,7 @@
         }
 
         var bar = $('enBar');
-        if (bar) bar.style.width = Math.max(0, Math.min(100, (state.en / state.maxEn) * 100)) + '%';
+        if (bar) bar.style.width = Math.max(0, Math.min(100, (state.en / Math.max(1, state.maxEn)) * 100)) + '%';
 
         state.mCost = getBoostPrice(state.pow);
         var capLvl = Math.max(1, Math.round((state.maxEn - 1500) / 500) + 1);
@@ -3224,7 +3221,7 @@
         setText('mInfo', tr('tapForceInfo', { pow: state.pow, cost: state.mCost }));
         setText('cInfo', tr('maxEnergyInfo', { cap: state.maxEn, cost: state.cCost }));
         setText('rInfo', isMaxReg ? (tr('regSpeedInfo', { reg: state.reg, cost: 'MAX' })) : tr('regSpeedInfo', { reg: state.reg, cost: state.rCost }));
-        setText('regText', '+' + getEnergyRegenPerMin() + ' / хв');
+        setText('regText', tr('perMin', { n: getEnergyRegenPerMin() }));
 
 
 
@@ -3573,7 +3570,7 @@
             var wasFull = state.en >= state.maxEn;
             var gain = state.pow;
             var energyCost = Math.min(state.pow, state.en);
-            state.en -= energyCost;
+            state.en = Math.max(0, state.en - energyCost);
             state.bal += gain;
             state.taps += 1;
             SFX.tap();
