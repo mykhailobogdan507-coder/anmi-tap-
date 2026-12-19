@@ -919,7 +919,7 @@
 
         <div class="e-box">
           <div class="e-row">
-            <span id="enText">⚡ 500 / 500</span>
+            <span id="enText">⚡ 1500 / 1500</span>
             <span id="regText">+3 / хв</span>
           </div>
           <div class="bar"><div class="fill" id="enBar"></div></div>
@@ -1553,12 +1553,8 @@
             ny_frost: 'Новогодний кейс за 65 ★',
             ny_toys: 'Новогодний кейс за 75 ★',
             ny_snowball: 'Новогодний кейс за 90 ★',
-            all_or_nothing: '60% Мишка (15 ★) / 40% Instant Ramen (280 ★)'
+            all_or_nothing: '60% Мишка (15 ★) / 40% Instant Ramen (280 ★)',
             nft_referral_5_once: 'Нужно пригласить 5 друзей (1 открытие).',
-            nftFriendsTitle: '👥 Пригласите 5 друзей для открытия NFT-кейса',
-            nftFriendsHint: 'Отправьте ссылку 5 друзьям. Нужно {n} друзей.',
-            inviteBtn: 'Пригласить друзей',
-            copyLinkBtn: 'Копировать ссылку'
           },
           perMin: '+{n} / хв',
           refillReady: '⚡ Фулл енергія (1/день)',
@@ -1892,7 +1888,6 @@
             nft: 'NFT-кейс · 6 друзей',
             nftFriendsTitle: '👥 Пригласите 6 друзей для открытия NFT-кейса',
             nftFriendsHint: 'Отправьте ссылку 6 друзьям. Нужно {n} друзей.',
-            inviteBtn: 'Пригласить друзей',
             copyLinkBtn: 'Скопировать ссылку',
             snow_queen: 'Кейс «Снежная королева» за 440 ★',
             ny_snowmen: 'Новогодний кейс за 50 ★',
@@ -1900,10 +1895,6 @@
             ny_toys: 'Новогодний кейс за 75 ★',
             ny_snowball: 'Новогодний кейс за 90 ★',
             nft_referral_5_once: 'Нужно пригласить 5 друзей (1 открытие).',
-            nftFriendsTitle: '👥 Пригласите 5 друзей для открытия NFT-кейса',
-            nftFriendsHint: 'Отправьте ссылку 5 друзьям. Нужно {n} друзей.',
-            inviteBtn: 'Пригласить друзей',
-            copyLinkBtn: 'Копировать ссылку'
           },
           perMin: '+{n} / мин',
           refillReady: '⚡ Фулл энергия (1/день)',
@@ -2034,8 +2025,8 @@
           coins: 50,
           stars: 0,
           pow: 1,
-          en: 1000,
-          maxEn: 1000,
+          en: 1500,
+          maxEn: 1500,
           reg: 3,
           mCost: 100,
           cCost: 100,
@@ -2285,7 +2276,7 @@
         out.coins = Math.max(0, Number(out.coins) || 0);
         out.stars = (Number(out.stars) >= 1000000 || Number(out.stars) < 0) ? 0 : (Number(out.stars) || 0);
         out.pow = Math.max(1, Number(out.pow) || 1);
-        out.maxEn = Math.max(1000, Number(out.maxEn) || 1000);
+        out.maxEn = Math.max(1500, Number(out.maxEn) || 1500);
         out.reg = Math.max(3, Number(out.reg) || ENERGY_REGEN_PER_MIN);
         out.hasTapBot = Boolean(out.hasTapBot);
         out.tapBotLastClaim = Number(out.tapBotLastClaim) || Date.now();
@@ -2885,7 +2876,7 @@
         if (bar) bar.style.width = Math.max(0, Math.min(100, (state.en / state.maxEn) * 100)) + '%';
 
         state.mCost = getBoostPrice(state.pow);
-        var capLvl = Math.max(1, Math.round((state.maxEn - 1000) / 500) + 1);
+        var capLvl = Math.max(1, Math.round((state.maxEn - 1500) / 500) + 1);
         state.cCost = getBoostPrice(capLvl);
         var isMaxReg = state.reg >= 4;
         state.rCost = isMaxReg ? 0 : getBoostPrice(state.reg);
@@ -3284,7 +3275,7 @@
             state.maxEn += 500;
             state.en = Math.max(state.en, state.maxEn);
             state.tickAt = Date.now();
-            var newCapLvl = Math.max(1, Math.round((state.maxEn - 1000) / 500) + 1);
+            var newCapLvl = Math.max(1, Math.round((state.maxEn - 1500) / 500) + 1);
             state.cCost = getBoostPrice(newCapLvl);
             SFX.buy();
             save();
