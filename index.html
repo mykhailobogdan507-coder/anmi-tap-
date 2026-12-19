@@ -1080,7 +1080,7 @@
       </div>
       <div class="stats-right">
         <div class="tag" title="Ігрова валюта">
-          <span id="uCoins">🪙 0</span>
+          <span id="uCoins" style="display:inline-flex;align-items:center;gap:4px;"><img src="file_00000000094821088bf49180dceb941.png" alt="🪙" style="width:15px;height:15px;border-radius:50%;object-fit:cover;display:inline-block;" onerror="this.style.display='none'" />0</span>
         </div>
         <div class="tag">
           <span id="uStars">⭐ 0</span>
@@ -1621,7 +1621,7 @@
           id: 'stars30',
           title: 'Подарки телеграм',
           icon: '⭐',
-          img: 'img/case-30.png',
+          img: 'file_00000000585c82109dded2926168fa4e.png',
           costType: 'stars',
           cost: 30,
           hint: 'Донатний кейс за 30 ⭐ — призи з можливістю продажу',
@@ -1655,7 +1655,7 @@
           id: 'ny_snowmen',
           title: 'Снежная сказка',
           icon: '❄️',
-          img: 'img/case-nft.png',
+          img: 'ny-snowmen.png',
           costType: 'stars',
           cost: 50,
           hint: 'Зимний кейс за 50 ★',
@@ -1673,7 +1673,7 @@
           id: 'ny_frost',
           title: 'Морозный сюрприз',
           icon: '🌨️',
-          img: 'img/case-nft.png',
+          img: 'ny-frost.png',
           costType: 'stars',
           cost: 65,
           hint: 'Зимний кейс за 65 ★',
@@ -3191,7 +3191,10 @@
         checkLeagueProgress();
         var lg = getLeague(state.bal);
         setText('bal', String(state.bal));
-        setText('uCoins', '🪙 ' + state.coins);
+        var uCoinsEl = $('uCoins');
+        if (uCoinsEl) {
+          uCoinsEl.innerHTML = '<img src="file_00000000094821088bf49180dceb941.png" alt="🪙" style="width:15px;height:15px;border-radius:50%;object-fit:cover;display:inline-block;vertical-align:middle;margin-right:3px;" onerror="this.style.display=\'none\'" />' + state.coins;
+        }
         setText('uStars', '⭐ ' + state.stars);
         setText('uLeague', lg);
         setText('pow', tr('tapPower', { n: state.pow }));
