@@ -59,22 +59,11 @@ async def send_pay_invoice(chat_id: int) -> None:
         currency="XTR",
         prices=[LabeledPrice(label="Пакет Stars", amount=STARS_PRICE)],
     )
-
-
-HELP_TEXT = (
-    "🎮 <b>Як грати в AnMi Tap:</b>
-
-"
-    "1. <b>Запуск:</b> натисни <b>«Заходи на AnMi»</b> або відкрий меню біля поля вводу.
-"
-    "2. <b>Оплата:</b> використай <b>/pay</b> або кнопку <b>«Оплата»</b> (Telegram Stars).
-"
-    "3. <b>Підтримка:</b> напиши в <b>@Anmihelpbot</b> — відповідаємо в порядку черги.
-"
-    "4. <b>Команди:</b> /start — меню, /help — інструкція, /pay — оплата."
-)
-
-
+ HELP_TEXT = """🎮 <b>Как играть в AnMi Tap:</b>
+1. <b>Запуск:</b> нажми <b>«Заходи на AnMi»</b> или открой меню возле поля ввода.
+2. <b>Оплата:</b> используй <b>/pay</b> или кнопку <b>«Оплата»</b> (Telegram Stars).
+3. <b>Поддержка:</b> напиши в <b>@Anmihelpbot</b> — отвечаем в порядке очереди.
+4. <b>Команды:</b> /start — меню, /help — инструкция, /pay — оплата."""
 @dp.message(Command("start"))
 async def cmd_start(message: Message) -> None:
     await message.answer(
@@ -82,8 +71,6 @@ async def cmd_start(message: Message) -> None:
         parse_mode="HTML",
         reply_markup=main_keyboard(),
     )
-
-
 @dp.message(Command("help"))
 async def cmd_help(message: Message) -> None:
     await message.answer(
