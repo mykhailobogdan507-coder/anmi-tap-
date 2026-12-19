@@ -433,6 +433,7 @@
       padding: 16px;
     }
     .modal-bg.open { display: flex; overflow-y: auto; align-items: flex-start; }
+    #infoModal { z-index: 20000; }
     .modal {
       width: 100%;
       max-width: 360px;
@@ -3951,10 +3952,7 @@
       var splash = $('splashScreen');
       if (splash) {
         setTimeout(function () {
-          splash.classList.add('hide');
-        }, 900);
-      }
-      var INFO_CONTENT_BY_LANG = {
+          splash.classList.add('hidevar INFO_CONTENT_BY_LANG = {
         ru: {
           support: {
             title: '🎧 Поддержка',
@@ -4100,7 +4098,7 @@
               '1.1. AnMi Bot — це інтерактивна гра у форматі Telegram Mini App, яка дозволяє користувачам заробляти внутрішню валюту, виконувати завдання, покращувати ігрові показники та отримувати різноманітні нагороди.',
               '1.2. Основною валютою гри є AnMi Coin (далі — «Монети»).',
               '1.3. Участь у грі є добровільною.',
-              '1.4. Користувач зобов\'язується використовувати гру виключно законними способами.',
+              '1.4. Користувач зобов’язується використовувати гру виключно законними способами.',
               '1.5. Адміністрація AnMi Bot забезпечує роботу гри, її технічну підтримку та розвиток.',
               '1.6. Адміністрація має право змінювати функціонал, дизайн, механіки та умови гри.',
               '1.7. Усі зміни цієї Угоди публікуються в доступному для користувачів місці.',
@@ -4179,7 +4177,7 @@
               '10. Перевірка та безпека',
               '10.1. Адміністрація може використовувати автоматизовані системи для виявлення шахрайства та підозрілої активності.',
               '10.2. Для забезпечення безпеки можуть перевірятися ігрові дії, історія платежів та необхідні технічні дані.',
-              '10.3. Користувач зобов\'язаний не передавати стороннім особам паролі, коди підтвердження та інші конфіденційні дані.',
+              '10.3. Користувач зобов’язаний не передавати стороннім особам паролі, коди підтвердження та інші конфіденційні дані.',
               '10.4. Адміністрація ніколи не повинна вимагати пароль від Telegram-акаунта користувача.',
               '10.5. У разі виявлення підозрілої активності адміністрація може тимчасово обмежити окремі функції для проведення перевірки.',
                             '10.6. Персональні дані користувачів обробляються відповідно до Політики конфіденційності AnMi Bot.',
@@ -4255,7 +4253,7 @@
               '',
               '5. Gameplay and Fair Play',
               '5.1. The core mechanic of AnMi Bot is tapping the central game coin.',
-              '5.2. Each tap grants AnMi Coin based on the user\'s tap power.',
+              '5.2. Each tap grants AnMi Coin based on the user’s tap power.',
               '5.3. Tap power can be upgraded via in-game features.',
               '5.4. Tapping consumes energy.',
               '5.5. Energy regenerates automatically or can be refilled via available features.',
@@ -4329,6 +4327,10 @@
         }
       };
 
+             }
+        }
+      };
+
       function openInfoModal(key) {
         var langPack = INFO_CONTENT_BY_LANG[currentLang] || INFO_CONTENT_BY_LANG.ru;
         var cfg = langPack[key] || langPack.fair;
@@ -4347,11 +4349,13 @@
             actBtn.style.display = 'block';
             actBtn.textContent = cfg.actionText;
             actBtn.onclick = function () {
-              if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openTelegramLink) {
-                window.Telegram.WebApp.openTelegramLink(cfg.actionUrl);
-              } else {
-                window.open(cfg.actionUrl, '_blank');
-              }
+              try {
+                if (window.Telegram && window.Telegram.WebApp && typeof window.Telegram.WebApp.openTelegramLink === 'function') {
+                  window.Telegram.WebApp.openTelegramLink(cfg.actionUrl);
+                  return;
+                }
+              } catch (err) {}
+              window.open(cfg.actionUrl, '_blank', 'noopener,noreferrer');
             };
           } else {
             actBtn.style.display = 'none';
