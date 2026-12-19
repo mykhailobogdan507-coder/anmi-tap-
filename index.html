@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>AnMi Tap</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <style>
+  <style> 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0;
@@ -851,6 +851,192 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
+    }
+      /* Окрема повноекранна сторінка профілю по кліку на аватарку */
+    .profile-screen {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 15000;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 12px 14px 36px;
+      background: radial-gradient(circle at top, #281f0b 0%, #0e0e13 65%);
+    }
+    .profile-screen.open { display: block; }
+
+    .profile-wrap { width: 100%; max-width: 440px; margin: 0 auto; }
+    .profile-header-row {
+      position: sticky;
+      top: -12px;
+      z-index: 5;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0 12px;
+      margin-bottom: 8px;
+      background: linear-gradient(180deg, #1a1622 72%, rgba(26, 22, 34, 0));
+    }
+    .profile-header-left { display: flex; align-items: center; gap: 10px; }
+    .fair-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.22);
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      color: #e9d5ff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .p-panel {
+      background: linear-gradient(180deg, rgba(46, 33, 74, 0.78) 0%, rgba(25, 20, 41, 0.94) 100%);
+      border: 1.5px solid rgba(139, 92, 246, 0.35);
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .p-user-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .p-user-left { display: flex; align-items: center; gap: 12px; }
+    .p-avatar-lg {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 2px solid #f59e0b;
+      background: linear-gradient(135deg, #f59e0b, #7c3aed);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 900;
+      color: #121216;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .p-avatar-lg img { width: 100%; height: 100%; object-fit: cover; }
+    .p-balance-card {
+      background: rgba(18, 15, 30, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 14px 12px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .p-balance-stars {
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 1.15;
+      margin: 4px 0;
+    }
+    .p-actions-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .p-btn-withdraw {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f3e8ff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .p-menu-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      color: #fff;
+      cursor: pointer;
+    }
+    .p-menu-item:last-child { margin-bottom: 0; }
+    .p-menu-item:active { transform: scale(0.99); border-color: rgba(168, 85, 247, 0.6); }
+    .p-menu-left { display: flex; align-items: center; gap: 12px; }
+    .p-menu-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(124, 58, 237, 0.25);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .p-menu-title { font-size: 15px; font-weight: 800; }
+    .p-menu-sub { font-size: 12px; color: #c7c2dc; margin-top: 2px; }
+    .p-chev { color: #9b9ba8; font-size: 20px; line-height: 1; }
+    .p-sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .p-all-pill {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .p-records-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .p-rec-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: left;
+    }
+    .p-rec-lbl { font-size: 12px; color: #c7c2dc; }
+    .p-rec-val { font-size: 20px; font-weight: 900; margin-top: 4px; }
+    .p-lang-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .p-lang-btn {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.07);
+      color: #fff;
+      border-radius: 12px;
+      padding: 10px 8px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .p-lang-btn.active {
+      background: #f59e0b;
+      color: #121216;
+      border-color: #f59e0b;
     }
   </style>
 </head>
@@ -3770,7 +3956,187 @@
           splash.classList.add('hide');
         }, 900);
       }
+      var INFO_CONTENT = {
+        support: {
+          title: '🎧 Поддержка',
+          body: 'Вопросы об игре, пополнении и выводе призов направляйте в @Anmihelpbot.',
+          actionText: 'Открыть @Anmihelpbot',
+          actionUrl: 'https://t.me/Anmihelpbot'
+        },
+        rules: {
+          title: '📜 Правила #2',
+          body: 'Пользовательское соглашение AnMi Bot (v1.0): запрещён автокликер в браузере, мультиаккаунты и эксплуатация ошибок. Награды и вывод регулируются условиями бота.',
+          actionText: ''
+        },
+        fair: {
+          title: '🛡️ Честная игра',
+          body: 'Каждый спин кейса использует взвешенный случайный выбор призов. Client Seed: ' + clientId + '.',
+          actionText: ''
+        }
+      };
 
+      function openInfoModal(key) {
+        var cfg = INFO_CONTENT[key] || INFO_CONTENT.fair;
+        setText('infoModalTitle', cfg.title);
+        setText('infoModalBody', cfg.body);
+        var actBtn = $('infoActionBtn');
+        if (actBtn) {
+          if (cfg.actionText && cfg.actionUrl) {
+            actBtn.style.display = 'block';
+            actBtn.textContent = cfg.actionText;
+            actBtn.onclick = function () {
+              if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openTelegramLink) {
+                window.Telegram.WebApp.openTelegramLink(cfg.actionUrl);
+              } else {
+                window.open(cfg.actionUrl, '_blank');
+              }
+            };
+          } else {
+            actBtn.style.display = 'none';
+          }
+        }
+        openModal('infoModal');
+      }
+
+      function syncProfilePage() {
+        var lInfo = getLeagueInfo(state.bal);
+        setText('pageProfileName', userName);
+        setText('pageProfileFriends', 'Друзей: ' + (state.friends || 0));
+        setText('pageStarsVal', '⭐ ' + (state.stars || 0));
+        setText('pageCoinsTapsVal', '🪙 ' + (state.coins || 0) + ' · Тапов: ' + (state.taps || 0));
+        setText('pageLeagueIcon', lInfo.cur.emoji);
+        setText('pageLeagueTitle', lInfo.cur.name);
+        setText(
+          'pageLeagueSub',
+          lInfo.next
+            ? ('До ' + lInfo.next.name + ': ' + Math.max(0, lInfo.next.min - state.bal).toLocaleString('ru-RU'))
+            : tr('maxLeague')
+        );
+
+        var topAvatar = $('profileBtn');
+        var pageAvatar = $('pageProfileAvatar');
+        if (pageAvatar && topAvatar) {
+          var img = topAvatar.querySelector('img');
+          pageAvatar.innerHTML = img ? '<img src="' + img.src + '" alt="Аватар" />' : userName.charAt(0).toUpperCase();
+        }
+
+        var col = Array.isArray(state.collection) ? state.collection : [];
+        var totalItems = 0;
+        for (var i = 0; i < col.length; i++) totalItems += (Number(col[i].count) || 1);
+        setText('pageInvPreview', totalItems > 0 ? ('Предметов в хранилище: ' + totalItems) : 'Хранилище пусто');
+
+        var maxCoins = Math.max(50, Number(state.coins) || 0, Number(state.bal) || 0);
+        setText('pageRecStars', (state.maxStars || 0) + ' ⭐');
+        setText('pageRecCoins', maxCoins + ' 🪙');
+        setText('pageRecTaps', String(state.taps || 0));
+        setText('pageFavCase', caseTitle(getCase(selectedCaseId)));
+
+        var langBtns = document.querySelectorAll('#profilePage [data-set-lang]');
+        for (var k = 0; k < langBtns.length; k++) {
+          langBtns[k].classList.toggle('active', langBtns[k].getAttribute('data-set-lang') === currentLang);
+        }
+      }
+
+      function openProfilePage() {
+        renderUI();
+        syncProfilePage();
+        var pg = $('profilePage');
+        if (pg) {
+          pg.classList.add('open');
+          pg.setAttribute('aria-hidden', 'false');
+          pg.scrollTop = 0;
+        }
+      }
+
+      function closeProfilePage() {
+        var pg = $('profilePage');
+        if (pg) {
+          pg.classList.remove('open');
+          pg.setAttribute('aria-hidden', 'true');
+        }
+      }
+
+      var origRenderUI2 = renderUI;
+      renderUI = function () {
+        origRenderUI2();
+        syncProfilePage();
+      };
+
+      var hdrAvatar = $('profileBtn');
+      if (hdrAvatar) {
+        hdrAvatar.onclick = function (e) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          openProfilePage();
+        };
+      }
+
+      var closeProfilePageBtn = $('closeProfilePageBtn');
+      if (closeProfilePageBtn) closeProfilePageBtn.addEventListener('click', closeProfilePage);
+
+      var pageInviteBtn = $('pageInviteBtn');
+      if (pageInviteBtn) pageInviteBtn.addEventListener('click', shareInviteLink);
+
+      var pageTopupBtn = $('pageTopupBtn');
+      if (pageTopupBtn) pageTopupBtn.addEventListener('click', function () { syncTonConverterUI(); openModal('donateModal'); });
+
+      var pageWithdrawBtn = $('pageWithdrawBtn');
+      if (pageWithdrawBtn) pageWithdrawBtn.addEventListener('click', function () { renderInventoryModal(); openModal('inventoryModal'); });
+
+      var pageLeagueCard = $('pageLeagueCard');
+      if (pageLeagueCard) pageLeagueCard.addEventListener('click', function () { renderLeaguesModal(); openModal('leaguesModal'); });
+
+      var pageInvAllBtn = $('pageInvAllBtn');
+      if (pageInvAllBtn) pageInvAllBtn.addEventListener('click', function () { renderInventoryModal(); openModal('inventoryModal'); });
+
+      var pageFairBtn = $('pageFairBtn');
+      if (pageFairBtn) pageFairBtn.addEventListener('click', function () { openInfoModal('fair'); });
+
+      var pagePromoBtn = $('pagePromoBtn');
+      if (pagePromoBtn) {
+        pagePromoBtn.addEventListener('click', function () {
+          var inp = $('pagePromoInput');
+          var code = inp && inp.value ? inp.value.trim().toUpperCase() : '';
+          if (state.promoDone) { setText('pagePromoMsg', tr('promoUsed')); return; }
+          if (code === 'ANMI100') {
+            state.bal += 100;
+            state.promoDone = true;
+            setText('pagePromoMsg', tr('promoOk'));
+            save();
+            renderUI();
+          } else {
+            setText('pagePromoMsg', tr('promoErr'));
+          }
+        });
+      }
+
+      var profileScreen = $('profilePage');
+      if (profileScreen) {
+        profileScreen.addEventListener('click', function (e) {
+          var btn = e.target;
+          while (btn && btn !== profileScreen && !btn.getAttribute('data-info') && !btn.getAttribute('data-set-lang')) {
+            btn = btn.parentNode;
+          }
+          if (!btn || btn === profileScreen) return;
+          var infoKey = btn.getAttribute('data-info');
+          if (infoKey) { openInfoModal(infoKey); return; }
+          var langCode = btn.getAttribute('data-set-lang');
+          if (langCode) {
+            currentLang = langCode;
+            try { localStorage.setItem(LANG_KEY, langCode); } catch (err) {}
+            applyStaticLang();
+            renderUI();
+          }
+        });
+      }
+
+      var closeInfoModalBtn = $('closeInfoModalBtn');
+      if (closeInfoModalBtn) closeInfoModalBtn.addEventListener('click', function () { closeModal('infoModal'); });
+      var closeInfoModalOk = $('closeInfoModalOk');
+      if (closeInfoModalOk) closeInfoModalOk.addEventListener('click', function () { closeModal('infoModal'); });
+
+      syncProfilePage();
+                            
       setInterval(function () {
         var prev = state.en;
         syncEnergy();
@@ -3779,5 +4145,143 @@
       }, 1000);
     })();
   </script>
+  <div class="profile-screen" id="profilePage" aria-hidden="true">
+    <div class="profile-wrap">
+      <div class="profile-header-row">
+        <div class="profile-header-left">
+          <button class="close-x" id="closeProfilePageBtn" type="button" title="Назад">✕</button>
+          <h2 style="margin:0;">Профиль</h2>
+        </div>
+        <button class="fair-pill" id="pageFairBtn" type="button">🛡️ Честная игра</button>
+      </div>
+
+      <div class="p-panel">
+        <div class="p-user-row">
+          <div class="p-user-left">
+            <div class="p-avatar-lg" id="pageProfileAvatar">Г</div>
+            <div>
+              <div style="font-size:18px;font-weight:900;" id="pageProfileName">Игрок</div>
+              <div class="muted" id="pageProfileFriends">Друзей: 0</div>
+            </div>
+          </div>
+          <button class="btn btn-sec" id="pageInviteBtn" type="button">+ Друг</button>
+        </div>
+
+        <div class="p-balance-card">
+          <div class="muted" style="margin-top:0;">Баланс</div>
+          <div class="p-balance-stars" id="pageStarsVal">⭐ 0</div>
+          <div class="muted" id="pageCoinsTapsVal">🪙 50 · Тапов: 0</div>
+        </div>
+
+        <div class="promo-box">
+          <input class="promo-inp" id="pagePromoInput" type="text" placeholder="Промокод (ANMI100)" />
+          <button class="btn" id="pagePromoBtn" type="button">Промокод</button>
+        </div>
+        <div class="muted" id="pagePromoMsg" style="margin-bottom:10px;"></div>
+
+        <div class="p-actions-2">
+          <button class="btn" id="pageTopupBtn" type="button">+ Пополнить</button>
+          <button class="p-btn-withdraw" id="pageWithdrawBtn" type="button">📤 Вывести</button>
+        </div>
+
+        <button class="p-menu-item" id="pageLeagueCard" type="button">
+          <div class="p-menu-left">
+            <div class="p-menu-icon" id="pageLeagueIcon">🥉</div>
+            <div>
+              <div class="p-menu-title" id="pageLeagueTitle">Bronze</div>
+              <div class="p-menu-sub" id="pageLeagueSub">До Silver: 5 000</div>
+            </div>
+          </div>
+          <span class="p-chev">›</span>
+        </button>
+      </div>
+
+      <div class="p-panel">
+        <button class="p-menu-item" data-info="support" type="button">
+          <div class="p-menu-left">
+            <div class="p-menu-icon">🎧</div>
+            <div>
+              <div class="p-menu-title">Поддержка</div>
+              <div class="p-menu-sub">@Anmihelpbot · Вопросы об игре, пополнении и выводе</div>
+            </div>
+          </div>
+          <span class="p-chev">›</span>
+        </button>
+
+        <button class="p-menu-item" data-info="rules" type="button">
+          <div class="p-menu-left">
+            <div class="p-menu-icon">📜</div>
+            <div>
+              <div class="p-menu-title">Правила #2</div>
+              <div class="p-menu-sub">Пользовательское соглашение AnMi Bot (v1.0)</div>
+            </div>
+          </div>
+          <span class="p-chev">›</span>
+        </button>
+
+        <button class="p-menu-item" data-info="fair" type="button">
+          <div class="p-menu-left">
+            <div class="p-menu-icon">🛡️</div>
+            <div>
+              <div class="p-menu-title">Честная игра</div>
+              <div class="p-menu-sub">Сиды клиента и проверка кейсов</div>
+            </div>
+          </div>
+          <span class="p-chev">›</span>
+        </button>
+      </div>
+
+      <div class="p-panel">
+        <div class="p-sec-head">
+          <div style="font-size:16px;font-weight:900;">🎒 Инвентарь</div>
+          <button class="p-all-pill" id="pageInvAllBtn" type="button">Все ›</button>
+        </div>
+        <div class="muted" id="pageInvPreview">Хранилище пусто</div>
+
+        <div style="font-size:15px;font-weight:800;margin-top:14px;">📊 Рекорды и кейсы</div>
+        <div class="p-records-grid">
+          <div class="p-rec-card">
+            <div class="p-rec-lbl">Макс. звёзд</div>
+            <div class="p-rec-val" id="pageRecStars">0 ⭐</div>
+          </div>
+          <div class="p-rec-card">
+            <div class="p-rec-lbl">Макс. монет</div>
+            <div class="p-rec-val" id="pageRecCoins">50 🪙</div>
+          </div>
+          <div class="p-rec-card">
+            <div class="p-rec-lbl">Макс. тапов</div>
+            <div class="p-rec-val" id="pageRecTaps">0</div>
+          </div>
+          <div class="p-rec-card">
+            <div class="p-rec-lbl">Любимый кейс</div>
+            <div class="p-rec-val" id="pageFavCase">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-panel">
+        <div style="font-size:15px;font-weight:800;">🌐 Язык игры / Правил</div>
+        <div class="p-lang-grid">
+          <button class="p-lang-btn" data-set-lang="uk" type="button">🇺🇦 УКР</button>
+          <button class="p-lang-btn active" data-set-lang="ru" type="button">🇷🇺 РУС</button>
+          <button class="p-lang-btn" data-set-lang="en" type="button">🇺🇸 EN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="infoModal">
+    <div class="modal">
+      <div class="item-modal-head">
+        <h3 class="item-modal-title" id="infoModalTitle">Информация</h3>
+        <button class="close-x" id="closeInfoModalBtn" type="button">✕</button>
+      </div>
+      <div class="muted" id="infoModalBody" style="text-align:left;line-height:1.5;margin-bottom:14px;"></div>
+      <div class="modal-actions">
+        <button class="btn" id="infoActionBtn" type="button" style="display:none;">Открыть @Anmihelpbot</button>
+        <button class="btn btn-sec" id="closeInfoModalOk" type="button">Закрыть</button>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
