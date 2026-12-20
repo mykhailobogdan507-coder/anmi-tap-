@@ -1851,6 +1851,7 @@
           id: 'star_case',
           title: 'Звездный кейс',
           icon: '⭐',
+          img: './IMG_20261220_114831_259.jpg',
           costType: 'free_2d',
           cost: 0,
           hint: 'Раз в 2 дня · 1, 5, 10, 15 звезд, Мишка (3%), Ракета (2%)',
@@ -1897,7 +1898,7 @@
           id: 'snow_queen',
           title: 'Ледяная королева',
           icon: '👑',
-          img: 'file_00000000f64882109590dbfe95f30c66.png',
+          img: './file_00000000f2248210aa0de9fb4e9403cd.png',
           costType: 'stars',
           cost: 440,
           hint: 'Кейс «Ледяная королева» за 440 ★',
@@ -1993,10 +1994,10 @@
           icon: '🍜',
           img: 'IMG_20261219_211207_737.jpg',
           costType: 'stars',
-          cost: 150,
-          hint: 'Кейс «Всё или ничего» за 150 ★: 70% Мишка, 30% Instant Ramen',
+          cost: 120,
+          hint: 'Кейс «Всё или ничего» за 120 ★: 70% Торт (50 ★), 30% Instant Ramen (280 ★)',
           prizes: [
-            { id: 'aon1', em: '🧸', label: 'Мишка', short: 'Мишка', type: 'gift', sellStars: 15, rarity: 'common', rarityLabel: 'Звичайний', priceText: '15 ★', w: 70 },
+            { id: 'aon1', em: '🎂', label: 'Торт', short: 'Торт', type: 'gift', sellStars: 50, rarity: 'common', rarityLabel: 'Звичайний', priceText: '50 ★', w: 70 },
             { id: 'aon2', em: '🍜', label: 'Instant Ramen', short: 'Ramen', type: 'gift', sellStars: 280, rarity: 'epic', rarityLabel: 'Епічний', priceText: '280 ★', w: 30 }
           ]
         },
@@ -2004,9 +2005,10 @@
           id: 'sweet_fantasy',
           title: 'Сладкая Фантазия',
           icon: '🍭',
+          img: 'IMG_20261220_112609_455.jpg',
           costType: 'stars',
-          cost: 250,
-          hint: 'Кейс «Сладкая Фантазия» за 250 ★',
+          cost: 150,
+          hint: 'Кейс «Сладкая Фантазия» за 150 ★',
           prizes: [
             { id: 'sf1', em: '📓', label: 'Star Notepad · North Pole', short: 'Star Notepad', type: 'gift', sellStars: 1599, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '1599 ★', w: 4532 },
             { id: 'sf2', em: '🐍', label: 'Lunar Snake · Arctic Viper', short: 'Lunar Snake', type: 'gift', sellStars: 706, rarity: 'common', rarityLabel: 'Незвичайний', priceText: '706 ★', w: 12270 },
@@ -2023,8 +2025,9 @@
         },
         {
           id: 'coins_daily_10',
-          title: 'Кейс монет (10/день)',
+          title: 'Кейс монет',
           icon: '🪙',
+          img: 'IMG_20261220_112818_495.jpg',
           costType: 'stars',
           cost: 100,
           dailyLimit: 10,
@@ -2164,7 +2167,7 @@
             ny_snowball: 'Снежная сказка (❄️)',
             all_or_nothing: 'Всё или ничего',
             sweet_fantasy: 'Сладкая Фантазия',
-            coins_daily_10: 'Кейс монет (10/день)'
+            coins_daily_10: 'Кейс монет'
           },
           caseHints: {
             daily: '50% монети (10–100) / 50% енергія (20–100)',
@@ -2182,8 +2185,8 @@
             ny_frost: 'Морозный сюрприз (🌨️)',
             ny_toys: 'Ледяное сокровище (💎)',
             ny_snowball: 'Снежная сказка (❄️)',
-            all_or_nothing: '70% Мишка (15 ★) / 30% Instant Ramen (280 ★)',
-            sweet_fantasy: 'Кейс «Сладкая Фантазия» за 250 ★',
+            all_or_nothing: '70% Торт (50 ★) / 30% Instant Ramen (280 ★)',
+            sweet_fantasy: 'Кейс «Сладкая Фантазия» за 150 ★',
             coins_daily_10: 'Можна відкрити до 10 разів на день · 100–1000 монет'
           },
           perMin: '+{n} / хв',
@@ -2346,7 +2349,7 @@
             ny_snowball: 'Снежная сказка (❄️)',
             all_or_nothing: 'All or Nothing',
             sweet_fantasy: 'Сладкая Фантазия',
-            coins_daily_10: 'Coins Case (10/day)'
+            coins_daily_10: 'Coins Case'
           },
           caseHints: {
             daily: '50% coins (10–100) / 50% energy (20–100)',
@@ -2515,7 +2518,7 @@
             ny_toys: 'Ледяное сокровище (💎)',
             ny_snowball: 'Снежная сказка (❄️)',
             nft_referral_5_once: 'NFT-кейс',
-            coins_daily_10: 'Кейс монет (10/день)'
+            coins_daily_10: 'Кейс монет'
           },
           caseHints: {
             daily: '50% монеты (10–100) / 50% энергия (20–100)',
@@ -3030,33 +3033,6 @@
       var remotePeers = {};
       var currentOnlineCount = 1;
 
-      const BASE_ONLINE = 40;
-      let realOnline = 0;
-      let jitter = 0;
-
-      function getDisplayedOnline() {
-        return Math.max(0, BASE_ONLINE + realOnline + jitter);
-      }
-
-      function updateOnlineUI(value) {
-        const el = document.getElementById("online-counter");
-        if (el) el.textContent = String(value);
-        setText('onlineCount', Number(value).toLocaleString('ru-RU'));
-        setText('pOnline', '● ' + Number(value).toLocaleString('ru-RU'));
-      }
-
-      function setRealOnline(count) {
-        realOnline = Math.max(0, Number(count) || 0);
-        currentOnlineCount = getDisplayedOnline();
-        updateOnlineUI(currentOnlineCount);
-      }
-
-      setInterval(() => {
-        jitter = Math.floor(Math.random() * 5) - 2;
-        currentOnlineCount = getDisplayedOnline();
-        updateOnlineUI(currentOnlineCount);
-      }, 4000);
-
       function computeOnlineCount() {
         var now = Date.now();
         var peers = {};
@@ -3078,8 +3054,7 @@
         try { localStorage.setItem(ONLINE_STORAGE_KEY, JSON.stringify(peers)); } catch (e) {}
         var liveCount = 0;
         for (var pk in peers) { if (Object.prototype.hasOwnProperty.call(peers, pk)) liveCount++; }
-        realOnline = Math.max(0, liveCount);
-        currentOnlineCount = getDisplayedOnline();
+        currentOnlineCount = Math.max(1, liveCount);
         return currentOnlineCount;
       }
 
