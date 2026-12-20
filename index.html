@@ -204,13 +204,14 @@
       box-shadow: inset 0 1px 3px rgba(255, 245, 180, 0.45), 0 1px 2px rgba(255, 245, 180, 0.35);
       pointer-events: none;
     }
-    .coin:active {
-      transform: scale(0.94);
+    .coin:active,
+    .coin.is-pressed {
+      transform: scale(0.93) translateY(3px);
       box-shadow:
-        0 0 24px rgba(247, 201, 72, 0.32),
+        0 0 20px rgba(247, 201, 72, 0.28),
         inset 0 4px 10px rgba(255, 250, 205, 0.5),
-        inset 0 -8px 18px rgba(92, 52, 0, 0.8),
-        0 4px 12px rgba(0, 0, 0, 0.5);
+        inset 0 -6px 14px rgba(92, 52, 0, 0.82),
+        0 3px 10px rgba(0, 0, 0, 0.5);
     }
     .coin-symbol {
       width: 68%;
@@ -1847,6 +1848,22 @@
           ]
         },
         {
+          id: 'star_case',
+          title: 'Звездный кейс',
+          icon: '⭐',
+          costType: 'free_2d',
+          cost: 0,
+          hint: 'Раз в 2 дня · 1, 5, 10, 15 звезд, Мишка (3%), Ракета (2%)',
+          prizes: [
+            { id: 'sc1', em: '⭐', label: '1 звезда', short: '1 ⭐', type: 'stars', amount: 1, rarity: 'common', rarityLabel: 'Звичайний', priceText: '1 ⭐', w: 450 },
+            { id: 'sc2', em: '⭐', label: '5 звезд', short: '5 ⭐', type: 'stars', amount: 5, rarity: 'common', rarityLabel: 'Звичайний', priceText: '5 ⭐', w: 300 },
+            { id: 'sc3', em: '⭐', label: '10 звезд', short: '10 ⭐', type: 'stars', amount: 10, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '10 ⭐', w: 140 },
+            { id: 'sc4', em: '⭐', label: '15 звезд', short: '15 ⭐', type: 'stars', amount: 15, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '15 ⭐', w: 60 },
+            { id: 'sc5', em: '🧸', label: 'Мишка', short: 'Мишка', type: 'gift', sellStars: 15, rarity: 'epic', rarityLabel: 'Епічний', priceText: '15 ★', w: 30 },
+            { id: 'sc6', em: '🚀', label: 'Ракета', short: 'Ракета', type: 'gift', sellStars: 80, rarity: 'epic', rarityLabel: 'Епічний', priceText: '80 ★', w: 20 }
+          ]
+        },
+        {
           id: 'energy_box',
           title: 'Енерго-кейс',
           icon: '⚡',
@@ -2134,6 +2151,7 @@
           promptGram: 'Скопіюй адресу GRAM / TON:',
           caseTitles: {
             daily: 'Щоденний кейс',
+            star_case: 'Зірковий кейс',
             energy_box: 'Енерго-кейс',
             stars30: 'Подарки телеграм',
             nft: 'NFT-кейс',
@@ -2150,6 +2168,7 @@
           },
           caseHints: {
             daily: '50% монети (10–100) / 50% енергія (20–100)',
+            star_case: 'Раз на 2 дні · 1, 5, 10, 15 зірок, Мишка (3%), Ракета (2%)',
             energy_box: 'Вартість: 50 🪙 — виграй запас енергії!',
             stars30: 'Донатний кейс за 30 ⭐ — призи з можливістю продажу',
             nft: 'NFT-кейс · 6 друзів',
@@ -2316,6 +2335,7 @@
           promptGram: 'Copy GRAM / TON address:',
           caseTitles: {
             daily: 'Daily Case',
+            star_case: 'Star Case',
             energy_box: 'Energy Case',
             stars30: 'Telegram Gifts',
             nft: 'NFT Case',
@@ -2330,6 +2350,7 @@
           },
           caseHints: {
             daily: '50% coins (10–100) / 50% energy (20–100)',
+            star_case: 'Once every 2 days · 1, 5, 10, 15 stars, Bear (3%), Rocket (2%)',
             energy_box: 'Cost: 50 🪙 — win extra energy!',
             stars30: '30 ⭐ case — gifts with sell option',
             nft: 'NFT Case · 6 friends',
@@ -2484,6 +2505,7 @@
           promptGram: 'Скопируй адрес GRAM / TON:',
           caseTitles: {
             daily: 'Ежедневный кейс',
+            star_case: 'Звездный кейс',
             energy_box: 'Энерго-кейс',
             stars30: 'Подарки Telegram',
             nft: 'NFT-кейс',
@@ -2497,6 +2519,7 @@
           },
           caseHints: {
             daily: '50% монеты (10–100) / 50% энергия (20–100)',
+            star_case: 'Раз в 2 дня · 1, 5, 10, 15 звезд, Мишка (3%), Ракета (2%)',
             energy_box: 'Стоимость: 50 🪙 — выиграй запас энергии!',
             stars30: 'Донатный кейс за 30 ⭐ — призы с возможностью продажи',
             nft: 'NFT-кейс · 6 друзей',
@@ -2649,6 +2672,7 @@
           hasTapBot: false,
           tapBotLastClaim: Date.now(),
           lastDaily: 0,
+          lastStarCase: 0,
           lastEnergyRefill: 0,
           tickAt: Date.now(),
           taps: 0,
@@ -2913,6 +2937,7 @@
         out.hasTapBot = Boolean(out.hasTapBot);
         out.tapBotLastClaim = Number(out.tapBotLastClaim) || Date.now();
         out.lastDaily = Math.max(0, Number(out.lastDaily) || 0);
+        out.lastStarCase = Math.max(0, Number(out.lastStarCase) || 0);
         out.lastEnergyRefill = Math.max(0, Number(out.lastEnergyRefill) || 0);
         out.en = (out.en === 0) ? 0 : Math.max(0, Number(out.en) || out.maxEn);
         out.taps = Math.max(0, Number(out.taps) || 0);
@@ -3205,10 +3230,15 @@
         return state.lastDaily ? Math.max(0, DAY_MS - (Date.now() - state.lastDaily)) : 0;
       }
 
+      function starCaseLeft() {
+        return state.lastStarCase ? Math.max(0, 2 * DAY_MS - (Date.now() - state.lastStarCase)) : 0;
+      }
+
       function canOpenCase(c, mult) {
         var m = Math.max(1, Math.min(10, Number(mult) || 1));
         if (isSpinning || !c) return false;
         if (c.costType === 'free') return m === 1 && dailyLeft() <= 0;
+        if (c.costType === 'free_2d') return m === 1 && starCaseLeft() <= 0;
         if (c.costType === 'coins') return state.coins >= c.cost * m;
         if (c.costType === 'energy') return state.en >= c.cost * m;
         if (c.costType === 'stars') {
@@ -3347,6 +3377,8 @@
 
         if (caseObj.costType === 'free') {
           state.lastDaily = Date.now();
+        } else if (caseObj.costType === 'free_2d') {
+          state.lastStarCase = Date.now();
         } else if (caseObj.costType === 'coins') {
           state.coins = Math.max(0, state.coins - caseObj.cost * m);
         } else if (caseObj.costType === 'energy') {
@@ -3376,6 +3408,9 @@
           wins.push({ caseObj: caseObj, prize: w, sold: false });
           if (w.type === 'coins') {
             state.coins += w.amount;
+          } else if (w.type === 'stars') {
+            state.stars = Math.max(0, (Number(state.stars) || 0) + (Number(w.amount) || 0));
+            if (state.stars > state.maxStars) state.maxStars = state.stars;
           } else if (w.type === 'energy') {
             state.en = state.en + w.amount;
             if (state.en >= state.maxEn) state.tickAt = Date.now();
@@ -3536,6 +3571,14 @@
               } else {
                 btnText = tr('freeLabel');
               }
+            } else if (c.costType === 'free_2d') {
+              var rem2 = starCaseLeft();
+              if (rem2 > 0) {
+                btnText = fmtTimer(rem2);
+                isCooldown = true;
+              } else {
+                btnText = tr('freeLabel');
+              }
             } else if (c.costType === 'coins') {
               btnText = c.cost + ' 🪙';
               isCooldown = state.coins < c.cost;
@@ -3585,13 +3628,16 @@
           'activeCaseHint',
           active.costType === 'free' && dailyLeft() > 0
             ? tr('nextOpenIn', { t: fmtTimer(dailyLeft()) })
-            : caseHint(active)
+            : (active.costType === 'free_2d' && starCaseLeft() > 0
+              ? tr('nextOpenIn', { t: fmtTimer(starCaseLeft()) })
+              : caseHint(active))
         );
 
         var spinBtn = $('spinBtn');
         if (spinBtn) {
           spinBtn.disabled = !canOpenCase(active);
           if (active.costType === 'free') spinBtn.textContent = dailyLeft() > 0 ? fmtTimer(dailyLeft()) : tr('openBtn');
+          else if (active.costType === 'free_2d') spinBtn.textContent = starCaseLeft() > 0 ? fmtTimer(starCaseLeft()) : tr('openBtn');
           else if (active.costType === 'coins') spinBtn.textContent = active.cost + ' 🪙';
           else if (active.costType === 'energy') spinBtn.textContent = active.cost + ' ⚡';
           else if (active.costType === 'referrals') spinBtn.textContent = (Number(state.friends) || 0) + '/' + (Number(active.friendsRequired || active.cost) || 6);
@@ -3876,7 +3922,7 @@
 
       function addPrizeToCollection(prize, caseObj) {
         if (!prize) return;
-        if (prize.type === 'energy' || prize.type === 'coins') return;
+        if (prize.type === 'energy' || prize.type === 'coins' || prize.type === 'stars') return;
         if (!Array.isArray(state.collection)) state.collection = [];
         var key = String(prize.id || prize.label || '');
         var existing = null;
@@ -4057,8 +4103,17 @@
 
         var coinBtn = $('coinBtn');
         if (coinBtn) {
+          var coinPressTimer = null;
+          function triggerCoinPress() {
+            coinBtn.classList.add('is-pressed');
+            if (coinPressTimer) clearTimeout(coinPressTimer);
+            coinPressTimer = setTimeout(function () {
+              coinBtn.classList.remove('is-pressed');
+            }, 95);
+          }
           coinBtn.addEventListener('click', function (ev) {
             if (state.en < state.pow) return;
+            triggerCoinPress();
             var wasFull = state.en >= state.maxEn;
             var gain = state.pow;
             var energyCost = Math.min(state.pow, state.en);
@@ -4428,6 +4483,7 @@
           if (caseObj.costType === 'coins') costLabel = tr('priceLabel') + ': ' + caseObj.cost + ' 🪙';
           else if (caseObj.costType === 'energy') costLabel = tr('priceLabel') + ': ' + caseObj.cost + ' ⚡';
           else if (caseObj.costType === 'stars') costLabel = tr('priceLabel') + ': ' + caseObj.cost + ' ⭐';
+          else if (caseObj.costType === 'free_2d') costLabel = starCaseLeft() > 0 ? tr('nextOpenIn', { t: fmtTimer(starCaseLeft()) }) : tr('freeLabel');
           else if (dailyLeft() > 0) costLabel = tr('nextOpenIn', { t: fmtTimer(dailyLeft()) });
 
           setText('previewCaseCost', costLabel);
@@ -4472,6 +4528,7 @@
               openBtn.disabled = !canOpenCase(caseObj, selectedMult);
               var suffix = selectedMult > 1 ? (' (x' + selectedMult + ')') : '';
               if (caseObj.costType === 'free') openBtn.textContent = dailyLeft() > 0 ? fmtTimer(dailyLeft()) : tr('openBtn');
+              else if (caseObj.costType === 'free_2d') openBtn.textContent = starCaseLeft() > 0 ? fmtTimer(starCaseLeft()) : tr('openBtn');
               else if (caseObj.costType === 'coins') openBtn.textContent = tr('openCost', { cost: (caseObj.cost * selectedMult) + ' 🪙' }) + suffix;
               else if (caseObj.costType === 'energy') openBtn.textContent = tr('openCost', { cost: (caseObj.cost * selectedMult) + ' ⚡' }) + suffix;
               else if (caseObj.costType === 'referrals') openBtn.textContent = (Number(state.friends) || 0) + '/' + (Number(caseObj.friendsRequired || caseObj.cost) || 6);
