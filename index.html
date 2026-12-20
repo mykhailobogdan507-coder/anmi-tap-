@@ -1123,6 +1123,164 @@
       -webkit-overflow-scrolling: touch;
     }
 
+
+    /* Video-style case opener & multi-reel + Turbo */
+    #casePreviewModal .modal {
+      max-width: 420px;
+      padding: 16px 14px 20px;
+      background: linear-gradient(180deg, #1b1a33 0%, #121224 100%);
+      border: 1.5px solid rgba(139, 92, 246, 0.45);
+    }
+    .preview-reels-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 10px 0 12px;
+      position: relative;
+    }
+    .multi-reel-box {
+      position: relative;
+      overflow: hidden;
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(30, 27, 56, 0.92), rgba(16, 15, 32, 0.96));
+      border: 1px solid rgba(139, 92, 246, 0.25);
+      padding: 7px 0;
+    }
+    .multi-reel-mark {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      left: 50%;
+      width: 78px;
+      transform: translateX(-50%);
+      border: 2px solid #818cf8;
+      border-radius: 12px;
+      box-shadow: 0 0 14px rgba(129, 140, 248, 0.45), inset 0 0 10px rgba(129, 140, 248, 0.22);
+      pointer-events: none;
+      z-index: 3;
+    }
+    .multi-reel-track {
+      display: flex;
+      gap: 8px;
+      padding: 0 8px;
+      will-change: transform;
+    }
+    .multi-reel-slot {
+      flex: 0 0 70px;
+      height: 68px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .multi-reel-slot .slot-img { width: 42px; height: 42px; object-fit: contain; border-radius: 8px; }
+    .case-open-btn-big {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 16px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+      background: linear-gradient(90deg, #6366f1 0%, #8b5cf6 100%);
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.42);
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+    .case-open-btn-big:disabled { opacity: 0.45; cursor: not-allowed; }
+    .case-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .case-controls-row::-webkit-scrollbar { display: none; }
+    .mult-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .mult-btn {
+      min-width: 34px;
+      padding: 7px 8px;
+      font-size: 12px;
+    }
+    .turbo-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .turbo-btn.active {
+      background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+      border-color: #34d399;
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.45);
+    }
+    .case-sound-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      font-size: 14px;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .multi-win-sell-btn {
+      margin-top: 4px;
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 6px 6px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #ffffff;
+      background: linear-gradient(90deg, #6366f1 0%, #4f46e5 100%);
+      cursor: pointer;
+    }
+    .multi-win-sell-btn:disabled {
+      background: rgba(255, 255, 255, 0.12);
+      color: #94a3b8;
+      cursor: default;
+    }
+    .win-total-stars {
+      font-size: 28px;
+      font-weight: 900;
+      color: #fde047;
+      margin: 2px 0 10px;
+    }
+    .win-respin-btn {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffffff;
+      background: linear-gradient(90deg, #6366f1 0%, #8b5cf6 100%);
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -1237,23 +1395,6 @@
       <div class="wrap">
         <h2 id="casesHeading">Кейсы</h2>
         <div class="cases-grid" id="caseCatalog"></div>
-        <div class="spinner-card">
-          <div class="spinner-top">
-            <div>
-              <strong id="activeCaseTitle">Щоденний кейс</strong>
-              <div class="muted" id="activeCaseHint">Натисни на кейс, щоб відкрити</div>
-            </div>
-            <button class="btn" id="spinBtn" type="button">Відкрити</button>
-          </div>
-          <div class="arrow">▼</div>
-          <div class="reel-box" id="reelBox">
-            <div class="reel-mark"></div>
-            <div class="reel-track" id="reelTrack"></div>
-          </div>
-          <div class="arrow">▲</div>
-        </div>
-        <h3 id="dropsHeading">Что может выпасть</h3>
-        <div class="grid" id="dropsGrid"></div>
       </div>
     </section>
   </div>
@@ -1362,57 +1503,61 @@
   <div class="modal-bg" id="casePreviewModal">
     <div class="modal">
       <div class="item-modal-head">
-        <h3 class="item-modal-title" id="previewCaseTitle">Кейс</h3>
+        <div style="display:flex;align-items:center;gap:10px;text-align:left;">
+          <div class="case-preview-art" id="previewCaseArt" style="width:46px;height:46px;border-radius:12px;font-size:24px;">🎁</div>
+          <div>
+            <h3 class="item-modal-title" id="previewCaseTitle" style="font-size:17px;">Кейс</h3>
+            <div class="muted" id="previewCaseCost" style="margin-top:1px;font-size:12px;">Безкоштовно</div>
+          </div>
+        </div>
         <button class="close-x" id="closePreviewBtn" type="button">✕</button>
       </div>
-      <div class="case-preview-hero">
-        <div class="case-preview-art" id="previewCaseArt">🎁</div>
-        <div>
-          <div class="item-sub-name" id="previewCaseCost">Безкоштовно</div>
-          <div class="muted" id="previewCaseHint">Что может выпасть</div>
-        </div>
-      </div>
-      <div class="league-card" id="nftFriendsBox" style="display:none;margin-top:8px;">
+
+      <div class="league-card" id="nftFriendsBox" style="display:none;margin-top:4px;margin-bottom:10px;">
         <div class="league-head">
-          <span id="nftFriendsTitle">🍀 Бонус за друзів: Clover Pin (477 ★)</span>
-          <strong id="nftFriendsCount">0 из 6</strong>
+          <span id="nftFriendsTitle">🍀 Бонус за друзів</span>
+          <strong id="nftFriendsCount">0 / 5</strong>
         </div>
         <div class="league-bar"><div class="league-fill" id="nftFriendsBar"></div></div>
-        <div class="muted" id="nftFriendsHint" style="font-size:11px;margin-top:4px;">Скинь посилання 6 друзям. Подарунок твій, коли кожен крутане кейс.</div>
+        <div class="muted" id="nftFriendsHint" style="font-size:11px;margin-top:4px;"></div>
         <div style="display:flex;gap:8px;margin-top:8px;">
-          <button class="btn" id="nftInviteBtn" type="button" style="flex:1;padding:8px 10px;font-size:12px;">Позвати друзів</button>
-          <button class="btn btn-sec" id="nftCopyLinkBtn" type="button" style="flex:1;padding:8px 10px;font-size:12px;">Копіювати посилання</button>
+          <button class="btn" id="nftInviteBtn" type="button" style="flex:1;padding:8px 10px;font-size:12px;">Запросити</button>
+          <button class="btn btn-sec" id="nftCopyLinkBtn" type="button" style="flex:1;padding:8px 10px;font-size:12px;">Копіювати</button>
         </div>
       </div>
-      <div class="preview-drops" id="previewDropsGrid"></div>
-      <div class="mult-row" id="caseMultRow">
-        <button class="mult-btn active" data-mult="1" type="button">x1</button>
-        <button class="mult-btn" data-mult="2" type="button">x2</button>
-        <button class="mult-btn" data-mult="3" type="button">x3</button>
-        <button class="mult-btn" data-mult="4" type="button">x4</button>
-        <button class="mult-btn" data-mult="5" type="button">x5</button>
-        <button class="mult-btn" data-mult="6" type="button">x6</button>
-        <button class="mult-btn" data-mult="7" type="button">x7</button>
-        <button class="mult-btn" data-mult="8" type="button">x8</button>
-        <button class="mult-btn" data-mult="9" type="button">x9</button>
-        <button class="mult-btn" data-mult="10" type="button">x10</button>
+
+      <div class="preview-reels-wrap" id="previewReelsWrap"></div>
+
+      <button class="case-open-btn-big" id="previewOpenBtn" type="button">Открыть</button>
+
+      <div class="case-controls-row" id="caseMultRow">
+        <div class="mult-group">
+          <button class="mult-btn active" data-mult="1" type="button">x1</button>
+          <button class="mult-btn" data-mult="2" type="button">x2</button>
+          <button class="mult-btn" data-mult="3" type="button">x3</button>
+          <button class="mult-btn" data-mult="4" type="button">x4</button>
+          <button class="mult-btn" data-mult="5" type="button">x5</button>
+        </div>
+        <button class="turbo-btn" id="turboToggleBtn" type="button">⚡ Турбо</button>
+        <button class="case-sound-btn" id="caseSoundToggleBtn" type="button" title="Звук">🔊</button>
       </div>
-      <div class="modal-actions">
-        <button class="btn" id="previewOpenBtn" type="button">Відкрити</button>
-        <button class="btn btn-sec" id="previewCancelBtn" type="button">Закрыть</button>
-      </div>
+
+      <div style="text-align:left;font-size:15px;font-weight:800;margin:8px 0 8px;" id="previewDropsHeading">Что может выпасть</div>
+      <div class="preview-drops" id="previewDropsGrid" style="max-height:220px;"></div>
     </div>
   </div>
 
   <div class="modal-bg" id="winModal">
     <div class="modal">
-      <div class="win-badge">ВЫИГРЫШ!</div>
-      <div class="win-kicker">ТВОЙ ПРИЗ</div>
-      <div class="win-sub" id="winCaseSub">Щоденний кейс</div>
+      <div class="item-modal-head" style="margin-bottom:6px;">
+        <div class="muted" id="winCaseSub" style="font-size:13px;font-weight:700;margin:0;">Выпало</div>
+        <button class="close-x" id="winCloseXBtn" type="button">✕</button>
+      </div>
+      <div class="win-total-stars" id="winTotalStars" style="display:none;">0 ⭐</div>
       <div class="win-art-box" id="winEm">⚡</div>
       <div class="multi-win-grid" id="multiWinGrid" style="display:none;"></div>
       <div class="win-title" id="winTitle">+50 енергії</div>
-      <div class="win-table">
+      <div class="win-table" id="winSingleTable">
         <div class="win-row">
           <span class="muted">Кейс</span>
           <strong id="winCaseName">Щоденний кейс</strong>
@@ -1423,8 +1568,9 @@
         </div>
       </div>
       <div class="modal-actions">
-        <button class="btn" id="winClaimBtn" type="button">ЗАБРАТЬ ПРИЗ</button>
-        <button class="btn btn-sec" id="winSellBtn" type="button" style="display:none;">Продати у зірки</button>
+        <button class="btn" id="winSellBtn" type="button" style="display:none;border-radius:999px;">Продать все</button>
+        <button class="win-respin-btn" id="winRespinBtn" type="button" style="display:none;">↻ Крутить еще</button>
+        <button class="btn btn-sec" id="winClaimBtn" type="button" style="border-radius:999px;">ЗАБРАТЬ В ИНВЕНТАРЬ</button>
       </div>
     </div>
   </div>
@@ -2479,6 +2625,7 @@
       var pendingWin = null;
       var pendingWins = [];
       var selectedMult = 1;
+      var turboEnabled = false;
       var userName = 'Игрок';
       var SOUND_KEY = 'anmi_tap_sound_v1';
       var soundEnabled = true;
@@ -2727,6 +2874,7 @@
         out.maxWinLabel = '';
         if (!Array.isArray(out.claimedLeagues)) out.claimedLeagues = [];
         if (!Array.isArray(out.collection)) out.collection = [];
+        out.collection = out.collection.filter(function (it) { return it && it.type !== 'energy' && it.type !== 'coins'; });
         if (!Array.isArray(out.withdrawals)) out.withdrawals = [];
         out.highestLeagueIdx = Math.max(0, Math.min(LEAGUES.length - 1, Number(out.highestLeagueIdx) || 0));
         return out;
@@ -3060,11 +3208,68 @@
         }, 40);
       }
 
+      
+      function buildPreviewReels(caseObj, count) {
+        var wrap = $('previewReelsWrap');
+        if (!wrap || !caseObj) return;
+        var n = Math.max(1, Math.min(5, Number(count) || 1));
+        var html = '';
+        for (var r = 0; r < n; r++) {
+          var trackHtml = '';
+          var pool = caseObj.prizes;
+          for (var i = 0; i < 24; i++) {
+            var p = pool[(i + r * 2) % pool.length];
+            trackHtml += '<div class="multi-reel-slot">' + prizeIconHtml(p, 'slot-img') + '</div>';
+          }
+          html +=
+            '<div class="multi-reel-box">' +
+              '<div class="multi-reel-mark"></div>' +
+              '<div class="multi-reel-track" id="mReelTrack_' + r + '">' + trackHtml + '</div>' +
+            '</div>';
+        }
+        wrap.innerHTML = html;
+      }
+
+      function animatePreviewReels(caseObj, wins, isTurbo) {
+        var wrap = $('previewReelsWrap');
+        if (!wrap || !caseObj || !wins || !wins.length) return;
+        var n = wins.length;
+        var boxW = wrap.clientWidth || 320;
+        var winIndex = isTurbo ? 12 : 18;
+        var slotStep = 78;
+        var dur = isTurbo ? '0.4s' : '1.8s';
+
+        for (var r = 0; r < n; r++) {
+          var track = $('mReelTrack_' + r);
+          if (!track) continue;
+          track.style.transition = 'none';
+          track.style.transform = 'translateX(0px)';
+          var tHtml = '';
+          for (var i = 0; i < winIndex + 6; i++) {
+            var item = (i === winIndex)
+              ? wins[r].prize
+              : caseObj.prizes[Math.floor(Math.random() * caseObj.prizes.length)];
+            tHtml += '<div class="multi-reel-slot">' + prizeIconHtml(item, 'slot-img') + '</div>';
+          }
+          track.innerHTML = tHtml;
+          var shift = Math.max(0, winIndex * slotStep - (boxW / 2 - 43));
+          (function (el, s) {
+            setTimeout(function () {
+              el.style.transition = 'transform ' + dur + ' cubic-bezier(0.12, 0.86, 0.2, 1)';
+              el.style.transform = 'translateX(-' + s + 'px)';
+            }, 30);
+          })(track, shift);
+        }
+      }
+
       function openCaseSpin(caseObj, mult) {
-        var m = Math.max(1, Math.min(10, Number(mult) || 1));
+        var m = Math.max(1, Math.min(5, Number(mult) || 1));
         if (!caseObj || !canOpenCase(caseObj, m)) return;
 
         isSpinning = true;
+        var openBtn = $('previewOpenBtn');
+        if (openBtn) openBtn.disabled = true;
+
         if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback) {
           try { window.Telegram.WebApp.HapticFeedback.impactOccurred('medium'); } catch (e) {}
         }
@@ -3089,7 +3294,7 @@
         var bestWin = null;
         for (var wi = 0; wi < m; wi++) {
           var w = rollPrize(caseObj);
-          wins.push({ caseObj: caseObj, prize: w });
+          wins.push({ caseObj: caseObj, prize: w, sold: false });
           if (w.type === 'coins') {
             state.coins += w.amount;
           } else if (w.type === 'energy') {
@@ -3110,46 +3315,88 @@
         pendingWins = wins;
         pendingWin = wins[0];
 
-        SFX.spin();
+        if (!turboEnabled) SFX.spin();
         save();
         renderUI();
-        animateReel(caseObj, bestWin || wins[0].prize);
+        buildPreviewReels(caseObj, m);
+        animatePreviewReels(caseObj, wins, turboEnabled);
 
+        var delayMs = turboEnabled ? 460 : 1880;
         setTimeout(function () {
           isSpinning = false;
           var multiGrid = $('multiWinGrid');
           var em = $('winEm');
           var sellBtn = $('winSellBtn');
+          var totalEl = $('winTotalStars');
+          var singleTable = $('winSingleTable');
+          var winTitleEl = $('winTitle');
+          var respinBtn = $('winRespinBtn');
+
+          function refreshSellAllText() {
+            var rem = 0;
+            for (var ri = 0; ri < pendingWins.length; ri++) {
+              var wp = pendingWins[ri];
+              if (wp && !wp.sold && wp.prize && wp.prize.type === 'gift' && !wp.prize.foreverVault) {
+                rem += (Number(wp.prize.sellStars) || 0);
+              }
+            }
+            if (sellBtn) {
+              if (rem > 0) {
+                sellBtn.style.display = 'block';
+                sellBtn.textContent = 'Продать все ' + rem + ' ⭐';
+              } else {
+                sellBtn.style.display = 'none';
+              }
+            }
+            if (totalEl && pendingWins.length > 1) {
+              totalEl.textContent = rem + ' ⭐';
+            }
+          }
 
           if (wins.length > 1) {
-            setText('winCaseSub', caseTitle(caseObj) + ' · x' + wins.length);
-            setText('winCaseName', caseTitle(caseObj) + ' (x' + wins.length + ')');
-            setText('winPrizeName', wins.length + ' призів');
-            setText('winTitle', 'Відкрито: ' + wins.length);
+            setText('winCaseSub', 'Выпало ' + wins.length + ' подарков');
+            if (totalEl) { totalEl.style.display = 'block'; totalEl.textContent = totalSellStars + ' ⭐'; }
             if (em) em.style.display = 'none';
+            if (winTitleEl) winTitleEl.style.display = 'none';
+            if (singleTable) singleTable.style.display = 'none';
             if (multiGrid) {
               var gHtml = '';
               for (var k = 0; k < wins.length; k++) {
                 var p = wins[k].prize;
                 var pLbl = prizeLabel(p);
-                var pMeta = p.priceText || (p.type === 'energy' ? ('+' + p.amount + ' ⚡') : (p.sellStars ? (p.sellStars + ' ★') : ''));
+                var pVal = Number(p.sellStars) || 0;
+                var pMeta = p.priceText || (p.type === 'energy' ? ('+' + p.amount + ' ⚡') : (pVal ? (pVal + ' ★') : ''));
+                var sellOneHtml = (p.type === 'gift' && !p.foreverVault && pVal > 0)
+                  ? '<button class="multi-win-sell-btn" data-sell-idx="' + k + '" type="button">Продать ' + pVal + ' ⭐</button>'
+                  : '';
                 gHtml +=
                   '<div class="multi-win-item">' +
                     '<div class="prize-em">' + prizeIconHtml(p, 'prize-img') + '</div>' +
                     '<div class="multi-win-name">' + pLbl + '</div>' +
                     (pMeta ? '<div class="multi-win-meta">' + pMeta + '</div>' : '') +
+                    sellOneHtml +
                   '</div>';
               }
               multiGrid.innerHTML = gHtml;
               multiGrid.style.display = 'grid';
-            }
-            if (sellBtn) {
-              if (totalSellStars > 0) {
-                sellBtn.style.display = 'block';
-                sellBtn.textContent = tr('sellBtn', { n: totalSellStars });
-              } else {
-                sellBtn.style.display = 'none';
-              }
+              multiGrid.onclick = function (ev) {
+                var btn = ev.target;
+                while (btn && btn !== multiGrid && !btn.getAttribute('data-sell-idx')) btn = btn.parentNode;
+                if (!btn || btn === multiGrid) return;
+                var idx = Number(btn.getAttribute('data-sell-idx'));
+                var entry = pendingWins[idx];
+                if (!entry || entry.sold || !entry.prize || entry.prize.type !== 'gift' || entry.prize.foreverVault) return;
+                entry.sold = true;
+                var addS = Number(entry.prize.sellStars) || 0;
+                state.stars = Math.max(0, (Number(state.stars) || 0) + addS);
+                if (state.stars > state.maxStars) state.maxStars = state.stars;
+                btn.disabled = true;
+                btn.textContent = 'Продано ✓';
+                SFX.buy();
+                save();
+                refreshSellAllText();
+                renderUI();
+              };
             }
           } else {
             var win = wins[0].prize;
@@ -3158,25 +3405,34 @@
             var wLbl = prizeLabel(win);
             setText('winPrizeName', wLbl);
             setText('winTitle', wLbl);
+            if (totalEl) totalEl.style.display = 'none';
+            if (winTitleEl) winTitleEl.style.display = 'block';
+            if (singleTable) singleTable.style.display = 'block';
             if (multiGrid) { multiGrid.style.display = 'none'; multiGrid.innerHTML = ''; }
             if (em) {
               em.style.display = 'flex';
               em.innerHTML = prizeIconHtml(win, 'win-big-img');
             }
-            if (sellBtn) {
-              if (win.type === 'gift' && !win.foreverVault) {
-                sellBtn.style.display = 'block';
-                sellBtn.textContent = tr('sellBtn', { n: win.sellStars });
-              } else {
-                sellBtn.style.display = 'none';
-              }
+          }
+
+          refreshSellAllText();
+
+          if (respinBtn) {
+            if (canOpenCase(caseObj, m)) {
+              respinBtn.style.display = 'block';
+              var costStr = caseObj.costType === 'stars' ? ((caseObj.cost * m) + ' ⭐')
+                : (caseObj.costType === 'coins' ? ((caseObj.cost * m) + ' 🪙') : tr('openBtn'));
+              respinBtn.textContent = '↻ Крутить еще за ' + costStr;
+            } else {
+              respinBtn.style.display = 'none';
             }
           }
 
           SFX.win(bestWin ? bestWin.rarity : 'common');
           openModal('winModal');
           renderUI();
-        }, 1850);
+          if (openBtn) openBtn.disabled = !canOpenCase(caseObj, selectedMult);
+        }, delayMs);
       }
 
       var lastCatalogSig = '';
@@ -3535,6 +3791,7 @@
 
       function addPrizeToCollection(prize, caseObj) {
         if (!prize) return;
+        if (prize.type === 'energy' || prize.type === 'coins') return;
         if (!Array.isArray(state.collection)) state.collection = [];
         var key = String(prize.id || prize.label || '');
         var existing = null;
@@ -4124,6 +4381,7 @@
                 mBtns[mi].disabled = !canOpenCase(caseObj, mv);
               }
             }
+            buildPreviewReels(caseObj, selectedMult);
             var openBtn = $('previewOpenBtn');
             if (openBtn) {
               openBtn.disabled = !canOpenCase(caseObj, selectedMult);
@@ -4186,6 +4444,47 @@
           });
         }
 
+        
+        var turboToggleBtn = $('turboToggleBtn');
+        if (turboToggleBtn) {
+          turboToggleBtn.addEventListener('click', function () {
+            turboEnabled = !turboEnabled;
+            turboToggleBtn.classList.toggle('active', turboEnabled);
+            if (soundEnabled) SFX.tap();
+          });
+        }
+        var caseSoundToggleBtn = $('caseSoundToggleBtn');
+        if (caseSoundToggleBtn) {
+          caseSoundToggleBtn.textContent = soundEnabled ? '🔊' : '🔇';
+          caseSoundToggleBtn.addEventListener('click', function () {
+            soundEnabled = !soundEnabled;
+            try { localStorage.setItem(SOUND_KEY, soundEnabled ? '1' : '0'); } catch (e) {}
+            caseSoundToggleBtn.textContent = soundEnabled ? '🔊' : '🔇';
+            syncSoundBtn();
+            if (soundEnabled) SFX.tap();
+          });
+        }
+        var winCloseXBtn = $('winCloseXBtn');
+        if (winCloseXBtn) {
+          winCloseXBtn.addEventListener('click', function () {
+            pendingWins = [];
+            pendingWin = null;
+            closeModal('winModal');
+            renderUI();
+          });
+        }
+        var winRespinBtn = $('winRespinBtn');
+        if (winRespinBtn) {
+          winRespinBtn.addEventListener('click', function () {
+            var active = getCase(selectedCaseId);
+            var m = Math.max(1, Math.min(5, Number(selectedMult) || 1));
+            pendingWins = [];
+            pendingWin = null;
+            closeModal('winModal');
+            if (canOpenCase(active, m)) openCaseSpin(active, m);
+          });
+        }
+
         var closePreviewBtn = $('closePreviewBtn');
         if (closePreviewBtn) closePreviewBtn.addEventListener('click', function () { closeModal('casePreviewModal'); });
 
@@ -4202,7 +4501,6 @@
           previewOpenBtn.addEventListener('click', function () {
             var active = getCase(selectedCaseId);
             var m = Math.max(1, Math.min(10, Number(selectedMult) || 1));
-            closeModal('casePreviewModal');
             if (canOpenCase(active, m)) openCaseSpin(active, m);
           });
         }
@@ -4232,7 +4530,7 @@
           winClaimBtn.addEventListener('click', function () {
             if (pendingWins && pendingWins.length) {
               for (var ci = 0; ci < pendingWins.length; ci++) {
-                if (pendingWins[ci] && pendingWins[ci].prize) {
+                if (pendingWins[ci] && !pendingWins[ci].sold && pendingWins[ci].prize) {
                   addPrizeToCollection(pendingWins[ci].prize, pendingWins[ci].caseObj);
                 }
               }
@@ -4255,7 +4553,8 @@
               var addStars = 0;
               for (var si = 0; si < pendingWins.length; si++) {
                 var sp = pendingWins[si] && pendingWins[si].prize;
-                if (sp && sp.type === 'gift' && !sp.foreverVault) {
+                if (!pendingWins[si].sold && sp && sp.type === 'gift' && !sp.foreverVault) {
+                  pendingWins[si].sold = true;
                   addStars += (Number(sp.sellStars) || 0);
                 }
               }
