@@ -3327,7 +3327,16 @@
         'Eternal Candle · Purple Wave': 'IMG_20261220_213845_657.jpg',
         'Whip Cupcake · Alien Slime': 'IMG_20261220_213845_958.jpg',
         'Pretty Posy · Halloween': 'IMG_20261220_213846_456.jpg',
-        'Lush Bouquet · Oculus': 'IMG_20261220_213846_501.jpg'
+        'Lush Bouquet · Oculus': 'IMG_20261220_213846_501.jpg',
+        'Sleigh Bell · Bronze': BASE + 'Screenshot_2026-12-20-22-09-36-671_org.telegram.messenger~2.jpg',
+        'Winter Wreath · Tinsel': BASE + 'IMG_20261220_220705_639.jpg',
+        'Candy Cane · Starry Cane': BASE + 'IMG_20261220_220705_676.jpg',
+        'Snake Box · Red Ribbon': BASE + 'Screenshot_2026-12-20-22-07-31-117_org.telegram.messenger~2.jpg',
+        'Candy Cane · Bronzy': BASE + 'Screenshot_2026-12-20-22-08-00-022_org.telegram.messenger~2.jpg',
+        'Xmas Stocking · Shinobi': BASE + 'Screenshot_2026-12-20-22-08-10-724_org.telegram.messenger~2.jpg',
+        'Jingle Bells · Fractal': BASE + 'IMG_20261220_220705_805.jpg',
+        'Winter Wreath · Snowman': BASE + 'IMG_20261220_220706_048.jpg',
+        'Lol Pop · Magic Wand': BASE + 'IMG_20261220_220706_106.jpg'
       };
       for (var ei = 0; ei < extraItems.length; ei++) { GIFT_IMG[extraItems[ei].name] = extraItems[ei].img; }
 
@@ -3348,11 +3357,15 @@
           return '<img class="' + cls + '" src="' + BOLT_SRC + '" alt="⚡" onerror="this.outerHTML=\'⚡\'" />';
         }
         if (prize && GIFT_IMG[prize.label]) {
+          var imgSrc = GIFT_IMG[prize.label];
+          if (imgSrc.indexOf('http') !== 0 && imgSrc.indexOf('data:') !== 0 && imgSrc.indexOf('./') !== 0) {
+            imgSrc = BASE + imgSrc;
+          }
           var fb = GIFT_FALLBACK_SVG[prize.label] || '';
           var onerr = fb
             ? 'this.onerror=function(){this.outerHTML=\'' + prize.em + '\';};this.src=\'' + fb + '\';'
             : 'this.outerHTML=\'' + prize.em + '\';';
-          return '<img class="' + cls + '" src="' + GIFT_IMG[prize.label] + '" alt="' + prize.label + '" onerror="' + onerr + '" />';
+          return '<img class="' + cls + '" src="' + imgSrc + '" alt="' + prize.label + '" onerror="' + onerr + '" />';
         }
         return prize ? prize.em : '🎁';
       }
