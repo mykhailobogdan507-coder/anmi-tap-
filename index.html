@@ -1052,6 +1052,77 @@
     .p-actions-2 { width: 100%; }
     .p-menu-left { min-width: 0; flex: 1; }
     .p-menu-title, .p-menu-sub { overflow-wrap: anywhere; }
+  
+    /* Мульти-відкриття 1–10 кейсів */
+    .mult-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 4px 2px 10px;
+      margin-bottom: 6px;
+      scrollbar-width: none;
+    }
+    .mult-row::-webkit-scrollbar { display: none; }
+    .mult-btn {
+      flex: 0 0 auto;
+      min-width: 40px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e5e2f5;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      user-select: none;
+    }
+    .mult-btn.active {
+      background: linear-gradient(90deg, #7c3aed 0%, #6366f1 100%);
+      border-color: rgba(168, 85, 247, 0.7);
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(124, 58, 237, 0.45);
+    }
+    .mult-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .multi-win-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      max-height: 46vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 4px 2px 8px;
+      margin-bottom: 12px;
+    }
+    .multi-win-item {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 215, 64, 0.25);
+      border-radius: 13px;
+      padding: 8px 6px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .multi-win-item .prize-em { height: 38px; font-size: 24px; }
+    .multi-win-item .prize-img { width: 38px; height: 38px; object-fit: contain; border-radius: 8px; }
+    .multi-win-name { font-size: 12px; font-weight: 800; color: #fde047; line-height: 1.2; }
+    .multi-win-meta { font-size: 11px; color: #c7c2dc; }
+    #casePreviewModal .modal {
+      max-width: 390px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    #winModal .modal {
+      max-width: 390px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
   </style>
 </head>
 <body>
@@ -1314,6 +1385,18 @@
         </div>
       </div>
       <div class="preview-drops" id="previewDropsGrid"></div>
+      <div class="mult-row" id="caseMultRow">
+        <button class="mult-btn active" data-mult="1" type="button">x1</button>
+        <button class="mult-btn" data-mult="2" type="button">x2</button>
+        <button class="mult-btn" data-mult="3" type="button">x3</button>
+        <button class="mult-btn" data-mult="4" type="button">x4</button>
+        <button class="mult-btn" data-mult="5" type="button">x5</button>
+        <button class="mult-btn" data-mult="6" type="button">x6</button>
+        <button class="mult-btn" data-mult="7" type="button">x7</button>
+        <button class="mult-btn" data-mult="8" type="button">x8</button>
+        <button class="mult-btn" data-mult="9" type="button">x9</button>
+        <button class="mult-btn" data-mult="10" type="button">x10</button>
+      </div>
       <div class="modal-actions">
         <button class="btn" id="previewOpenBtn" type="button">Відкрити</button>
         <button class="btn btn-sec" id="previewCancelBtn" type="button">Закрыть</button>
@@ -1327,6 +1410,7 @@
       <div class="win-kicker">ТВОЙ ПРИЗ</div>
       <div class="win-sub" id="winCaseSub">Щоденний кейс</div>
       <div class="win-art-box" id="winEm">⚡</div>
+      <div class="multi-win-grid" id="multiWinGrid" style="display:none;"></div>
       <div class="win-title" id="winTitle">+50 енергії</div>
       <div class="win-table">
         <div class="win-row">
@@ -2393,6 +2477,8 @@
       var selectedCaseId = 'daily';
       var isSpinning = false;
       var pendingWin = null;
+      var pendingWins = [];
+      var selectedMult = 1;
       var userName = 'Игрок';
       var SOUND_KEY = 'anmi_tap_sound_v1';
       var soundEnabled = true;
@@ -2901,16 +2987,18 @@
         return state.lastDaily ? Math.max(0, DAY_MS - (Date.now() - state.lastDaily)) : 0;
       }
 
-      function canOpenCase(c) {
+      function canOpenCase(c, mult) {
+        var m = Math.max(1, Math.min(10, Number(mult) || 1));
         if (isSpinning || !c) return false;
-        if (c.costType === 'free') return dailyLeft() <= 0;
-        if (c.costType === 'coins') return state.coins >= c.cost;
-        if (c.costType === 'energy') return state.en >= c.cost;
+        if (c.costType === 'free') return m === 1 && dailyLeft() <= 0;
+        if (c.costType === 'coins') return state.coins >= c.cost * m;
+        if (c.costType === 'energy') return state.en >= c.cost * m;
         if (c.costType === 'stars') {
           if (c.friendsRequired && (Number(state.friends) || 0) < Number(c.friendsRequired)) return false;
-          return state.stars >= c.cost;
+          return state.stars >= c.cost * m;
         }
         if (c.costType === 'referrals') {
+          if (m !== 1) return false;
           var req = Number(c.friendsRequired || c.cost) || 6;
           if (c.maxOpens) {
             var opensUsed = Number(state.nftCaseOpensUsed) || 0;
@@ -2972,8 +3060,9 @@
         }, 40);
       }
 
-      function openCaseSpin(caseObj) {
-        if (!caseObj || !canOpenCase(caseObj)) return;
+      function openCaseSpin(caseObj, mult) {
+        var m = Math.max(1, Math.min(10, Number(mult) || 1));
+        if (!caseObj || !canOpenCase(caseObj, m)) return;
 
         isSpinning = true;
         if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback) {
@@ -2983,61 +3072,108 @@
         if (caseObj.costType === 'free') {
           state.lastDaily = Date.now();
         } else if (caseObj.costType === 'coins') {
-          state.coins = Math.max(0, state.coins - caseObj.cost);
+          state.coins = Math.max(0, state.coins - caseObj.cost * m);
         } else if (caseObj.costType === 'energy') {
           var wasFull = state.en >= state.maxEn;
-          state.en = Math.max(0, state.en - caseObj.cost);
+          state.en = Math.max(0, state.en - caseObj.cost * m);
           if (wasFull && state.en < state.maxEn) state.tickAt = Date.now();
         } else if (caseObj.costType === 'referrals') {
           if (caseObj.maxOpens) state.nftCaseOpensUsed = (Number(state.nftCaseOpensUsed) || 0) + 1;
         } else {
-          state.stars = Math.max(0, state.stars - caseObj.cost);
+          state.stars = Math.max(0, state.stars - caseObj.cost * m);
         }
 
-        state.casesCount += 1;
-        var win = rollPrize(caseObj);
-        pendingWin = { caseObj: caseObj, prize: win };
-
-        if (win.type === 'coins') {
-          state.coins += win.amount;
-        } else if (win.type === 'energy') {
-          state.en = state.en + win.amount;
-          if (state.en >= state.maxEn) state.tickAt = Date.now();
-        } else if (win.type === 'gift') {
-          var valStars = Number(win.sellStars) || 0;
-          if (valStars > state.maxWinStars) {
-            state.maxWinStars = valStars;
-            state.maxWinLabel = win.label + ' (' + valStars + ' ★)';
+        state.casesCount += m;
+        var wins = [];
+        var totalSellStars = 0;
+        var bestWin = null;
+        for (var wi = 0; wi < m; wi++) {
+          var w = rollPrize(caseObj);
+          wins.push({ caseObj: caseObj, prize: w });
+          if (w.type === 'coins') {
+            state.coins += w.amount;
+          } else if (w.type === 'energy') {
+            state.en = state.en + w.amount;
+            if (state.en >= state.maxEn) state.tickAt = Date.now();
+          } else if (w.type === 'gift') {
+            var valStars = Number(w.sellStars) || 0;
+            if (!w.foreverVault) totalSellStars += valStars;
+            if (valStars > state.maxWinStars) {
+              state.maxWinStars = valStars;
+              state.maxWinLabel = w.label + ' (' + valStars + ' ★)';
+            }
+          }
+          if (!bestWin || (Number(w.sellStars) || Number(w.amount) || 0) >= (Number(bestWin.sellStars) || Number(bestWin.amount) || 0)) {
+            bestWin = w;
           }
         }
+        pendingWins = wins;
+        pendingWin = wins[0];
 
         SFX.spin();
         save();
         renderUI();
-        animateReel(caseObj, win);
+        animateReel(caseObj, bestWin || wins[0].prize);
 
         setTimeout(function () {
           isSpinning = false;
-          setText('winCaseSub', caseTitle(caseObj));
-          setText('winCaseName', caseTitle(caseObj));
-          var wLbl = prizeLabel(win);
-          setText('winPrizeName', wLbl);
-          setText('winTitle', wLbl);
-
+          var multiGrid = $('multiWinGrid');
           var em = $('winEm');
-          if (em) em.innerHTML = prizeIconHtml(win, 'win-big-img');
-
           var sellBtn = $('winSellBtn');
-          if (sellBtn) {
-            if (win.type === 'gift' && !win.foreverVault) {
-              sellBtn.style.display = 'block';
-              sellBtn.textContent = tr('sellBtn', { n: win.sellStars });
-            } else {
-              sellBtn.style.display = 'none';
+
+          if (wins.length > 1) {
+            setText('winCaseSub', caseTitle(caseObj) + ' · x' + wins.length);
+            setText('winCaseName', caseTitle(caseObj) + ' (x' + wins.length + ')');
+            setText('winPrizeName', wins.length + ' призів');
+            setText('winTitle', 'Відкрито: ' + wins.length);
+            if (em) em.style.display = 'none';
+            if (multiGrid) {
+              var gHtml = '';
+              for (var k = 0; k < wins.length; k++) {
+                var p = wins[k].prize;
+                var pLbl = prizeLabel(p);
+                var pMeta = p.priceText || (p.type === 'energy' ? ('+' + p.amount + ' ⚡') : (p.sellStars ? (p.sellStars + ' ★') : ''));
+                gHtml +=
+                  '<div class="multi-win-item">' +
+                    '<div class="prize-em">' + prizeIconHtml(p, 'prize-img') + '</div>' +
+                    '<div class="multi-win-name">' + pLbl + '</div>' +
+                    (pMeta ? '<div class="multi-win-meta">' + pMeta + '</div>' : '') +
+                  '</div>';
+              }
+              multiGrid.innerHTML = gHtml;
+              multiGrid.style.display = 'grid';
+            }
+            if (sellBtn) {
+              if (totalSellStars > 0) {
+                sellBtn.style.display = 'block';
+                sellBtn.textContent = tr('sellBtn', { n: totalSellStars });
+              } else {
+                sellBtn.style.display = 'none';
+              }
+            }
+          } else {
+            var win = wins[0].prize;
+            setText('winCaseSub', caseTitle(caseObj));
+            setText('winCaseName', caseTitle(caseObj));
+            var wLbl = prizeLabel(win);
+            setText('winPrizeName', wLbl);
+            setText('winTitle', wLbl);
+            if (multiGrid) { multiGrid.style.display = 'none'; multiGrid.innerHTML = ''; }
+            if (em) {
+              em.style.display = 'flex';
+              em.innerHTML = prizeIconHtml(win, 'win-big-img');
+            }
+            if (sellBtn) {
+              if (win.type === 'gift' && !win.foreverVault) {
+                sellBtn.style.display = 'block';
+                sellBtn.textContent = tr('sellBtn', { n: win.sellStars });
+              } else {
+                sellBtn.style.display = 'none';
+              }
             }
           }
 
-          SFX.win(win.rarity);
+          SFX.win(bestWin ? bestWin.rarity : 'common');
           openModal('winModal');
           renderUI();
         }, 1850);
@@ -3975,15 +4111,44 @@
             grid.innerHTML = dHtml;
           }
 
-          var openBtn = $('previewOpenBtn');
-          if (openBtn) {
-            openBtn.disabled = !canOpenCase(caseObj);
-            if (caseObj.costType === 'free') openBtn.textContent = dailyLeft() > 0 ? fmtTimer(dailyLeft()) : tr('openBtn');
-            else if (caseObj.costType === 'coins') openBtn.textContent = tr('openCost', { cost: caseObj.cost + ' 🪙' });
-            else if (caseObj.costType === 'energy') openBtn.textContent = tr('openCost', { cost: caseObj.cost + ' ⚡' });
-            else if (caseObj.costType === 'referrals') openBtn.textContent = (Number(state.friends) || 0) + '/' + (Number(caseObj.friendsRequired || caseObj.cost) || 6);
-            else openBtn.textContent = tr('openCost', { cost: caseObj.cost + ' ⭐' });
+          function syncPreviewMultUI() {
+            var multRow = $('caseMultRow');
+            var allowMulti = (caseObj.costType === 'coins' || caseObj.costType === 'energy' || caseObj.costType === 'stars');
+            if (multRow) {
+              multRow.style.display = allowMulti ? 'flex' : 'none';
+              if (!allowMulti) selectedMult = 1;
+              var mBtns = multRow.querySelectorAll('.mult-btn');
+              for (var mi = 0; mi < mBtns.length; mi++) {
+                var mv = Number(mBtns[mi].getAttribute('data-mult')) || 1;
+                mBtns[mi].classList.toggle('active', mv === selectedMult);
+                mBtns[mi].disabled = !canOpenCase(caseObj, mv);
+              }
+            }
+            var openBtn = $('previewOpenBtn');
+            if (openBtn) {
+              openBtn.disabled = !canOpenCase(caseObj, selectedMult);
+              var suffix = selectedMult > 1 ? (' (x' + selectedMult + ')') : '';
+              if (caseObj.costType === 'free') openBtn.textContent = dailyLeft() > 0 ? fmtTimer(dailyLeft()) : tr('openBtn');
+              else if (caseObj.costType === 'coins') openBtn.textContent = tr('openCost', { cost: (caseObj.cost * selectedMult) + ' 🪙' }) + suffix;
+              else if (caseObj.costType === 'energy') openBtn.textContent = tr('openCost', { cost: (caseObj.cost * selectedMult) + ' ⚡' }) + suffix;
+              else if (caseObj.costType === 'referrals') openBtn.textContent = (Number(state.friends) || 0) + '/' + (Number(caseObj.friendsRequired || caseObj.cost) || 6);
+              else openBtn.textContent = tr('openCost', { cost: (caseObj.cost * selectedMult) + ' ⭐' }) + suffix;
+            }
           }
+          selectedMult = 1;
+          var multRowEl = $('caseMultRow');
+          if (multRowEl) {
+            multRowEl.onclick = function (ev) {
+              var btn = ev.target;
+              while (btn && btn !== multRowEl && !btn.getAttribute('data-mult')) btn = btn.parentNode;
+              if (!btn || btn === multRowEl) return;
+              var mv = Number(btn.getAttribute('data-mult')) || 1;
+              if (!canOpenCase(caseObj, mv)) return;
+              selectedMult = mv;
+              syncPreviewMultUI();
+            };
+          }
+          syncPreviewMultUI();
 
           var nftBox = $('nftFriendsBox');
           if (nftBox) {
@@ -4036,8 +4201,9 @@
         if (previewOpenBtn) {
           previewOpenBtn.addEventListener('click', function () {
             var active = getCase(selectedCaseId);
+            var m = Math.max(1, Math.min(10, Number(selectedMult) || 1));
             closeModal('casePreviewModal');
-            if (canOpenCase(active)) openCaseSpin(active);
+            if (canOpenCase(active, m)) openCaseSpin(active, m);
           });
         }
 
@@ -4064,10 +4230,18 @@
         var winClaimBtn = $('winClaimBtn');
         if (winClaimBtn) {
           winClaimBtn.addEventListener('click', function () {
-            if (pendingWin && pendingWin.prize) {
+            if (pendingWins && pendingWins.length) {
+              for (var ci = 0; ci < pendingWins.length; ci++) {
+                if (pendingWins[ci] && pendingWins[ci].prize) {
+                  addPrizeToCollection(pendingWins[ci].prize, pendingWins[ci].caseObj);
+                }
+              }
+              save();
+            } else if (pendingWin && pendingWin.prize) {
               addPrizeToCollection(pendingWin.prize, pendingWin.caseObj);
               save();
             }
+            pendingWins = [];
             pendingWin = null;
             closeModal('winModal');
             renderUI();
@@ -4077,12 +4251,27 @@
         var winSellBtn = $('winSellBtn');
         if (winSellBtn) {
           winSellBtn.addEventListener('click', function () {
-            if (pendingWin && pendingWin.prize && pendingWin.prize.type === 'gift') {
+            if (pendingWins && pendingWins.length) {
+              var addStars = 0;
+              for (var si = 0; si < pendingWins.length; si++) {
+                var sp = pendingWins[si] && pendingWins[si].prize;
+                if (sp && sp.type === 'gift' && !sp.foreverVault) {
+                  addStars += (Number(sp.sellStars) || 0);
+                }
+              }
+              if (addStars > 0) {
+                state.stars = Math.max(0, (Number(state.stars) || 0) + addStars);
+                if (!Number.isFinite(state.stars) || state.stars < 0) state.stars = 0;
+                if (state.stars > state.maxStars) state.maxStars = state.stars;
+                save();
+              }
+            } else if (pendingWin && pendingWin.prize && pendingWin.prize.type === 'gift') {
               state.stars = Math.max(0, (Number(state.stars) || 0) + (Number(pendingWin.prize.sellStars) || 0));
               if (!Number.isFinite(state.stars) || state.stars < 0) state.stars = 0;
               if (state.stars > state.maxStars) state.maxStars = state.stars;
               save();
             }
+            pendingWins = [];
             pendingWin = null;
             closeModal('winModal');
             renderUI();
