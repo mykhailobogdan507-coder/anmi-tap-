@@ -1801,8 +1801,6 @@
     </div>
   </div>
 
-
-  </div>
   <div class="modal-bg" id="infoModal">
     <div class="modal">
       <div class="item-modal-head">
@@ -2167,26 +2165,6 @@
             { id: 'winter-wreath-snowman', em: '⛄', label: 'Winter Wreath · Snowman', short: 'Snowman', type: 'gift', nftId: '78797', backdrop: 'Cappuccino', sellStars: 935, rarity: 'epic', rarityLabel: 'Легендарний', priceText: '935 ★', w: 175 }
           ]
         }
-        ,{
-          id: 'edible',
-          title: 'Съедобный',
-          icon: '🍷',
-          img: BASE + 'IMG_20261220_220706_106.jpg',
-          costType: 'stars',
-          cost: 380,
-          hint: 'Кейс «Съедобный» · 72% (300–399 ⭐), 27.998% (400–700 ⭐), 0.002% Spiced Wine (1815 ⭐)',
-          prizes: [
-            { id: 'ed1', em: '🌸', label: 'Pretty Posy', short: 'Pretty Posy', type: 'gift', sellStars: 362, rarity: 'common', rarityLabel: 'Звичайний', priceText: '362 ★', w: 180000 },
-            { id: 'ed2', em: '🍨', label: 'Vice Cream', short: 'Vice Cream', type: 'gift', sellStars: 326, rarity: 'common', rarityLabel: 'Звичайний', priceText: '326 ★', w: 180000 },
-            { id: 'ed3', em: '🍬', label: 'Candy Cane', short: 'Candy Cane', type: 'gift', sellStars: 300, rarity: 'common', rarityLabel: 'Звичайний', priceText: '300 ★', w: 180000 },
-            { id: 'ed4', em: '🍨', label: 'Vice Cream', short: 'Vice Cream', type: 'gift', sellStars: 300, rarity: 'common', rarityLabel: 'Звичайний', priceText: '300 ★', w: 180000 },
-            { id: 'ed5', em: '🫐', label: 'Berry Box', short: 'Berry Box', type: 'gift', sellStars: 670, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '670 ★', w: 69995 },
-            { id: 'ed6', em: '🍪', label: 'Cookie Heart', short: 'Cookie Heart', type: 'gift', sellStars: 530, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '530 ★', w: 69995 },
-            { id: 'ed7', em: '🍪', label: 'Cookie Heart', short: 'Cookie Heart', type: 'gift', sellStars: 487, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '487 ★', w: 69995 },
-            { id: 'ed8', em: '🍷', label: 'Spiced Wine', short: 'Spiced Wine', type: 'gift', sellStars: 453, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '453 ★', w: 69995 },
-            { id: 'ed9', em: '🍷', label: 'Spiced Wine', short: 'Spiced Wine', type: 'gift', sellStars: 1815, rarity: 'epic', rarityLabel: 'Міфічний', priceText: '1815 ★', w: 20 }
-          ]
-        }
       ];
 
 
@@ -2290,7 +2268,6 @@
             ny_toys: 'Ледяное сокровище (💎)',
             ny_snowball: 'Снежная сказка (❄️)',
             all_or_nothing: 'Всё или ничего',
-            sweet_fantasy: 'Сладкая Фантазия',
             coins_daily_10: 'Кейс монет',
             halloween: 'Хеллоуин',
             'novogodnyaya-radost': 'Новогодняя радость'
@@ -2312,7 +2289,6 @@
             ny_toys: 'Ледяное сокровище (💎)',
             ny_snowball: 'Снежная сказка (❄️)',
             all_or_nothing: '70% Торт (50 ★) / 30% Instant Ramen (280 ★)',
-            sweet_fantasy: 'Кейс «Сладкая Фантазия» за 150 ★',
             coins_daily_10: 'Можна відкрити до 10 разів на день · 100–1000 монет',
             halloween: 'Хеллоуинский кейс за 700 ★',
             'novogodnyaya-radost': 'Кейс «Новогодняя радость» за 349 ★'
@@ -3347,26 +3323,9 @@
         'Eternal Candle · Purple Wave': 'IMG_20261220_213845_657.jpg',
         'Whip Cupcake · Alien Slime': 'IMG_20261220_213845_958.jpg',
         'Pretty Posy · Halloween': 'IMG_20261220_213846_456.jpg',
-        'Lush Bouquet · Oculus': 'IMG_20261220_213846_501.jpg',
-        'Pretty Posy': BASE + 'Screenshot_2026-12-20-22-34-09-622_org.telegram.messenger~2.jpg',
-        'Cookie Heart': BASE + 'IMG_20261220_223307_332.jpg',
-        'Berry Box': BASE + 'Screenshot_2026-12-20-22-34-58-513_org.telegram.messenger~2.jpg',
-        'Spiced Wine': BASE + 'IMG_20261220_223306_838.jpg',
-        'Vice Cream': BASE + 'IMG_20261220_223306_686.jpg',
-        'Candy Cane': BASE + 'IMG_20261220_223303_097.jpg',
+        'Lush Bouquet · Oculus': 'IMG_20261220_213846_501.jpg'
       };
       for (var ei = 0; ei < extraItems.length; ei++) { GIFT_IMG[extraItems[ei].name] = extraItems[ei].img; }
-      var GIFT_BY_ID = {
-        'ed1': BASE + 'Screenshot_2026-12-20-22-34-09-622_org.telegram.messenger~2.jpg',
-        'ed2': BASE + 'IMG_20261220_223306_686.jpg',
-        'ed3': BASE + 'IMG_20261220_223303_097.jpg',
-        'ed4': BASE + 'Screenshot_2026-12-20-22-34-53-894_org.telegram.messenger~2.jpg',
-        'ed5': BASE + 'Screenshot_2026-12-20-22-34-58-513_org.telegram.messenger~2.jpg',
-        'ed6': BASE + 'IMG_20261220_223307_332.jpg',
-        'ed7': BASE + 'Screenshot_2026-12-20-22-34-53-894_org.telegram.messenger~2.jpg',
-        'ed8': BASE + 'IMG_20261220_223306_838.jpg',
-        'ed9': BASE + 'IMG_20261220_223306_686.jpg',
-      };
 
       var GIFT_FALLBACK_SVG = {
         'Мишка': makeBadgeSvg('#6d6f9e', '#3e4066', '🧸'),
@@ -3384,14 +3343,12 @@
         if (prize && prize.type === 'energy') {
           return '<img class="' + cls + '" src="' + BOLT_SRC + '" alt="⚡" onerror="this.outerHTML=\'⚡\'" />';
         }
-        if (prize && (GIFT_BY_ID[prize.id] || GIFT_IMG[prize.label])) {
-          var imgVal = GIFT_BY_ID[prize.id] || GIFT_IMG[prize.label];
-          var imgSrc = (/^https?:\/\//i.test(imgVal) || imgVal.indexOf('data:') === 0) ? imgVal : (BASE + imgVal);
+        if (prize && GIFT_IMG[prize.label]) {
           var fb = GIFT_FALLBACK_SVG[prize.label] || '';
           var onerr = fb
             ? 'this.onerror=function(){this.outerHTML=\'' + prize.em + '\';};this.src=\'' + fb + '\';'
             : 'this.outerHTML=\'' + prize.em + '\';';
-          return '<img class="' + cls + '" src="' + imgSrc + '" alt="' + prize.label + '" onerror="' + onerr + '" />';
+          return '<img class="' + cls + '" src="' + GIFT_IMG[prize.label] + '" alt="' + prize.label + '" onerror="' + onerr + '" />';
         }
         return prize ? prize.em : '🎁';
       }
