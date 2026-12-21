@@ -1818,8 +1818,8 @@
   </div>
   <script>
     (function () {
-      var STORAGE_KEY = 'anmi_tap_clean_v4';
-      var LEGACY_KEYS = ['anmi_tap_clean_v1', 'anmi_tap_clean_v2', 'anmi_tap_clean_v3'];
+      var STORAGE_KEY = 'anmi_tap_clean_v5';
+      var LEGACY_KEYS = ['anmi_tap_clean_v1', 'anmi_tap_clean_v2', 'anmi_tap_clean_v3', 'anmi_tap_clean_v4'];
       var SCHEMA_VERSION = 2;
       var ENERGY_REGEN_MS = 60 * 1000;
       var ENERGY_REGEN_PER_MIN = 3;
@@ -2221,6 +2221,25 @@
             { id: 'durovs-glasses', em: '🕶️', label: "Durov's Glasses", short: "Durov's Glasses", type: 'gift', sellStars: 12240, rarity: 'epic', rarityLabel: 'Легендарний', priceText: '12 240 ★', w: 0.05 }
           ]
         }
+        ,{
+          id: 'historical',
+          title: 'Исторический',
+          icon: '🏺',
+          img: 'https://raw.githubusercontent.com/mykhailobogdan507-coder/anmi-tap-/main/IMG_20261221_145649_282.jpg',
+          costType: 'stars',
+          cost: 1299,
+          hint: 'Кейс «Исторический» за 1299 ★',
+          prizes: [
+            { id: 'chill-flame', em: '🪔', label: 'Chill Flame', short: 'Chill Flame', type: 'gift', sellStars: 294, rarity: 'common', rarityLabel: 'Звичайний', priceText: '294 ★', w: 36.0 },
+            { id: 'eternal-candle', em: '🕯️', label: 'Eternal Candle', short: 'Eternal Candle', type: 'gift', sellStars: 530, rarity: 'common', rarityLabel: 'Незвичайний', priceText: '530 ★', w: 24.0 },
+            { id: 'lucky-locket', em: '📿', label: 'Lucky Locket', short: 'Lucky Locket', type: 'gift', sellStars: 5280, rarity: 'epic', rarityLabel: 'Легендарний', priceText: '5 280 ★', w: 15.0 },
+            { id: 'fine-pen', em: '🖋️', label: 'Fine Pen', short: 'Fine Pen', type: 'gift', sellStars: 547, rarity: 'common', rarityLabel: 'Незвичайний', priceText: '547 ★', w: 12.0 },
+            { id: 'timeless-book-hist', em: '📖', label: 'Timeless Book', short: 'Timeless Book', type: 'gift', sellStars: 816, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '816 ★', w: 7.5 },
+            { id: 'myth-mask', em: '🎭', label: 'Myth Mask', short: 'Myth Mask', type: 'gift', sellStars: 920, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '920 ★', w: 3.0 },
+            { id: 'jolly-chimp', em: '🐒', label: 'Jolly Chimp', short: 'Jolly Chimp', type: 'gift', sellStars: 1632, rarity: 'epic', rarityLabel: 'Епічний', priceText: '1 632 ★', w: 1.8 },
+            { id: 'mini-oscar', em: '🏆', label: 'Mini Oscar', short: 'Mini Oscar', type: 'gift', sellStars: 3917, rarity: 'epic', rarityLabel: 'Міфічний', priceText: '3 917 ★', w: 0.7 }
+          ]
+        }
       ];
 
 
@@ -2330,7 +2349,8 @@
             'novogodnyaya-radost': 'Новогодняя радость',
             edible_case: 'Кейс Съедобный',
             budget_nft: 'бюджетные нфт',
-            accessories: 'Аксесуари'
+            accessories: 'Аксесуари',
+            historical: 'Исторический'
           },
           caseHints: {
             daily: '50% монети (10–100) / 50% енергія (20–100)',
@@ -2355,7 +2375,8 @@
             'novogodnyaya-radost': 'Кейс «Новогодняя радость» за 349 ★',
             edible_case: 'Кейс «Съедобный» за 450 ★',
             budget_nft: 'Кейс «бюджетные нфт» за 499 ★',
-            accessories: 'Кейс «Аксесуари» за 699 ★'
+            accessories: 'Кейс «Аксесуари» за 699 ★',
+            historical: 'Кейс «Исторический» за 1299 ★'
           },
           perMin: '+{n} / хв',
           refillReady: '⚡ Фулл енергія (1/день)',
@@ -2522,7 +2543,8 @@
             'novogodnyaya-radost': 'Новогодняя радость',
             edible_case: 'Кейс Съедобный',
             budget_nft: 'Budget NFT',
-            accessories: 'Accessories'
+            accessories: 'Accessories',
+            historical: 'Historical'
           },
           caseHints: {
             daily: '50% coins (10–100) / 50% energy (20–100)',
@@ -2541,7 +2563,8 @@
             ny_snowball: 'Снежная сказка (❄️)',
             edible_case: 'Edible Case for 450 ★',
             budget_nft: 'Budget NFT case for 499 ★',
-            accessories: 'Accessories case for 699 ★'
+            accessories: 'Accessories case for 699 ★',
+            historical: 'Historical case for 1299 ★'
           },
           perMin: '+{n} / min',
           refillReady: '⚡ Full energy (1/day)',
@@ -2699,7 +2722,8 @@
             'novogodnyaya-radost': 'Новогодняя радость',
             edible_case: 'Кейс Съедобный',
             budget_nft: 'бюджетные нфт',
-            accessories: 'Аксесуары'
+            accessories: 'Аксесуары',
+            historical: 'Исторический'
           },
           caseHints: {
             daily: '50% монеты (10–100) / 50% энергия (20–100)',
@@ -2721,7 +2745,8 @@
             'novogodnyaya-radost': 'Кейс «Новогодняя радость» за 349 ★',
             edible_case: 'Кейс «Съедобный» за 450 ★',
             budget_nft: 'Кейс «бюджетные нфт» за 499 ★',
-            accessories: 'Кейс «Аксессуары» за 699 ★'
+            accessories: 'Кейс «Аксессуары» за 699 ★',
+            historical: 'Кейс «Исторический» за 1299 ★'
           },
           perMin: '+{n} / мин',
           refillReady: '⚡ Фулл энергия (1/день)',
@@ -3488,6 +3513,22 @@
       GIFT_IMG['Gem Signet'] = ACCESSORIES_PRIZE_IMG['gem-signet'];
       GIFT_IMG["Durov's Glasses"] = ACCESSORIES_PRIZE_IMG['durovs-glasses'];
 
+      var HISTORICAL_PRIZE_IMG = {
+        'chill-flame': BASE + 'IMG_20261221_145648_583.jpg',
+        'eternal-candle': BASE + 'IMG_20261221_145637_032.jpg',
+        'lucky-locket': BASE + 'IMG_20261221_145636_393.jpg',
+        'fine-pen': BASE + 'IMG_20261221_145636_655.jpg',
+        'timeless-book-hist': BASE + 'IMG_20261221_145637_081.jpg',
+        'myth-mask': BASE + 'IMG_20261221_145649_282.jpg',
+        'jolly-chimp': BASE + 'IMG_20261221_145636_242.jpg',
+        'mini-oscar': BASE + 'IMG_20261221_145649_112.jpg'
+      };
+      GIFT_IMG['Eternal Candle'] = HISTORICAL_PRIZE_IMG['eternal-candle'];
+      GIFT_IMG['Lucky Locket'] = HISTORICAL_PRIZE_IMG['lucky-locket'];
+      GIFT_IMG['Fine Pen'] = HISTORICAL_PRIZE_IMG['fine-pen'];
+      GIFT_IMG['Jolly Chimp'] = HISTORICAL_PRIZE_IMG['jolly-chimp'];
+      GIFT_IMG['Mini Oscar'] = HISTORICAL_PRIZE_IMG['mini-oscar'];
+
       var WINTER_PRIZE_IMG = {
         w1: BASE + 'IMG_20261220_203847_433.jpg',
         w2: BASE + 'IMG_20261220_220705_805.jpg',
@@ -3516,7 +3557,9 @@
           return '<img class="' + cls + '" src="' + BOLT_SRC + '" alt="⚡" onerror="this.outerHTML=\'⚡\'" />';
         }
         var imgSrc = '';
-        if (prize && prize.id && ACCESSORIES_PRIZE_IMG[prize.id]) {
+        if (prize && prize.id && HISTORICAL_PRIZE_IMG[prize.id]) {
+          imgSrc = HISTORICAL_PRIZE_IMG[prize.id];
+        } else if (prize && prize.id && ACCESSORIES_PRIZE_IMG[prize.id]) {
           imgSrc = ACCESSORIES_PRIZE_IMG[prize.id];
         } else if (prize && prize.id && BUDGET_NFT_IMG[prize.id]) {
           imgSrc = BUDGET_NFT_IMG[prize.id];
