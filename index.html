@@ -1284,6 +1284,200 @@
       background: linear-gradient(90deg, #6366f1 0%, #8b5cf6 100%);
       cursor: pointer;
     }
+  
+/* Плаваюча кнопка-значок на головному екрані (де синє коло на фото #2) */
+.wallet-fab {
+  position: fixed;
+  right: 14px;
+  top: 118px;
+  z-index: 40;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+.wallet-fab:active {
+  transform: scale(0.92);
+  background: rgba(255, 255, 255, 0.16);
+}
+.wallet-fab svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Повноекранне вікно гаманця (стиль фото #1) */
+.wallet-screen {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 21000;
+  background: #0b0b0f;
+  color: #ffffff;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px 16px 36px;
+}
+.wallet-screen.open {
+  display: block;
+}
+.wallet-wrap {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+}
+.wallet-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.wallet-icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+.wallet-icon-btn:active {
+  background: rgba(255, 255, 255, 0.1);
+}
+.wallet-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: default;
+}
+.wallet-pill svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.wallet-top-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.wallet-balances {
+  margin-bottom: 26px;
+  padding: 0 4px;
+}
+.wallet-bal-primary {
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.wallet-bal-stars {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+.wallet-bal-taps {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #a1a1aa;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.wallet-nft-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.wallet-nft-card {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #27272e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+.wallet-nft-card:active {
+  transform: scale(0.95);
+}
+.wallet-nft-card.rar-common {
+  background: radial-gradient(circle at center, #3b4252 0%, #24262e 100%);
+}
+.wallet-nft-card.rar-rare {
+  background: radial-gradient(circle at center, #38bdf8 0%, #1e3a5f 100%);
+}
+.wallet-nft-card.rar-epic {
+  background: radial-gradient(circle at center, #b48a2c 0%, #5c4312 100%);
+}
+.wallet-nft-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.wallet-nft-emoji {
+  font-size: 42px;
+  line-height: 1;
+}
+.wallet-nft-badge {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: #ffffff;
+}
+.wallet-nft-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 28px 12px;
+  color: #8e8e93;
+  font-size: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 14px;
+}
+
   </style>
 </head>
 <body>
@@ -1401,6 +1595,57 @@
       </div>
     </section>
   </div>
+
+  
+<!-- Кнопка-значок на головному екрані (показується на вкладці Играть) -->
+<button class="wallet-fab" id="openWalletFab" type="button" aria-label="Кошелёк" title="Кошелёк">
+  <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <path d="M18 4H6C3.79 4 2 5.79 2 8v8c0 2.21 1.79 4 4 4h12c2.21 0 4-1.79 4-4v-1.28c.59-.35 1-.98 1-1.72v-2c0-.74-.41-1.37-1-1.72V8c0-2.21-1.79-4-4-4zm2 10h-4c-.55 0-1-.45-1-1s.45-1 1-1h4v2zm0-4h-4c-1.66 0-3 1.34-3 3s1.34 3 3 3h4v0c0 1.1-.9 2-2 2H6c-1.1 0-2-.9-2-2V8c0-1.1.9-2 2-2h12c1.1 0 2 .9 2 2v2z"/>
+  </svg>
+</button>
+
+<!-- Повноекранний екран «Кошелёк» (фото #1) -->
+<div class="wallet-screen" id="walletScreen" aria-hidden="true">
+  <div class="wallet-wrap">
+    <div class="wallet-topbar">
+      <button class="wallet-icon-btn" id="closeWalletBtn" type="button" aria-label="Назад">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+
+      <div class="wallet-pill">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 4H6C3.79 4 2 5.79 2 8v8c0 2.21 1.79 4 4 4h12c2.21 0 4-1.79 4-4v-1.28c.59-.35 1-.98 1-1.72v-2c0-.74-.41-1.37-1-1.72V8c0-2.21-1.79-4-4-4zm2 10h-4c-.55 0-1-.45-1-1s.45-1 1-1h4v2zm0-4h-4c-1.66 0-3 1.34-3 3s1.34 3 3 3h4v0c0 1.1-.9 2-2 2H6c-1.1 0-2-.9-2-2V8c0-1.1.9-2 2-2h12c1.1 0 2 .9 2 2v2z"/>
+        </svg>
+        <span>Кошелёк</span>
+      </div>
+
+      <div class="wallet-top-right">
+        <button class="wallet-icon-btn" id="walletHistoryBtn" type="button" title="Инвентарь">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polyline points="12 7 12 12 15 14"></polyline>
+          </svg>
+        </button>
+        <button class="wallet-icon-btn" id="walletSettingsBtn" type="button" title="Профиль">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="wallet-balances">
+      <div class="wallet-bal-primary" id="walletCoinsVal">0 🪙</div>
+      <div class="wallet-bal-stars" id="walletStarsVal">0 ⭐</div>
+      <div class="wallet-bal-taps" id="walletTapsVal">👆 0 тапов</div>
+    </div>
+
+    <div class="wallet-nft-grid" id="walletNftGrid"></div>
+  </div>
+</div>
 
   <nav class="nav" id="bottomNav">
     <button class="tab active" id="tab-play" data-tab="play" type="button">Играть</button>
@@ -6084,6 +6329,107 @@ syncProfilePage();
         if (state.en !== prev) save();
         renderUI();
       }, 1000);
+    
+function renderWalletScreen() {
+  var coinsEl = $('walletCoinsVal');
+  var starsEl = $('walletStarsVal');
+  var tapsEl = $('walletTapsVal');
+  var grid = $('walletNftGrid');
+
+  if (coinsEl) coinsEl.textContent = (Number(state.coins) || 0).toLocaleString('ru-RU') + ' 🪙';
+  if (starsEl) starsEl.textContent = roundStars(state.stars).toLocaleString('ru-RU') + ' ⭐';
+  if (tapsEl) tapsEl.textContent = '👆 ' + (Number(state.taps) || 0).toLocaleString('ru-RU') + ' тапов';
+
+  if (!grid) return;
+  var list = Array.isArray(state.collection) ? state.collection : [];
+  if (!list.length) {
+    grid.innerHTML = '<div class="wallet-nft-empty">У вас пока нет NFT. Открывайте кейсы, чтобы собрать коллекцию!</div>';
+    return;
+  }
+
+  var html = '';
+  for (var i = 0; i < list.length; i++) {
+    var item = list[i];
+    var rarClass = 'rar-' + (item.rarity || 'common');
+    html +=
+      '<div class="wallet-nft-card ' + rarClass + '" data-wallet-inv-idx="' + i + '" title="' + escHtml(prizeLabel(item)) + '">' +
+        prizeIconHtml(item, '') +
+        '<div class="wallet-nft-badge">♣</div>' +
+      '</div>';
+  }
+  grid.innerHTML = html;
+}
+
+function openWalletScreen() {
+  renderWalletScreen();
+  var ws = $('walletScreen');
+  if (ws) {
+    ws.classList.add('open');
+    ws.setAttribute('aria-hidden', 'false');
+    ws.scrollTop = 0;
+  }
+}
+
+function closeWalletScreen() {
+  var ws = $('walletScreen');
+  if (ws) {
+    ws.classList.remove('open');
+    ws.setAttribute('aria-hidden', 'true');
+  }
+}
+
+var openWalletFab = $('openWalletFab');
+if (openWalletFab) {
+  openWalletFab.addEventListener('click', openWalletScreen);
+}
+
+var closeWalletBtn = $('closeWalletBtn');
+if (closeWalletBtn) {
+  closeWalletBtn.addEventListener('click', closeWalletScreen);
+}
+
+var walletHistoryBtn = $('walletHistoryBtn');
+if (walletHistoryBtn) {
+  walletHistoryBtn.addEventListener('click', function () {
+    renderInventoryModal();
+    openModal('inventoryModal');
+  });
+}
+
+var walletSettingsBtn = $('walletSettingsBtn');
+if (walletSettingsBtn) {
+  walletSettingsBtn.addEventListener('click', function () {
+    closeWalletScreen();
+    openProfilePage();
+  });
+}
+
+var walletNftGrid = $('walletNftGrid');
+if (walletNftGrid) {
+  walletNftGrid.addEventListener('click', function (e) {
+    var card = e.target && e.target.closest ? e.target.closest('[data-wallet-inv-idx]') : null;
+    if (!card) return;
+    var idx = Number(card.getAttribute('data-wallet-inv-idx'));
+    if (!isNaN(idx)) openInventoryItem(idx);
+  });
+}
+
+var origSwitchTabForWallet = switchTab;
+switchTab = function (name) {
+  origSwitchTabForWallet(name);
+  var fab = $('openWalletFab');
+  if (fab) fab.style.display = (name === 'play') ? 'flex' : 'none';
+};
+
+var origRenderUIForWallet = renderUI;
+renderUI = function () {
+  origRenderUIForWallet();
+  var ws = $('walletScreen');
+  if (ws && ws.classList.contains('open')) {
+    renderWalletScreen();
+  }
+};
+
     })();
   </script>
 </body>
