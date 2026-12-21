@@ -1545,6 +1545,7 @@
 
       <div style="text-align:left;font-size:15px;font-weight:800;margin:8px 0 8px;" id="previewDropsHeading">Что может выпасть</div>
       <div class="preview-drops" id="previewDropsGrid" style="max-height:220px;"></div>
+      <div id="more-cases" style="margin-top:12px;"></div>
     </div>
   </div>
 
@@ -5391,6 +5392,55 @@
           });
         }
       }
+
+
+      const CASE_TITLE = 'Богатый'; // було 'богатий'
+
+      function openItemModal(item) {
+        if (!item) return;
+        const chanceText = `${Number(item.chance || 0).toFixed(4).replace('.', ',')} %`;
+        const mTitle = document.getElementById('itemModalName');
+        const mRarity = document.getElementById('itemModalRarity');
+        const mPrice = document.getElementById('itemModalPrice');
+        const mChance = document.getElementById('itemModalChance');
+        const mModal = document.getElementById('itemModal');
+        if (mTitle) mTitle.textContent = item.name || item.label || '';
+        if (mRarity) mRarity.textContent = item.rarity || item.rarityLabel || '';
+        if (mPrice) mPrice.textContent = `${item.price != null ? item.price : (item.sellStars || 0)} ★`;
+        if (mChance) mChance.textContent = chanceText; // видно проценти при натисканні
+        if (mModal) mModal.classList.add('open');
+      }
+
+      function renderMoreCases(cases, currentCaseId, onSelectCase) {
+        const container = document.getElementById('more-cases');
+        if (!container) return;
+        const others = (cases || []).filter(c => c.id !== currentCaseId);
+
+        container.innerHTML = `
+          <h3 class="more-cases-title">Еще кейсы</h3>
+          <div class="more-cases-grid">
+            ${others.map(c => `
+              <button class="case-card" data-case-id="${c.id}" type="button">
+                <img src="${c.image || c.img || ''}" alt="${c.name || c.title || ''}" />
+                <div class="case-card-footer">
+                  <span>${c.name || c.title || ''}</span>
+                  <span class="case-price">${c.price != null ? c.price : (c.cost || 0)} ★</span>
+                </div>
+              </button>
+            `).join('')}
+          </div>
+        `;
+
+        container.querySelectorAll('.case-card').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (typeof onSelectCase === 'function') onSelectCase(btn.dataset.caseId);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        });
+      }
+      window.CASE_TITLE = CASE_TITLE;
+      window.openItemModal = openItemModal;
+      window.renderMoreCases = renderMoreCases;
 
       var RAW_BASE = BASE;
       window.RAW_BASE = RAW_BASE;
