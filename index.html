@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>AnMi Tap v4</title>
+  <title>AnMi Tap v5</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style> 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -435,6 +435,8 @@
     }
     .modal-bg.open { display: flex; overflow-y: auto; align-items: flex-start; }
     #infoModal { z-index: 24000; }
+    #casePreviewModal { z-index: 22000; }
+    #itemModal { z-index: 25000; }
     .modal {
       width: 100%;
       max-width: 360px;
@@ -1861,8 +1863,8 @@
             { id: 'sc2', em: '⭐', label: '5 звезд', short: '5 ⭐', type: 'stars', amount: 5, rarity: 'common', rarityLabel: 'Звичайний', priceText: '5 ⭐', w: 300 },
             { id: 'sc3', em: '⭐', label: '10 звезд', short: '10 ⭐', type: 'stars', amount: 10, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '10 ⭐', w: 140 },
             { id: 'sc4', em: '⭐', label: '15 звезд', short: '15 ⭐', type: 'stars', amount: 15, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '15 ⭐', w: 60 },
-            { id: 'sc5', em: '🧸', label: 'Мишка', short: 'Мишка', type: 'gift', sellStars: 15, rarity: 'epic', rarityLabel: 'Епічний', priceText: '15 ★', w: 30 },
-            { id: 'sc6', em: '🚀', label: 'Ракета', short: 'Ракета', type: 'gift', sellStars: 80, rarity: 'epic', rarityLabel: 'Епічний', priceText: '80 ★', w: 20 }
+            { id: 'sc5', em: '🧸', label: 'Мишка', short: 'Мишка', type: 'gift', sellStars: 15, rarity: 'epic', rarityLabel: 'Епічний', priceText: '15 ★', w: 31.5 },
+            { id: 'sc6', em: '🚀', label: 'Ракета', short: 'Ракета', type: 'gift', sellStars: 80, rarity: 'epic', rarityLabel: 'Епічний', priceText: '80 ★', w: 21.5 }
           ]
         },
         {
@@ -1891,8 +1893,8 @@
           prizes: [
             { id: 'g1', em: '🧸', label: 'Мишка', short: 'Мишка', type: 'gift', sellStars: 15, rarity: 'common', rarityLabel: 'Звичайний', priceText: '15 ★', w: 500 },
             { id: 'g2', em: '💖', label: 'Серце', short: 'Серце', type: 'gift', sellStars: 22, rarity: 'common', rarityLabel: 'Звичайний', priceText: '22 ★', w: 460 },
-            { id: 'g3', em: '🎂', label: 'Торт', short: 'Торт', type: 'gift', sellStars: 45, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '45 ★', w: 30 },
-            { id: 'g4', em: '🚀', label: 'Ракета', short: 'Ракета', type: 'gift', sellStars: 80, rarity: 'epic', rarityLabel: 'Епічний', priceText: '80 ★', w: 10 }
+            { id: 'g3', em: '🎂', label: 'Торт', short: 'Торт', type: 'gift', sellStars: 45, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '45 ★', w: 31.5 },
+            { id: 'g4', em: '🚀', label: 'Ракета', short: 'Ракета', type: 'gift', sellStars: 80, rarity: 'epic', rarityLabel: 'Епічний', priceText: '80 ★', w: 11.5 }
           ]
         },
         {
@@ -1923,8 +1925,8 @@
           cost: 50,
           hint: 'Новогодний кейс за 50 ★',
           prizes: [
-            { id: 's1', em: '🧦', label: 'Xmas Stocking · Translucent', short: 'Stocking', type: 'gift', sellStars: 647, rarity: 'epic', rarityLabel: 'Епічний', priceText: '647 ★', w: 2 },
-            { id: 's2', em: '🍨', label: 'Vice Cream · Iceman', short: 'Iceman', type: 'gift', sellStars: 529, rarity: 'epic', rarityLabel: 'Епічний', priceText: '529 ★', w: 4 },
+            { id: 's1', em: '🧦', label: 'Xmas Stocking · Translucent', short: 'Stocking', type: 'gift', sellStars: 647, rarity: 'epic', rarityLabel: 'Епічний', priceText: '647 ★', w: 3.5 },
+            { id: 's2', em: '🍨', label: 'Vice Cream · Iceman', short: 'Iceman', type: 'gift', sellStars: 529, rarity: 'epic', rarityLabel: 'Епічний', priceText: '529 ★', w: 5.5 },
             { id: 's3', em: '🏆', label: 'Кубок', short: 'Кубок', type: 'gift', sellStars: 145, rarity: 'rare', rarityLabel: 'Незвичайний', priceText: '145 ★', w: 180 },
             { id: 's4', em: '🍾', label: 'Шампанське', short: 'Шампанське', type: 'gift', sellStars: 73, rarity: 'common', rarityLabel: 'Звичайний', priceText: '73 ★', w: 574 },
             { id: 's5', em: '🎁', label: 'Подарунок', short: 'Подарунок', type: 'gift', sellStars: 36, rarity: 'common', rarityLabel: 'Звичайний', priceText: '36 ★', w: 1640 },
@@ -2096,9 +2098,9 @@
           cost: 250,
           hint: 'Зимовий кейс за 250 ★',
           prizes: [
-            { id: 'w1', em: '🧤', label: 'Snow Mittens', short: 'Mittens', type: 'gift', sellStars: 9180, rarity: 'epic', rarityLabel: 'Легендарний', priceText: '9180 ★', w: 2 },
-            { id: 'w2', em: '🔔', label: 'Jingle Bells', short: 'Bells', type: 'gift', sellStars: 1093, rarity: 'epic', rarityLabel: 'Міфічний', priceText: '1093 ★', w: 10 },
-            { id: 'w3', em: '🧤', label: 'Snow Mittens', short: 'Mittens', type: 'gift', sellStars: 482, rarity: 'rare', rarityLabel: 'Епічний', priceText: '482 ★', w: 20 },
+            { id: 'w1', em: '🧤', label: 'Snow Mittens', short: 'Mittens', type: 'gift', sellStars: 9180, rarity: 'epic', rarityLabel: 'Легендарний', priceText: '9180 ★', w: 3.5 },
+            { id: 'w2', em: '🔔', label: 'Jingle Bells', short: 'Bells', type: 'gift', sellStars: 1093, rarity: 'epic', rarityLabel: 'Міфічний', priceText: '1093 ★', w: 11.5 },
+            { id: 'w3', em: '🧤', label: 'Snow Mittens', short: 'Mittens', type: 'gift', sellStars: 482, rarity: 'rare', rarityLabel: 'Епічний', priceText: '482 ★', w: 21.5 },
             { id: 'w4', em: '🎅', label: 'Santa Hat', short: 'Santa Hat', type: 'gift', sellStars: 414, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '414 ★', w: 28 },
             { id: 'w5', em: '🍪', label: 'Ginger Cookie', short: 'Cookie', type: 'gift', sellStars: 406, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '406 ★', w: 30 },
             { id: 'w6', em: '🍨', label: 'Vice Cream', short: 'Vice Cream', type: 'gift', sellStars: 296, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '296 ★', w: 65 },
@@ -2117,10 +2119,10 @@
           cost: 250,
           hint: 'Літній кейс за 250 ★',
           prizes: [
-            { id: 'sm1', em: '🛟', label: 'Pool Float · Leopard', short: 'Pool Float', type: 'gift', sellStars: 9320, rarity: 'epic', rarityLabel: 'Легендарний', priceText: '9320 ★', w: 1 },
-            { id: 'sm2', em: '🍯', label: 'Hex Pot · Summer', short: 'Hex Pot', type: 'gift', sellStars: 795.6, rarity: 'epic', rarityLabel: 'Міфічний', priceText: '795.6 ★', w: 15 },
-            { id: 'sm3', em: '🐰', label: 'Jelly Bunny', short: 'Jelly Bunny', type: 'gift', sellStars: 787.6, rarity: 'epic', rarityLabel: 'Міфічний', priceText: '787.6 ★', w: 15 },
-            { id: 'sm4', em: '🌞', label: 'Myth Mask', short: 'Myth Mask', type: 'gift', sellStars: 719.6, rarity: 'epic', rarityLabel: 'Міфічний', priceText: '719.6 ★', w: 19 },
+            { id: 'sm1', em: '🛟', label: 'Pool Float · Leopard', short: 'Pool Float', type: 'gift', sellStars: 9320, rarity: 'epic', rarityLabel: 'Легендарний', priceText: '9320 ★', w: 2.5 },
+            { id: 'sm2', em: '🍯', label: 'Hex Pot · Summer', short: 'Hex Pot', type: 'gift', sellStars: 795.6, rarity: 'epic', rarityLabel: 'Міфічний', priceText: '795.6 ★', w: 16.5 },
+            { id: 'sm3', em: '🐰', label: 'Jelly Bunny', short: 'Jelly Bunny', type: 'gift', sellStars: 787.6, rarity: 'epic', rarityLabel: 'Міфічний', priceText: '787.6 ★', w: 16.5 },
+            { id: 'sm4', em: '🌞', label: 'Myth Mask', short: 'Myth Mask', type: 'gift', sellStars: 719.6, rarity: 'epic', rarityLabel: 'Міфічний', priceText: '719.6 ★', w: 20.5 },
             { id: 'sm5', em: '🍨', label: 'Vice Cream · Mint', short: 'Vice Cream', type: 'gift', sellStars: 294.4, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '294.4 ★', w: 150 },
             { id: 'sm6', em: '🍜', label: 'Instant Ramen · Bowl', short: 'Ramen', type: 'gift', sellStars: 295.6, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '295.6 ★', w: 150 },
             { id: 'sm7', em: '🍜', label: 'Instant Ramen · Box', short: 'Ramen', type: 'gift', sellStars: 295.6, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '295.6 ★', w: 150 },
@@ -2176,7 +2178,7 @@
           cost: 450,
           hint: 'Кейс «Съедобный» за 450 ★',
           prizes: [
-            { id: 'ed1', em: '🍷', label: 'Spiced Wine · Green Energy', short: 'Spiced Wine', type: 'gift', sellStars: 1815, rarity: 'epic', rarityLabel: 'Легендарний', priceText: '1815 ★', w: 2 },
+            { id: 'ed1', em: '🍷', label: 'Spiced Wine · Green Energy', short: 'Spiced Wine', type: 'gift', sellStars: 1815, rarity: 'epic', rarityLabel: 'Легендарний', priceText: '1815 ★', w: 3.5 },
             { id: 'ed2', em: '🫐', label: 'Berry Box · Eiffel 95', short: 'Berry Box', type: 'gift', sellStars: 670, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '670 ★', w: 6999.5 },
             { id: 'ed3', em: '🍪', label: 'Cookie Heart · Little Daisies', short: 'Cookie Heart', type: 'gift', sellStars: 530, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '530 ★', w: 6999.5 },
             { id: 'ed4', em: '🍪', label: 'Cookie Heart · Choco Chips', short: 'Cookie Heart', type: 'gift', sellStars: 487, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '487 ★', w: 6999.5 },
@@ -2197,9 +2199,9 @@
           hint: 'Кейс «бюджетные нфт» за 499 ★',
           prizes: [
             { id: 'bn1', em: '🐶', label: 'Resistance Dog', short: 'Resistance Dog', type: 'gift', sellStars: 1632000, rarity: 'epic', rarityLabel: 'Легендарний', priceText: '1 632 000 ★', w: 0.0000000026 },
-            { id: 'bn2', em: '🎭', label: 'Myth Mask', short: 'Myth Mask', type: 'gift', sellStars: 1346, rarity: 'epic', rarityLabel: 'Міфічний', priceText: '1 346 ★', w: 2 },
-            { id: 'bn3', em: '📅', label: 'Desk Calendar', short: 'Desk Calendar', type: 'gift', sellStars: 469, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '469 ★', w: 8 },
-            { id: 'bn4', em: '⌨️', label: 'Input Key', short: 'Input Key', type: 'gift', sellStars: 421, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '421 ★', w: 10 },
+            { id: 'bn2', em: '🎭', label: 'Myth Mask', short: 'Myth Mask', type: 'gift', sellStars: 1346, rarity: 'epic', rarityLabel: 'Міфічний', priceText: '1 346 ★', w: 3.5 },
+            { id: 'bn3', em: '📅', label: 'Desk Calendar', short: 'Desk Calendar', type: 'gift', sellStars: 469, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '469 ★', w: 9.5 },
+            { id: 'bn4', em: '⌨️', label: 'Input Key', short: 'Input Key', type: 'gift', sellStars: 421, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '421 ★', w: 11.5 },
             { id: 'bn5', em: '🛟', label: 'Pool Float', short: 'Pool Float', type: 'gift', sellStars: 296, rarity: 'common', rarityLabel: 'Звичайний', priceText: '296 ★', w: 26 },
             { id: 'bn6', em: '🍭', label: 'Lol Pop', short: 'Lol Pop', type: 'gift', sellStars: 295, rarity: 'common', rarityLabel: 'Звичайний', priceText: '295 ★', w: 27 },
             { id: 'bn7', em: '🪔', label: 'Chill Flame', short: 'Chill Flame', type: 'gift', sellStars: 294, rarity: 'common', rarityLabel: 'Звичайний', priceText: '294 ★', w: 27 }
@@ -2209,24 +2211,24 @@
           id: 'accessories',
           title: 'Аксессуары',
           icon: '🕶️',
-          img: 'https://raw.githubusercontent.com/mykhailobogdan507-coder/anmi-tap-/main/IMG_20261221_144359_945.jpg',
+          img: 'https://raw.githubusercontent.com/mykhailobogdan507-coder/anmi-tap-/main/IMG_20261221_213549_315.jpg',
           costType: 'stars',
           cost: 699,
           hint: 'Кейс «Аксесуари» за 699 ★',
           prizes: [
             { id: 'timeless-book', em: '📖', label: 'Timeless Book', short: 'Timeless Book', type: 'gift', sellStars: 339, rarity: 'common', rarityLabel: 'Звичайний', priceText: '339 ★', w: 67.5 },
             { id: 'tama-gadget', em: '🎮', label: 'Tama Gadget', short: 'Tama Gadget', type: 'gift', sellStars: 449, rarity: 'common', rarityLabel: 'Незвичайний', priceText: '449 ★', w: 23.0 },
-            { id: 'mood-pack', em: '📦', label: 'Mood Pack', short: 'Mood Pack', type: 'gift', sellStars: 1428, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '1 428 ★', w: 6.8 },
-            { id: 'snow-mittens', em: '🧤', label: 'Snow Mittens', short: 'Snow Mittens', type: 'gift', sellStars: 1991, rarity: 'epic', rarityLabel: 'Епічний', priceText: '1 991 ★', w: 2.05 },
-            { id: 'gem-signet', em: '💍', label: 'Gem Signet', short: 'Gem Signet', type: 'gift', sellStars: 3602, rarity: 'epic', rarityLabel: 'Міфічний', priceText: '3 602 ★', w: 0.6 },
-            { id: 'durovs-glasses', em: '🕶️', label: "Durov's Glasses", short: "Durov's Glasses", type: 'gift', sellStars: 12240, rarity: 'epic', rarityLabel: 'Легендарний', priceText: '12 240 ★', w: 0.05 }
+            { id: 'mood-pack', em: '📦', label: 'Mood Pack', short: 'Mood Pack', type: 'gift', sellStars: 1428, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '1 428 ★', w: 8.3 },
+            { id: 'snow-mittens', em: '🧤', label: 'Snow Mittens', short: 'Snow Mittens', type: 'gift', sellStars: 1991, rarity: 'epic', rarityLabel: 'Епічний', priceText: '1 991 ★', w: 3.55 },
+            { id: 'gem-signet', em: '💍', label: 'Gem Signet', short: 'Gem Signet', type: 'gift', sellStars: 3602, rarity: 'epic', rarityLabel: 'Міфічний', priceText: '3 602 ★', w: 2.1 },
+            { id: 'durovs-glasses', em: '🕶️', label: "Durov's Glasses", short: "Durov's Glasses", type: 'gift', sellStars: 12240, rarity: 'epic', rarityLabel: 'Легендарний', priceText: '12 240 ★', w: 1.55 }
           ]
         }
         ,{
           id: 'horror',
           title: 'Хоррор',
           icon: '👻',
-          img: 'https://raw.githubusercontent.com/mykhailobogdan507-coder/anmi-tap-/main/IMG_20261221_151801_679.jpg',
+          img: 'https://raw.githubusercontent.com/mykhailobogdan507-coder/anmi-tap-/main/IMG_20261221_213608_498.jpg',
           costType: 'stars',
           cost: 1599,
           hint: 'Кейс «Хоррор» за 1599 ★',
@@ -2234,10 +2236,10 @@
             { id: 'fine-pen-horror', em: '🖋️', label: 'Fine Pen', short: 'Fine Pen', type: 'gift', sellStars: 547, rarity: 'common', rarityLabel: 'Звичайний', priceText: '547 ★', w: 34.0 },
             { id: 'spy-agaric', em: '🍄', label: 'Spy Agaric', short: 'Spy Agaric', type: 'gift', sellStars: 600, rarity: 'common', rarityLabel: 'Незвичайний', priceText: '600 ★', w: 27.0 },
             { id: 'evil-eye', em: '🧿', label: 'Evil Eye', short: 'Evil Eye', type: 'gift', sellStars: 640, rarity: 'common', rarityLabel: 'Незвичайний', priceText: '640 ★', w: 22.0 },
-            { id: 'desk-calendar', em: '📅', label: 'Desk Calendar', short: 'Desk Calendar', type: 'gift', sellStars: 1020, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '1 020 ★', w: 11.0 },
-            { id: 'hex-pot', em: '🍯', label: 'Hex Pot', short: 'Hex Pot', type: 'gift', sellStars: 2076, rarity: 'epic', rarityLabel: 'Епічний', priceText: '2 076 ★', w: 4.2 },
-            { id: 'love-candle', em: '🕯️', label: 'Love Candle', short: 'Love Candle', type: 'gift', sellStars: 4264, rarity: 'epic', rarityLabel: 'Міфічний', priceText: '4 264 ★', w: 1.3 },
-            { id: 'lucky-locket-horror', em: '🧿', label: 'Lucky Locket', short: 'Lucky Locket', type: 'gift', sellStars: 5280, rarity: 'epic', rarityLabel: 'Легендарний', priceText: '5 280 ★', w: 0.5 }
+            { id: 'desk-calendar', em: '📅', label: 'Desk Calendar', short: 'Desk Calendar', type: 'gift', sellStars: 1020, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '1 020 ★', w: 12.5 },
+            { id: 'hex-pot', em: '🍯', label: 'Hex Pot', short: 'Hex Pot', type: 'gift', sellStars: 2076, rarity: 'epic', rarityLabel: 'Епічний', priceText: '2 076 ★', w: 5.7 },
+            { id: 'love-candle', em: '🕯️', label: 'Love Candle', short: 'Love Candle', type: 'gift', sellStars: 4264, rarity: 'epic', rarityLabel: 'Міфічний', priceText: '4 264 ★', w: 2.8 },
+            { id: 'lucky-locket-horror', em: '🧿', label: 'Lucky Locket', short: 'Lucky Locket', type: 'gift', sellStars: 5280, rarity: 'epic', rarityLabel: 'Легендарний', priceText: '5 280 ★', w: 2 }
           ]
         }
         ,{
@@ -2251,12 +2253,12 @@
           prizes: [
             { id: 'chill-flame', em: '🪔', label: 'Chill Flame', short: 'Chill Flame', type: 'gift', sellStars: 294, rarity: 'common', rarityLabel: 'Звичайний', priceText: '294 ★', w: 36.0 },
             { id: 'eternal-candle', em: '🕯️', label: 'Eternal Candle', short: 'Eternal Candle', type: 'gift', sellStars: 530, rarity: 'common', rarityLabel: 'Незвичайний', priceText: '530 ★', w: 24.0 },
-            { id: 'lucky-locket', em: '🧿', label: 'Lucky Locket', short: 'Lucky Locket', type: 'gift', sellStars: 5280, rarity: 'epic', rarityLabel: 'Легендарний', priceText: '5 280 ★', w: 1.0 },
+            { id: 'lucky-locket', em: '🧿', label: 'Lucky Locket', short: 'Lucky Locket', type: 'gift', sellStars: 5280, rarity: 'epic', rarityLabel: 'Легендарний', priceText: '5 280 ★', w: 2.5 },
             { id: 'fine-pen', em: '🖋️', label: 'Fine Pen', short: 'Fine Pen', type: 'gift', sellStars: 547, rarity: 'common', rarityLabel: 'Незвичайний', priceText: '547 ★', w: 12.0 },
             { id: 'timeless-book-hist', em: '📖', label: 'Timeless Book', short: 'Timeless Book', type: 'gift', sellStars: 816, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '816 ★', w: 7.5 },
-            { id: 'myth-mask', em: '🎭', label: 'Myth Mask', short: 'Myth Mask', type: 'gift', sellStars: 920, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '920 ★', w: 3.0 },
-            { id: 'jolly-chimp', em: '🐒', label: 'Jolly Chimp', short: 'Jolly Chimp', type: 'gift', sellStars: 1632, rarity: 'epic', rarityLabel: 'Епічний', priceText: '1 632 ★', w: 1.8 },
-            { id: 'mini-oscar', em: '🏆', label: 'Mini Oscar', short: 'Mini Oscar', type: 'gift', sellStars: 3917, rarity: 'epic', rarityLabel: 'Міфічний', priceText: '3 917 ★', w: 0.7 }
+            { id: 'myth-mask', em: '🎭', label: 'Myth Mask', short: 'Myth Mask', type: 'gift', sellStars: 920, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '920 ★', w: 4.5 },
+            { id: 'jolly-chimp', em: '🐒', label: 'Jolly Chimp', short: 'Jolly Chimp', type: 'gift', sellStars: 1632, rarity: 'epic', rarityLabel: 'Епічний', priceText: '1 632 ★', w: 3.3 },
+            { id: 'mini-oscar', em: '🏆', label: 'Mini Oscar', short: 'Mini Oscar', type: 'gift', sellStars: 3917, rarity: 'epic', rarityLabel: 'Міфічний', priceText: '3 917 ★', w: 2.2 }
           ]
         }        ,{
           id: 'rich',
@@ -2265,15 +2267,15 @@
           img: 'https://raw.githubusercontent.com/mykhailobogdan507-coder/anmi-tap-/main/IMG_20261221_151827_795.jpg',
           costType: 'stars',
           cost: 6499,
-          hint: 'Кейс «Богатий» за 6499 ★',
+          hint: 'Кейс «Богатый» за 6499 ★',
           prizes: [
             { id: 'snow-mittens-rich', em: '🧤', label: 'Snow Mittens', short: 'Snow Mittens', type: 'gift', sellStars: 1991, rarity: 'common', rarityLabel: 'Звичайний', priceText: '1 991 ★', w: 42.0 },
             { id: 'genie-lamp', em: '🪔', label: 'Genie Lamp', short: 'Genie Lamp', type: 'gift', sellStars: 2317, rarity: 'common', rarityLabel: 'Незвичайний', priceText: '2 317 ★', w: 26.0 },
             { id: 'bling-binky', em: '👑', label: 'Bling Binky', short: 'Bling Binky', type: 'gift', sellStars: 2652, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '2 652 ★', w: 15.0 },
-            { id: 'jack-in-the-box', em: '🎁', label: 'Jack-in-the-Box', short: 'Jack-in-the-Box', type: 'gift', sellStars: 4080, rarity: 'epic', rarityLabel: 'Епічний', priceText: '4 080 ★', w: 9.5 },
-            { id: 'astral-shard-6826', em: '💎', label: 'Astral Shard', short: 'Astral Shard', type: 'gift', sellStars: 6826, rarity: 'epic', rarityLabel: 'Міфічний', priceText: '6 826 ★', w: 4.5 },
-            { id: 'astral-shard-8364', em: '🔮', label: 'Astral Shard', short: 'Astral Shard', type: 'gift', sellStars: 8364, rarity: 'epic', rarityLabel: 'Міфічний', priceText: '8 364 ★', w: 2.4 },
-            { id: 'resistance-dog', em: '🐶', label: 'Resistance Dog', short: 'Resistance Dog', type: 'gift', sellStars: 36434, rarity: 'epic', rarityLabel: 'Легендарний', priceText: '36 434 ★', w: 0.6 }
+            { id: 'jack-in-the-box', em: '🎁', label: 'Jack-in-the-Box', short: 'Jack-in-the-Box', type: 'gift', sellStars: 4080, rarity: 'epic', rarityLabel: 'Епічний', priceText: '4 080 ★', w: 11 },
+            { id: 'astral-shard-6826', em: '💎', label: 'Astral Shard', short: 'Astral Shard', type: 'gift', sellStars: 6826, rarity: 'epic', rarityLabel: 'Міфічний', priceText: '6 826 ★', w: 6 },
+            { id: 'astral-shard-8364', em: '🔮', label: 'Astral Shard', short: 'Astral Shard', type: 'gift', sellStars: 8364, rarity: 'epic', rarityLabel: 'Міфічний', priceText: '8 364 ★', w: 3.9 },
+            { id: 'resistance-dog', em: '🐶', label: 'Resistance Dog', short: 'Resistance Dog', type: 'gift', sellStars: 36434, rarity: 'epic', rarityLabel: 'Легендарний', priceText: '36 434 ★', w: 2.1 }
           ]
         }
       ];
@@ -2456,7 +2458,7 @@
             accessories: 'Кейс «Аксесуари» за 699 ★',
             historical: 'Кейс «Исторический» за 1299 ★',
             horror: 'Кейс «Хоррор» за 1599 ★',
-            rich: 'Кейс «Богатий» за 6499 ★'
+            rich: 'Кейс «Богатый» за 6499 ★'
           },
           perMin: '+{n} / хв',
           refillReady: '⚡ Фулл енергія (1/день)',
@@ -2888,7 +2890,7 @@
             accessories: 'Аксесуары',
             historical: 'Исторический',
             horror: 'Хоррор',
-            rich: 'Богатий'
+            rich: 'Богатый'
           },
           caseHints: {
             daily: '50% монеты (10–100) / 50% энергия (20–100)',
@@ -2913,7 +2915,7 @@
             accessories: 'Кейс «Аксессуары» за 699 ★',
             historical: 'Кейс «Исторический» за 1299 ★',
             horror: 'Кейс «Хоррор» за 1599 ★',
-            rich: 'Кейс «Богатий» за 6499 ★'
+            rich: 'Кейс «Богатый» за 6499 ★'
           },
           perMin: '+{n} / мин',
           refillReady: '⚡ Фулл энергия (1/день)',
@@ -4705,7 +4707,7 @@
         var p = c && c.prizes ? c.prizes[idx] : null;
         if (!c || !p) return;
         var rar = p.rarity || 'common';
-        var pct = ((p.w / totalWeight(c)) * 100).toFixed(2).replace('.', ',') + ' %';
+        var pct = ((p.w / totalWeight(c)) * 100).toFixed(4).replace('.', ',') + ' %';
         var box = $('itemBadgeBox');
         if (box) {
           box.className = 'item-badge-box rar-' + rar;
@@ -5147,13 +5149,22 @@
               var p = caseObj.prizes[i];
               var pct = ((p.w / sumW) * 100).toFixed(1).replace('.', ',') + '%';
               dHtml +=
-                '<div class="preview-drop-card">' +
+                '<div class="preview-drop-card" data-case-id="' + caseObj.id + '" data-prize-idx="' + i + '" style="cursor:pointer;">' +
                   '<div class="preview-drop-em">' + prizeIconHtml(p, 'slot-img') + '</div>' +
                   '<div class="preview-drop-name">' + prizeLabel(p) + '</div>' +
                   '<div class="preview-drop-meta">' + (p.priceText || '') + '</div>' +
                 '</div>';
             }
             grid.innerHTML = dHtml;
+            grid.onclick = function (e) {
+              var card = e.target;
+              while (card && card !== grid && !card.getAttribute('data-prize-idx')) card = card.parentNode;
+              if (card && card !== grid && card.getAttribute) {
+                var cid = card.getAttribute('data-case-id');
+                var idx = Number(card.getAttribute('data-prize-idx'));
+                if (cid && !isNaN(idx)) inspectItem(cid, idx);
+              }
+            };
           }
 
           function syncPreviewMultUI() {
