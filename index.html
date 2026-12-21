@@ -1802,7 +1802,7 @@
   </div>
 
 
-  </div>
+  
   <div class="modal-bg" id="infoModal">
     <div class="modal">
       <div class="item-modal-head">
@@ -3519,7 +3519,8 @@
       GIFT_IMG['Vice Cream'] = BASE + 'IMG_20261220_203847_585.jpg';
       GIFT_IMG['Lol Pop'] = BASE + 'IMG_20261220_220706_106.jpg';
       GIFT_IMG['Snake Box'] = BASE + 'Screenshot_2026-12-20-22-07-31-117_org.telegram.messenger~2.jpg';
-      GIFT_IMG['Ракета'] = BASE + 'IMG_20261220_215102_371.jpg';
+      GIFT_IMG['Ракета'] = BASE + 'Screenshot_2026-12-21-14-20-45-403_org.telegram.messenger~3.jpg';
+      GIFT_IMG['Spiced Wine · Green Energy'] = BASE + 'IMG_20261220_223306_838.jpg';
 
       const nftIcons = {
         "Chill Flame": "IMG_20261221_143034_839.jpg",
@@ -3585,7 +3586,7 @@
         w8: BASE + 'Screenshot_2026-12-20-22-07-31-117_org.telegram.messenger~2.jpg',
         w9: BASE + 'IMG_20261220_203848_116.jpg',
         w10: BASE + 'Screenshot_2026-12-19-10-39-58-631_org.telegram.messenger~3.jpg',
-        w11: BASE + 'IMG_20261220_215102_371.jpg'
+        w11: BASE + 'Screenshot_2026-12-21-14-20-45-403_org.telegram.messenger~3.jpg'
       };
       var SUMMER_DESSERT_IMG = {
         sd1: BASE + 'IMG_20261220_125531_260.jpg', // Whip Cupcake (фото #5)
@@ -3938,8 +3939,24 @@
           }
 
           if (wins.length > 1) {
-            setText('winCaseSub', 'Выпало ' + wins.length + ' подарков');
-            if (totalEl) { totalEl.style.display = 'block'; totalEl.textContent = totalSellStars + ' ⭐'; }
+            var hasStars = wins.some(function (w) { return w && w.prize && (w.prize.type === 'stars' || w.prize.type === 'gift'); });
+            var totalCoins = 0, totalEn = 0;
+            for (var ci = 0; ci < wins.length; ci++) {
+              if (wins[ci] && wins[ci].prize) {
+                if (wins[ci].prize.type === 'coins') totalCoins += (Number(wins[ci].prize.amount) || 0);
+                if (wins[ci].prize.type === 'energy') totalEn += (Number(wins[ci].prize.amount) || 0);
+              }
+            }
+            var subHdr = 'Выпало ' + wins.length + ' подарков';
+            if (!hasStars && totalCoins > 0) subHdr = 'Выпало ' + totalCoins + ' монет';
+            else if (!hasStars && totalEn > 0) subHdr = 'Выпало +' + totalEn + ' энергии';
+            setText('winCaseSub', subHdr);
+            if (totalEl) {
+              totalEl.style.display = 'block';
+              if (!hasStars && totalCoins > 0) totalEl.textContent = totalCoins + ' 🪙';
+              else if (!hasStars && totalEn > 0) totalEl.textContent = '+' + totalEn + ' ⚡';
+              else totalEl.textContent = totalSellStars + ' ⭐';
+            }
             if (em) em.style.display = 'none';
             if (winTitleEl) winTitleEl.style.display = 'none';
             if (singleTable) singleTable.style.display = 'none';
@@ -4973,7 +4990,7 @@
                 '<div class="preview-drop-card">' +
                   '<div class="preview-drop-em">' + prizeIconHtml(p, 'slot-img') + '</div>' +
                   '<div class="preview-drop-name">' + prizeLabel(p) + '</div>' +
-                  '<div class="preview-drop-meta">' + (p.priceText || '') + ' · ' + pct + '</div>' +
+                  '<div class="preview-drop-meta">' + (p.priceText || '') + '</div>' +
                 '</div>';
             }
             grid.innerHTML = dHtml;
@@ -5695,24 +5712,7 @@
 
       function openProfilePage() {
         renderUI();
-        window.RAW_BASE = BASE;
-      window.CASES = CASES;
-      window.rollCaseItem = function (caseId) {
-        var c = getCase(caseId);
-        return c ? rollPrize(c) : null;
-      };
-      window.renderCaseCard = function (caseObj) {
-        if (!caseObj) return '';
-        var iconSrc = caseObj.icon || (BASE + 'IMG_20261221_144359_945.jpg');
-        var priceVal = caseObj.price != null ? caseObj.price : (caseObj.cost || 0);
-        return '<div class="case-card" data-case-id="' + escHtml(caseObj.id) + '">' +
-          '<img src="' + escHtml(iconSrc) + '" alt="' + escHtml(caseObj.name || caseObj.title || '') + '" onerror="this.onerror=null;this.src=\x27IMG_20261221_144359_945.jpg\x27;" />' +
-          '<h3>' + escHtml(caseObj.name || caseObj.title || '') + '</h3>' +
-          '<span>' + escHtml(priceVal) + ' ⭐</span>' +
-        '</div>';
-      };
-
-      syncProfilePage();
+syncProfilePage();
         var pg = $('profilePage');
         if (pg) {
           pg.style.display = 'block';
