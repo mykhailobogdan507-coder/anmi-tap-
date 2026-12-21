@@ -2204,6 +2204,23 @@
             { id: 'bn7', em: '🪔', label: 'Chill Flame', short: 'Chill Flame', type: 'gift', sellStars: 294, rarity: 'common', rarityLabel: 'Звичайний', priceText: '294 ★', w: 27 }
           ]
         }
+        ,{
+          id: 'accessories',
+          title: 'Аксесуари',
+          icon: '🕶️',
+          img: 'https://raw.githubusercontent.com/mykhailobogdan507-coder/anmi-tap-/main/IMG_20261221_144359_945.jpg',
+          costType: 'stars',
+          cost: 699,
+          hint: 'Кейс «Аксесуари» за 699 ★',
+          prizes: [
+            { id: 'timeless-book', em: '📖', label: 'Timeless Book', short: 'Timeless Book', type: 'gift', sellStars: 339, rarity: 'common', rarityLabel: 'Звичайний', priceText: '339 ★', w: 67.5 },
+            { id: 'tama-gadget', em: '🎮', label: 'Tama Gadget', short: 'Tama Gadget', type: 'gift', sellStars: 449, rarity: 'common', rarityLabel: 'Незвичайний', priceText: '449 ★', w: 23.0 },
+            { id: 'mood-pack', em: '📦', label: 'Mood Pack', short: 'Mood Pack', type: 'gift', sellStars: 1428, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '1 428 ★', w: 6.8 },
+            { id: 'snow-mittens', em: '🧤', label: 'Snow Mittens', short: 'Snow Mittens', type: 'gift', sellStars: 1991, rarity: 'epic', rarityLabel: 'Епічний', priceText: '1 991 ★', w: 2.05 },
+            { id: 'gem-signet', em: '💍', label: 'Gem Signet', short: 'Gem Signet', type: 'gift', sellStars: 3602, rarity: 'epic', rarityLabel: 'Міфічний', priceText: '3 602 ★', w: 0.6 },
+            { id: 'durovs-glasses', em: '🕶️', label: "Durov's Glasses", short: "Durov's Glasses", type: 'gift', sellStars: 12240, rarity: 'epic', rarityLabel: 'Легендарний', priceText: '12 240 ★', w: 0.05 }
+          ]
+        }
       ];
 
 
@@ -2312,7 +2329,8 @@
             halloween: 'Хеллоуин',
             'novogodnyaya-radost': 'Новогодняя радость',
             edible_case: 'Кейс Съедобный',
-            budget_nft: 'бюджетные нфт'
+            budget_nft: 'бюджетные нфт',
+            accessories: 'Аксесуари'
           },
           caseHints: {
             daily: '50% монети (10–100) / 50% енергія (20–100)',
@@ -2336,7 +2354,8 @@
             halloween: 'Хеллоуинский кейс за 700 ★',
             'novogodnyaya-radost': 'Кейс «Новогодняя радость» за 349 ★',
             edible_case: 'Кейс «Съедобный» за 450 ★',
-            budget_nft: 'Кейс «бюджетные нфт» за 499 ★'
+            budget_nft: 'Кейс «бюджетные нфт» за 499 ★',
+            accessories: 'Кейс «Аксесуари» за 699 ★'
           },
           perMin: '+{n} / хв',
           refillReady: '⚡ Фулл енергія (1/день)',
@@ -2502,7 +2521,8 @@
             halloween: 'Halloween',
             'novogodnyaya-radost': 'Новогодняя радость',
             edible_case: 'Кейс Съедобный',
-            budget_nft: 'Budget NFT'
+            budget_nft: 'Budget NFT',
+            accessories: 'Accessories'
           },
           caseHints: {
             daily: '50% coins (10–100) / 50% energy (20–100)',
@@ -2520,7 +2540,8 @@
             ny_toys: 'Ледяное сокровище (💎)',
             ny_snowball: 'Снежная сказка (❄️)',
             edible_case: 'Edible Case for 450 ★',
-            budget_nft: 'Budget NFT case for 499 ★'
+            budget_nft: 'Budget NFT case for 499 ★',
+            accessories: 'Accessories case for 699 ★'
           },
           perMin: '+{n} / min',
           refillReady: '⚡ Full energy (1/day)',
@@ -2677,7 +2698,8 @@
             halloween: 'Хеллоуин',
             'novogodnyaya-radost': 'Новогодняя радость',
             edible_case: 'Кейс Съедобный',
-            budget_nft: 'бюджетные нфт'
+            budget_nft: 'бюджетные нфт',
+            accessories: 'Аксесуары'
           },
           caseHints: {
             daily: '50% монеты (10–100) / 50% энергия (20–100)',
@@ -2698,7 +2720,8 @@
             halloween: 'Хеллоуинский кейс за 700 ★',
             'novogodnyaya-radost': 'Кейс «Новогодняя радость» за 349 ★',
             edible_case: 'Кейс «Съедобный» за 450 ★',
-            budget_nft: 'Кейс «бюджетные нфт» за 499 ★'
+            budget_nft: 'Кейс «бюджетные нфт» за 499 ★',
+            accessories: 'Кейс «Аксессуары» за 699 ★'
           },
           perMin: '+{n} / мин',
           refillReady: '⚡ Фулл энергия (1/день)',
@@ -3451,6 +3474,20 @@
       GIFT_IMG['Input Key'] = BASE + nftIcons["Input Key"];
       GIFT_IMG['Resistance Dog'] = BASE + nftIcons["Resistance Dog"];
 
+      var ACCESSORIES_PRIZE_IMG = {
+        'timeless-book': BASE + 'IMG_20261221_144401_914.jpg',
+        'tama-gadget': BASE + 'IMG_20261221_144402_459.jpg',
+        'mood-pack': BASE + 'IMG_20261221_144359_945.jpg',
+        'snow-mittens': BASE + 'IMG_20261221_144402_511.jpg',
+        'gem-signet': BASE + 'IMG_20261221_144402_136.jpg',
+        'durovs-glasses': BASE + 'IMG_20261221_144401_665.jpg'
+      };
+      GIFT_IMG['Timeless Book'] = ACCESSORIES_PRIZE_IMG['timeless-book'];
+      GIFT_IMG['Tama Gadget'] = ACCESSORIES_PRIZE_IMG['tama-gadget'];
+      GIFT_IMG['Mood Pack'] = ACCESSORIES_PRIZE_IMG['mood-pack'];
+      GIFT_IMG['Gem Signet'] = ACCESSORIES_PRIZE_IMG['gem-signet'];
+      GIFT_IMG["Durov's Glasses"] = ACCESSORIES_PRIZE_IMG['durovs-glasses'];
+
       var WINTER_PRIZE_IMG = {
         w1: BASE + 'IMG_20261220_203847_433.jpg',
         w2: BASE + 'IMG_20261220_220705_805.jpg',
@@ -3479,7 +3516,9 @@
           return '<img class="' + cls + '" src="' + BOLT_SRC + '" alt="⚡" onerror="this.outerHTML=\'⚡\'" />';
         }
         var imgSrc = '';
-        if (prize && prize.id && BUDGET_NFT_IMG[prize.id]) {
+        if (prize && prize.id && ACCESSORIES_PRIZE_IMG[prize.id]) {
+          imgSrc = ACCESSORIES_PRIZE_IMG[prize.id];
+        } else if (prize && prize.id && BUDGET_NFT_IMG[prize.id]) {
           imgSrc = BUDGET_NFT_IMG[prize.id];
         } else if (prize && prize.id && SUMMER_DESSERT_IMG[prize.id]) {
           imgSrc = SUMMER_DESSERT_IMG[prize.id];
