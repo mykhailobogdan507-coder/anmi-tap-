@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>AnMi Tap</title>
+  <title>AnMi Tap v4</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style> 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -2222,6 +2222,24 @@
           ]
         }
         ,{
+          id: 'horror',
+          title: 'Хоррор',
+          icon: '👻',
+          img: 'https://raw.githubusercontent.com/mykhailobogdan507-coder/anmi-tap-/main/IMG_20261221_151801_679.jpg',
+          costType: 'stars',
+          cost: 1599,
+          hint: 'Кейс «Хоррор» за 1599 ★',
+          prizes: [
+            { id: 'fine-pen-horror', em: '🖋️', label: 'Fine Pen', short: 'Fine Pen', type: 'gift', sellStars: 547, rarity: 'common', rarityLabel: 'Звичайний', priceText: '547 ★', w: 34.0 },
+            { id: 'spy-agaric', em: '🍄', label: 'Spy Agaric', short: 'Spy Agaric', type: 'gift', sellStars: 600, rarity: 'common', rarityLabel: 'Незвичайний', priceText: '600 ★', w: 27.0 },
+            { id: 'evil-eye', em: '🧿', label: 'Evil Eye', short: 'Evil Eye', type: 'gift', sellStars: 640, rarity: 'common', rarityLabel: 'Незвичайний', priceText: '640 ★', w: 22.0 },
+            { id: 'desk-calendar', em: '📅', label: 'Desk Calendar', short: 'Desk Calendar', type: 'gift', sellStars: 1020, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '1 020 ★', w: 11.0 },
+            { id: 'hex-pot', em: '🍯', label: 'Hex Pot', short: 'Hex Pot', type: 'gift', sellStars: 2076, rarity: 'epic', rarityLabel: 'Епічний', priceText: '2 076 ★', w: 4.2 },
+            { id: 'love-candle', em: '🕯️', label: 'Love Candle', short: 'Love Candle', type: 'gift', sellStars: 4264, rarity: 'epic', rarityLabel: 'Міфічний', priceText: '4 264 ★', w: 1.3 },
+            { id: 'lucky-locket-horror', em: '🧿', label: 'Lucky Locket', short: 'Lucky Locket', type: 'gift', sellStars: 5280, rarity: 'epic', rarityLabel: 'Легендарний', priceText: '5 280 ★', w: 0.5 }
+          ]
+        }
+        ,{
           id: 'historical',
           title: 'Исторический',
           icon: '🏺',
@@ -2232,12 +2250,29 @@
           prizes: [
             { id: 'chill-flame', em: '🪔', label: 'Chill Flame', short: 'Chill Flame', type: 'gift', sellStars: 294, rarity: 'common', rarityLabel: 'Звичайний', priceText: '294 ★', w: 36.0 },
             { id: 'eternal-candle', em: '🕯️', label: 'Eternal Candle', short: 'Eternal Candle', type: 'gift', sellStars: 530, rarity: 'common', rarityLabel: 'Незвичайний', priceText: '530 ★', w: 24.0 },
-            { id: 'lucky-locket', em: '📿', label: 'Lucky Locket', short: 'Lucky Locket', type: 'gift', sellStars: 5280, rarity: 'epic', rarityLabel: 'Легендарний', priceText: '5 280 ★', w: 15.0 },
+            { id: 'lucky-locket', em: '🧿', label: 'Lucky Locket', short: 'Lucky Locket', type: 'gift', sellStars: 5280, rarity: 'epic', rarityLabel: 'Легендарний', priceText: '5 280 ★', w: 1.0 },
             { id: 'fine-pen', em: '🖋️', label: 'Fine Pen', short: 'Fine Pen', type: 'gift', sellStars: 547, rarity: 'common', rarityLabel: 'Незвичайний', priceText: '547 ★', w: 12.0 },
             { id: 'timeless-book-hist', em: '📖', label: 'Timeless Book', short: 'Timeless Book', type: 'gift', sellStars: 816, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '816 ★', w: 7.5 },
             { id: 'myth-mask', em: '🎭', label: 'Myth Mask', short: 'Myth Mask', type: 'gift', sellStars: 920, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '920 ★', w: 3.0 },
             { id: 'jolly-chimp', em: '🐒', label: 'Jolly Chimp', short: 'Jolly Chimp', type: 'gift', sellStars: 1632, rarity: 'epic', rarityLabel: 'Епічний', priceText: '1 632 ★', w: 1.8 },
             { id: 'mini-oscar', em: '🏆', label: 'Mini Oscar', short: 'Mini Oscar', type: 'gift', sellStars: 3917, rarity: 'epic', rarityLabel: 'Міфічний', priceText: '3 917 ★', w: 0.7 }
+          ]
+        }        ,{
+          id: 'rich',
+          title: 'Богатий',
+          icon: '💎',
+          img: 'https://raw.githubusercontent.com/mykhailobogdan507-coder/anmi-tap-/main/IMG_20261221_151827_795.jpg',
+          costType: 'stars',
+          cost: 6499,
+          hint: 'Кейс «Богатий» за 6499 ★',
+          prizes: [
+            { id: 'snow-mittens-rich', em: '🧤', label: 'Snow Mittens', short: 'Snow Mittens', type: 'gift', sellStars: 1991, rarity: 'common', rarityLabel: 'Звичайний', priceText: '1 991 ★', w: 42.0 },
+            { id: 'genie-lamp', em: '🪔', label: 'Genie Lamp', short: 'Genie Lamp', type: 'gift', sellStars: 2317, rarity: 'common', rarityLabel: 'Незвичайний', priceText: '2 317 ★', w: 26.0 },
+            { id: 'bling-binky', em: '👑', label: 'Bling Binky', short: 'Bling Binky', type: 'gift', sellStars: 2652, rarity: 'rare', rarityLabel: 'Рідкісний', priceText: '2 652 ★', w: 15.0 },
+            { id: 'jack-in-the-box', em: '🎁', label: 'Jack-in-the-Box', short: 'Jack-in-the-Box', type: 'gift', sellStars: 4080, rarity: 'epic', rarityLabel: 'Епічний', priceText: '4 080 ★', w: 9.5 },
+            { id: 'astral-shard-6826', em: '💎', label: 'Astral Shard', short: 'Astral Shard', type: 'gift', sellStars: 6826, rarity: 'epic', rarityLabel: 'Міфічний', priceText: '6 826 ★', w: 4.5 },
+            { id: 'astral-shard-8364', em: '🔮', label: 'Astral Shard', short: 'Astral Shard', type: 'gift', sellStars: 8364, rarity: 'epic', rarityLabel: 'Міфічний', priceText: '8 364 ★', w: 2.4 },
+            { id: 'resistance-dog', em: '🐶', label: 'Resistance Dog', short: 'Resistance Dog', type: 'gift', sellStars: 36434, rarity: 'epic', rarityLabel: 'Легендарний', priceText: '36 434 ★', w: 0.6 }
           ]
         }
       ];
@@ -2350,7 +2385,9 @@
             edible_case: 'Кейс Съедобный',
             budget_nft: 'бюджетные нфт',
             accessories: 'Аксесуари',
-            historical: 'Исторический'
+            historical: 'Исторический',
+            horror: 'Хоррор',
+            rich: 'Богатий'
           },
           caseHints: {
             daily: '50% монети (10–100) / 50% енергія (20–100)',
@@ -2376,7 +2413,9 @@
             edible_case: 'Кейс «Съедобный» за 450 ★',
             budget_nft: 'Кейс «бюджетные нфт» за 499 ★',
             accessories: 'Кейс «Аксесуари» за 699 ★',
-            historical: 'Кейс «Исторический» за 1299 ★'
+            historical: 'Кейс «Исторический» за 1299 ★',
+            horror: 'Кейс «Хоррор» за 1599 ★',
+            rich: 'Кейс «Богатий» за 6499 ★'
           },
           perMin: '+{n} / хв',
           refillReady: '⚡ Фулл енергія (1/день)',
@@ -2564,7 +2603,9 @@
             edible_case: 'Edible Case for 450 ★',
             budget_nft: 'Budget NFT case for 499 ★',
             accessories: 'Accessories case for 699 ★',
-            historical: 'Historical case for 1299 ★'
+            historical: 'Historical case for 1299 ★',
+            horror: 'Horror case for 1599 ★',
+            rich: 'Rich case for 6499 ★'
           },
           perMin: '+{n} / min',
           refillReady: '⚡ Full energy (1/day)',
@@ -2723,7 +2764,9 @@
             edible_case: 'Кейс Съедобный',
             budget_nft: 'бюджетные нфт',
             accessories: 'Аксесуары',
-            historical: 'Исторический'
+            historical: 'Исторический',
+            horror: 'Хоррор',
+            rich: 'Богатий'
           },
           caseHints: {
             daily: '50% монеты (10–100) / 50% энергия (20–100)',
@@ -2746,7 +2789,9 @@
             edible_case: 'Кейс «Съедобный» за 450 ★',
             budget_nft: 'Кейс «бюджетные нфт» за 499 ★',
             accessories: 'Кейс «Аксессуары» за 699 ★',
-            historical: 'Кейс «Исторический» за 1299 ★'
+            historical: 'Кейс «Исторический» за 1299 ★',
+            horror: 'Кейс «Хоррор» за 1599 ★',
+            rich: 'Кейс «Богатий» за 6499 ★'
           },
           perMin: '+{n} / мин',
           refillReady: '⚡ Фулл энергия (1/день)',
@@ -3552,12 +3597,44 @@
         sd7: BASE + 'IMG_20261220_125528_726.jpg'  // Pool Float (фото #6)
       };
 
+      var HORROR_PRIZE_IMG = {
+        'fine-pen-horror': BASE + 'IMG_20261221_151758_399.jpg',
+        'spy-agaric': BASE + 'IMG_20261221_151801_342.jpg',
+        'evil-eye': BASE + 'IMG_20261221_151801_679.jpg',
+        'desk-calendar': BASE + 'IMG_20261221_151801_379.jpg',
+        'hex-pot': BASE + 'IMG_20261221_151801_642.jpg',
+        'love-candle': BASE + 'IMG_20261221_151801_091.jpg',
+        'lucky-locket-horror': BASE + 'IMG_20261221_151758_221.jpg'
+      };
+      GIFT_IMG['Spy Agaric'] = HORROR_PRIZE_IMG['spy-agaric'];
+      GIFT_IMG['Evil Eye'] = HORROR_PRIZE_IMG['evil-eye'];
+      GIFT_IMG['Hex Pot'] = HORROR_PRIZE_IMG['hex-pot'];
+      GIFT_IMG['Love Candle'] = HORROR_PRIZE_IMG['love-candle'];
+      var RICH_PRIZE_IMG = {
+        'snow-mittens-rich': BASE + 'IMG_20261221_151823_214.jpg',
+        'genie-lamp': BASE + 'IMG_20261221_151828_070.jpg',
+        'bling-binky': BASE + 'IMG_20261221_151827_830.jpg',
+        'jack-in-the-box': BASE + 'IMG_20261221_151823_314.jpg',
+        'astral-shard-6826': BASE + 'IMG_20261221_151828_082.jpg',
+        'astral-shard-8364': BASE + 'IMG_20261221_151827_681.jpg',
+        'resistance-dog': BASE + 'IMG_20261221_151827_795.jpg'
+      };
+      GIFT_IMG['Genie Lamp'] = RICH_PRIZE_IMG['genie-lamp'];
+      GIFT_IMG['Bling Binky'] = RICH_PRIZE_IMG['bling-binky'];
+      GIFT_IMG['Jack-in-the-Box'] = RICH_PRIZE_IMG['jack-in-the-box'];
+      GIFT_IMG['Astral Shard'] = RICH_PRIZE_IMG['astral-shard-6826'];
+
+
       function prizeIconHtml(prize, cls) {
         if (prize && prize.type === 'energy') {
           return '<img class="' + cls + '" src="' + BOLT_SRC + '" alt="⚡" onerror="this.outerHTML=\'⚡\'" />';
         }
         var imgSrc = '';
-        if (prize && prize.id && HISTORICAL_PRIZE_IMG[prize.id]) {
+        if (prize && prize.id && RICH_PRIZE_IMG[prize.id]) {
+          imgSrc = RICH_PRIZE_IMG[prize.id];
+        } else if (prize && prize.id && HORROR_PRIZE_IMG[prize.id]) {
+          imgSrc = HORROR_PRIZE_IMG[prize.id];
+        } else if (prize && prize.id && HISTORICAL_PRIZE_IMG[prize.id]) {
           imgSrc = HISTORICAL_PRIZE_IMG[prize.id];
         } else if (prize && prize.id && ACCESSORIES_PRIZE_IMG[prize.id]) {
           imgSrc = ACCESSORIES_PRIZE_IMG[prize.id];
@@ -5127,7 +5204,32 @@
         }
       }
 
-      load();
+      var RAW_BASE = BASE;
+      window.RAW_BASE = RAW_BASE;
+      window.CASES = CASES;
+      window.rollCaseItem = function (caseId) {
+        var targetCase = CASES.find(function (c) { return c.id === caseId; });
+        if (!targetCase) return null;
+        var list = targetCase.prizes || targetCase.items || [];
+        var totalChance = list.reduce(function (sum, item) { return sum + (Number(item.chance) || Number(item.w) || 0); }, 0);
+        var roll = Math.random() * totalChance;
+        for (var i = 0; i < list.length; i++) {
+          roll -= (Number(list[i].chance) || Number(list[i].w) || 0);
+          if (roll <= 0) return list[i];
+        }
+        return list[list.length - 1] || null;
+      };
+      window.renderCaseCard = function (caseObj) {
+        var fallbackSrc = (caseObj && (caseObj.icon || caseObj.img)) || (RAW_BASE + 'IMG_20261221_144359_945.jpg');
+        var priceVal = caseObj && caseObj.price != null ? caseObj.price : (caseObj && caseObj.cost != null ? caseObj.cost : 0);
+        return '<div class="case-card" data-case-id="' + escHtml(caseObj.id) + '">' +
+          '<img src="' + escHtml(fallbackSrc) + '" alt="' + escHtml(caseObj.name || caseObj.title || '') + '" onerror="this.onerror=null;this.src=\x27IMG_20261221_144359_945.jpg\x27;" />' +
+          '<h3>' + escHtml(caseObj.name || caseObj.title || '') + '</h3>' +
+          '<span>' + escHtml(priceVal) + ' ⭐</span>' +
+        '</div>';
+      };
+
+            load();
       initTelegram();
       initOnlinePresence();
       currentLang = detectLang(); try { localStorage.setItem(LANG_KEY, currentLang); } catch (e) {}
@@ -5593,7 +5695,24 @@
 
       function openProfilePage() {
         renderUI();
-        syncProfilePage();
+        window.RAW_BASE = BASE;
+      window.CASES = CASES;
+      window.rollCaseItem = function (caseId) {
+        var c = getCase(caseId);
+        return c ? rollPrize(c) : null;
+      };
+      window.renderCaseCard = function (caseObj) {
+        if (!caseObj) return '';
+        var iconSrc = caseObj.icon || (BASE + 'IMG_20261221_144359_945.jpg');
+        var priceVal = caseObj.price != null ? caseObj.price : (caseObj.cost || 0);
+        return '<div class="case-card" data-case-id="' + escHtml(caseObj.id) + '">' +
+          '<img src="' + escHtml(iconSrc) + '" alt="' + escHtml(caseObj.name || caseObj.title || '') + '" onerror="this.onerror=null;this.src=\x27IMG_20261221_144359_945.jpg\x27;" />' +
+          '<h3>' + escHtml(caseObj.name || caseObj.title || '') + '</h3>' +
+          '<span>' + escHtml(priceVal) + ' ⭐</span>' +
+        '</div>';
+      };
+
+      syncProfilePage();
         var pg = $('profilePage');
         if (pg) {
           pg.style.display = 'block';
