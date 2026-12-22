@@ -7597,8 +7597,164 @@ syncProfilePage();
         });
       }
       renderNftShop();
-      applyTheme('classic');
-    })();
+      })();
+  </script>
+  <script>
+/* === ОНОВЛЕНА ЛОГІКА МАГАЗИНУ ТА ЗБЕРЕЖЕННЯ ОФОРМЛЕННЯ НАЗАВЖДИ === */
+(function () {
+  var THEME_KEY = 'anmi_tap_active_theme_v1';
+  var OWNED_THEMES_KEY = 'anmi_tap_owned_themes_v1';
+  var ALL_THEMES = ['classic', 'ice', 'neon', 'emerald'];
+
+  function loadOwnedThemes() {
+    try {
+      var saved = JSON.parse(localStorage.getItem(OWNED_THEMES_KEY) || '["classic"]');
+      if (!Array.isArray(saved)) saved = ['classic'];
+      if (saved.indexOf('classic') === -1) saved.unshift('classic');
+      return saved;
+    } catch (e) {
+      return ['classic'];
+    }
+  }
+
+  function saveOwnedThemes(list) {
+    try {
+      localStorage.setItem(OWNED_THEMES_KEY, JSON.stringify(list));
+    } catch (e) {}
+  }
+
+  function getActiveTheme() {
+    try {
+      var t = localStorage.getItem(THEME_KEY) || 'classic';
+      return ALL_THEMES.indexOf(t) !== -1 ? t : 'classic';
+    } catch (e) {
+      return 'classic';
+    }
+  }
+
+  function applyTheme(themeName) {
+    if (ALL_THEMES.indexOf(themeName) === -1) themeName = 'classic';
+    var body = document.body;
+    var app = document.querySelector('.app');
+    ALL_THEMES.forEach(function (t) {
+      body.classList.remove('theme-' + t);
+      if (app) app.classList.remove('theme-' + t);
+    });
+    if (themeName !== 'classic') {
+      body.classList.add('theme-' + themeName);
+      if (app) app.classList.add('theme-' + themeName);
+    }
+    try {
+      localStorage.setItem(THEME_KEY, themeName);
+    } catch (e) {}
+  }
+
+  function renderThemesShop() {
+    var owned = loadOwnedThemes();
+    var active = getActiveTheme();
+
+    ALL_THEMES.forEach(function (t) {
+      var card = document.getElementById('card-theme-' + t);
+      if (!card) return;
+      var mainBtn = card.querySelector('.shop-card__btn');
+      var subBtn = card.querySelector('.shop-card__subbtn');
+      var isOwned = owned.indexOf(t) !== -1 || t === 'classic';
+      var isActive = active === t;
+
+      card.classList.toggle('is-active', isActive);
+
+      if (mainBtn) {
+        if (isActive) {
+          mainBtn.textContent = 'Придбано ✓ (Активна)';
+          mainBtn.className = 'shop-card__btn btn-equipped';
+          mainBtn.disabled = true;
+        } else if (isOwned) {
+          mainBtn.textContent = 'Придбано · Вибрати';
+          mainBtn.className = 'shop-card__btn btn-select';
+          mainBtn.disabled = false;
+        } else {
+          var price = Number(mainBtn.getAttribute('data-price')) || 400;
+          mainBtn.textContent = 'Купити · ' + price + ' ⭐';
+          mainBtn.className = 'shop-card__btn';
+          mainBtn.disabled = false;
+        }
+      }
+
+      if (subBtn) {
+        if (isOwned) {
+          subBtn.style.display = 'none';
+        } else {
+          subBtn.style.display = 'block';
+          subBtn.disabled = false;
+        }
+      }
+    });
+  }
+
+  // Перемикання підвкладок у Магазині (Бусти / Стилі / NFT)
+  document.addEventListener('click', function (e) {
+    var subtab = e.target && e.target.closest ? e.target.closest('.shop-subtab') : null;
+    if (subtab) {
+      var targetTab = subtab.getAttribute('data-shop-tab');
+      document.querySelectorAll('.shop-subtab').forEach(function (b) {
+        b.classList.toggle('active', b === subtab);
+      });
+      document.querySelectorAll('.shop-panel').forEach(function (p) {
+        p.classList.toggle('active', p.id === 'shop-panel-' + targetTab);
+      });
+      if (targetTab === 'themes') renderThemesShop();
+      return;
+    }
+
+    // Натискання "Купити" або "Вибрати" на темі
+    var btn = e.target && e.target.closest ? e.target.closest('[data-shop-action="theme"], [data-shop-action="theme_coins"]') : null;
+    if (!btn) return;
+
+    var action = btn.getAttribute('data-shop-action');
+    var theme = btn.getAttribute('data-theme');
+    var price = Number(btn.getAttribute('data-price')) || 0;
+    if (!theme) return;
+
+    var owned = loadOwnedThemes();
+    var alreadyOwned = owned.indexOf(theme) !== -1 || theme === 'classic';
+
+    if (alreadyOwned) {
+      applyTheme(theme);
+      renderThemesShop();
+      return;
+    }
+
+    // Купівля за зірки
+    if (action === 'theme') {
+      if ((Number(state.stars) || 0) < price) {
+        alert('Недостатньо зірок! Потрібно ' + price + ' ⭐');
+        return;
+      }
+      state.stars = Math.max(0, (Number(state.stars) || 0) - price);
+    }
+
+    // Купівля за монети
+    if (action === 'theme_coins') {
+      if ((Number(state.coins) || 0) < price) {
+        alert('Недостатньо монет! Потрібно ' + price.toLocaleString('uk-UA') + ' 🪙');
+        return;
+      }
+      state.coins = Math.max(0, (Number(state.coins) || 0) - price);
+    }
+
+    // Зберігаємо назавжди та одразу вмикаємо
+    owned.push(theme);
+    saveOwnedThemes(owned);
+    applyTheme(theme);
+    if (typeof save === 'function') save();
+    if (typeof renderUI === 'function') renderUI();
+    renderThemesShop();
+  });
+
+  // Застосовуємо збережену тему одразу при завантаженні сторінки
+  applyTheme(getActiveTheme());
+  renderThemesShop();
+})();
   </script>
 </body>
 </html>
