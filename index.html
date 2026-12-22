@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>AnMi Tap v5</title>
+  <title>AnMi Tap v4</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style> 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -1478,9 +1478,802 @@
   border-radius: 14px;
 }
 
-  </style>
+  
+/* Для контейнера, в якому лежать і аватарка, і кнопка гаманця */
+.header-container {
+    position: relative;
+    overflow: visible !important;
+}
+
+/* Для самої кнопки гаманця */
+.wallet-btn {
+    position: absolute !important;
+    top: 60px !important;    /* Підбери відступ зверху, щоб стало рівно під авою */
+    right: 16px !important;  /* Той самий відступ справа, що й у аватарки */
+}
+
+  
+/* Нижнє меню на 4 вкладки */
+.nav {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* Вкладка Магазин */
+.shop-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.shop-subtab {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+  border-radius: 10px;
+  padding: 9px 6px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.shop-subtab.active {
+  background: rgba(245, 158, 11, 0.22);
+  border-color: rgba(245, 158, 11, 0.5);
+  color: #fde047;
+}
+.shop-panel { display: none; }
+.shop-panel.active { display: block; }
+
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.shop-card {
+  background: linear-gradient(160deg, #252236 0%, #171522 100%);
+  border: 1.5px solid rgba(139, 92, 246, 0.35);
+  border-radius: 16px;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+.shop-card.is-active {
+  border-color: #22c55e;
+  box-shadow: 0 0 14px rgba(34, 197, 94, 0.35);
+}
+.shop-card__icon {
+  font-size: 38px;
+  line-height: 1.1;
+}
+.shop-card__title {
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff;
+}
+.shop-card__desc {
+  font-size: 11px;
+  color: #c4b892;
+  min-height: 28px;
+}
+.shop-card__btn {
+  width: 100%;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #121216;
+  background: linear-gradient(90deg, #f59e0b 0%, #fde047 100%);
+  cursor: pointer;
+}
+.shop-card__btn.btn-select {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+.shop-card__btn.btn-equipped {
+  background: rgba(34, 197, 94, 0.22);
+  color: #86efac;
+  border: 1px solid rgba(34, 197, 94, 0.45);
+  cursor: default;
+}
+.shop-card__btn:disabled {
+  opacity: 0.75;
+  cursor: default;
+}
+
+/* Теми фону */
+.app.theme-ice {
+  background: radial-gradient(circle at top, #0c4a6e 0%, #09131f 65%);
+}
+.app.theme-neon {
+  background: radial-gradient(circle at top, #4c1d95 0%, #0d0a1a 65%);
+}
+
+
+
+
+  /* Ice Frost & Snow overlay (merged from Ice Theme snippet) */
+  .ice-frost {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0;
+    transition: opacity 0.45s ease;
+    box-shadow: inset 0 0 46px rgba(103, 232, 249, 0.45), inset 0 0 12px rgba(255, 255, 255, 0.4);
+    border: 2px solid rgba(165, 243, 252, 0.5);
+  }
+  body.theme-ice .ice-frost { opacity: 1; }
+  canvas#iceSnow {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.45s ease;
+  }
+  body.theme-ice canvas#iceSnow { opacity: 1; }
+  .shop-card__subbtn {
+    width: 100%;
+    border: 1px solid rgba(125, 211, 252, 0.45);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 11px;
+    font-weight: 800;
+    color: #e0f2fe;
+    background: rgba(2, 132, 199, 0.25);
+    cursor: pointer;
+    margin-top: 2px;
+  }
+  .shop-card__subbtn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* =========================================================
+   ГЛОБАЛЬНА СИСТЕМА 4 ТЕМ (Gold, Ice, Neon, Emerald)
+   ========================================================= */
+:root {
+  /* GOLD (Базова золота тема — як на фото зліва зверху) */
+  --t-bg: radial-gradient(circle at top, #3b2806 0%, #0e0e13 65%);
+  --t-primary: #f59e0b;
+  --t-primary-2: #fde047;
+  --t-accent-text: #fde047;
+  --t-btn-text: #121216;
+  --t-border: rgba(245, 158, 11, 0.45);
+  --t-card-bg: linear-gradient(160deg, #2b2213 0%, #16130e 100%);
+  --t-nav-bg: rgba(22, 18, 12, 0.96);
+  --t-nav-active-bg: rgba(245, 158, 11, 0.22);
+  --t-coin-border: #f7c948;
+  --t-coin-bg: radial-gradient(circle at 32% 28%, #fff1a8 0%, #f5b921 38%, #c97f06 78%, #6e4100 100%);
+  --t-coin-glow: rgba(247, 201, 72, 0.5);
+  --t-coin-stroke: #3b2200;
+  --t-bar: linear-gradient(90deg, #f59e0b, #fde047);
+  --t-tag-bg: rgba(245, 158, 11, 0.14);
+}
+
+/* ❄️ ICE (Крижана — як на фото зліва знизу) */
+body.theme-ice {
+  --t-bg: radial-gradient(circle at top, #0c4a6e 0%, #061320 68%);
+  --t-primary: #0ea5e9;
+  --t-primary-2: #7dd3fc;
+  --t-accent-text: #bae6fd;
+  --t-btn-text: #061320;
+  --t-border: rgba(56, 189, 248, 0.55);
+  --t-card-bg: linear-gradient(160deg, #0d2b45 0%, #081829 100%);
+  --t-nav-bg: rgba(7, 20, 34, 0.96);
+  --t-nav-active-bg: rgba(14, 165, 233, 0.28);
+  --t-coin-border: #7dd3fc;
+  --t-coin-bg: radial-gradient(circle at 32% 28%, #e0f2fe 0%, #38bdf8 40%, #0284c7 78%, #0c4a6e 100%);
+  --t-coin-glow: rgba(56, 189, 248, 0.65);
+  --t-coin-stroke: #082f49;
+  --t-bar: linear-gradient(90deg, #0284c7, #7dd3fc);
+  --t-tag-bg: rgba(56, 189, 248, 0.16);
+}
+
+/* 💜 NEON (Фіолетова — як на фото справа зверху) */
+body.theme-neon {
+  --t-bg: radial-gradient(circle at top, #4c1d95 0%, #0b0716 68%);
+  --t-primary: #a855f7;
+  --t-primary-2: #e879f9;
+  --t-accent-text: #f0abfc;
+  --t-btn-text: #ffffff;
+  --t-border: rgba(192, 132, 252, 0.55);
+  --t-card-bg: linear-gradient(160deg, #271244 0%, #130921 100%);
+  --t-nav-bg: rgba(16, 8, 28, 0.96);
+  --t-nav-active-bg: rgba(168, 85, 247, 0.28);
+  --t-coin-border: #e879f9;
+  --t-coin-bg: radial-gradient(circle at 32% 28%, #fae8ff 0%, #a855f7 42%, #6d28d9 78%, #2e1065 100%);
+  --t-coin-glow: rgba(192, 132, 252, 0.65);
+  --t-coin-stroke: #2e1065;
+  --t-bar: linear-gradient(90deg, #9333ea, #e879f9);
+  --t-tag-bg: rgba(168, 85, 247, 0.18);
+}
+
+/* 💚 EMERALD (Смарагдова/Зелена — як на фото справа знизу) */
+body.theme-emerald {
+  --t-bg: radial-gradient(circle at top, #065f46 0%, #04120e 68%);
+  --t-primary: #10b981;
+  --t-primary-2: #4ade80;
+  --t-accent-text: #86efac;
+  --t-btn-text: #041a12;
+  --t-border: rgba(52, 211, 153, 0.55);
+  --t-card-bg: linear-gradient(160deg, #0b3326 0%, #061b14 100%);
+  --t-nav-bg: rgba(5, 22, 16, 0.96);
+  --t-nav-active-bg: rgba(16, 185, 129, 0.28);
+  --t-coin-border: #4ade80;
+  --t-coin-bg: radial-gradient(circle at 32% 28%, #dcfce7 0%, #22c55e 40%, #059669 78%, #064e3b 100%);
+  --t-coin-glow: rgba(52, 211, 153, 0.65);
+  --t-coin-stroke: #022c22;
+  --t-bar: linear-gradient(90deg, #059669, #4ade80);
+  --t-tag-bg: rgba(16, 185, 129, 0.16);
+}
+
+/* Застосування змінних на ВСІ елементи інтерфейсу */
+.app {
+  background: var(--t-bg) !important;
+  transition: background 0.35s ease;
+}
+
+/* Верхні теги (монети, зірки, ліга) */
+.tag, .league-mini, .sound-btn {
+  background: var(--t-tag-bg) !important;
+  border-color: var(--t-border) !important;
+  color: var(--t-accent-text) !important;
+}
+.plus-mini {
+  background: linear-gradient(135deg, var(--t-primary), var(--t-primary-2)) !important;
+  color: var(--t-btn-text) !important;
+}
+.avatar-btn {
+  border-color: var(--t-primary-2) !important;
+}
+
+/* Головна монета */
+.coin {
+  border-color: var(--t-coin-border) !important;
+  background: var(--t-coin-bg) !important;
+  box-shadow:
+    0 0 42px var(--t-coin-glow),
+    inset 0 4px 14px rgba(255, 255, 255, 0.65),
+    inset 0 -10px 22px rgba(0, 0, 0, 0.45),
+    0 10px 24px rgba(0, 0, 0, 0.45) !important;
+}
+#anmiSymbolGrad stop {
+  stop-color: var(--t-coin-stroke) !important;
+}
+
+/* Полоска енергії та кнопка фулл енергії */
+.fill {
+  background: var(--t-bar) !important;
+}
+.refill-btn {
+  border-color: var(--t-border) !important;
+  background: var(--t-tag-bg) !important;
+  color: var(--t-accent-text) !important;
+}
+
+/* Відділ БУСТІВ (картки + кнопки) */
+.box {
+  background: var(--t-card-bg) !important;
+  border: 1.5px solid var(--t-border) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+}
+.btn {
+  background: linear-gradient(90deg, var(--t-primary) 0%, var(--t-primary-2) 100%) !important;
+  color: var(--t-btn-text) !important;
+  box-shadow: 0 4px 12px var(--t-tag-bg);
+}
+.btn-sec {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--t-border) !important;
+}
+
+/* Відділ КЕЙСІВ (сітка 2x2 + кнопки) */
+.case-card {
+  background: var(--t-card-bg) !important;
+  border: 1.5px solid var(--t-border) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+.case-card__btn {
+  background: linear-gradient(90deg, var(--t-primary) 0%, var(--t-primary-2) 100%) !important;
+  color: var(--t-btn-text) !important;
+  box-shadow: 0 3px 12px var(--t-coin-glow) !important;
+}
+.case-card.is-cooldown .case-card__btn {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #e2e8f0 !important;
+  box-shadow: none !important;
+}
+
+/* Відділ МАГАЗИНУ */
+.shop-card {
+  background: var(--t-card-bg) !important;
+  border-color: var(--t-border) !important;
+}
+.shop-subtab.active {
+  background: var(--t-nav-active-bg) !important;
+  border-color: var(--t-border) !important;
+  color: var(--t-accent-text) !important;
+}
+.shop-card__subbtn {
+  border-color: var(--t-border) !important;
+  color: var(--t-accent-text) !important;
+  background: var(--t-tag-bg) !important;
+}
+.shop-card__subbtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Нижнє меню навігації */
+.nav {
+  background: var(--t-nav-bg) !important;
+  border-top: 1px solid var(--t-border) !important;
+  backdrop-filter: blur(10px);
+}
+.tab.active {
+  background: var(--t-nav-active-bg) !important;
+  border-color: var(--t-border) !important;
+  color: var(--t-accent-text) !important;
+}
+
+/* Модалки */
+.modal {
+  background: var(--t-card-bg) !important;
+  border: 1.5px solid var(--t-border) !important;
+}
+
+  
+  /* =========================================================
+     ТЕМАТИЧНІ СПЕЦЕФЕКТИ, КОРОНИ ТА АНІМАЦІЇ ДЛЯ 4 ТЕМ
+     ========================================================= */
+
+  /* Полотно частинок для ВСІХ 4 тем */
+  canvas#themeFX {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Контейнер монети + корона зверху */
+  .coin-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 18px 0 8px;
+  }
+
+  /* Пульсуюче аура-кільце навколо монети */
+  .coin-aura {
+    position: absolute;
+    width: 248px;
+    height: 248px;
+    border-radius: 50%;
+    border: 2px solid var(--t-coin-border);
+    opacity: 0.38;
+    pointer-events: none;
+    animation: auraPulse 2.4s ease-in-out infinite;
+    box-shadow: 0 0 32px var(--t-coin-glow), inset 0 0 22px var(--t-coin-glow);
+  }
+  .coin-aura::before {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    border-radius: 50%;
+    border: 1.5px dashed var(--t-primary-2);
+    opacity: 0.45;
+    animation: auraSpin 18s linear infinite;
+  }
+  @keyframes auraPulse {
+    0%, 100% { transform: scale(0.96); opacity: 0.32; }
+    50% { transform: scale(1.06); opacity: 0.65; }
+  }
+  @keyframes auraSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* Корона над монетою */
+  .coin-crown {
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-3deg);
+    width: 86px;
+    height: 54px;
+    z-index: 6;
+    pointer-events: none;
+    filter: drop-shadow(0 0 12px var(--t-coin-glow));
+    animation: crownFloat 2.8s ease-in-out infinite;
+  }
+  .coin-crown svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  @keyframes crownFloat {
+    0%, 100% { transform: translateX(-50%) translateY(0px) rotate(-3deg); }
+    50% { transform: translateX(-50%) translateY(-7px) rotate(3deg); }
+  }
+
+  /* Кольори корони для кожної теми */
+  body:not(.theme-ice):not(.theme-neon):not(.theme-emerald) .coin-crown {
+    filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.85));
+  }
+  body.theme-ice .coin-crown {
+    filter: drop-shadow(0 0 16px rgba(125, 211, 252, 0.95));
+  }
+  body.theme-neon .coin-crown {
+    filter: drop-shadow(0 0 16px rgba(232, 121, 249, 0.95));
+  }
+  body.theme-emerald .coin-crown {
+    filter: drop-shadow(0 0 16px rgba(74, 222, 128, 0.9));
+  }
+
+  /* Анімований блік на монеті */
+  .coin::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: linear-gradient(125deg, transparent 28%, rgba(255, 255, 255, 0.36) 46%, transparent 62%);
+    background-size: 220% 220%;
+    animation: coinShine 3.8s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes coinShine {
+    0%, 100% { background-position: 180% 180%; opacity: 0; }
+    35% { opacity: 0.9; }
+    65% { background-position: -60% -60%; opacity: 0; }
+  }
+
+  /* Тематична рамка екрана (для всіх 4 тем!) */
+  .theme-frame {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    transition: box-shadow 0.4s ease, border-color 0.4s ease;
+    box-shadow: inset 0 0 38px rgba(245, 158, 11, 0.22);
+    border: 1.5px solid rgba(253, 224, 71, 0.18);
+  }
+  body.theme-ice .theme-frame {
+    box-shadow: inset 0 0 48px rgba(56, 189, 248, 0.42), inset 0 0 12px rgba(255, 255, 255, 0.32);
+    border: 2px solid rgba(125, 211, 252, 0.45);
+  }
+  body.theme-neon .theme-frame {
+    box-shadow: inset 0 0 52px rgba(192, 132, 252, 0.42), inset 0 0 16px rgba(232, 121, 249, 0.25);
+    border: 2px solid rgba(232, 121, 249, 0.42);
+  }
+  body.theme-emerald .theme-frame {
+    box-shadow: inset 0 0 46px rgba(52, 211, 153, 0.36), inset 0 0 12px rgba(134, 239, 172, 0.22);
+    border: 2px solid rgba(74, 222, 128, 0.38);
+  }
+
+  /* Ховаємо старий iceSnow/ice-frost щоб не дублювалось */
+  .ice-frost, canvas#iceSnow { display: none !important; }
+
+  /* Хвиля (ripple) при тапі */
+  .tap-ripple {
+    position: fixed;
+    border-radius: 50%;
+    border: 2.5px solid var(--t-primary-2);
+    box-shadow: 0 0 18px var(--t-coin-glow);
+    pointer-events: none;
+    z-index: 55;
+    transform: translate(-50%, -50%) scale(0.2);
+    animation: rippleOut 0.55s cubic-bezier(0.16, 0.84, 0.28, 1) forwards;
+  }
+  @keyframes rippleOut {
+    to {
+      transform: translate(-50%, -50%) scale(2.8);
+      opacity: 0;
+    }
+  }
+
+  /* Частинки іскор при тапі */
+  .tap-spark {
+    position: fixed;
+    pointer-events: none;
+    z-index: 58;
+    font-size: 16px;
+    transform: translate(-50%, -50%);
+    animation: sparkFly var(--dur, 0.65s) cubic-bezier(0.12, 0.8, 0.32, 1) forwards;
+  }
+  @keyframes sparkFly {
+    0% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+    100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.3) rotate(var(--rot, 120deg)); opacity: 0; }
+  }
+
+  /* Комбо-бейдж (x2 / x3 / x5 FEVER) */
+  .combo-pill {
+    position: fixed;
+    top: 112px;
+    left: 50%;
+    transform: translateX(-50%) scale(0.8);
+    z-index: 45;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--t-primary), var(--t-primary-2));
+    color: var(--t-btn-text);
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    box-shadow: 0 0 22px var(--t-coin-glow);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.2, 1.3, 0.4, 1);
+  }
+  .combo-pill.show {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+  .combo-pill.fever {
+    animation: feverShake 0.28s infinite alternate;
+  }
+  @keyframes feverShake {
+    from { transform: translateX(-50%) scale(1.06) rotate(-2deg); }
+    to { transform: translateX(-50%) scale(1.12) rotate(2deg); }
+  }
+
+  /* Красивіший float-num */
+  .float-num {
+    animation: floatUp 0.7s cubic-bezier(0.18, 0.88, 0.32, 1) forwards;
+    text-shadow: 0 0 12px var(--t-coin-glow);
+    color: var(--t-primary-2);
+  }
+  .float-num.crit {
+    font-size: 30px;
+    color: #fff7ad;
+    text-shadow: 0 0 18px var(--t-primary), 0 0 6px #fff;
+  }
+  @keyframes floatUp {
+    0% { transform: translate(-50%, -50%) scale(0.75); opacity: 1; }
+    25% { transform: translate(-50%, -78%) scale(1.18); opacity: 1; }
+    100% { transform: translate(-50%, -185%) scale(0.92); opacity: 0; }
+  }
+
+  
+/* === v4: Без корон/аури, крижана оболонка з тріщинами, іній по кутах, повільні частинки === */
+
+/* Відновлені анімації (корона, аура, блік, хвилі, іскри, комбо, частинки) */
+.coin-crown, .coin-aura { display: block !important; }
+
+/* Налаштування індивідуальних анімацій гравця */
+body.anim-off-crown .coin-crown { display: none !important; }
+body.anim-off-aura .coin-aura { display: none !important; }
+body.anim-off-shine .coin::after { display: none !important; }
+body.anim-off-frame .theme-frame { display: none !important; }
+body.anim-off-particles canvas#themeFX { display: none !important; }
+body.anim-off-ice .ice-corners, body.anim-off-ice .ice-shell { display: none !important; }
+
+/* Стилі меню вибору анімацій під правилами у профілі */
+.anim-settings-box {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin-top: 10px;
+}
+.anim-settings-title {
+  font-size: 14px;
+  font-weight: 900;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.anim-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+}
+.anim-toggle-row:first-of-type { border-top: none; }
+.anim-switch {
+  position: relative;
+  width: 42px;
+  height: 24px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  transition: background 0.2s ease;
+  flex-shrink: 0;
+}
+.anim-switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 0.2s ease;
+}
+.anim-toggle-row input { display: none; }
+.anim-toggle-row input:checked + .anim-switch {
+  background: linear-gradient(90deg, var(--t-primary), var(--t-primary-2));
+}
+.anim-toggle-row input:checked + .anim-switch::after {
+  transform: translateX(18px);
+}
+
+
+.ice-corners {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(180, 235, 255, 0.45) 0%, transparent 25%),
+    radial-gradient(circle at 100% 0%, rgba(180, 235, 255, 0.45) 0%, transparent 25%),
+    radial-gradient(circle at 0% 100%, rgba(180, 235, 255, 0.35) 0%, transparent 28%),
+    radial-gradient(circle at 100% 100%, rgba(180, 235, 255, 0.35) 0%, transparent 28%);
+}
+body.theme-ice .ice-corners { opacity: 1; }
+
+.particle {
+  animation: slowFall 14s linear infinite;
+}
+@keyframes slowFall {
+  0% { transform: translateY(-10vh) translateX(0); opacity: 0; }
+  15% { opacity: 0.7; }
+  85% { opacity: 0.7; }
+  100% { transform: translateY(105vh) translateX(25px); opacity: 0; }
+}
+
+.coin-wrapper {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.coin-wrapper .coin {
+  width: 100%;
+  height: 100%;
+}
+
+.ice-shell {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.65), rgba(165, 243, 252, 0.45));
+  backdrop-filter: blur(3px);
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  transition: opacity 0.8s ease;
+  z-index: 7;
+}
+.ice-shell.frozen { opacity: 1; }
+
+.ice-shell.crack-1::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M50 50 L35 20 M50 50 L75 35 M50 50 L60 85' stroke='white' stroke-width='2' fill='none'/%3E%3C/svg%3E") center/cover;
+}
+.ice-shell.crack-2::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M50 50 L35 20 L15 30 M50 50 L75 35 L90 15 M50 50 L60 85 L40 95 M50 50 L20 65 L5 60 M50 50 L85 75' stroke='white' stroke-width='2.5' fill='none'/%3E%3C/svg%3E") center/cover;
+}
+
+/* Акцентні рамки/світіння для 4 тем */
+body:not(.theme-ice):not(.theme-neon):not(.theme-emerald) .theme-frame {
+  box-shadow: inset 0 0 34px rgba(245, 158, 11, 0.2);
+}
+body.theme-ice .theme-frame {
+  box-shadow: inset 0 0 46px rgba(56, 189, 248, 0.42);
+}
+body.theme-neon .theme-frame {
+  box-shadow: inset 0 0 48px rgba(192, 132, 252, 0.42);
+}
+body.theme-emerald .theme-frame {
+  box-shadow: inset 0 0 44px rgba(52, 211, 153, 0.36);
+}
+
+  
+.nft-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.nft-card {
+  background: rgba(18, 22, 36, 0.9);
+  border-radius: 14px;
+  padding: 10px;
+  border: 2px solid var(--nft-border, #6b7280);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.nft-card[data-nft="gnome"] { --nft-border: #a855f7; box-shadow: 0 0 14px rgba(168, 85, 247, 0.25); }
+.nft-card[data-nft="dragon_keeper"] { --nft-border: #22c55e; box-shadow: 0 0 14px rgba(234, 179, 8, 0.22); }
+.nft-card[data-nft="phoenix"] { --nft-border: #3b82f6; box-shadow: 0 0 14px rgba(139, 92, 246, 0.25); }
+.nft-card[data-nft="gold_dragon"] { --nft-border: #f59e0b; box-shadow: 0 0 16px rgba(245, 158, 11, 0.3); }
+
+.nft-art {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.nft-art img { width: 100%; height: 100%; object-fit: cover; }
+.nft-title { font-weight: 700; font-size: 13px; line-height: 1.2; }
+.nft-meta { font-size: 11px; opacity: 0.85; line-height: 1.3; }
+.nft-actions { display: flex; flex-direction: column; gap: 6px; margin-top: auto; }
+.nft-btn {
+  border: 0;
+  border-radius: 10px;
+  padding: 7px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  background: #2563eb;
+  color: #fff;
+}
+.nft-btn.secondary { background: rgba(255, 255, 255, 0.12); }
+.nft-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .nft-badge-rec {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 800;
+    background: rgba(34, 197, 94, 0.2);
+    color: #4ade80;
+    border: 1px solid rgba(34, 197, 94, 0.5);
+    vertical-align: middle;
+  }
+  .nft-levels-list {
+    text-align: left;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin: 10px 0 14px;
+    font-size: 12px;
+  }
+  .nft-level-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .nft-level-row:last-child { border-bottom: none; }
+</style>
 </head>
 <body>
+  <div class="theme-frame" aria-hidden="true"></div>
+  <!-- Сніг/іній по кутах екрана -->
+  <div class="ice-corners" aria-hidden="true"></div>
+  <canvas id="themeFX" aria-hidden="true"></canvas>
+  <div class="combo-pill" id="comboPill">🔥 x2 COMBO</div>
   <div class="splash-screen" id="splashScreen" aria-hidden="true">
     <div class="splash-logo"><span class="brand-white">AnMi</span> <span class="brand-red">Tap</span></div>
     <div class="splash-sub">Загрузка...</div>
@@ -1493,7 +2286,7 @@
     <button class="btn" id="leagueToastBtn" type="button" style="padding:7px 11px;font-size:12px;">Ліги</button>
   </div>
   <div class="app">
-    <div class="top">
+    <div class="top header-container">
       <div class="brand-col">
         <div class="brand-logo"><span class="brand-white">AnMi</span> <span class="brand-red">Tap</span></div>
         <div class="brand-sub-row">
@@ -1516,6 +2309,12 @@
           <span id="avatarFallback">Г</span>
         </button>
       </div>
+      <!-- Кнопка-значок на головному екрані (показується на вкладці Играть) -->
+      <button class="wallet-fab wallet-btn" id="openWalletFab" type="button" aria-label="Кошелёк" title="Кошелёк">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 4H6C3.79 4 2 5.79 2 8v8c0 2.21 1.79 4 4 4h12c2.21 0 4-1.79 4-4v-1.28c.59-.35 1-.98 1-1.72v-2c0-.74-.41-1.37-1-1.72V8c0-2.21-1.79-4-4-4zm2 10h-4c-.55 0-1-.45-1-1s.45-1 1-1h4v2zm0-4h-4c-1.66 0-3 1.34-3 3s1.34 3 3 3h4v0c0 1.1-.9 2-2 2H6c-1.1 0-2-.9-2-2V8c0-1.1.9-2 2-2h12c1.1 0 2 .9 2 2v2z"/>
+        </svg>
+      </button>
     </div>
 
     <section id="page-play" class="page active">
@@ -1525,7 +2324,27 @@
           <div class="muted" id="pow">Сила тапа: +1 за клік</div>
         </div>
 
-        <button class="coin" id="coinBtn" type="button" aria-label="Тапнути монету">
+        <div class="coin-stage">
+          <div class="coin-crown" id="coinCrown" aria-hidden="true">
+            <svg viewBox="0 0 100 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M8 52 L18 16 L38 36 L50 8 L62 36 L82 16 L92 52 Z" fill="url(#crownGrad)" stroke="#fff7ad" stroke-width="3" stroke-linejoin="round"/>
+              <rect x="10" y="50" width="80" height="9" rx="4.5" fill="url(#crownGrad)" stroke="#fff7ad" stroke-width="2"/>
+              <circle cx="50" cy="40" r="5" fill="#ef4444"/>
+              <circle cx="28" cy="42" r="4" fill="#38bdf8"/>
+              <circle cx="72" cy="42" r="4" fill="#22c55e"/>
+              <defs>
+                <linearGradient id="crownGrad" x1="10" y1="8" x2="90" y2="59" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#fef08a"/>
+                  <stop offset="50%" stop-color="#f59e0b"/>
+                  <stop offset="100%" stop-color="#b45309"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="coin-aura" id="coinAura" aria-hidden="true"></div>
+
+          <div class="coin-wrapper" id="coinWrapper">
+            <button class="coin" id="coinBtn" type="button" aria-label="Тапнути монету">
           <svg class="coin-symbol" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="anmiSymbolGrad" x1="20" y1="10" x2="80" y2="90" gradientUnits="userSpaceOnUse">
@@ -1542,6 +2361,10 @@
             </g>
           </svg>
         </button>
+            <!-- Шар льоду та тріщин -->
+            <div class="ice-shell" id="iceShell"></div>
+          </div>
+        </div>
 
         <div class="e-box">
           <div class="e-row">
@@ -1594,15 +2417,90 @@
         <div class="cases-grid" id="caseCatalog"></div>
       </div>
     </section>
+
+    <section id="page-shop" class="page">
+      <div class="wrap">
+        <h2 id="shopHeading">Магазин</h2>
+
+        <div class="shop-tabs">
+          <button class="shop-subtab active" data-shop-tab="boosts" type="button">⚡ Бусти</button>
+          <button class="shop-subtab" data-shop-tab="themes" type="button">🎨 Стилі</button>
+          <button class="shop-subtab" data-shop-tab="nft" type="button">💎 NFT</button>
+        </div>
+
+        <!-- Бусти -->
+        <div class="shop-panel active" id="shop-panel-boosts">
+          <div class="shop-grid">
+            <div class="shop-card">
+              <div class="shop-card__icon">⚡</div>
+              <div class="shop-card__title">Full Energy</div>
+              <div class="shop-card__desc">Миттєво +100% енергії</div>
+              <button class="shop-card__btn" data-shop-action="buy_boost" data-item-id="full_energy_pack" data-price="400" type="button">Купити · 400 ⭐</button>
+            </div>
+            <div class="shop-card">
+              <div class="shop-card__icon">🔥</div>
+              <div class="shop-card__title">Tap x2 (48г)</div>
+              <div class="shop-card__desc">Подвійна сила тапу</div>
+              <button class="shop-card__btn" data-shop-action="buy_boost" data-item-id="tap_x2_48h" data-price="400" type="button">Купити · 400 ⭐</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Оформлення: теми + скіни монети -->
+        <div class="shop-panel" id="shop-panel-themes">
+          <div class="muted" style="margin-bottom:8px;font-weight:700;">Оформлення (перефарбовує все)</div>
+          <div class="shop-grid">
+            <!-- 1. Gold (Безкоштовна базова) -->
+            <div class="shop-card" id="card-theme-classic">
+              <div class="shop-card__icon">👑</div>
+              <div class="shop-card__title">Gold Theme</div>
+              <div class="shop-card__desc">Класичне золото AnMi Tap</div>
+              <button class="shop-card__btn" data-shop-action="theme" data-theme="classic" data-price="0" type="button">Вибрати</button>
+            </div>
+
+            <!-- 2. Ice -->
+            <div class="shop-card" id="card-theme-ice">
+              <div class="shop-card__icon">❄️</div>
+              <div class="shop-card__title">Ice Theme</div>
+              <div class="shop-card__desc">Крига, іній та сніг</div>
+              <button class="shop-card__btn" data-shop-action="theme" data-theme="ice" data-price="400" type="button">Купити · 400 ⭐</button>
+              <button class="shop-card__subbtn" id="buyIceCoinsBtn" data-shop-action="theme_coins" data-theme="ice" data-price="10000" type="button">або 10 000 🪙</button>
+            </div>
+
+            <!-- 3. Neon -->
+            <div class="shop-card" id="card-theme-neon">
+              <div class="shop-card__icon">💜</div>
+              <div class="shop-card__title">Neon Theme</div>
+              <div class="shop-card__desc">Фіолетовий кібер-неон</div>
+              <button class="shop-card__btn" data-shop-action="theme" data-theme="neon" data-price="400" type="button">Купити · 400 ⭐</button>
+              <button class="shop-card__subbtn" id="buyNeonCoinsBtn" data-shop-action="theme_coins" data-theme="neon" data-price="10000" type="button">або 10 000 🪙</button>
+            </div>
+
+            <!-- 4. Emerald -->
+            <div class="shop-card" id="card-theme-emerald">
+              <div class="shop-card__icon">💚</div>
+              <div class="shop-card__title">Emerald Theme</div>
+              <div class="shop-card__desc">Смарагдове світіння</div>
+              <button class="shop-card__btn" data-shop-action="theme" data-theme="emerald" data-price="400" type="button">Купити · 400 ⭐</button>
+              <button class="shop-card__subbtn" id="buyEmeraldCoinsBtn" data-shop-action="theme_coins" data-theme="emerald" data-price="10000" type="button">або 10 000 🪙</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- NFT -->
+        <div class="shop-panel" id="shop-panel-nft">
+  <div id="nft-reserve-bar" class="nft-meta" style="margin-bottom:8px;"></div>
+  <div id="nft-grid" class="nft-grid"></div>
+</div>
+      </div>
+    </section>
+        </div>
+      </div>
+    </section>
   </div>
 
   
-<!-- Кнопка-значок на головному екрані (показується на вкладці Играть) -->
-<button class="wallet-fab" id="openWalletFab" type="button" aria-label="Кошелёк" title="Кошелёк">
-  <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-    <path d="M18 4H6C3.79 4 2 5.79 2 8v8c0 2.21 1.79 4 4 4h12c2.21 0 4-1.79 4-4v-1.28c.59-.35 1-.98 1-1.72v-2c0-.74-.41-1.37-1-1.72V8c0-2.21-1.79-4-4-4zm2 10h-4c-.55 0-1-.45-1-1s.45-1 1-1h4v2zm0-4h-4c-1.66 0-3 1.34-3 3s1.34 3 3 3h4v0c0 1.1-.9 2-2 2H6c-1.1 0-2-.9-2-2V8c0-1.1.9-2 2-2h12c1.1 0 2 .9 2 2v2z"/>
-  </svg>
-</button>
+
 
 <!-- Повноекранний екран «Кошелёк» (фото #1) -->
 <div class="wallet-screen" id="walletScreen" aria-hidden="true">
@@ -1651,6 +2549,7 @@
     <button class="tab active" id="tab-play" data-tab="play" type="button">Играть</button>
     <button class="tab" id="tab-boosts" data-tab="boosts" type="button">Бусты</button>
     <button class="tab" id="tab-cases" data-tab="cases" type="button">Кейсы</button>
+    <button class="tab" id="tab-shop" data-tab="shop" type="button">Магазин</button>
   </nav>
 
   <div class="modal-bg" id="itemModal">
@@ -1997,6 +2896,53 @@
           </div>
           <span class="p-chev">›</span>
         </button>
+
+        <div class="anim-settings-box" id="animSettingsBox">
+          <div class="anim-settings-title">
+            <span>✨ Анимации (выбор каждой)</span>
+            <button type="button" class="p-all-pill" id="animAllOnBtn" style="padding:3px 9px;font-size:11px;">Все вкл</button>
+          </div>
+          <label class="anim-toggle-row">
+            <span>👑 Корона над монетой</span>
+            <input type="checkbox" data-anim-key="crown" checked />
+            <span class="anim-switch"></span>
+          </label>
+          <label class="anim-toggle-row">
+            <span>⭕ Аура и кольцо</span>
+            <input type="checkbox" data-anim-key="aura" checked />
+            <span class="anim-switch"></span>
+          </label>
+          <label class="anim-toggle-row">
+            <span>✨ Блик на монете</span>
+            <input type="checkbox" data-anim-key="shine" checked />
+            <span class="anim-switch"></span>
+          </label>
+          <label class="anim-toggle-row">
+            <span>🌊 Волны при тапе (ripple)</span>
+            <input type="checkbox" data-anim-key="ripple" checked />
+            <span class="anim-switch"></span>
+          </label>
+          <label class="anim-toggle-row">
+            <span>⚡ Искры при тапе</span>
+            <input type="checkbox" data-anim-key="sparks" checked />
+            <span class="anim-switch"></span>
+          </label>
+          <label class="anim-toggle-row">
+            <span>🔥 Комбо-бейдж (x2/FEVER)</span>
+            <input type="checkbox" data-anim-key="combo" checked />
+            <span class="anim-switch"></span>
+          </label>
+          <label class="anim-toggle-row">
+            <span>❄️ Частицы и фон темы</span>
+            <input type="checkbox" data-anim-key="particles" checked />
+            <span class="anim-switch"></span>
+          </label>
+          <label class="anim-toggle-row">
+            <span>🧊 Рамка и лёд по углам</span>
+            <input type="checkbox" data-anim-key="frame" checked />
+            <span class="anim-switch"></span>
+          </label>
+        </div>
 
         <button class="p-menu-item" data-info="fair" type="button">
           <div class="p-menu-left">
@@ -2557,26 +3503,26 @@
       var I18N = {
         uk: {
           loading: 'Завантаження...',
-          play: 'Играть',
-          boosts: 'Бусты',
-          cases: 'Кейсы',
+          play: 'Грати',
+          boosts: 'Бусти',
+          cases: 'Кейси',
           tapPower: 'Сила тапа: +{n} за клік',
           regPer5: '+{n} / 5 хв',
-          boostsTitle: 'Бусты',
+          boostsTitle: 'Бусти',
           buy: 'Купити',
           tapForceTitle: 'Сила тапа',
           tapForceInfo: 'Зараз: +{pow} | Ціна: {cost} 🪙',
-          maxEnergyTitle: 'Макс. энергия',
+          maxEnergyTitle: 'Макс. енергія',
           maxEnergyInfo: 'Ліміт: {cap} | Ціна: {cost} 🪙',
-          regSpeedTitle: 'Скорость энергии',
+          regSpeedTitle: 'Швидкість енергії',
           regSpeedInfo: 'Зараз: +{reg}/сек | Ціна: {cost} 🪙',
           botTitle: 'Tap Bot (Автоклікер)',
           botLocked: 'Відкривається з Silver | Ціна: 20 000 🪙',
           botReady: 'Майнить офлайн до 12 год | Ціна: 20 000 🪙',
           botBought: 'Активний (майнить до 12 год)',
-          casesTitle: 'Кейсы',
+          casesTitle: 'Кейси',
           openBtn: 'Відкрити',
-          dropsTitle: 'Что может выпасть',
+          dropsTitle: 'Що може випасти',
           freeLabel: 'Безкоштовно',
           nextOpenIn: 'Наступне відкриття через {t}',
           profileBadge: 'ПРОФІЛЬ ГРАВЦЯ',
@@ -2603,9 +3549,9 @@
           promoOk: 'Активовано! +100 до балансу.',
           promoErr: 'Невірний код. Спробуй ANMI100.',
           donateBtn: 'Підтримка / Донат (@AnMitupbot)',
-          closeBtn: 'Закрыть',
-          winBadge: 'ВЫИГРЫШ!',
-          winKicker: 'ТВОЙ ПРИЗ',
+          closeBtn: 'Закрити',
+          winBadge: 'ВИГРАШ!',
+          winKicker: 'ТВІЙ ПРИЗ',
           winCase: 'Кейс',
           winPrize: 'Виграш',
           droppedCount: 'Випало {n} подарунків',
@@ -2638,7 +3584,7 @@
           recTaps: 'Макс. тапів',
           recFavCase: 'Улюблений кейс',
           langSec: '🌐 Мова гри / Правил',
-          claimBtn: 'ЗАБРАТЬ ПРИЗ',
+          claimBtn: 'ЗАБРАТИ ПРИЗ',
           sellBtn: 'Продати за {n} ⭐',
           itemTitle: 'Предмет',
           priceLabel: 'Ціна',
@@ -2715,7 +3661,7 @@
           perMin: '+{n} / хв',
           refillReady: '⚡ Фулл енергія (1/день)',
           refillWait: '⚡ Фулл енергія через {t}',
-          leaguesBadge: 'ЛИГИ И НАГРАДЫ',
+          leaguesBadge: 'ЛІГИ ТА НАГОРОДИ',
           leaguesSub: 'Забирай монети за досягнення нових ліг',
           leagueCurrent: ' · поточна',
           leagueStart: 'Старт',
@@ -2735,9 +3681,9 @@
           sellLabel: 'Продаж: {n} ⭐',
           energyLabel: 'Енергія',
           invBtn: '🎒 Інвентар ({n})',
-          invBadge: 'ИНВЕНТАРЬ / КОЛЛЕКЦИЯ',
+          invBadge: 'ІНВЕНТАР / КОЛЕКЦІЯ',
           invSub: 'Натисни на іграшку або NFT, щоб вивести (комісія 30 ⭐)',
-          invEmpty: 'Інвентар поки порожній. Відкривай кейси та натискай «ЗАБРАТЬ ПРИЗ».',
+          invEmpty: 'Інвентар поки порожній. Відкривай кейси та натискай «ЗАБРАТИ ПРИЗ».',
           invQty: 'x{n}',
           invWithdrawn: 'Виведено ✓',
           invFeeLbl: 'Комісія передачі',
@@ -2895,16 +3841,16 @@
             energy_box: 'Energy Case',
             stars30: 'Telegram Gifts',
             nft: 'NFT Case',
-            snow_queen: 'Ледяная королева',
-            ny_snowmen: 'Снежный двор (🏰)',
-            ny_frost: 'Морозный сюрприз (🌨️)',
-            ny_toys: 'Ледяное сокровище (💎)',
-            ny_snowball: 'Снежная сказка (❄️)',
+            snow_queen: 'Ice Queen',
+            ny_snowmen: 'Snow Court (🏰)',
+            ny_frost: 'Frost Surprise (🌨️)',
+            ny_toys: 'Ice Treasure (💎)',
+            ny_snowball: 'Snow Tale (❄️)',
             all_or_nothing: 'All or Nothing',
-            sweet_fantasy: 'Сладкая Фантазия',
+            sweet_fantasy: 'Sweet Fantasy',
             coins_daily_10: 'Coins Case',
             halloween: 'Halloween',
-            'novogodnyaya-radost': 'Новогодняя радость',
+            'novogodnyaya-radost': 'New Year Joy',
             daily: 'Daily Case',
             star_case: 'Star Case',
             energy_box: 'Energy Case',
@@ -2941,11 +3887,11 @@
             nftFriendsHint: 'Send the link to 5 friends. {n} friends required.',
             inviteBtn: 'Invite friends',
             copyLinkBtn: 'Copy link',
-            snow_queen: 'Ледяная королева',
-            ny_snowmen: 'Снежный двор (🏰)',
-            ny_frost: 'Морозный сюрприз (🌨️)',
-            ny_toys: 'Ледяное сокровище (💎)',
-            ny_snowball: 'Снежная сказка (❄️)',
+            snow_queen: 'Ice Queen',
+            ny_snowmen: 'Snow Court (🏰)',
+            ny_frost: 'Frost Surprise (🌨️)',
+            ny_toys: 'Ice Treasure (💎)',
+            ny_snowball: 'Snow Tale (❄️)',
             edible_case: 'Edible Case for 450 ★',
             budget_nft: 'Budget NFT case for 499 ★',
             accessories: 'Accessories case for 699 ★',
@@ -3012,8 +3958,8 @@
             'Льодяник': 'Lollipop',
             'Кава': 'Coffee',
             'Фламінго': 'Flamingo',
-            'Діамант': 'Алмаз',
-            'Алмаз': 'Алмаз',
+            'Діамант': 'Diamond',
+            'Алмаз': 'Diamond',
             'Кубок': 'Trophy',
             'Шампанське': 'Champagne',
             'Подарунок': 'Gift'
@@ -3784,7 +4730,7 @@
             }
             if (u.photo_url) {
               var pBtn = $('profileBtn');
-              if (pBtn) pBtn.innerHTML = '<img src="' + u.photo_url + '" alt="Аватар" />';
+              if (pBtn) pBtn.innerHTML = '<img src="' + escHtml(u.photo_url) + '" alt="Аватар" />';
             }
           }
         } catch (e) {}
@@ -4070,7 +5016,7 @@
           var onerr = fb
             ? 'this.onerror=function(){this.outerHTML=\'' + prize.em + '\';};this.src=\'' + fb + '\';'
             : 'this.outerHTML=\'' + prize.em + '\';';
-          return '<img class="' + cls + '" src="' + imgSrc + '" alt="' + prize.label + '" onerror="' + onerr + '" />';
+          return '<img class="' + escHtml(cls) + '" src="' + escHtml(imgSrc) + '" alt="' + escHtml(prize.label) + '" onerror="' + onerr + '" />';
         }
         return prize ? prize.em : '🎁';
       }
@@ -4362,7 +5308,7 @@
               }
             }
             var subHdr = tr('droppedCount', { n: wins.length });
-            if (!hasStars && totalCoins > 0) subHdr = 'Выпало ' + totalCoins + ' монет';
+            if (!hasStars && totalCoins > 0) subHdr = tr('droppedCoins', { n: totalCoins });
             else if (!hasStars && totalEn > 0) subHdr = tr('droppedEnergy', { n: totalEn });
             setText('winCaseSub', subHdr);
             if (totalEl) {
@@ -4387,8 +5333,8 @@
                 gHtml +=
                   '<div class="multi-win-item">' +
                     '<div class="prize-em">' + prizeIconHtml(p, 'prize-img') + '</div>' +
-                    '<div class="multi-win-name">' + pLbl + '</div>' +
-                    (pMeta ? '<div class="multi-win-meta">' + pMeta + '</div>' : '') +
+                    '<div class="multi-win-name">' + escHtml(pLbl) + '</div>' +
+                    (pMeta ? '<div class="multi-win-meta">' + escHtml(pMeta) + '</div>' : '') +
                     sellOneHtml +
                   '</div>';
               }
@@ -4510,10 +5456,10 @@
             sigParts.push(c.id + ':' + (selected ? 1 : 0) + ':' + (isCooldown ? 1 : 0) + ':' + btnText);
 
             html +=
-              '<div class="case-card' + (selected ? ' selected' : '') + (isCooldown ? ' is-cooldown' : '') + '" data-case-id="' + c.id + '">' +
+              '<div class="case-card' + (selected ? ' selected' : '') + (isCooldown ? ' is-cooldown' : '') + '" data-case-id="' + escHtml(c.id) + '">' +
                 '<div class="case-card__media">' + caseMediaHtml(c) + '</div>' +
-                '<div class="case-card__title">' + caseTitle(c) + '</div>' +
-                '<button class="case-card__btn" type="button">' + btnText + '</button>' +
+                '<div class="case-card__title">' + escHtml(caseTitle(c)) + '</div>' +
+                '<button class="case-card__btn" type="button">' + escHtml(btnText) + '</button>' +
               '</div>';
           }
           var sig = sigParts.join('|');
@@ -4875,8 +5821,8 @@
           html +=
             '<div class="inv-card" data-inv-idx="' + i + '">' +
               '<div class="prize-em">' + prizeIconHtml(item, 'prize-img') + '</div>' +
-              '<div class="prize-name">' + prizeLabel(item) + '</div>' +
-              '<div class="inv-qty">' + tr('invQty', { n: cnt }) + (priceTxt ? (' · ' + priceTxt) : '') + '</div>' +
+              '<div class="prize-name">' + escHtml(prizeLabel(item)) + '</div>' +
+              '<div class="inv-qty">' + escHtml(tr('invQty', { n: cnt }) + (priceTxt ? (' · ' + priceTxt) : '')) + '</div>' +
               '<div class="inv-status">📤 ' + WITHDRAW_FEE_STARS + ' ⭐</div>' +
             '</div>';
         }
@@ -5401,10 +6347,10 @@
               var p = caseObj.prizes[i];
               var pct = ((p.w / sumW) * 100).toFixed(1).replace('.', ',') + '%';
               dHtml +=
-                '<div class="preview-drop-card" data-case-id="' + caseObj.id + '" data-prize-idx="' + i + '" style="cursor:pointer;">' +
+                '<div class="preview-drop-card" data-case-id="' + escHtml(caseObj.id) + '" data-prize-idx="' + i + '" style="cursor:pointer;">' +
                   '<div class="preview-drop-em">' + prizeIconHtml(p, 'slot-img') + '</div>' +
-                  '<div class="preview-drop-name">' + prizeLabel(p) + '</div>' +
-                  '<div class="preview-drop-meta">' + (p.priceText || '') + '</div>' +
+                  '<div class="preview-drop-name">' + escHtml(prizeLabel(p)) + '</div>' +
+                  '<div class="preview-drop-meta">' + escHtml(p.priceText || '') + '</div>' +
                 '</div>';
             }
             grid.innerHTML = dHtml;
@@ -5683,11 +6629,11 @@
           <h3 class="more-cases-title">Еще кейсы</h3>
           <div class="more-cases-grid">
             ${others.map(c => `
-              <button class="case-card" data-case-id="${c.id}" type="button">
-                <img src="${c.image || c.img || ''}" alt="${c.name || c.title || ''}" />
+              <button class="case-card" data-case-id="${escHtml(c.id)}" type="button">
+                <img src="${escHtml(c.image || c.img || '')}" alt="${escHtml(c.name || c.title || '')}" />
                 <div class="case-card-footer">
-                  <span>${c.name || c.title || ''}</span>
-                  <span class="case-price">${c.price != null ? c.price : (c.cost || 0)} ★</span>
+                  <span>${escHtml(c.name || c.title || '')}</span>
+                  <span class="case-price">${escHtml(c.price != null ? c.price : (c.cost || 0))} ★</span>
                 </div>
               </button>
             `).join('')}
@@ -6239,9 +7185,15 @@ syncProfilePage();
 
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') {
-          var infoM = $('infoModal');
-          if (infoM && infoM.classList.contains('open')) {
-            closeModal('infoModal');
+          var openModals = document.querySelectorAll('.modal-bg.open');
+          if (openModals && openModals.length) {
+            var topModal = openModals[openModals.length - 1];
+            closeModal(topModal.id);
+            return;
+          }
+          var ws = $('walletScreen');
+          if (ws && ws.classList.contains('open')) {
+            closeWalletScreen();
             return;
           }
           var profPage = $('profilePage');
@@ -6430,7 +7382,915 @@ renderUI = function () {
   }
 };
 
-    })();
+
+/* === МАГАЗИН + ОФОРМЛЕННЯ (400 ⭐) === */
+var COSMETICS_KEY = 'anmi_cosmetics_v1';
+var cosmetics = {
+  ownedSkins: ['classic'],
+  activeSkin: 'classic',
+  ownedThemes: ['classic'],
+  activeTheme: 'classic'
+};
+
+function loadCosmetics() {
+  try {
+    var raw = localStorage.getItem(COSMETICS_KEY);
+    if (!raw) return;
+    var parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === 'object') {
+      if (Array.isArray(parsed.ownedSkins)) cosmetics.ownedSkins = parsed.ownedSkins;
+      if (Array.isArray(parsed.ownedThemes)) cosmetics.ownedThemes = parsed.ownedThemes;
+      if (parsed.activeSkin) cosmetics.activeSkin = parsed.activeSkin;
+      if (parsed.activeTheme) cosmetics.activeTheme = parsed.activeTheme;
+    }
+  } catch (e) {}
+}
+
+function saveCosmetics() {
+  try { localStorage.setItem(COSMETICS_KEY, JSON.stringify(cosmetics)); } catch (e) {}
+}
+
+function applyCosmetics() {
+  var allThemes = ['classic', 'ice', 'neon', 'emerald'];
+  var body = document.body;
+
+  allThemes.forEach(function (t) { body.classList.remove('theme-' + t); });
+  if (cosmetics.activeTheme && cosmetics.activeTheme !== 'classic') {
+    body.classList.add('theme-' + cosmetics.activeTheme);
+  }
+
+  allThemes.forEach(function (id) {
+    var card = $('card-theme-' + id);
+    if (!card) return;
+    card.classList.toggle('is-active', cosmetics.activeTheme === id);
+    var btn = card.querySelector('.shop-card__btn');
+    if (!btn) return;
+    var owned = cosmetics.ownedThemes.indexOf(id) !== -1;
+    var active = cosmetics.activeTheme === id;
+    if (active) {
+      btn.textContent = 'Активна';
+      btn.className = 'shop-card__btn btn-equipped';
+      btn.disabled = true;
+    } else if (owned) {
+      btn.textContent = 'Вибрати';
+      btn.className = 'shop-card__btn btn-select';
+      btn.disabled = false;
+    } else {
+      btn.textContent = 'Купити · 400 ⭐';
+      btn.className = 'shop-card__btn';
+      btn.disabled = false;
+    }
+  });
+}
+
+function initShop() {
+  loadCosmetics();
+  applyCosmetics();
+
+  var subtabs = document.querySelectorAll('.shop-subtab');
+  subtabs.forEach(function (st) {
+    st.addEventListener('click', function () {
+      var target = st.getAttribute('data-shop-tab');
+      subtabs.forEach(function (x) { x.classList.remove('active'); });
+      st.classList.add('active');
+      document.querySelectorAll('.shop-panel').forEach(function (p) {
+        p.classList.toggle('active', p.id === 'shop-panel-' + target);
+      });
+    });
+  });
+
+  var shopPage = $('page-shop');
+  if (shopPage) {
+    shopPage.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('[data-shop-action]') : null;
+      if (!btn) return;
+      var action = btn.getAttribute('data-shop-action');
+      var price = Number(btn.getAttribute('data-price')) || 0;
+
+      if (action === 'theme') {
+        var themeId = btn.getAttribute('data-theme') || 'classic';
+        var owned = cosmetics.ownedThemes.indexOf(themeId) !== -1;
+        if (!owned) {
+          if (roundStars(state.stars) < price) {
+            syncTonConverterUI();
+            openModal('donateModal');
+            return;
+          }
+          state.stars = roundStars(state.stars - price);
+          cosmetics.ownedThemes.push(themeId);
+          SFX.buy();
+        }
+        cosmetics.activeTheme = themeId;
+        saveCosmetics();
+        save();
+        applyCosmetics();
+        renderUI();
+      } else if (action === 'theme_coins') {
+        var themeIdC = btn.getAttribute('data-theme') || 'classic';
+        if (cosmetics.ownedThemes.indexOf(themeIdC) === -1) {
+          if ((Number(state.coins) || 0) < price) return;
+          state.coins = (Number(state.coins) || 0) - price;
+          cosmetics.ownedThemes.push(themeIdC);
+          SFX.buy();
+        }
+        cosmetics.activeTheme = themeIdC;
+        saveCosmetics();
+        save();
+        applyCosmetics();
+        renderUI();
+      } else if (action === 'buy_boost') {
+        var itemId = btn.getAttribute('data-item-id');
+        if (roundStars(state.stars) < price) {
+          syncTonConverterUI();
+          openModal('donateModal');
+          return;
+        }
+        state.stars = roundStars(state.stars - price);
+        if (itemId === 'full_energy_pack') {
+          state.en = state.maxEn;
+          state.tickAt = Date.now();
+        } else if (itemId === 'tap_x2_48h') {
+          state.pow = (Number(state.pow) || 1) * 2;
+        }
+        SFX.buy();
+        save();
+        renderUI();
+      } else if (action === 'buy_nft') {
+        var nftId = btn.getAttribute('data-item-id');
+        if (roundStars(state.stars) < price) {
+          syncTonConverterUI();
+          openModal('donateModal');
+          return;
+        }
+        state.stars = roundStars(state.stars - price);
+        addPrizeToCollection({
+          id: nftId,
+          label: nftId === 'vip_badge' ? 'VIP Badge' : 'Limited NFT',
+          short: nftId === 'vip_badge' ? 'VIP' : 'NFT',
+          em: nftId === 'vip_badge' ? '👑' : '🐶',
+          type: 'gift',
+          sellStars: 250,
+          rarity: 'epic'
+        }, { id: 'shop' });
+        SFX.buy();
+        save();
+        renderUI();
+      }
+    });
+  }
+}
+
+initShop();
+})();
+  
+/* === ІНДИВІДУАЛЬНІ АНІМАЦІЇ + ЧАСТИНКИ + КОМБО + ХВИЛІ === */
+(function () {
+  var ANIM_KEY = 'anmi_anim_prefs_v1';
+  var animPrefs = {
+    crown: true,
+    aura: true,
+    shine: true,
+    ripple: true,
+    sparks: true,
+    combo: true,
+    particles: true,
+    frame: true
+  };
+
+  try {
+    var saved = JSON.parse(localStorage.getItem(ANIM_KEY) || 'null');
+    if (saved && typeof saved === 'object') {
+      for (var k in animPrefs) {
+        if (Object.prototype.hasOwnProperty.call(saved, k)) {
+          animPrefs[k] = Boolean(saved[k]);
+        }
+      }
+    }
+  } catch (e) {}
+
+  function applyAnimPrefs() {
+    var body = document.body;
+    var map = {
+      crown: 'anim-off-crown',
+      aura: 'anim-off-aura',
+      shine: 'anim-off-shine',
+      particles: 'anim-off-particles',
+      frame: 'anim-off-frame'
+    };
+    for (var k in map) {
+      if (animPrefs[k]) body.classList.remove(map[k]);
+      else body.classList.add(map[k]);
+    }
+    var iceShell = document.getElementById('iceShell');
+    if (iceShell && !animPrefs.frame) iceShell.style.display = 'none';
+    else if (iceShell) iceShell.style.display = '';
+
+    var inputs = document.querySelectorAll('#animSettingsBox input[data-anim-key]');
+    for (var i = 0; i < inputs.length; i++) {
+      var key = inputs[i].getAttribute('data-anim-key');
+      inputs[i].checked = Boolean(animPrefs[key]);
+    }
+    try { localStorage.setItem(ANIM_KEY, JSON.stringify(animPrefs)); } catch (e) {}
+  }
+
+  document.addEventListener('change', function (e) {
+    var inp = e.target;
+    if (!inp || !inp.matches || !inp.matches('#animSettingsBox input[data-anim-key]')) return;
+    var key = inp.getAttribute('data-anim-key');
+    animPrefs[key] = Boolean(inp.checked);
+    applyAnimPrefs();
+  });
+
+  var allOnBtn = document.getElementById('animAllOnBtn');
+  if (allOnBtn) {
+    allOnBtn.addEventListener('click', function () {
+      for (var k in animPrefs) animPrefs[k] = true;
+      applyAnimPrefs();
+    });
+  }
+
+  // Комбо-лічильник + хвилі + іскри при тапі на монету
+  var comboCount = 0;
+  var comboTimer = null;
+  var coinBtn = document.getElementById('coinBtn');
+  if (coinBtn) {
+    coinBtn.addEventListener('pointerdown', function (ev) {
+      var x = (ev && ev.clientX) || (window.innerWidth / 2);
+      var y = (ev && ev.clientY) || (window.innerHeight / 2);
+
+      if (animPrefs.ripple) {
+        var rip = document.createElement('div');
+        rip.className = 'tap-ripple';
+        rip.style.width = '90px';
+        rip.style.height = '90px';
+        rip.style.left = x + 'px';
+        rip.style.top = y + 'px';
+        document.body.appendChild(rip);
+        setTimeout(function () { if (rip.parentNode) rip.parentNode.removeChild(rip); }, 560);
+      }
+
+      if (animPrefs.sparks) {
+        var glyphs = ['✨', '⚡', '✦', '💫'];
+        for (var i = 0; i < 5; i++) {
+          var sp = document.createElement('div');
+          sp.className = 'tap-spark';
+          sp.textContent = glyphs[i % glyphs.length];
+          var angle = (Math.PI * 2 * i) / 5 + (Math.random() - 0.5) * 0.5;
+          var dist = 48 + Math.random() * 44;
+          sp.style.left = x + 'px';
+          sp.style.top = y + 'px';
+          sp.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+          sp.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+          sp.style.setProperty('--rot', (Math.random() * 240 - 120) + 'deg');
+          document.body.appendChild(sp);
+          setTimeout(function (el) { if (el.parentNode) el.parentNode.removeChild(el); }, 680, sp);
+        }
+      }
+
+      comboCount++;
+      if (comboTimer) clearTimeout(comboTimer);
+      comboTimer = setTimeout(function () {
+        comboCount = 0;
+        var pill = document.getElementById('comboPill');
+        if (pill) pill.classList.remove('show', 'fever');
+      }, 1400);
+
+      var pill = document.getElementById('comboPill');
+      if (pill && animPrefs.combo && comboCount >= 4) {
+        var mult = comboCount >= 18 ? 'FEVER x5' : (comboCount >= 10 ? 'x3 COMBO' : 'x2 COMBO');
+        pill.textContent = '🔥 ' + mult;
+        pill.classList.add('show');
+        if (comboCount >= 18) pill.classList.add('fever');
+        else pill.classList.remove('fever');
+      } else if (pill && !animPrefs.combo) {
+        pill.classList.remove('show', 'fever');
+      }
+    });
+  }
+
+  // Легкі частинки на canvas#themeFX
+  var canvas = document.getElementById('themeFX');
+  if (canvas && canvas.getContext) {
+    var ctx = canvas.getContext('2d');
+    var drops = [];
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+    for (var i = 0; i < 24; i++) {
+      drops.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: 1.5 + Math.random() * 2.5,
+        vy: 0.35 + Math.random() * 0.65,
+        vx: (Math.random() - 0.5) * 0.35,
+        a: 0.25 + Math.random() * 0.45
+      });
+    }
+    function tickFX() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (animPrefs.particles) {
+        var color = 'rgba(253, 224, 71, ';
+        if (document.body.classList.contains('theme-ice')) color = 'rgba(186, 230, 253, ';
+        else if (document.body.classList.contains('theme-neon')) color = 'rgba(232, 121, 249, ';
+        else if (document.body.classList.contains('theme-emerald')) color = 'rgba(134, 239, 172, ';
+        for (var i = 0; i < drops.length; i++) {
+          var d = drops[i];
+          d.x += d.vx;
+          d.y += d.vy;
+          if (d.y > canvas.height + 10) { d.y = -10; d.x = Math.random() * canvas.width; }
+          if (d.x < -10) d.x = canvas.width + 10;
+          if (d.x > canvas.width + 10) d.x = -10;
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          ctx.fillStyle = color + d.a + ')';
+          ctx.fill();
+        }
+      }
+      requestAnimationFrame(tickFX);
+    }
+    tickFX();
+  }
+
+  applyAnimPrefs();
+})();
+
   </script>
+
+<script>
+(function () {
+  var SHOP_NFT_ITEMS = {
+    vip_badge: { id: 'vip_badge', label: 'VIP Badge', short: 'VIP Badge', em: '👑', type: 'gift', sellStars: 200, rarity: 'epic' },
+    limited_dog: { id: 'limited_dog', label: 'Limited NFT', short: 'Limited NFT', em: '🐶', type: 'gift', sellStars: 220, rarity: 'epic' }
+  };
+  document.addEventListener('click', function (e) {
+    var subtab = e.target && e.target.closest ? e.target.closest('.shop-subtab') : null;
+    if (subtab) {
+      var tab = subtab.getAttribute('data-shop-tab');
+      document.querySelectorAll('.shop-subtab').forEach(function (b) { b.classList.toggle('active', b === subtab); });
+      document.querySelectorAll('.shop-panel').forEach(function (p) { p.classList.toggle('active', p.id === 'shop-panel-' + tab); });
+      return;
+    }
+    var btn = e.target && e.target.closest ? e.target.closest('[data-shop-action="buy_nft"]') : null;
+    if (!btn) return;
+    var itemId = btn.getAttribute('data-item-id');
+    var price = Number(btn.getAttribute('data-price')) || 400;
+    var meta = SHOP_NFT_ITEMS[itemId];
+    if (!meta) return;
+    try {
+      var raw = localStorage.getItem('anmi_tap_clean_v5');
+      var st = raw ? JSON.parse(raw) : null;
+      if (st) {
+        if ((Number(st.stars) || 0) < price) {
+          var dm = document.getElementById('donateModal');
+          if (dm) dm.classList.add('open');
+          return;
+        }
+        st.stars = Math.max(0, (Number(st.stars) || 0) - price);
+        if (!Array.isArray(st.collection)) st.collection = [];
+        st.collection.push({
+          key: meta.id, id: meta.id, label: meta.label, short: meta.short,
+          em: meta.em, type: meta.type, sellStars: meta.sellStars, rarity: meta.rarity, count: 1
+        });
+        localStorage.setItem('anmi_tap_clean_v5', JSON.stringify(st));
+        var uStars = document.getElementById('uStars');
+        if (uStars) uStars.textContent = '⭐ ' + st.stars;
+        btn.textContent = 'Куплено ✓';
+        btn.disabled = true;
+      }
+    } catch (err) {}
+  });
+})();
+</script>
+
+
+<script>
+(function () {
+  var NFT_CONFIG = {
+    gnome: {
+      id: 'gnome',
+      name: 'Кристальний Гном',
+      fallbackImg: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><rect width="160" height="160" fill="%2324133a"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="64">🧙</text></svg>',
+      levels: [
+        { level: 1, coins: 25000, stars: 150, tapBonusChance: 0.10, tapBonusCoins: 2,  dailyChance: 0.05, dailyReward: 5000 },
+        { level: 2, coins: 75000, stars: 350, tapBonusChance: 0.16, tapBonusCoins: 5,  dailyChance: 0.05, dailyReward: 5000 },
+        { level: 3, coins: 180000, stars: 750, tapBonusChance: 0.24, tapBonusCoins: 12, dailyChance: 0.05, dailyReward: 5000 },
+        { level: 4, coins: 400000, stars: 1500, tapBonusChance: 0.35, tapBonusCoins: 25, dailyChance: 0.05, dailyReward: 5000 },
+      ],
+    },
+    dragon_keeper: {
+      id: 'dragon_keeper',
+      name: 'Маленький Драконохранитель',
+      fallbackImg: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><rect width="160" height="160" fill="%23133322"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="64">🐲</text></svg>',
+      levels: [
+        { level: 1, coins: 30000, stars: 180, questMult: 1.15 },
+        { level: 2, coins: 90000, stars: 400, questMult: 1.30 },
+        { level: 3, coins: 210000, stars: 850, questMult: 1.50 },
+        { level: 4, coins: 450000, stars: 1700, questMult: 1.80, questSlot: true },
+      ],
+    },
+    phoenix: {
+      id: 'phoenix',
+      name: 'Блискавичний Фенікс',
+      fallbackImg: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><rect width="160" height="160" fill="%23181e42"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="64">🔥⚡</text></svg>',
+      levels: [
+        { level: 1, coins: 40000, stars: 220, fullRefills: 1, reserveCap: 250,  dailyBonus: 1000,  regenBoost: 0.00 },
+        { level: 2, coins: 110000, stars: 500, fullRefills: 2, reserveCap: 600,  dailyBonus: 2500,  regenBoost: 0.00 },
+        { level: 3, coins: 260000, stars: 1000, fullRefills: 3, reserveCap: 1200, dailyBonus: 5000,  regenBoost: 0.00 },
+        { level: 4, coins: 550000, stars: 2000, fullRefills: 5, reserveCap: 2500, dailyBonus: 10000, regenBoost: 0.35 },
+      ],
+    },
+    gold_dragon: {
+      id: 'gold_dragon',
+      name: 'Золотий Дракон',
+      fallbackImg: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><rect width="160" height="160" fill="%233a2909"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="64">🐉</text></svg>',
+      levels: [
+        { level: 1, coins: 80000,  stars: 450,  tapPct: 0.08, cooldownMs: 48 * 3600e3, dailyChance: 0.05, dailyReward: 10000 },
+        { level: 2, coins: 200000, stars: 950,  tapPct: 0.14, cooldownMs: 24 * 3600e3, dailyChance: 0.05, dailyReward: 10000 },
+        { level: 3, coins: 450000, stars: 1900, tapPct: 0.22, cooldownMs: 12 * 3600e3, dailyChance: 0.05, dailyReward: 10000 },
+        { level: 4, coins: 900000, stars: 3500, tapPct: 0.35, cooldownMs: 6 * 3600e3,  dailyChance: 0.05, dailyReward: 10000 },
+      ],
+    },
+  };
+
+  var NFT_ART_URLS = {
+    gnome: null,
+    dragon_keeper: null,
+    phoenix: null,
+    gold_dragon: null,
+  };
+
+  function todayKey() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  function loadNftState() {
+    try {
+      var raw = localStorage.getItem('anmi_tap_clean_v5');
+      var st = raw ? JSON.parse(raw) : {};
+      if (!st || typeof st !== 'object') st = {};
+      if (!st.nft) {
+        st.nft = {
+          owned: { gnome: 0, dragon_keeper: 0, phoenix: 0, gold_dragon: 0 },
+          phoenixReserve: 0,
+          phoenixRefillsUsedDate: '',
+          phoenixRefillsUsed: 0,
+          phoenixDailyClaimedDate: '',
+          goldDragonActiveUntil: 0,
+          goldDragonCooldownUntil: 0,
+          dailyRollDate: '',
+          dailyRollDone: {},
+          processedTx: {},
+        };
+      }
+      return { st: st, nft: st.nft };
+    } catch (e) {
+      return {
+        st: {},
+        nft: {
+          owned: { gnome: 0, dragon_keeper: 0, phoenix: 0, gold_dragon: 0 },
+          phoenixReserve: 0,
+          phoenixRefillsUsedDate: '',
+          phoenixRefillsUsed: 0,
+          phoenixDailyClaimedDate: '',
+          goldDragonActiveUntil: 0,
+          goldDragonCooldownUntil: 0,
+          dailyRollDate: '',
+          dailyRollDone: {},
+          processedTx: {},
+        },
+      };
+    }
+  }
+
+  function saveNftState(st) {
+    try { localStorage.setItem('anmi_tap_clean_v5', JSON.stringify(st)); } catch (e) {}
+  }
+
+  function ensureNftState() {
+    var ctx = loadNftState();
+    return ctx.nft;
+  }
+
+  async function nftActionWithIdempotency(txKey, localExecutor) {
+    var ctx = loadNftState();
+    var st = ctx.st;
+    var nft = ctx.nft;
+    if (nft.processedTx && nft.processedTx[txKey]) {
+      return { ok: true, deduplicated: true, result: nft.processedTx[txKey] };
+    }
+    var res = await localExecutor(st, nft);
+    if (!nft.processedTx) nft.processedTx = {};
+    nft.processedTx[txKey] = res;
+    saveNftState(st);
+    return { ok: true, deduplicated: false, result: res };
+  }
+
+  function getNftLevelSpec(id) {
+    var nft = ensureNftState();
+    var lvl = (nft.owned && nft.owned[id]) || 0;
+    if (!lvl) return null;
+    return NFT_CONFIG[id].levels[lvl - 1] || null;
+  }
+
+  window.buyOrUpgradeNft = async function (id, currency) {
+    currency = currency || 'coins';
+    var ctx = loadNftState();
+    var nft = ctx.nft;
+    var cfg = NFT_CONFIG[id];
+    var curLvl = (nft.owned && nft.owned[id]) || 0;
+    if (curLvl >= 4) return;
+    var nextSpec = cfg.levels[curLvl];
+    var txKey = 'buy:' + id + ':' + (curLvl + 1) + ':' + currency + ':' + todayKey();
+
+    try {
+      await nftActionWithIdempotency(txKey, function (st, n) {
+        if (currency === 'coins') {
+          if ((st.coins || 0) < nextSpec.coins) throw new Error('Недостатньо монет');
+          st.coins = (st.coins || 0) - nextSpec.coins;
+        } else {
+          if ((st.stars || 0) < nextSpec.stars) throw new Error('Недостатньо Stars');
+          st.stars = (st.stars || 0) - nextSpec.stars;
+        }
+        n.owned[id] = curLvl + 1;
+        if (id === 'phoenix') {
+          n.phoenixReserve = Math.min(nextSpec.reserveCap, (n.phoenixReserve || 0) + Math.round(nextSpec.reserveCap * 0.25));
+        }
+        return { id: id, level: n.owned[id] };
+      });
+    } catch (err) {
+      return;
+    }
+    renderNftShop();
+  };
+
+  function rollDailyNftLuck() {
+    var ctx = loadNftState();
+    var st = ctx.st;
+    var nft = ctx.nft;
+    var day = todayKey();
+    if (nft.dailyRollDate !== day) {
+      nft.dailyRollDate = day;
+      nft.dailyRollDone = {};
+    }
+    ['gnome', 'gold_dragon'].forEach(function (id) {
+      var spec = getNftLevelSpec(id);
+      if (!spec || nft.dailyRollDone[id]) return;
+      nft.dailyRollDone[id] = true;
+      if (Math.random() < spec.dailyChance) {
+        st.coins = (st.coins || 0) + spec.dailyReward;
+      }
+    });
+    var phSpec = getNftLevelSpec('phoenix');
+    if (phSpec && nft.phoenixDailyClaimedDate !== day) {
+      nft.phoenixDailyClaimedDate = day;
+      st.coins = (st.coins || 0) + phSpec.dailyBonus;
+      nft.phoenixReserve = Math.min(phSpec.reserveCap, (nft.phoenixReserve || 0) + Math.round(phSpec.reserveCap * 0.2));
+    }
+    saveNftState(st);
+  }
+
+  window.usePhoenixRefill = async function () {
+    var nft = ensureNftState();
+    var spec = getNftLevelSpec('phoenix');
+    if (!spec) return;
+    var day = todayKey();
+    if (nft.phoenixRefillsUsedDate !== day) {
+      nft.phoenixRefillsUsedDate = day;
+      nft.phoenixRefillsUsed = 0;
+    }
+    if (nft.phoenixRefillsUsed >= spec.fullRefills) return;
+    await nftActionWithIdempotency('phoenix_refill:' + day + ':' + (nft.phoenixRefillsUsed + 1), function (st, n) {
+      n.phoenixRefillsUsed = (n.phoenixRefillsUsed || 0) + 1;
+      st.en = st.maxEn || st.en || 100;
+      return { refillsUsed: n.phoenixRefillsUsed };
+    });
+    renderNftShop();
+  };
+
+  window.activateGoldDragon = async function () {
+    var nft = ensureNftState();
+    var spec = getNftLevelSpec('gold_dragon');
+    var now = Date.now();
+    if (!spec || now < (nft.goldDragonCooldownUntil || 0)) return;
+    await nftActionWithIdempotency('gold_dragon_act:' + Math.floor(now / 60000), function (st, n) {
+      n.goldDragonActiveUntil = now + 15 * 60 * 1000;
+      n.goldDragonCooldownUntil = now + spec.cooldownMs;
+      return { activeUntil: n.goldDragonActiveUntil };
+    });
+    renderNftShop();
+  };
+
+  window.applyNftTapBonus = function (baseTap) {
+    var nft = ensureNftState();
+    var total = baseTap;
+    var gdSpec = getNftLevelSpec('gold_dragon');
+    if (gdSpec && Date.now() < (nft.goldDragonActiveUntil || 0)) {
+      total += baseTap * gdSpec.tapPct;
+    }
+    var gnomeSpec = getNftLevelSpec('gnome');
+    if (gnomeSpec && Math.random() < gnomeSpec.tapBonusChance) {
+      total += gnomeSpec.tapBonusCoins;
+    }
+    return Math.round(total);
+  };
+
+  window.applyNftQuestReward = function (baseReward) {
+    var dkSpec = getNftLevelSpec('dragon_keeper');
+    if (!dkSpec) return baseReward;
+    return Math.round(baseReward * dkSpec.questMult);
+  };
+
+  window.renderNftShop = function () {
+    var grid = document.getElementById('nft-grid');
+    var reserveBar = document.getElementById('nft-reserve-bar');
+    if (!grid) return;
+    var nft = ensureNftState();
+    var phSpec = getNftLevelSpec('phoenix');
+    if (reserveBar) {
+      reserveBar.textContent = phSpec
+        ? 'Запас енергії Фенікса (поверх maxEn): ' + Math.floor(nft.phoenixReserve || 0) + ' / ' + phSpec.reserveCap
+        : 'Запас енергії Фенікса: неактивний';
+    }
+    grid.innerHTML = Object.keys(NFT_CONFIG).map(function (key) {
+      var cfg = NFT_CONFIG[key];
+      var lvl = (nft.owned && nft.owned[cfg.id]) || 0;
+      var nextSpec = lvl < 4 ? cfg.levels[lvl] : null;
+      var imgSrc = NFT_ART_URLS[cfg.id] || cfg.fallbackImg;
+      var now = Date.now();
+      var extraBtn = '';
+      if (cfg.id === 'phoenix' && lvl > 0) {
+        var sp = cfg.levels[lvl - 1];
+        var used = nft.phoenixRefillsUsedDate === todayKey() ? (nft.phoenixRefillsUsed || 0) : 0;
+        extraBtn = '<button class="nft-btn secondary" type="button" onclick="usePhoenixRefill()" ' + (used >= sp.fullRefills ? 'disabled' : '') + '>Відновити енергію (' + used + '/' + sp.fullRefills + ')</button>';
+      }
+      if (cfg.id === 'gold_dragon' && lvl > 0) {
+        var cdLeft = Math.max(0, (nft.goldDragonCooldownUntil || 0) - now);
+        var hrs = Math.ceil(cdLeft / 3600000);
+        extraBtn = '<button class="nft-btn secondary" type="button" onclick="activateGoldDragon()" ' + (cdLeft > 0 ? 'disabled' : '') + '>' + (cdLeft > 0 ? 'КД ~' + hrs + ' год' : 'Активувати буст') + '</button>';
+      }
+      return (
+        '<div class="nft-card" data-nft="' + cfg.id + '">' +
+          '<div class="nft-art"><img src="' + imgSrc + '" alt="' + cfg.name + '"></div>' +
+          '<div class="nft-title">' + cfg.name + '</div>' +
+          '<div class="nft-meta">Рівень: ' + lvl + '/4' + (cfg.id === 'dragon_keeper' && lvl === 4 ? ' • Слот завдань відкрито' : '') + '</div>' +
+          '<div class="nft-actions">' +
+            (nextSpec
+              ? '<button class="nft-btn" type="button" onclick="buyOrUpgradeNft(\'' + cfg.id + '\',\'coins\')">' + (lvl === 0 ? 'Купити' : 'Апгрейд') + ' • ' + nextSpec.coins.toLocaleString() + ' 🪙</button>' +
+                '<button class="nft-btn secondary" type="button" onclick="buyOrUpgradeNft(\'' + cfg.id + '\',\'stars\')">' + (lvl === 0 ? 'Купити' : 'Апгрейд') + ' • ' + nextSpec.stars + ' ⭐</button>'
+              : '<button class="nft-btn" type="button" disabled>MAX LVL</button>') +
+            extraBtn +
+          '</div>' +
+        '</div>'
+      );
+    }).join('');
+  };
+
+  ensureNftState();
+  rollDailyNftLuck();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', renderNftShop);
+  } else {
+    renderNftShop();
+  }
+})();
+</script>
+
+
+<div class="modal-bg" id="nftPreviewModal">
+  <div class="modal">
+    <div class="item-modal-head">
+      <h3 class="item-modal-title" id="nftPreviewTitle">NFT</h3>
+      <button class="close-x" id="closeNftPreviewBtn" type="button">✕</button>
+    </div>
+    <div class="win-art-box" id="nftPreviewArt">🐉</div>
+    <div class="muted" id="nftPreviewDesc" style="margin-bottom:8px;"></div>
+    <div class="nft-levels-list" id="nftPreviewLevels"></div>
+    <div class="modal-actions">
+      <button class="btn" id="nftPreviewActionBtn" type="button">Купити</button>
+      <button class="btn btn-sec" id="nftPreviewCloseBtn" type="button">Закрити</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var NFT_TIERS = [
+    { level: 1, coins: 5000,  stars: 400  },
+    { level: 2, coins: 5000,  stars: 400  },
+    { level: 3, coins: 10000, stars: 800  },
+    { level: 4, coins: 15000, stars: 1200 }
+  ];
+
+  // ПІДСТАВ СЮДИ РЕАЛЬНІ ШЛЯХИ/URL ПІСЛЯ ЗАВАНТАЖЕННЯ ФОТО #2-#9:
+  // iconImg -> фото #2..#5, previewImg -> фото #6..#9
+  var NFT_CATALOG = [
+    {
+      id: 'gold_dragon',
+      name: 'Дракон',
+      recommended: true,
+      iconImg: '',     // TODO: фото #2
+      previewImg: '',  // TODO: фото #7
+      emoji: '🐉',
+      desc: 'Базовий бонус тапу та множник доходу на рівнях 1–4.'
+    },
+    {
+      id: 'dragon_keeper',
+      name: 'Дракончик',
+      recommended: false,
+      iconImg: '',     // TODO: фото #3
+      previewImg: '',  // TODO: фото #9
+      emoji: '🐲',
+      desc: 'Прискорює відновлення енергії та підсилює кейси.'
+    },
+    {
+      id: 'gnome',
+      name: 'Гном',
+      recommended: false,
+      iconImg: '',     // TODO: фото #4
+      previewImg: '',  // TODO: фото #8
+      emoji: '🧙',
+      desc: 'Додає бонусні монети з тапів і автоклікера.'
+    },
+    {
+      id: 'phoenix',
+      name: 'Фенікс',
+      recommended: false,
+      iconImg: '',     // TODO: фото #5
+      previewImg: '',  // TODO: фото #6
+      emoji: '🔥',
+      desc: 'Максимальний потенціал рідкісного дропу на 4 рівні.'
+    }
+  ];
+
+  var NFT_STATE_KEY = 'anmi_nft_upgrades_v1';
+  var nftLevels = {};
+  try {
+    nftLevels = JSON.parse(localStorage.getItem(NFT_STATE_KEY) || '{}') || {};
+  } catch (e) { nftLevels = {}; }
+
+  function saveNftLevels() {
+    try { localStorage.setItem(NFT_STATE_KEY, JSON.stringify(nftLevels)); } catch (e) {}
+  }
+
+  function getLang() {
+    try {
+      var l = localStorage.getItem('anmi_tap_lang_v1');
+      return (l === 'uk' || l === 'en' || l === 'ru') ? l : 'uk';
+    } catch (e) { return 'uk'; }
+  }
+
+  function recText(lang) {
+    if (lang === 'uk') return 'Рекомендується';
+    if (lang === 'en') return 'Recommended';
+    return 'Рекомендуется';
+  }
+
+  function mediaHtml(src, fallbackEmoji, cls) {
+    if (src) {
+      return '<img class="' + (cls || '') + '" src="' + src + '" alt="' + fallbackEmoji + '" onerror="this.outerHTML=\'' + fallbackEmoji + '\'" />';
+    }
+    return '<span>' + fallbackEmoji + '</span>';
+  }
+
+  function openNftPreview(id) {
+    var item = NFT_CATALOG.find(function (x) { return x.id === id; });
+    if (!item) return;
+    var curLvl = Number(nftLevels[id]) || 0;
+    var lang = getLang();
+
+    var titleEl = document.getElementById('nftPreviewTitle');
+    if (titleEl) {
+      titleEl.innerHTML = item.name + (item.recommended ? '<span class="nft-badge-rec">' + recText(lang) + '</span>' : '');
+    }
+    var artEl = document.getElementById('nftPreviewArt');
+    if (artEl) artEl.innerHTML = mediaHtml(item.previewImg || item.iconImg, item.emoji, 'win-big-img');
+
+    var descEl = document.getElementById('nftPreviewDesc');
+    if (descEl) descEl.textContent = item.desc;
+
+    var listEl = document.getElementById('nftPreviewLevels');
+    if (listEl) {
+      listEl.innerHTML = NFT_TIERS.map(function (t) {
+        var mark = curLvl >= t.level ? ' ✅' : (curLvl + 1 === t.level ? ' ⬅️' : '');
+        return '<div class="nft-level-row"><span>Рівень ' + t.level + mark + '</span><strong>' + t.coins.toLocaleString('uk-UA') + ' 🪙 / ' + t.stars + ' ⭐</strong></div>';
+      }).join('');
+    }
+
+    var actBtn = document.getElementById('nftPreviewActionBtn');
+    if (actBtn) {
+      var nextTier = NFT_TIERS[curLvl];
+      if (!nextTier) {
+        actBtn.textContent = 'Макс. рівень (4/4)';
+        actBtn.disabled = true;
+        actBtn.onclick = null;
+      } else {
+        actBtn.disabled = false;
+        actBtn.textContent = (curLvl === 0 ? 'Купити' : 'Покращити до ' + nextTier.level) + ' · ' + nextTier.coins + ' 🪙 / ' + nextTier.stars + ' ⭐';
+        actBtn.onclick = function () {
+          buyOrUpgradeNft(id, 'coins');
+          openNftPreview(id);
+        };
+      }
+    }
+
+    var m = document.getElementById('nftPreviewModal');
+    if (m) m.classList.add('open');
+  }
+
+  function buyOrUpgradeNft(id, currency) {
+    var curLvl = Number(nftLevels[id]) || 0;
+    var tier = NFT_TIERS[curLvl];
+    if (!tier) return;
+
+    var raw = null;
+    try { raw = localStorage.getItem('anmi_tap_clean_v5'); } catch (e) {}
+    if (!raw) return;
+    var st = JSON.parse(raw);
+
+    if (currency === 'stars') {
+      if ((Number(st.stars) || 0) < tier.stars) return;
+      st.stars = (Number(st.stars) || 0) - tier.stars;
+    } else {
+      if ((Number(st.coins) || 0) < tier.coins) return;
+      st.coins = (Number(st.coins) || 0) - tier.coins;
+    }
+
+    nftLevels[id] = curLvl + 1;
+    saveNftLevels();
+
+    if (!Array.isArray(st.collection)) st.collection = [];
+    var item = NFT_CATALOG.find(function (x) { return x.id === id; });
+    st.collection.push({
+      key: 'nft_' + id,
+      id: id,
+      label: item ? item.name : id,
+      short: item ? item.name : id,
+      em: item ? item.emoji : '💎',
+      type: 'gift',
+      rarity: 'epic',
+      count: 1
+    });
+
+    try { localStorage.setItem('anmi_tap_clean_v5', JSON.stringify(st)); } catch (e) {}
+    renderNftShop();
+  }
+
+  function renderNftShop() {
+    var grid = document.getElementById('nft-grid');
+    if (!grid) return;
+    var lang = getLang();
+
+    grid.innerHTML = NFT_CATALOG.map(function (item) {
+      var curLvl = Number(nftLevels[item.id]) || 0;
+      var tier = NFT_TIERS[curLvl];
+      var badge = item.recommended ? '<span class="nft-badge-rec">' + recText(lang) + '</span>' : '';
+      var meta = curLvl >= 4
+        ? 'Рівень 4/4 (MAX)'
+        : 'Рівень ' + curLvl + '/4 · ' + tier.coins.toLocaleString('uk-UA') + ' 🪙 / ' + tier.stars + ' ⭐';
+
+      var btns = curLvl >= 4
+        ? '<button class="nft-btn secondary" disabled>MAX</button>'
+        : '<button class="nft-btn" data-nft-buy="' + item.id + '" data-cur="coins">За ' + tier.coins + ' 🪙</button>' +
+          '<button class="nft-btn secondary" data-nft-buy="' + item.id + '" data-cur="stars">За ' + tier.stars + ' ⭐</button>';
+
+      return (
+        '<div class="nft-card" data-nft="' + item.id + '" data-nft-preview="' + item.id + '">' +
+          '<div class="nft-art">' + mediaHtml(item.iconImg, item.emoji, '') + '</div>' +
+          '<div class="nft-title">' + item.name + badge + '</div>' +
+          '<div class="nft-meta">' + meta + '</div>' +
+          '<div class="nft-actions">' + btns + '</div>' +
+        '</div>'
+      );
+    }).join('');
+  }
+
+  document.addEventListener('click', function (e) {
+    var buyBtn = e.target.closest ? e.target.closest('[data-nft-buy]') : null;
+    if (buyBtn) {
+      e.stopPropagation();
+      buyOrUpgradeNft(buyBtn.getAttribute('data-nft-buy'), buyBtn.getAttribute('data-cur'));
+      return;
+    }
+    var card = e.target.closest ? e.target.closest('[data-nft-preview]') : null;
+    if (card) {
+      openNftPreview(card.getAttribute('data-nft-preview'));
+    }
+  });
+
+  ['closeNftPreviewBtn', 'nftPreviewCloseBtn'].forEach(function (id) {
+    var btn = document.getElementById(id);
+    if (btn) btn.addEventListener('click', function () {
+      var m = document.getElementById('nftPreviewModal');
+      if (m) m.classList.remove('open');
+    });
+  });
+
+  renderNftShop();
+})();
+</script>
+
 </body>
 </html>
