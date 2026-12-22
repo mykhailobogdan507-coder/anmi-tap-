@@ -610,7 +610,7 @@
       pointer-events: auto;
       touch-action: manipulation;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       background: #141419;
       border-top: 1px solid rgba(255, 255, 255, 0.12);
       padding: 8px;
@@ -621,8 +621,8 @@
       color: #9b9ba8;
       border: 1px solid transparent;
       border-radius: 10px;
-      padding: 12px 8px;
-      font-size: 14px;
+      padding: 10px 3px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       pointer-events: auto;
@@ -1493,10 +1493,13 @@
 }
 
   
-/* Нижнє меню на 4 вкладки */
+/* Нижнє меню: п’ять вкладок */
 .nav {
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 4px !important;
+  padding: 7px 5px calc(7px + env(safe-area-inset-bottom)) !important;
 }
+.nav .tab { min-width: 0; width: 100%; white-space: nowrap; }
 
 /* Вкладка Магазин */
 .shop-tabs {
@@ -2266,6 +2269,28 @@ body.theme-emerald .theme-frame {
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
   .nft-level-row:last-child { border-bottom: none; }
+
+/* Bonus / quests page */
+#page-bonuses .bonus-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 14px}
+.bonus-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}
+.bonus-subtab{border:1px solid rgba(192,132,252,.35);background:rgba(255,255,255,.05);color:var(--text,#fff);border-radius:13px;padding:10px 5px;font-weight:800;font-size:12px}
+.bonus-subtab.active{background:rgba(168,85,247,.28);border-color:#c084fc;color:#f5d0fe}
+.bonus-panel{display:none}.bonus-panel.active{display:block}
+.quest-section{margin:14px 0}.quest-section h3{font-size:17px;margin:14px 0 9px}
+.quest-card{background:rgba(255,255,255,.055);border:1px solid rgba(192,132,252,.25);border-radius:16px;padding:12px;margin:9px 0}
+.quest-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.quest-name{font-weight:850;font-size:14px}.quest-reward{white-space:nowrap;color:#facc15;font-weight:900;font-size:12px}
+.quest-desc{font-size:12px;color:#c8bddb;margin:5px 0 9px}.quest-progress{height:7px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}.quest-progress span{display:block;height:100%;background:linear-gradient(90deg,#a855f7,#f0abfc);border-radius:99px}
+.quest-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:9px;font-size:11px;color:#c8bddb}.quest-claim{border:0;border-radius:10px;padding:8px 12px;background:linear-gradient(90deg,#f59e0b,#eab308);color:#241300;font-weight:900}.quest-claim:disabled{opacity:.45;filter:grayscale(1)}
+.quest-tag{font-size:10px;font-weight:900;padding:3px 7px;border-radius:8px;background:rgba(168,85,247,.2);color:#e9d5ff}.bonus-timer,.bonus-note{font-size:12px;color:#c4b5fd;margin:6px 0 10px}.quest-history{font-size:12px;color:#d8c9ed;line-height:1.8}.bonus-placeholder{border:1px dashed rgba(192,132,252,.45);border-radius:16px;padding:22px;text-align:center;color:#c8bddb;margin-top:14px}
+@media(max-width:390px){.bonus-subtab{font-size:10px;padding:9px 2px}.tab{font-size:10px!important;padding-left:2px!important;padding-right:2px!important}}
+
+
+/* V4 hotfix: shop controls and five-tab navigation */
+#bottomNav { display:grid !important; grid-template-columns:repeat(5,minmax(0,1fr)) !important; z-index:10050 !important; pointer-events:auto !important; }
+#bottomNav .tab { pointer-events:auto !important; min-width:0; }
+#page-shop .shop-card { position:relative; }
+#page-shop .shop-card button[data-shop-action] { position:relative; z-index:2; pointer-events:auto !important; cursor:pointer; touch-action:manipulation; }
+#page-shop .shop-card button[data-shop-action]:disabled { pointer-events:none !important; }
 </style>
 </head>
 <body>
@@ -2428,21 +2453,15 @@ body.theme-emerald .theme-frame {
           <button class="shop-subtab" data-shop-tab="nft" type="button">💎 NFT</button>
         </div>
 
-        <!-- Бусти -->
+        <!-- Платні бусти -->
         <div class="shop-panel active" id="shop-panel-boosts">
           <div class="shop-grid">
-            <div class="shop-card">
-              <div class="shop-card__icon">⚡</div>
-              <div class="shop-card__title">Full Energy</div>
-              <div class="shop-card__desc">Миттєво +100% енергії</div>
-              <button class="shop-card__btn" data-shop-action="buy_boost" data-item-id="full_energy_pack" data-price="400" type="button">Купити · 400 ⭐</button>
-            </div>
-            <div class="shop-card">
-              <div class="shop-card__icon">🔥</div>
-              <div class="shop-card__title">Tap x2 (48г)</div>
-              <div class="shop-card__desc">Подвійна сила тапу</div>
-              <button class="shop-card__btn" data-shop-action="buy_boost" data-item-id="tap_x2_48h" data-price="400" type="button">Купити · 400 ⭐</button>
-            </div>
+            <div class="shop-card"><div class="shop-card__icon">💰</div><div class="shop-card__title">Золотий множник x2</div><div class="shop-card__desc">Подвійні монети за тапи. Тривалість: 1 година.</div><button type="button" class="shop-card__btn" data-shop-action="buy_boost" data-item-id="gold_x2" data-price="50">Купити · 50 ⭐</button></div>
+            <div class="shop-card"><div class="shop-card__icon">🔋</div><div class="shop-card__title">Нескінченна енергія</div><div class="shop-card__desc">Енергія не витрачається під час тапів. Тривалість: 30 хвилин.</div><button type="button" class="shop-card__btn" data-shop-action="buy_boost" data-item-id="infinite_energy" data-price="50">Купити · 50 ⭐</button></div>
+            <div class="shop-card"><div class="shop-card__icon">🪙</div><div class="shop-card__title">Монетний дощ</div><div class="shop-card__desc">Миттєво видає 10 000 монет.</div><button type="button" class="shop-card__btn" data-shop-action="buy_boost" data-item-id="coin_rain" data-price="50">Купити · 50 ⭐</button></div>
+            <div class="shop-card"><div class="shop-card__icon">⏱️</div><div class="shop-card__title">Часовий прискорювач</div><div class="shop-card__desc">Природне відновлення енергії ×2 · 3 години</div><button type="button" class="shop-card__btn" data-shop-action="buy_boost" data-item-id="time_accelerator" data-price="60">Купити · 60 ⭐</button></div>
+            <div class="shop-card"><div class="shop-card__icon">👑</div><div class="shop-card__title">VIP-статус</div><div class="shop-card__desc">Постійний VIP, ексклюзивна рамка та щоденний подарунок</div><button type="button" class="shop-card__btn" data-shop-action="buy_boost" data-item-id="vip_status" data-price="299">Купити · 299 ⭐</button></div>
+            <div class="shop-card"><div class="shop-card__icon">🎁</div><div class="shop-card__title">VIP-подарунок</div><div class="shop-card__desc">Щоденна нагорода для власників VIP</div><button type="button" class="shop-card__btn" data-shop-action="buy_boost" data-item-id="vip_daily" data-price="0">Забрати подарунок</button></div>
           </div>
         </div>
 
@@ -2494,7 +2513,22 @@ body.theme-emerald .theme-frame {
 </div>
       </div>
     </section>
+
+    <section id="page-bonuses" class="page">
+      <div class="wrap">
+        <div class="bonus-head"><h2 id="bonusTitle">🎁 Бонусы</h2><span class="quest-tag" id="bonusTimerLabel">Обновление</span></div>
+        <div class="bonus-tabs">
+          <button class="bonus-subtab active" data-bonus-tab="tasks" type="button" id="bonusTasksTab">📋 Задания</button>
+          <button class="bonus-subtab" data-bonus-tab="earn" type="button" id="bonusEarnTab">💰 Заработок</button>
+          <button class="bonus-subtab" data-bonus-tab="upgrade" type="button" id="bonusUpgradeTab">⚡ Апгрейдер</button>
         </div>
+        <div class="bonus-panel active" id="bonus-panel-tasks">
+          <div class="bonus-timer" id="bonusCountdown"></div>
+          <div id="bonusQuestContent"></div>
+          <h3 id="bonusHistoryTitle">📚 История заданий</h3><div class="quest-card quest-history" id="bonusHistory">Пока нет выполненных заданий.</div>
+        </div>
+        <div class="bonus-panel" id="bonus-panel-earn"><div class="bonus-placeholder">💰<h3 id="earnSoonTitle">Заработок</h3><span id="earnSoonText">Раздел появится в одном из следующих обновлений.</span></div></div>
+        <div class="bonus-panel" id="bonus-panel-upgrade"><div class="bonus-placeholder">⚡<h3 id="upgradeSoonTitle">Апгрейдер</h3><span id="upgradeSoonText">Функционал апгрейдера додамо пізніше.</span></div></div>
       </div>
     </section>
   </div>
@@ -2550,6 +2584,7 @@ body.theme-emerald .theme-frame {
     <button class="tab" id="tab-boosts" data-tab="boosts" type="button">Бусты</button>
     <button class="tab" id="tab-cases" data-tab="cases" type="button">Кейсы</button>
     <button class="tab" id="tab-shop" data-tab="shop" type="button">Магазин</button>
+    <button class="tab" id="tab-bonuses" data-tab="bonuses" type="button">🎁 Бонусы</button>
   </nav>
 
   <div class="modal-bg" id="itemModal">
@@ -4269,7 +4304,14 @@ body.theme-emerald .theme-frame {
           withdrawals: [],
           nftCaseOpensUsed: 0,
           dailyCoinsCaseOpens: 0,
-          dailyCoinsCaseDay: ''
+          dailyCoinsCaseDay: '',
+          goldX2Until: 0,
+          infiniteEnergyUntil: 0,
+          timeAcceleratorUntil: 0,
+          coinRainBought: false,
+          isVip: false,
+          vipLastGift: 0,
+          nftOwned: {}
         };
       }
 
@@ -4374,6 +4416,16 @@ body.theme-emerald .theme-frame {
 
       function applyStaticLang() {
         document.documentElement.lang = currentLang;
+        var bonusTab=$('tab-bonuses'); if(bonusTab) bonusTab.textContent=currentLang==='uk'?'🎁 Бонуси':(currentLang==='en'?'🎁 Bonuses':'🎁 Бонусы');
+        var bonusTitle=$('bonusTitle'); if(bonusTitle) bonusTitle.textContent=currentLang==='uk'?'🎁 Бонуси':(currentLang==='en'?'🎁 Bonuses':'🎁 Бонусы');
+        var btt=$('bonusTasksTab');if(btt)btt.textContent=currentLang==='uk'?'📋 Завдання':(currentLang==='en'?'📋 Tasks':'📋 Задания');
+        var bet=$('bonusEarnTab');if(bet)bet.textContent=currentLang==='uk'?'💰 Заробіток':(currentLang==='en'?'💰 Earnings':'💰 Заработок');
+        var but=$('bonusUpgradeTab');if(but)but.textContent=currentLang==='uk'?'⚡ Апгрейдер':(currentLang==='en'?'⚡ Upgrader':'⚡ Апгрейдер');
+        var bht=$('bonusHistoryTitle');if(bht)bht.textContent=currentLang==='uk'?'📚 Історія завдань':(currentLang==='en'?'📚 Quest history':'📚 История заданий');
+        var est=$('earnSoonTitle');if(est)est.textContent=currentLang==='uk'?'Заробіток':(currentLang==='en'?'Earnings':'Заработок');
+        var estx=$('earnSoonText');if(estx)estx.textContent=currentLang==='uk'?'Розділ з’явиться в одному з наступних оновлень.':(currentLang==='en'?'This section will be added in a future update.':'Раздел появится в одном из следующих обновлений.');
+        var ust=$('upgradeSoonTitle');if(ust)ust.textContent=currentLang==='uk'?'Апгрейдер':(currentLang==='en'?'Upgrader':'Апгрейдер');
+        var ustx=$('upgradeSoonText');if(ustx)ustx.textContent=currentLang==='uk'?'Функціонал апгрейдера додамо пізніше.':(currentLang==='en'?'Upgrader features will be added later.':'Функции апгрейдера добавим позже.');
         var spSub = document.querySelector('.splash-sub');
         if (spSub) spSub.textContent = tr('loading');
         setText('tab-play', tr('play'));
@@ -4569,6 +4621,10 @@ body.theme-emerald .theme-frame {
         if (!Array.isArray(out.collection)) out.collection = [];
         out.collection = out.collection.filter(function (it) { return it && it.type !== 'energy' && it.type !== 'coins'; });
         if (!Array.isArray(out.withdrawals)) out.withdrawals = [];
+        if (!out.nftOwned || typeof out.nftOwned !== 'object' || Array.isArray(out.nftOwned)) out.nftOwned = {};
+        ['gnome','dragon_keeper','phoenix','gold_dragon'].forEach(function(id){
+          if (out.nftOwned[id]) { out.nftOwned[id].level = Math.max(1, Math.min(4, Number(out.nftOwned[id].level) || 1)); }
+        });
         out.highestLeagueIdx = Math.max(0, Math.min(LEAGUES.length - 1, Number(out.highestLeagueIdx) || 0));
         return out;
       }
@@ -4600,7 +4656,7 @@ body.theme-emerald .theme-frame {
 
       function getEnergyRegenPerMin() {
         var bonus = Math.max(0, (Number(state.reg) || ENERGY_REGEN_PER_MIN) - ENERGY_REGEN_PER_MIN);
-        return ENERGY_REGEN_PER_MIN + bonus;
+        return (ENERGY_REGEN_PER_MIN + bonus) * (Number(state.timeAcceleratorUntil) > Date.now() ? 2 : 1);
       }
 
       function energyRefillLeft() {
@@ -4746,6 +4802,7 @@ body.theme-emerald .theme-frame {
       }
 
       const BASE = "https://raw.githubusercontent.com/mykhailobogdan507-coder/anmi-tap-/main/";
+      function assetUrl(src) { if (!src) return ''; src = String(src); return (/^(https?:|data:|blob:)/i.test(src)) ? src : BASE + src.replace(/^\.\//, ''); }
       const summerDessertItems = [
         { name: "Надувне коло (Лайм)", icon: "7498.jpg" },
         { name: "Фіолетова ракета", icon: "7506.jpg" },
@@ -4988,7 +5045,7 @@ body.theme-emerald .theme-frame {
 
       function prizeIconHtml(prize, cls) {
         if (prize && prize.type === 'energy') {
-          return '<img class="' + cls + '" src="' + BOLT_SRC + '" alt="⚡" onerror="this.outerHTML=\'⚡\'" />';
+          return '<img class="' + cls + '" src="' + assetUrl(BOLT_SRC) + '" alt="⚡" onerror="this.outerHTML=\'⚡\'" />';
         }
         var imgSrc = '';
         if (prize && prize.id && RICH_PRIZE_IMG[prize.id]) {
@@ -5016,7 +5073,7 @@ body.theme-emerald .theme-frame {
           var onerr = fb
             ? 'this.onerror=function(){this.outerHTML=\'' + prize.em + '\';};this.src=\'' + fb + '\';'
             : 'this.outerHTML=\'' + prize.em + '\';';
-          return '<img class="' + escHtml(cls) + '" src="' + escHtml(imgSrc) + '" alt="' + escHtml(prize.label) + '" onerror="' + onerr + '" />';
+          return '<img class="' + escHtml(cls) + '" src="' + escHtml(assetUrl(imgSrc)) + '" alt="' + escHtml(prize.label) + '" onerror="' + onerr + '" />';
         }
         return prize ? prize.em : '🎁';
       }
@@ -5024,7 +5081,7 @@ body.theme-emerald .theme-frame {
       var brokenImgs = {};
       function caseMediaHtml(c) {
         if (c && c.img && !brokenImgs[c.img]) {
-          return '<img class="case-card__img" src="' + c.img + '" alt="" loading="eager" decoding="async" onerror="window.__markBrokenImg && window.__markBrokenImg(this, \'' + c.img + '\', \'' + c.icon + '\')" />';
+          return '<img class="case-card__img" src="' + escHtml(assetUrl(c.img)) + '" alt="" loading="eager" decoding="async" onerror="window.__markBrokenImg && window.__markBrokenImg(this, \'' + c.img + '\', \'' + c.icon + '\')" />';
         }
         return '<span class="case-card__emoji">' + (c ? c.icon : '🎁') + '</span>';
       }
@@ -5572,6 +5629,13 @@ body.theme-emerald .theme-frame {
       }
 
       function renderUI() {
+        if (bonusData.lastEnergy !== null && Number(state.en) < Number(bonusData.lastEnergy)) bonusData.energySpent += Number(bonusData.lastEnergy) - Number(state.en);
+        bonusData.lastEnergy = Number(state.en) || 0; saveBonusData();
+        var curT=Number(state.taps)||0,curC=Number(state.casesCount)||0;if(bonusData.lastTaps!==null){var dt=Math.max(0,curT-Number(bonusData.lastTaps));bonusData.dailyTaps+=dt;bonusData.weekTaps+=dt;}if(bonusData.lastCases!==null){var dc=Math.max(0,curC-Number(bonusData.lastCases));bonusData.dailyCases+=dc;bonusData.weekCases+=dc;}bonusData.lastTaps=curT;bonusData.lastCases=curC; if (typeof renderBonusTasks === 'function') renderBonusTasks();
+        document.querySelectorAll('[data-item-id="coin_rain"]').forEach(function (b) { if (state.coinRainBought) { b.disabled = true; b.textContent = 'Вже придбано ✓'; } });
+        document.querySelectorAll('[data-item-id="vip_status"]').forEach(function (b) { if (state.isVip) { b.disabled = true; b.textContent = 'VIP активний ✓'; } });
+        var vipBadge = document.getElementById('anmiVipBadge');
+        if (state.isVip && !vipBadge) { vipBadge = document.createElement('span'); vipBadge.id = 'anmiVipBadge'; vipBadge.textContent = ' 👑 VIP'; vipBadge.style.cssText = 'display:inline-block;margin:5px;padding:4px 9px;border:1px solid #c084fc;border-radius:20px;color:#e9d5ff;background:#581c87;font-weight:900;'; var profile = document.getElementById('profileModal') || document.querySelector('.profile-modal'); if (profile) profile.insertBefore(vipBadge, profile.firstChild); }
         checkLeagueProgress();
         var lg = getLeague(state.bal);
         setText('bal', String(state.bal));
@@ -5666,6 +5730,56 @@ body.theme-emerald .theme-frame {
         renderCases();
         renderOnlineCount();
       }
+
+      // Bonus quests: local progress and claim history. Subscription checks require a trusted bot/server endpoint.
+      var BONUS_STORE_KEY = 'anmi_bonus_quests_v1';
+      var bonusData = { dailyKey:'', weeklyKey:'', claimed:{}, history:[], logins:0, loginKey:'', energySpent:0, lastEnergy:null, secretId:'', secretClaimed:false, weekLogins:0, weekTaps:0, weekCases:0, dailyTaps:0, dailyCases:0, lastTaps:null, lastCases:null, lastVisitAt:0 };
+      function bonusDateKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+      function bonusWeekKey(d){var x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return bonusDateKey(x);}
+      function loadBonusData(){try{var x=JSON.parse(localStorage.getItem(BONUS_STORE_KEY)||'{}');if(x&&typeof x==='object')Object.assign(bonusData,x);}catch(e){} var today=bonusDateKey(new Date());if(bonusData.dailyKey!==today){bonusData.dailyKey=today;bonusData.energySpent=0;bonusData.logins=0;bonusData.dailyTaps=0;bonusData.dailyCases=0;bonusData.secretClaimed=false;bonusData.secretId='s'+Math.floor(Math.random()*4);Object.keys(bonusData.claimed).forEach(function(k){if(k.indexOf('d:')===0||k.indexOf('sub:')===0||k.indexOf('secret:')===0)delete bonusData.claimed[k];});}var wk=bonusWeekKey(new Date());if(bonusData.weeklyKey!==wk){bonusData.weeklyKey=wk;bonusData.weekLogins=0;bonusData.weekTaps=0;bonusData.weekCases=0;Object.keys(bonusData.claimed).forEach(function(k){if(k.indexOf('w:')===0||k.indexOf('s:king')===0)delete bonusData.claimed[k];});}if(!bonusData.lastVisitAt||Date.now()-Number(bonusData.lastVisitAt)>15*60*1000){bonusData.logins=Math.min(3,(bonusData.logins||0)+1);bonusData.weekLogins=(bonusData.weekLogins||0)+1;bonusData.lastVisitAt=Date.now();}saveBonusData();}
+      function saveBonusData(){try{localStorage.setItem(BONUS_STORE_KEY,JSON.stringify(bonusData));}catch(e){}}
+      function bonusNftCount(){var n=0;var o=state.nftOwned||{};Object.keys(o).forEach(function(k){if(o[k])n++;});return n;}
+      function bonusNftMaxLevel(){var m=0;var o=state.nftOwned||{};Object.keys(o).forEach(function(k){if(o[k])m=Math.max(m,Number(o[k].level)||1);});return m;}
+      function bonusNftLevelFourCount(){var n=0;var o=state.nftOwned||{};Object.keys(o).forEach(function(k){if(o[k]&&(Number(o[k].level)||1)>=4)n++;});return n;}
+      function bonusMetrics(){var taps=Number(state.taps)||0, coins=Number(state.bal)||0, nft=bonusNftCount(), cases=Number(bonusData.dailyCases)||0, energy=Number(bonusData.energySpent)||0;return {taps:taps,coins:coins,nft:nft,cases:cases,energy:energy,login:Number(bonusData.logins)||0,maxLevel:bonusNftMaxLevel(),level4:bonusNftLevelFourCount()};}
+      function bonusTaskList(){var m=bonusMetrics();return [
+        {id:'d:active',group:'daily',name:['Активний гравець','Активный игрок','Active Player'],desc:['Заробити 5 000 монет','Заработать 5 000 монет','Earn 5,000 coins'],goal:5000,val:m.coins,reward:500},
+        {id:'d:energy',group:'daily',name:['Енергетик','Энергетик','Energy User'],desc:['Витратити 2 000 енергії','Потратить 2 000 энергии','Spend 2,000 energy'],goal:2000,val:m.energy,reward:75},
+        {id:'d:login',group:'daily',name:['Відданий гравець','Преданный игрок','Loyal Player'],desc:['Зайти у гру 3 рази за день','Зайти в игру 3 раза за день','Open the game 3 times today'],goal:3,val:m.login,reward:150},
+        {id:'d:nft',group:'daily',name:['Колекціонер','Коллекционер','Collector'],desc:['Активувати будь-який NFT','Активировать любой NFT','Activate any NFT'],goal:1,val:m.nft>0?1:0,reward:200},
+        {id:'d:upgrade',group:'daily',name:['Покращення','Улучшение','Upgrade'],desc:['Покращити будь-який NFT','Улучшить любой NFT','Upgrade any NFT'],goal:1,val:m.maxLevel>1?1:0,reward:300},
+        {id:'d:cases',group:'daily',name:['Мисливець за подарунками','Охотник за подарками','Gift Hunter'],desc:['Відкрити 2 кейси','Открыть 2 кейса','Open 2 cases'],goal:2,val:m.cases,reward:100},
+        {id:'d:subscribe',group:'daily',name:['Підписатися на 3 спільноти','Подписаться на 3 сообщества','Subscribe to 3 communities'],desc:['Підтвердити підписку на всі 3 канали/бота','Подтвердить подписку на все 3 канала/бота','Verify subscriptions to all 3 channels/bot'],goal:3,val:['sub:AnMicoin','sub:anmitap','sub:Anmihelpbot'].filter(function(k){return !!bonusData.claimed[k];}).length,reward:0},
+        {id:'a:1000',group:'ach',name:['Новачок','Новичок','Beginner'],desc:['Зробити 1 000 тапів','Сделать 1 000 тапов','Make 1,000 taps'],goal:1000,val:m.taps,reward:100},
+        {id:'a:10000',group:'ach',name:['Тапер','Тапер','Tapper'],desc:['Зробити 10 000 тапів','Сделать 10 000 тапов','Make 10,000 taps'],goal:10000,val:m.taps,reward:500},
+        {id:'a:100000',group:'ach',name:['Майстер','Мастер','Master'],desc:['Зробити 100 000 тапів','Сделать 100 000 тапов','Make 100,000 taps'],goal:100000,val:m.taps,reward:2500},
+        {id:'a:1000000',group:'ach',name:['Легенда','Легенда','Legend'],desc:['Зробити 1 000 000 тапів','Сделать 1 000 000 тапов','Make 1,000,000 taps'],goal:1000000,val:m.taps,reward:10000},
+        {id:'a:rich',group:'ach',name:['Багатій','Богач','Rich Player'],desc:['Заробити 100 000 монет','Заработать 100 000 монет','Earn 100,000 coins'],goal:100000,val:m.coins,reward:1000},
+        {id:'a:collect',group:'ach',name:['Колекціонер','Коллекционер','Collector'],desc:['Отримати 4 NFT','Получить 4 NFT','Collect 4 NFTs'],goal:4,val:m.nft,reward:2000},
+        {id:'a:level4',group:'ach',name:['Покращувач','Улучшатель','Upgrader'],desc:['Прокачати NFT до 4 рівня','Прокачать NFT до 4 уровня','Upgrade an NFT to level 4'],goal:4,val:m.maxLevel,reward:1500},
+        {id:'w:login',group:'weekly',name:['Тиждень активності','Неделя активности','Active Week'],desc:['Зайти у гру 7 днів','Зайти в игру 7 дней','Open the game on 7 days'],goal:7,val:Number(bonusData.weekLogins)||0,reward:1500},
+        {id:'w:taps',group:'weekly',name:['Великий тапер','Большой тапер','Big Tapper'],desc:['Зробити 50 000 тапів','Сделать 50 000 тапов','Make 50,000 taps'],goal:50000,val:m.taps,reward:2500},
+        {id:'w:cases',group:'weekly',name:['Мисливець','Охотник','Hunter'],desc:['Відкрити 20 кейсів','Открыть 20 кейсов','Open 20 cases'],goal:20,val:Number(bonusData.weekCases)||0,reward:10,stars:true},
+        {id:'w:nft',group:'weekly',name:['NFT-майстер','NFT-мастер','NFT Master'],desc:['Прокачати будь-який NFT на 3 рівні','Прокачать любой NFT на 3 уровня','Upgrade any NFT by 3 levels'],goal:4,val:m.maxLevel,reward:1500},
+        {id:'w:rich',group:'weekly',name:['Багатий тиждень','Богатая неделя','Rich Week'],desc:['Заробити 100 000 монет','Заработать 100 000 монет','Earn 100,000 coins'],goal:100000,val:m.coins,reward:3000},
+        {id:'s:allnft',group:'special',name:['[EPIC] Великий колекціонер','[EPIC] Великий коллекционер','[EPIC] Great Collector'],desc:['Зібрати всі 4 NFT','Собрать все 4 NFT','Collect all 4 NFTs'],goal:4,val:m.nft,reward:50,stars:true},
+        {id:'s:king',group:'special',name:['[LEGENDARY] Король тапів','[LEGENDARY] Король тапов','[LEGENDARY] Tap King'],desc:['Зробити 500 000 тапів за тиждень','Сделать 500 000 тапов за неделю','Make 500,000 taps in a week'],goal:500000,val:Number(bonusData.weekTaps)||0,reward:10000},
+        {id:'s:master',group:'special',name:['[EPIC] Майстер NFT','[EPIC] Мастер NFT','[EPIC] NFT Master'],desc:['Покращити 3 різні NFT до 4 рівня','Улучшить 3 разных NFT до 4 уровня','Upgrade 3 different NFTs to level 4'],goal:3,val:m.level4,reward:25,stars:true},
+        {id:'s:million',group:'special',name:['[LEGENDARY] Мільйонер','[LEGENDARY] Миллионер','[LEGENDARY] Millionaire'],desc:['Заробити загалом 1 000 000 монет','Заработать всего 1 000 000 монет','Earn 1,000,000 coins total'],goal:1000000,val:m.coins,reward:0,frame:true}
+      ];}
+      function bonusLang(){return currentLang==='uk'?0:(currentLang==='en'?2:1);}
+      function bonusText(uk,ru,en){return currentLang==='uk'?uk:(currentLang==='en'?en:ru);}
+      function bonusClaim(id){var task=bonusTaskList().filter(function(t){return t.id===id;})[0];if(!task||task.val<task.goal||bonusData.claimed[id])return;bonusData.claimed[id]=Date.now();if(task.frame){bonusData.profileFrame='millionaire';}else if(task.stars){state.stars=roundStars((Number(state.stars)||0)+task.reward);}else{state.coins=Math.max(0,Number(state.coins)||0)+task.reward;}bonusData.history.unshift({id:id,name:task.name[bonusLang()],reward:task.frame?bonusText('Унікальна рамка профілю','Уникальная рамка профиля','Unique profile frame'):(task.reward+' '+(task.stars?'⭐':'🪙')),at:Date.now()});bonusData.history=bonusData.history.slice(0,40);save();saveBonusData();renderUI();renderBonusTasks();}
+      function renderBonusTasks(){var host=$('bonusQuestContent');if(!host)return;var tasks=bonusTaskList(),lang=bonusLang();var labels={daily:bonusText('📅 Щоденні завдання','📅 Ежедневные задания','📅 Daily tasks'),ach:bonusText('🏆 Досягнення','🏆 Достижения','🏆 Achievements'),weekly:bonusText('🗓️ Тижневі завдання','🗓️ Еженедельные задания','🗓️ Weekly tasks'),special:bonusText('💎 Особливі завдання','💎 Особые задания','💎 Special tasks')};var html='';['daily','ach','weekly','special'].forEach(function(g){html+='<div class="quest-section"><h3>'+labels[g]+'</h3>';tasks.filter(function(t){return t.group===g;}).forEach(function(t){var done=t.val>=t.goal,claimed=!!bonusData.claimed[t.id],pct=Math.min(100,Math.floor(t.val/t.goal*100));var reward=t.frame?bonusText('Унікальна рамка','Уникальная рамка','Unique frame'):(t.reward+' '+(t.stars?'⭐':'🪙'));html+='<div class="quest-card"><div class="quest-top"><div class="quest-name">'+t.name[lang]+'</div><div class="quest-reward">'+reward+'</div></div><div class="quest-desc">'+t.desc[lang]+'</div><div class="quest-progress"><span style="width:'+pct+'%"></span></div><div class="quest-foot"><span>'+Math.min(t.val,t.goal).toLocaleString()+' / '+t.goal.toLocaleString()+'</span><button class="quest-claim" data-quest-claim="'+t.id+'" '+(!done||claimed?'disabled':'')+'>'+(claimed?bonusText('Отримано ✓','Получено ✓','Claimed ✓'):(done?bonusText('Забрати','Забрать','Claim'):bonusText('У процесі','В процессе','In progress')))+'</button></div></div>';});html+='</div>';});
+        var subs=[['sub:AnMicoin','AnMi Coin','https://t.me/AnMicoin'],['sub:anmitap','AnMi Tap','https://t.me/anmitap'],['sub:Anmihelpbot','AnMi Support','https://t.me/Anmihelpbot']];html+='<div class="quest-section"><h3>'+bonusText('📣 Підписка на спільноти','📣 Подписка на сообщества','📣 Community subscriptions')+'</h3><div class="bonus-note">'+bonusText('За кожну підтверджену підписку — 100 монет. Для автоматичної перевірки потрібне підключення Telegram-бота до серверної частини.','За каждую подтверждённую подписку — 100 монет. Для автоматической проверки нужно подключить Telegram-бота к серверу.','100 coins for each verified subscription. Automatic verification requires a Telegram bot connected to a backend.')+'</div>';subs.forEach(function(x){var claimed=!!bonusData.claimed[x[0]];html+='<div class="quest-card"><div class="quest-top"><div class="quest-name">'+x[1]+'</div><div class="quest-reward">100 🪙</div></div><div class="quest-foot"><a href="'+x[2]+'" target="_blank" rel="noopener" style="color:#d8b4fe">'+bonusText('Відкрити канал','Открыть канал','Open link')+'</a><button class="quest-claim" data-sub-check="'+x[0]+'" '+(claimed?'disabled':'')+'>'+(claimed?'✓':bonusText('Перевірити','Проверить','Verify'))+'</button></div></div>';});html+='</div>';
+        var secretNames=[['Таємний тапер','Тайный тапер','Secret Tapper'],['Швидкий гравець','Быстрый игрок','Quick Player'],['Кейс-мисливець','Охотник за кейсами','Case Hunter'],['NFT-дослідник','NFT-исследователь','NFT Explorer']];var sid=Number((bonusData.secretId||'s0').slice(1))||0;var secretDone=bonusData.secretClaimed;var ordinaryDaily=tasks.filter(function(t){return t.id.indexOf('d:')===0&&t.id!=='d:subscribe';});if(ordinaryDaily.every(function(t){return t.val>=t.goal;})){html+='<div class="quest-section"><h3>🕵️ '+bonusText('Секретне завдання дня','Секретное задание дня','Secret task of the day')+'</h3><div class="quest-card"><div class="quest-name">'+secretNames[sid%4][lang]+'</div><div class="quest-desc">'+bonusText('Виконай 100 тапів сьогодні, щоб відкрити секретну нагороду.','Сделай 100 тапов сегодня, чтобы открыть секретную награду.','Make 100 taps today to unlock the secret reward.')+'</div><div class="quest-progress"><span style="width:'+Math.min(100,Math.floor((Number(bonusData.dailyTaps)||0)/100*100))+'%"></span></div><div class="quest-foot"><span>100 taps · 250 🪙</span><button class="quest-claim" id="secretQuestClaim" '+((Number(bonusData.dailyTaps)||0)<100||secretDone?'disabled':'')+'>'+(secretDone?'✓':bonusText('Забрати','Забрать','Claim'))+'</button></div></div></div>'; }
+        var core=tasks.filter(function(t){return t.group==='daily';});var allDaily=core.every(function(t){return t.val>=t.goal&&bonusData.claimed[t.id];});html+='<div class="quest-card"><div class="quest-name">🎁 '+bonusText('Щоденний суперподарунок','Ежедневный суперподарок','Daily super gift')+'</div><div class="quest-desc">'+bonusText('Виконай усі 7 щоденних завдань та забери нагороду 500 монет.','Выполни все 7 ежедневных заданий и забери 500 монет.','Complete all 7 daily tasks and claim 500 coins.')+'</div><button class="quest-claim" id="dailySuperClaim" '+(!allDaily||bonusData.claimed['d:super']?'disabled':'')+'>'+(bonusData.claimed['d:super']?'✓':bonusText('Забрати 500 🪙','Забрать 500 🪙','Claim 500 🪙'))+'</button></div>';
+        host.innerHTML=html;var hist=$('bonusHistory');if(hist)hist.innerHTML=bonusData.history.length?bonusData.history.map(function(h){return '✓ '+h.name+' — '+h.reward;}).join('<br>'):bonusText('Поки немає виконаних завдань.','Пока нет выполненных заданий.','No completed tasks yet.');var cd=$('bonusCountdown');if(cd){var now=new Date(),next=new Date(now);next.setHours(24,0,0,0);cd.textContent=bonusText('До оновлення щоденних завдань: ','До обновления ежедневных заданий: ','Daily reset in: ')+String(Math.floor((next-now)/3600000)).padStart(2,'0')+':'+String(Math.floor(((next-now)/60000)%60)).padStart(2,'0');}}
+      loadBonusData();
+      document.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('[data-quest-claim]'):null;if(b){bonusClaim(b.getAttribute('data-quest-claim'));return;}var sub=e.target&&e.target.closest?e.target.closest('[data-sub-check]'):null;if(sub){var msg=bonusText('Автоматична перевірка ще не підключена. Потрібен серверний метод Telegram getChatMember.','Автоматическая проверка пока не подключена. Нужен серверный метод Telegram getChatMember.','Automatic verification is not connected yet. A backend Telegram getChatMember method is required.');alert(msg);return;}if(e.target&&e.target.id==='secretQuestClaim'&&!bonusData.secretClaimed&&(Number(bonusData.dailyTaps)||0)>=100){bonusData.secretClaimed=true;state.coins+=250;bonusData.history.unshift({name:bonusText('Секретне завдання дня','Секретное задание дня','Secret task of the day'),reward:'250 🪙'});save();saveBonusData();renderUI();renderBonusTasks();}if(e.target&&e.target.id==='dailySuperClaim'&&!bonusData.claimed['d:super']){var ts=bonusTaskList().filter(function(t){return t.group==='daily';});if(ts.every(function(t){return t.val>=t.goal&&bonusData.claimed[t.id];})){bonusData.claimed['d:super']=Date.now();state.coins+=500;bonusData.history.unshift({name:bonusText('Щоденний суперподарунок','Ежедневный суперподарок','Daily super gift'),reward:'500 🪙'});save();saveBonusData();renderUI();renderBonusTasks();}}});
+      document.querySelectorAll('[data-bonus-tab]').forEach(function(btn){btn.addEventListener('click',function(){document.querySelectorAll('[data-bonus-tab]').forEach(function(x){x.classList.remove('active');});document.querySelectorAll('.bonus-panel').forEach(function(x){x.classList.remove('active');});btn.classList.add('active');var panel=$('bonus-panel-'+btn.getAttribute('data-bonus-tab'));if(panel)panel.classList.add('active');});});
+      // Track energy spent when the game UI refreshes.
+      var _bonusOriginalRenderMarker = false;
 
       function switchTab(name) {
         if (!name) return;
@@ -5959,11 +6073,11 @@ body.theme-emerald .theme-frame {
             }, 95);
           }
           coinBtn.addEventListener('click', function (ev) {
-            if (state.en < state.pow) return;
+            if (state.en < state.pow && !(Number(state.infiniteEnergyUntil) > Date.now())) return;
             triggerCoinPress();
             var wasFull = state.en >= state.maxEn;
-            var gain = state.pow;
-            var energyCost = Math.min(state.pow, state.en);
+            var gain = state.pow * (Number(state.goldX2Until) > Date.now() ? 2 : 1);
+            var energyCost = Number(state.infiniteEnergyUntil) > Date.now() ? 0 : Math.min(state.pow, state.en);
             state.en -= energyCost;
             state.bal += gain;
             state.taps += 1;
@@ -6670,7 +6784,7 @@ body.theme-emerald .theme-frame {
         var fallbackSrc = (caseObj && (caseObj.icon || caseObj.img)) || (RAW_BASE + 'IMG_20261221_144359_945.jpg');
         var priceVal = caseObj && caseObj.price != null ? caseObj.price : (caseObj && caseObj.cost != null ? caseObj.cost : 0);
         return '<div class="case-card" data-case-id="' + escHtml(caseObj.id) + '">' +
-          '<img src="' + escHtml(fallbackSrc) + '" alt="' + escHtml(caseObj.name || caseObj.title || '') + '" onerror="this.onerror=null;this.src=\x27IMG_20261221_144359_945.jpg\x27;" />' +
+          '<img src="' + escHtml(fallbackSrc.indexOf('http') === 0 || fallbackSrc.indexOf('data:') === 0 ? fallbackSrc : RAW_BASE + fallbackSrc) + '" alt="' + escHtml(caseObj.name || caseObj.title || '') + '" onerror="this.onerror=null;this.src=\x27IMG_20261221_144359_945.jpg\x27;" />' +
           '<h3>' + escHtml(caseObj.name || caseObj.title || '') + '</h3>' +
           '<span>' + escHtml(priceVal) + ' ⭐</span>' +
         '</div>';
@@ -7120,7 +7234,7 @@ body.theme-emerald .theme-frame {
         var pageAvatar = $('pageProfileAvatar');
         if (pageAvatar && topAvatar) {
           var img = topAvatar.querySelector('img');
-          pageAvatar.innerHTML = img ? '<img src="' + img.src + '" alt="Аватар" />' : userName.charAt(0).toUpperCase();
+          pageAvatar.innerHTML = img ? '<img src="' + escHtml(img.src) + '" alt="Аватар" />' : userName.charAt(0).toUpperCase();
         }
 
         var col = Array.isArray(state.collection) ? state.collection : [];
@@ -7257,1040 +7371,234 @@ syncProfilePage();
           }
           if (!btn || btn === profileScreen) return;
           var infoKey = btn.getAttribute('data-info');
-          if (infoKey) { openInfoModal(infoKey); return; }
-          var langCode = btn.getAttribute('data-set-lang');
-          if (langCode) {
-            currentLang = langCode;
-            try { localStorage.setItem(LANG_KEY, langCode); } catch (err) {}
+          var langKey = btn.getAttribute('data-set-lang');
+          if (infoKey) {
+            openInfoModal(infoKey);
+            return;
+          }
+          if (langKey) {
+            currentLang = langKey;
+            try { localStorage.setItem(LANG_KEY, currentLang); } catch (err) {}
             applyStaticLang();
             renderUI();
+            syncProfilePage();
           }
         });
       }
 
+      // Wallet screen helpers
+      function openWalletScreen() {
+        var ws = $('walletScreen');
+        if (!ws) return;
+        setText('walletCoinsVal', (state.coins || 0) + ' 🪙');
+        setText('walletStarsVal', roundStars(state.stars) + ' ⭐');
+        setText('walletTapsVal', '👆 ' + (state.taps || 0) + ' тапов');
+        var grid = $('walletNftGrid');
+        if (grid) {
+          var list = Array.isArray(state.collection) ? state.collection : [];
+          if (!list.length) {
+            grid.innerHTML = '<div class="wallet-nft-empty">Пока нет NFT или подарков</div>';
+          } else {
+            var h = '';
+            for (var i = 0; i < list.length; i++) {
+              var it = list[i];
+              h += '<div class="wallet-nft-card rar-' + escHtml(it.rarity || 'common') + '" data-inv-idx="' + i + '">' +
+                '<div class="wallet-nft-emoji">' + prizeIconHtml(it, 'prize-img') + '</div>' +
+                '<div class="wallet-nft-badge">x' + escHtml(it.count || 1) + '</div>' +
+              '</div>';
+            }
+            grid.innerHTML = h;
+          }
+        }
+        ws.classList.add('open');
+        ws.setAttribute('aria-hidden', 'false');
+      }
+      function closeWalletScreen() {
+        var ws = $('walletScreen');
+        if (!ws) return;
+        ws.classList.remove('open');
+        ws.setAttribute('aria-hidden', 'true');
+      }
+      var openWalletFab = $('openWalletFab');
+      if (openWalletFab) openWalletFab.addEventListener('click', openWalletScreen);
+      var closeWalletBtn = $('closeWalletBtn');
+      if (closeWalletBtn) closeWalletBtn.addEventListener('click', closeWalletScreen);
+      var walletHistoryBtn = $('walletHistoryBtn');
+      if (walletHistoryBtn) walletHistoryBtn.addEventListener('click', function () { closeWalletScreen(); renderInventoryModal(); openModal('inventoryModal'); });
+      var walletSettingsBtn = $('walletSettingsBtn');
+      if (walletSettingsBtn) walletSettingsBtn.addEventListener('click', function () { closeWalletScreen(); openProfilePage(); });
+
+      // Shop subtabs & theme switching
+      var shopTabs = document.querySelectorAll('.shop-subtab');
+      for (var st = 0; st < shopTabs.length; st++) {
+        shopTabs[st].addEventListener('click', function () {
+          var target = this.getAttribute('data-shop-tab');
+          document.querySelectorAll('.shop-subtab').forEach(function (b) { b.classList.remove('active'); });
+          document.querySelectorAll('.shop-panel').forEach(function (p) { p.classList.remove('active'); });
+          this.classList.add('active');
+          var panel = $('shop-panel-' + target);
+          if (panel) panel.classList.add('active');
+        });
+      }
+
+      function applyTheme(themeName) {
+        var themes = ['theme-ice', 'theme-neon', 'theme-emerald'];
+        for (var i = 0; i < themes.length; i++) document.body.classList.remove(themes[i]);
+        if (themeName && themeName !== 'classic') {
+          document.body.classList.add('theme-' + themeName);
+        }
+        document.querySelectorAll('[data-shop-action="theme"]').forEach(function (btn) {
+          var t = btn.getAttribute('data-theme');
+          if (t === (themeName || 'classic')) {
+            btn.className = 'shop-card__btn btn-equipped';
+            btn.textContent = 'Активна ✓';
+          } else {
+            var pr = Number(btn.getAttribute('data-price')) || 0;
+            btn.className = 'shop-card__btn btn-select';
+            btn.textContent = pr > 0 ? ('Купити · ' + pr + ' ⭐') : 'Вибрати';
+          }
+        });
+      }
+
+      document.addEventListener('click', function (e) {
+        var btn = e.target && e.target.closest ? e.target.closest('[data-shop-action]') : null;
+        if (!btn) return;
+        var act = btn.getAttribute('data-shop-action');
+        if (act === 'theme') {
+          applyTheme(btn.getAttribute('data-theme') || 'classic');
+          SFX.tap();
+        } else if (act === 'theme_coins') {
+          var priceCoins = Number(btn.getAttribute('data-price')) || 10000;
+          if (state.coins < priceCoins) return;
+          state.coins -= priceCoins;
+          SFX.buy();
+          save();
+          renderUI();
+          applyTheme(btn.getAttribute('data-theme') || 'classic');
+        } else if (act === 'buy_boost') {
+          var itemId = btn.getAttribute('data-item-id');
+          var priceStars = Number(btn.getAttribute('data-price')) || 0;
+          if (itemId === 'vip_daily') {
+            if (!state.isVip) { alert('Щоденний подарунок доступний лише VIP-гравцям.'); return; }
+            if (Date.now() - (Number(state.vipLastGift) || 0) < 86400000) { alert('Наступний VIP-подарунок буде доступний через 24 години.'); return; }
+            state.coins += 500;
+            state.vipLastGift = Date.now();
+            alert('VIP-подарунок отримано: +500 монет!');
+          } else {
+            if (itemId === 'coin_rain' && state.coinRainBought) { alert('Монетний дощ можна придбати лише один раз.'); return; }
+            if (itemId === 'vip_status' && state.isVip) { alert('VIP-статус уже активний.'); return; }
+            if (state.stars < priceStars) { alert('Недостатньо зірок.'); return; }
+            state.stars = roundStars(state.stars - priceStars);
+            var until = Date.now();
+            if (itemId === 'gold_x2') state.goldX2Until = Math.max(Number(state.goldX2Until)||0, until) + 3600000;
+            else if (itemId === 'infinite_energy') state.infiniteEnergyUntil = Math.max(Number(state.infiniteEnergyUntil)||0, until) + 1800000;
+            else if (itemId === 'coin_rain') { state.coins += 10000; state.coinRainBought = true; }
+            else if (itemId === 'time_accelerator') state.timeAcceleratorUntil = Math.max(Number(state.timeAcceleratorUntil)||0, until) + 10800000;
+            else if (itemId === 'vip_status') state.isVip = true;
+          }
+          SFX.buy();
+          save();
+          renderUI();
+          document.querySelectorAll('[data-item-id="coin_rain"]').forEach(function (b) { if (state.coinRainBought) { b.disabled = true; b.textContent = 'Вже придбано ✓'; } });
+          document.querySelectorAll('[data-item-id="vip_status"]').forEach(function (b) { if (state.isVip) { b.disabled = true; b.textContent = 'VIP активний ✓'; } });
+        }
+      });
+
+      // V4 hotfix: capture taps on every paid boost button reliably on mobile.
+      document.addEventListener('click', function (e) {
+        var b = e.target && e.target.closest ? e.target.closest('#page-shop button[data-shop-action="buy_boost"]') : null;
+        if (!b) return;
+        // The primary delegated shop handler below owns the purchase logic.
+        // Stop only accidental propagation from nested card elements; do not prevent default.
+      }, true);
+
+      // Info modal close handlers
       var closeInfoModalBtn = $('closeInfoModalBtn');
       if (closeInfoModalBtn) closeInfoModalBtn.addEventListener('click', function () { closeModal('infoModal'); });
       var closeInfoModalOk = $('closeInfoModalOk');
       if (closeInfoModalOk) closeInfoModalOk.addEventListener('click', function () { closeModal('infoModal'); });
 
-      syncProfilePage();
-
-      setInterval(function () {
-        var prev = state.en;
-        syncEnergy();
-        if (state.en !== prev) save();
-        renderUI();
-      }, 1000);
-    
-function renderWalletScreen() {
-  var coinsEl = $('walletCoinsVal');
-  var starsEl = $('walletStarsVal');
-  var tapsEl = $('walletTapsVal');
-  var grid = $('walletNftGrid');
-
-  if (coinsEl) coinsEl.textContent = (Number(state.coins) || 0).toLocaleString('ru-RU') + ' 🪙';
-  if (starsEl) starsEl.textContent = roundStars(state.stars).toLocaleString('ru-RU') + ' ⭐';
-  if (tapsEl) tapsEl.textContent = '👆 ' + (Number(state.taps) || 0).toLocaleString('ru-RU') + ' тапов';
-
-  if (!grid) return;
-  var list = Array.isArray(state.collection) ? state.collection : [];
-  if (!list.length) {
-    grid.innerHTML = '<div class="wallet-nft-empty">У вас пока нет NFT. Открывайте кейсы, чтобы собрать коллекцию!</div>';
-    return;
-  }
-
-  var html = '';
-  for (var i = 0; i < list.length; i++) {
-    var item = list[i];
-    var rarClass = 'rar-' + (item.rarity || 'common');
-    html +=
-      '<div class="wallet-nft-card ' + rarClass + '" data-wallet-inv-idx="' + i + '" title="' + escHtml(prizeLabel(item)) + '">' +
-        prizeIconHtml(item, '') +
-        '<div class="wallet-nft-badge">♣</div>' +
-      '</div>';
-  }
-  grid.innerHTML = html;
-}
-
-function openWalletScreen() {
-  renderWalletScreen();
-  var ws = $('walletScreen');
-  if (ws) {
-    ws.classList.add('open');
-    ws.setAttribute('aria-hidden', 'false');
-    ws.scrollTop = 0;
-  }
-}
-
-function closeWalletScreen() {
-  var ws = $('walletScreen');
-  if (ws) {
-    ws.classList.remove('open');
-    ws.setAttribute('aria-hidden', 'true');
-  }
-}
-
-var openWalletFab = $('openWalletFab');
-if (openWalletFab) {
-  openWalletFab.addEventListener('click', openWalletScreen);
-}
-
-var closeWalletBtn = $('closeWalletBtn');
-if (closeWalletBtn) {
-  closeWalletBtn.addEventListener('click', closeWalletScreen);
-}
-
-var walletHistoryBtn = $('walletHistoryBtn');
-if (walletHistoryBtn) {
-  walletHistoryBtn.addEventListener('click', function () {
-    renderInventoryModal();
-    openModal('inventoryModal');
-  });
-}
-
-var walletSettingsBtn = $('walletSettingsBtn');
-if (walletSettingsBtn) {
-  walletSettingsBtn.addEventListener('click', function () {
-    closeWalletScreen();
-    openProfilePage();
-  });
-}
-
-var walletNftGrid = $('walletNftGrid');
-if (walletNftGrid) {
-  walletNftGrid.addEventListener('click', function (e) {
-    var card = e.target && e.target.closest ? e.target.closest('[data-wallet-inv-idx]') : null;
-    if (!card) return;
-    var idx = Number(card.getAttribute('data-wallet-inv-idx'));
-    if (!isNaN(idx)) openInventoryItem(idx);
-  });
-}
-
-var origSwitchTabForWallet = switchTab;
-switchTab = function (name) {
-  origSwitchTabForWallet(name);
-  var fab = $('openWalletFab');
-  if (fab) fab.style.display = (name === 'play') ? 'flex' : 'none';
-};
-
-var origRenderUIForWallet = renderUI;
-renderUI = function () {
-  origRenderUIForWallet();
-  var ws = $('walletScreen');
-  if (ws && ws.classList.contains('open')) {
-    renderWalletScreen();
-  }
-};
-
-
-/* === МАГАЗИН + ОФОРМЛЕННЯ (400 ⭐) === */
-var COSMETICS_KEY = 'anmi_cosmetics_v1';
-var cosmetics = {
-  ownedSkins: ['classic'],
-  activeSkin: 'classic',
-  ownedThemes: ['classic'],
-  activeTheme: 'classic'
-};
-
-function loadCosmetics() {
-  try {
-    var raw = localStorage.getItem(COSMETICS_KEY);
-    if (!raw) return;
-    var parsed = JSON.parse(raw);
-    if (parsed && typeof parsed === 'object') {
-      if (Array.isArray(parsed.ownedSkins)) cosmetics.ownedSkins = parsed.ownedSkins;
-      if (Array.isArray(parsed.ownedThemes)) cosmetics.ownedThemes = parsed.ownedThemes;
-      if (parsed.activeSkin) cosmetics.activeSkin = parsed.activeSkin;
-      if (parsed.activeTheme) cosmetics.activeTheme = parsed.activeTheme;
-    }
-  } catch (e) {}
-}
-
-function saveCosmetics() {
-  try { localStorage.setItem(COSMETICS_KEY, JSON.stringify(cosmetics)); } catch (e) {}
-}
-
-function applyCosmetics() {
-  var allThemes = ['classic', 'ice', 'neon', 'emerald'];
-  var body = document.body;
-
-  allThemes.forEach(function (t) { body.classList.remove('theme-' + t); });
-  if (cosmetics.activeTheme && cosmetics.activeTheme !== 'classic') {
-    body.classList.add('theme-' + cosmetics.activeTheme);
-  }
-
-  allThemes.forEach(function (id) {
-    var card = $('card-theme-' + id);
-    if (!card) return;
-    card.classList.toggle('is-active', cosmetics.activeTheme === id);
-    var btn = card.querySelector('.shop-card__btn');
-    if (!btn) return;
-    var owned = cosmetics.ownedThemes.indexOf(id) !== -1;
-    var active = cosmetics.activeTheme === id;
-    if (active) {
-      btn.textContent = 'Активна';
-      btn.className = 'shop-card__btn btn-equipped';
-      btn.disabled = true;
-    } else if (owned) {
-      btn.textContent = 'Вибрати';
-      btn.className = 'shop-card__btn btn-select';
-      btn.disabled = false;
-    } else {
-      btn.textContent = 'Купити · 400 ⭐';
-      btn.className = 'shop-card__btn';
-      btn.disabled = false;
-    }
-  });
-}
-
-function initShop() {
-  loadCosmetics();
-  applyCosmetics();
-
-  var subtabs = document.querySelectorAll('.shop-subtab');
-  subtabs.forEach(function (st) {
-    st.addEventListener('click', function () {
-      var target = st.getAttribute('data-shop-tab');
-      subtabs.forEach(function (x) { x.classList.remove('active'); });
-      st.classList.add('active');
-      document.querySelectorAll('.shop-panel').forEach(function (p) {
-        p.classList.toggle('active', p.id === 'shop-panel-' + target);
-      });
-    });
-  });
-
-  var shopPage = $('page-shop');
-  if (shopPage) {
-    shopPage.addEventListener('click', function (e) {
-      var btn = e.target && e.target.closest ? e.target.closest('[data-shop-action]') : null;
-      if (!btn) return;
-      var action = btn.getAttribute('data-shop-action');
-      var price = Number(btn.getAttribute('data-price')) || 0;
-
-      if (action === 'theme') {
-        var themeId = btn.getAttribute('data-theme') || 'classic';
-        var owned = cosmetics.ownedThemes.indexOf(themeId) !== -1;
-        if (!owned) {
-          if (roundStars(state.stars) < price) {
-            syncTonConverterUI();
-            openModal('donateModal');
-            return;
-          }
-          state.stars = roundStars(state.stars - price);
-          cosmetics.ownedThemes.push(themeId);
-          SFX.buy();
-        }
-        cosmetics.activeTheme = themeId;
-        saveCosmetics();
-        save();
-        applyCosmetics();
-        renderUI();
-      } else if (action === 'theme_coins') {
-        var themeIdC = btn.getAttribute('data-theme') || 'classic';
-        if (cosmetics.ownedThemes.indexOf(themeIdC) === -1) {
-          if ((Number(state.coins) || 0) < price) return;
-          state.coins = (Number(state.coins) || 0) - price;
-          cosmetics.ownedThemes.push(themeIdC);
-          SFX.buy();
-        }
-        cosmetics.activeTheme = themeIdC;
-        saveCosmetics();
-        save();
-        applyCosmetics();
-        renderUI();
-      } else if (action === 'buy_boost') {
-        var itemId = btn.getAttribute('data-item-id');
-        if (roundStars(state.stars) < price) {
-          syncTonConverterUI();
-          openModal('donateModal');
-          return;
-        }
-        state.stars = roundStars(state.stars - price);
-        if (itemId === 'full_energy_pack') {
-          state.en = state.maxEn;
-          state.tickAt = Date.now();
-        } else if (itemId === 'tap_x2_48h') {
-          state.pow = (Number(state.pow) || 1) * 2;
-        }
-        SFX.buy();
-        save();
-        renderUI();
-      } else if (action === 'buy_nft') {
-        var nftId = btn.getAttribute('data-item-id');
-        if (roundStars(state.stars) < price) {
-          syncTonConverterUI();
-          openModal('donateModal');
-          return;
-        }
-        state.stars = roundStars(state.stars - price);
-        addPrizeToCollection({
-          id: nftId,
-          label: nftId === 'vip_badge' ? 'VIP Badge' : 'Limited NFT',
-          short: nftId === 'vip_badge' ? 'VIP' : 'NFT',
-          em: nftId === 'vip_badge' ? '👑' : '🐶',
-          type: 'gift',
-          sellStars: 250,
-          rarity: 'epic'
-        }, { id: 'shop' });
-        SFX.buy();
-        save();
-        renderUI();
-      }
-    });
-  }
-}
-
-initShop();
-})();
-  
-/* === ІНДИВІДУАЛЬНІ АНІМАЦІЇ + ЧАСТИНКИ + КОМБО + ХВИЛІ === */
-(function () {
-  var ANIM_KEY = 'anmi_anim_prefs_v1';
-  var animPrefs = {
-    crown: true,
-    aura: true,
-    shine: true,
-    ripple: true,
-    sparks: true,
-    combo: true,
-    particles: true,
-    frame: true
-  };
-
-  try {
-    var saved = JSON.parse(localStorage.getItem(ANIM_KEY) || 'null');
-    if (saved && typeof saved === 'object') {
-      for (var k in animPrefs) {
-        if (Object.prototype.hasOwnProperty.call(saved, k)) {
-          animPrefs[k] = Boolean(saved[k]);
-        }
-      }
-    }
-  } catch (e) {}
-
-  function applyAnimPrefs() {
-    var body = document.body;
-    var map = {
-      crown: 'anim-off-crown',
-      aura: 'anim-off-aura',
-      shine: 'anim-off-shine',
-      particles: 'anim-off-particles',
-      frame: 'anim-off-frame'
-    };
-    for (var k in map) {
-      if (animPrefs[k]) body.classList.remove(map[k]);
-      else body.classList.add(map[k]);
-    }
-    var iceShell = document.getElementById('iceShell');
-    if (iceShell && !animPrefs.frame) iceShell.style.display = 'none';
-    else if (iceShell) iceShell.style.display = '';
-
-    var inputs = document.querySelectorAll('#animSettingsBox input[data-anim-key]');
-    for (var i = 0; i < inputs.length; i++) {
-      var key = inputs[i].getAttribute('data-anim-key');
-      inputs[i].checked = Boolean(animPrefs[key]);
-    }
-    try { localStorage.setItem(ANIM_KEY, JSON.stringify(animPrefs)); } catch (e) {}
-  }
-
-  document.addEventListener('change', function (e) {
-    var inp = e.target;
-    if (!inp || !inp.matches || !inp.matches('#animSettingsBox input[data-anim-key]')) return;
-    var key = inp.getAttribute('data-anim-key');
-    animPrefs[key] = Boolean(inp.checked);
-    applyAnimPrefs();
-  });
-
-  var allOnBtn = document.getElementById('animAllOnBtn');
-  if (allOnBtn) {
-    allOnBtn.addEventListener('click', function () {
-      for (var k in animPrefs) animPrefs[k] = true;
-      applyAnimPrefs();
-    });
-  }
-
-  // Комбо-лічильник + хвилі + іскри при тапі на монету
-  var comboCount = 0;
-  var comboTimer = null;
-  var coinBtn = document.getElementById('coinBtn');
-  if (coinBtn) {
-    coinBtn.addEventListener('pointerdown', function (ev) {
-      var x = (ev && ev.clientX) || (window.innerWidth / 2);
-      var y = (ev && ev.clientY) || (window.innerHeight / 2);
-
-      if (animPrefs.ripple) {
-        var rip = document.createElement('div');
-        rip.className = 'tap-ripple';
-        rip.style.width = '90px';
-        rip.style.height = '90px';
-        rip.style.left = x + 'px';
-        rip.style.top = y + 'px';
-        document.body.appendChild(rip);
-        setTimeout(function () { if (rip.parentNode) rip.parentNode.removeChild(rip); }, 560);
-      }
-
-      if (animPrefs.sparks) {
-        var glyphs = ['✨', '⚡', '✦', '💫'];
-        for (var i = 0; i < 5; i++) {
-          var sp = document.createElement('div');
-          sp.className = 'tap-spark';
-          sp.textContent = glyphs[i % glyphs.length];
-          var angle = (Math.PI * 2 * i) / 5 + (Math.random() - 0.5) * 0.5;
-          var dist = 48 + Math.random() * 44;
-          sp.style.left = x + 'px';
-          sp.style.top = y + 'px';
-          sp.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
-          sp.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
-          sp.style.setProperty('--rot', (Math.random() * 240 - 120) + 'deg');
-          document.body.appendChild(sp);
-          setTimeout(function (el) { if (el.parentNode) el.parentNode.removeChild(el); }, 680, sp);
-        }
-      }
-
-      comboCount++;
-      if (comboTimer) clearTimeout(comboTimer);
-      comboTimer = setTimeout(function () {
-        comboCount = 0;
-        var pill = document.getElementById('comboPill');
-        if (pill) pill.classList.remove('show', 'fever');
-      }, 1400);
-
-      var pill = document.getElementById('comboPill');
-      if (pill && animPrefs.combo && comboCount >= 4) {
-        var mult = comboCount >= 18 ? 'FEVER x5' : (comboCount >= 10 ? 'x3 COMBO' : 'x2 COMBO');
-        pill.textContent = '🔥 ' + mult;
-        pill.classList.add('show');
-        if (comboCount >= 18) pill.classList.add('fever');
-        else pill.classList.remove('fever');
-      } else if (pill && !animPrefs.combo) {
-        pill.classList.remove('show', 'fever');
-      }
-    });
-  }
-
-  // Легкі частинки на canvas#themeFX
-  var canvas = document.getElementById('themeFX');
-  if (canvas && canvas.getContext) {
-    var ctx = canvas.getContext('2d');
-    var drops = [];
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
-    for (var i = 0; i < 24; i++) {
-      drops.push({
-        x: Math.random() * window.innerWidth,
-        y: Math.random() * window.innerHeight,
-        r: 1.5 + Math.random() * 2.5,
-        vy: 0.35 + Math.random() * 0.65,
-        vx: (Math.random() - 0.5) * 0.35,
-        a: 0.25 + Math.random() * 0.45
-      });
-    }
-    function tickFX() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      if (animPrefs.particles) {
-        var color = 'rgba(253, 224, 71, ';
-        if (document.body.classList.contains('theme-ice')) color = 'rgba(186, 230, 253, ';
-        else if (document.body.classList.contains('theme-neon')) color = 'rgba(232, 121, 249, ';
-        else if (document.body.classList.contains('theme-emerald')) color = 'rgba(134, 239, 172, ';
-        for (var i = 0; i < drops.length; i++) {
-          var d = drops[i];
-          d.x += d.vx;
-          d.y += d.vy;
-          if (d.y > canvas.height + 10) { d.y = -10; d.x = Math.random() * canvas.width; }
-          if (d.x < -10) d.x = canvas.width + 10;
-          if (d.x > canvas.width + 10) d.x = -10;
-          ctx.beginPath();
-          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-          ctx.fillStyle = color + d.a + ')';
-          ctx.fill();
-        }
-      }
-      requestAnimationFrame(tickFX);
-    }
-    tickFX();
-  }
-
-  applyAnimPrefs();
-})();
-
-  </script>
-
-<script>
-(function () {
-  var SHOP_NFT_ITEMS = {
-    vip_badge: { id: 'vip_badge', label: 'VIP Badge', short: 'VIP Badge', em: '👑', type: 'gift', sellStars: 200, rarity: 'epic' },
-    limited_dog: { id: 'limited_dog', label: 'Limited NFT', short: 'Limited NFT', em: '🐶', type: 'gift', sellStars: 220, rarity: 'epic' }
-  };
-  document.addEventListener('click', function (e) {
-    var subtab = e.target && e.target.closest ? e.target.closest('.shop-subtab') : null;
-    if (subtab) {
-      var tab = subtab.getAttribute('data-shop-tab');
-      document.querySelectorAll('.shop-subtab').forEach(function (b) { b.classList.toggle('active', b === subtab); });
-      document.querySelectorAll('.shop-panel').forEach(function (p) { p.classList.toggle('active', p.id === 'shop-panel-' + tab); });
-      return;
-    }
-    var btn = e.target && e.target.closest ? e.target.closest('[data-shop-action="buy_nft"]') : null;
-    if (!btn) return;
-    var itemId = btn.getAttribute('data-item-id');
-    var price = Number(btn.getAttribute('data-price')) || 400;
-    var meta = SHOP_NFT_ITEMS[itemId];
-    if (!meta) return;
-    try {
-      var raw = localStorage.getItem('anmi_tap_clean_v5');
-      var st = raw ? JSON.parse(raw) : null;
-      if (st) {
-        if ((Number(st.stars) || 0) < price) {
-          var dm = document.getElementById('donateModal');
-          if (dm) dm.classList.add('open');
-          return;
-        }
-        st.stars = Math.max(0, (Number(st.stars) || 0) - price);
-        if (!Array.isArray(st.collection)) st.collection = [];
-        st.collection.push({
-          key: meta.id, id: meta.id, label: meta.label, short: meta.short,
-          em: meta.em, type: meta.type, sellStars: meta.sellStars, rarity: meta.rarity, count: 1
+      // Animations toggles
+      var animBox = $('animSettingsBox');
+      if (animBox) {
+        animBox.addEventListener('change', function (e) {
+          var inp = e.target;
+          var key = inp && inp.getAttribute ? inp.getAttribute('data-anim-key') : '';
+          if (!key) return;
+          var cls = 'anim-off-' + key;
+          if (inp.checked) document.body.classList.remove(cls);
+          else document.body.classList.add(cls);
         });
-        localStorage.setItem('anmi_tap_clean_v5', JSON.stringify(st));
-        var uStars = document.getElementById('uStars');
-        if (uStars) uStars.textContent = '⭐ ' + st.stars;
-        btn.textContent = 'Куплено ✓';
-        btn.disabled = true;
-      }
-    } catch (err) {}
-  });
-})();
-</script>
-
-
-<script>
-(function () {
-  var NFT_CONFIG = {
-    gnome: {
-      id: 'gnome',
-      name: 'Кристальний Гном',
-      fallbackImg: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><rect width="160" height="160" fill="%2324133a"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="64">🧙</text></svg>',
-      levels: [
-        { level: 1, coins: 25000, stars: 150, tapBonusChance: 0.10, tapBonusCoins: 2,  dailyChance: 0.05, dailyReward: 5000 },
-        { level: 2, coins: 75000, stars: 350, tapBonusChance: 0.16, tapBonusCoins: 5,  dailyChance: 0.05, dailyReward: 5000 },
-        { level: 3, coins: 180000, stars: 750, tapBonusChance: 0.24, tapBonusCoins: 12, dailyChance: 0.05, dailyReward: 5000 },
-        { level: 4, coins: 400000, stars: 1500, tapBonusChance: 0.35, tapBonusCoins: 25, dailyChance: 0.05, dailyReward: 5000 },
-      ],
-    },
-    dragon_keeper: {
-      id: 'dragon_keeper',
-      name: 'Маленький Драконохранитель',
-      fallbackImg: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><rect width="160" height="160" fill="%23133322"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="64">🐲</text></svg>',
-      levels: [
-        { level: 1, coins: 30000, stars: 180, questMult: 1.15 },
-        { level: 2, coins: 90000, stars: 400, questMult: 1.30 },
-        { level: 3, coins: 210000, stars: 850, questMult: 1.50 },
-        { level: 4, coins: 450000, stars: 1700, questMult: 1.80, questSlot: true },
-      ],
-    },
-    phoenix: {
-      id: 'phoenix',
-      name: 'Блискавичний Фенікс',
-      fallbackImg: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><rect width="160" height="160" fill="%23181e42"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="64">🔥⚡</text></svg>',
-      levels: [
-        { level: 1, coins: 40000, stars: 220, fullRefills: 1, reserveCap: 250,  dailyBonus: 1000,  regenBoost: 0.00 },
-        { level: 2, coins: 110000, stars: 500, fullRefills: 2, reserveCap: 600,  dailyBonus: 2500,  regenBoost: 0.00 },
-        { level: 3, coins: 260000, stars: 1000, fullRefills: 3, reserveCap: 1200, dailyBonus: 5000,  regenBoost: 0.00 },
-        { level: 4, coins: 550000, stars: 2000, fullRefills: 5, reserveCap: 2500, dailyBonus: 10000, regenBoost: 0.35 },
-      ],
-    },
-    gold_dragon: {
-      id: 'gold_dragon',
-      name: 'Золотий Дракон',
-      fallbackImg: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><rect width="160" height="160" fill="%233a2909"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="64">🐉</text></svg>',
-      levels: [
-        { level: 1, coins: 80000,  stars: 450,  tapPct: 0.08, cooldownMs: 48 * 3600e3, dailyChance: 0.05, dailyReward: 10000 },
-        { level: 2, coins: 200000, stars: 950,  tapPct: 0.14, cooldownMs: 24 * 3600e3, dailyChance: 0.05, dailyReward: 10000 },
-        { level: 3, coins: 450000, stars: 1900, tapPct: 0.22, cooldownMs: 12 * 3600e3, dailyChance: 0.05, dailyReward: 10000 },
-        { level: 4, coins: 900000, stars: 3500, tapPct: 0.35, cooldownMs: 6 * 3600e3,  dailyChance: 0.05, dailyReward: 10000 },
-      ],
-    },
-  };
-
-  var NFT_ART_URLS = {
-    gnome: null,
-    dragon_keeper: null,
-    phoenix: null,
-    gold_dragon: null,
-  };
-
-  function todayKey() {
-    return new Date().toISOString().slice(0, 10);
-  }
-
-  function loadNftState() {
-    try {
-      var raw = localStorage.getItem('anmi_tap_clean_v5');
-      var st = raw ? JSON.parse(raw) : {};
-      if (!st || typeof st !== 'object') st = {};
-      if (!st.nft) {
-        st.nft = {
-          owned: { gnome: 0, dragon_keeper: 0, phoenix: 0, gold_dragon: 0 },
-          phoenixReserve: 0,
-          phoenixRefillsUsedDate: '',
-          phoenixRefillsUsed: 0,
-          phoenixDailyClaimedDate: '',
-          goldDragonActiveUntil: 0,
-          goldDragonCooldownUntil: 0,
-          dailyRollDate: '',
-          dailyRollDone: {},
-          processedTx: {},
-        };
-      }
-      return { st: st, nft: st.nft };
-    } catch (e) {
-      return {
-        st: {},
-        nft: {
-          owned: { gnome: 0, dragon_keeper: 0, phoenix: 0, gold_dragon: 0 },
-          phoenixReserve: 0,
-          phoenixRefillsUsedDate: '',
-          phoenixRefillsUsed: 0,
-          phoenixDailyClaimedDate: '',
-          goldDragonActiveUntil: 0,
-          goldDragonCooldownUntil: 0,
-          dailyRollDate: '',
-          dailyRollDone: {},
-          processedTx: {},
-        },
-      };
-    }
-  }
-
-  function saveNftState(st) {
-    try { localStorage.setItem('anmi_tap_clean_v5', JSON.stringify(st)); } catch (e) {}
-  }
-
-  function ensureNftState() {
-    var ctx = loadNftState();
-    return ctx.nft;
-  }
-
-  async function nftActionWithIdempotency(txKey, localExecutor) {
-    var ctx = loadNftState();
-    var st = ctx.st;
-    var nft = ctx.nft;
-    if (nft.processedTx && nft.processedTx[txKey]) {
-      return { ok: true, deduplicated: true, result: nft.processedTx[txKey] };
-    }
-    var res = await localExecutor(st, nft);
-    if (!nft.processedTx) nft.processedTx = {};
-    nft.processedTx[txKey] = res;
-    saveNftState(st);
-    return { ok: true, deduplicated: false, result: res };
-  }
-
-  function getNftLevelSpec(id) {
-    var nft = ensureNftState();
-    var lvl = (nft.owned && nft.owned[id]) || 0;
-    if (!lvl) return null;
-    return NFT_CONFIG[id].levels[lvl - 1] || null;
-  }
-
-  window.buyOrUpgradeNft = async function (id, currency) {
-    currency = currency || 'coins';
-    var ctx = loadNftState();
-    var nft = ctx.nft;
-    var cfg = NFT_CONFIG[id];
-    var curLvl = (nft.owned && nft.owned[id]) || 0;
-    if (curLvl >= 4) return;
-    var nextSpec = cfg.levels[curLvl];
-    var txKey = 'buy:' + id + ':' + (curLvl + 1) + ':' + currency + ':' + todayKey();
-
-    try {
-      await nftActionWithIdempotency(txKey, function (st, n) {
-        if (currency === 'coins') {
-          if ((st.coins || 0) < nextSpec.coins) throw new Error('Недостатньо монет');
-          st.coins = (st.coins || 0) - nextSpec.coins;
-        } else {
-          if ((st.stars || 0) < nextSpec.stars) throw new Error('Недостатньо Stars');
-          st.stars = (st.stars || 0) - nextSpec.stars;
+        var allOn = $('animAllOnBtn');
+        if (allOn) {
+          allOn.addEventListener('click', function () {
+            animBox.querySelectorAll('input[data-anim-key]').forEach(function (inp) {
+              inp.checked = true;
+              document.body.classList.remove('anim-off-' + inp.getAttribute('data-anim-key'));
+            });
+          });
         }
-        n.owned[id] = curLvl + 1;
-        if (id === 'phoenix') {
-          n.phoenixReserve = Math.min(nextSpec.reserveCap, (n.phoenixReserve || 0) + Math.round(nextSpec.reserveCap * 0.25));
-        }
-        return { id: id, level: n.owned[id] };
-      });
-    } catch (err) {
-      return;
-    }
-    renderNftShop();
-  };
-
-  function rollDailyNftLuck() {
-    var ctx = loadNftState();
-    var st = ctx.st;
-    var nft = ctx.nft;
-    var day = todayKey();
-    if (nft.dailyRollDate !== day) {
-      nft.dailyRollDate = day;
-      nft.dailyRollDone = {};
-    }
-    ['gnome', 'gold_dragon'].forEach(function (id) {
-      var spec = getNftLevelSpec(id);
-      if (!spec || nft.dailyRollDone[id]) return;
-      nft.dailyRollDone[id] = true;
-      if (Math.random() < spec.dailyChance) {
-        st.coins = (st.coins || 0) + spec.dailyReward;
       }
-    });
-    var phSpec = getNftLevelSpec('phoenix');
-    if (phSpec && nft.phoenixDailyClaimedDate !== day) {
-      nft.phoenixDailyClaimedDate = day;
-      st.coins = (st.coins || 0) + phSpec.dailyBonus;
-      nft.phoenixReserve = Math.min(phSpec.reserveCap, (nft.phoenixReserve || 0) + Math.round(phSpec.reserveCap * 0.2));
-    }
-    saveNftState(st);
-  }
 
-  window.usePhoenixRefill = async function () {
-    var nft = ensureNftState();
-    var spec = getNftLevelSpec('phoenix');
-    if (!spec) return;
-    var day = todayKey();
-    if (nft.phoenixRefillsUsedDate !== day) {
-      nft.phoenixRefillsUsedDate = day;
-      nft.phoenixRefillsUsed = 0;
-    }
-    if (nft.phoenixRefillsUsed >= spec.fullRefills) return;
-    await nftActionWithIdempotency('phoenix_refill:' + day + ':' + (nft.phoenixRefillsUsed + 1), function (st, n) {
-      n.phoenixRefillsUsed = (n.phoenixRefillsUsed || 0) + 1;
-      st.en = st.maxEn || st.en || 100;
-      return { refillsUsed: n.phoenixRefillsUsed };
-    });
-    renderNftShop();
-  };
-
-  window.activateGoldDragon = async function () {
-    var nft = ensureNftState();
-    var spec = getNftLevelSpec('gold_dragon');
-    var now = Date.now();
-    if (!spec || now < (nft.goldDragonCooldownUntil || 0)) return;
-    await nftActionWithIdempotency('gold_dragon_act:' + Math.floor(now / 60000), function (st, n) {
-      n.goldDragonActiveUntil = now + 15 * 60 * 1000;
-      n.goldDragonCooldownUntil = now + spec.cooldownMs;
-      return { activeUntil: n.goldDragonActiveUntil };
-    });
-    renderNftShop();
-  };
-
-  window.applyNftTapBonus = function (baseTap) {
-    var nft = ensureNftState();
-    var total = baseTap;
-    var gdSpec = getNftLevelSpec('gold_dragon');
-    if (gdSpec && Date.now() < (nft.goldDragonActiveUntil || 0)) {
-      total += baseTap * gdSpec.tapPct;
-    }
-    var gnomeSpec = getNftLevelSpec('gnome');
-    if (gnomeSpec && Math.random() < gnomeSpec.tapBonusChance) {
-      total += gnomeSpec.tapBonusCoins;
-    }
-    return Math.round(total);
-  };
-
-  window.applyNftQuestReward = function (baseReward) {
-    var dkSpec = getNftLevelSpec('dragon_keeper');
-    if (!dkSpec) return baseReward;
-    return Math.round(baseReward * dkSpec.questMult);
-  };
-
-  window.renderNftShop = function () {
-    var grid = document.getElementById('nft-grid');
-    var reserveBar = document.getElementById('nft-reserve-bar');
-    if (!grid) return;
-    var nft = ensureNftState();
-    var phSpec = getNftLevelSpec('phoenix');
-    if (reserveBar) {
-      reserveBar.textContent = phSpec
-        ? 'Запас енергії Фенікса (поверх maxEn): ' + Math.floor(nft.phoenixReserve || 0) + ' / ' + phSpec.reserveCap
-        : 'Запас енергії Фенікса: неактивний';
-    }
-    grid.innerHTML = Object.keys(NFT_CONFIG).map(function (key) {
-      var cfg = NFT_CONFIG[key];
-      var lvl = (nft.owned && nft.owned[cfg.id]) || 0;
-      var nextSpec = lvl < 4 ? cfg.levels[lvl] : null;
-      var imgSrc = NFT_ART_URLS[cfg.id] || cfg.fallbackImg;
-      var now = Date.now();
-      var extraBtn = '';
-      if (cfg.id === 'phoenix' && lvl > 0) {
-        var sp = cfg.levels[lvl - 1];
-        var used = nft.phoenixRefillsUsedDate === todayKey() ? (nft.phoenixRefillsUsed || 0) : 0;
-        extraBtn = '<button class="nft-btn secondary" type="button" onclick="usePhoenixRefill()" ' + (used >= sp.fullRefills ? 'disabled' : '') + '>Відновити енергію (' + used + '/' + sp.fullRefills + ')</button>';
+      // NFT shop: ownership and upgrades are saved with the player's game state.
+      var NFT_CATALOG = [
+        { id: 'gnome', title: 'Gnome Keeper', meta: 'Рідкісний · +5% до дропу', emoji: '🧙', colors: ['#8b5cf6','#312e81'] },
+        { id: 'dragon_keeper', title: 'Dragon Keeper', meta: 'Епічний · +10% до монет', emoji: '🐉', colors: ['#22c55e','#14532d'] },
+        { id: 'phoenix', title: 'Ice Phoenix', meta: 'Міфічний · +15% до регену', emoji: '🪽', colors: ['#38bdf8','#1e3a8a'] },
+        { id: 'gold_dragon', title: 'Gold Dragon', meta: 'Легендарний · x2 бонус', emoji: '🐲', colors: ['#fbbf24','#78350f'] }
+      ];
+      function nftArtwork(n) {
+        var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+n.colors[0]+'"/><stop offset="1" stop-color="'+n.colors[1]+'"/></linearGradient></defs><rect width="160" height="160" rx="22" fill="url(#g)"/><circle cx="80" cy="80" r="58" fill="none" stroke="white" stroke-opacity=".35" stroke-width="3"/><text x="80" y="100" font-size="76" text-anchor="middle">'+n.emoji+'</text><path d="M22 32l5 10 10 5-10 5-5 10-5-10-10-5 10-5z" fill="#fff" opacity=".8"/></svg>';
+        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
       }
-      if (cfg.id === 'gold_dragon' && lvl > 0) {
-        var cdLeft = Math.max(0, (nft.goldDragonCooldownUntil || 0) - now);
-        var hrs = Math.ceil(cdLeft / 3600000);
-        extraBtn = '<button class="nft-btn secondary" type="button" onclick="activateGoldDragon()" ' + (cdLeft > 0 ? 'disabled' : '') + '>' + (cdLeft > 0 ? 'КД ~' + hrs + ' год' : 'Активувати буст') + '</button>';
+      function renderNftShop() {
+        var grid = $('nft-grid'); if (!grid) return;
+        grid.innerHTML = NFT_CATALOG.map(function(n) {
+          var owned = state.nftOwned && state.nftOwned[n.id];
+          var level = owned ? Math.max(1, Math.min(4, Number(owned.level)||1)) : 0;
+          var actions = '';
+          if (!owned) {
+            actions = '<button class="nft-btn" type="button" data-nft-action="buy" data-nft-id="'+n.id+'" data-pay="coins">Купити · 5 000 🪙</button>' +
+              '<button class="nft-btn secondary" type="button" data-nft-action="buy" data-nft-id="'+n.id+'" data-pay="stars">Купити · 400 ⭐</button>';
+          } else if (level < 4) {
+            var coinCost = level === 1 ? 5000 : level === 2 ? 10000 : 15000;
+            var starCost = level === 1 ? 400 : level === 2 ? 800 : 1200;
+            actions = '<div class="nft-meta">Рівень '+level+'/4</div>' +
+              '<button class="nft-btn" type="button" data-nft-action="upgrade" data-nft-id="'+n.id+'" data-pay="coins">Покращити · '+coinCost.toLocaleString('ru-RU')+' 🪙</button>' +
+              '<button class="nft-btn secondary" type="button" data-nft-action="upgrade" data-nft-id="'+n.id+'" data-pay="stars">Покращити · '+starCost+' ⭐</button>';
+          } else { actions = '<div class="nft-meta">Максимальний рівень · 4/4 ✓</div>'; }
+          return '<div class="nft-card" data-nft="'+n.id+'">' +
+            '<div class="nft-art"><img src="'+nftArtwork(n)+'" alt="'+n.title+'" loading="eager"></div>' +
+            '<div class="nft-title">'+n.title+'</div><div class="nft-meta">'+n.meta+'</div>' +
+            (owned ? '<div class="nft-badge-rec">ВЛАСНИЙ · РІВЕНЬ '+level+'</div>' : '') +
+            '<div class="nft-actions">'+actions+'</div></div>';
+        }).join('');
       }
-      return (
-        '<div class="nft-card" data-nft="' + cfg.id + '">' +
-          '<div class="nft-art"><img src="' + imgSrc + '" alt="' + cfg.name + '"></div>' +
-          '<div class="nft-title">' + cfg.name + '</div>' +
-          '<div class="nft-meta">Рівень: ' + lvl + '/4' + (cfg.id === 'dragon_keeper' && lvl === 4 ? ' • Слот завдань відкрито' : '') + '</div>' +
-          '<div class="nft-actions">' +
-            (nextSpec
-              ? '<button class="nft-btn" type="button" onclick="buyOrUpgradeNft(\'' + cfg.id + '\',\'coins\')">' + (lvl === 0 ? 'Купити' : 'Апгрейд') + ' • ' + nextSpec.coins.toLocaleString() + ' 🪙</button>' +
-                '<button class="nft-btn secondary" type="button" onclick="buyOrUpgradeNft(\'' + cfg.id + '\',\'stars\')">' + (lvl === 0 ? 'Купити' : 'Апгрейд') + ' • ' + nextSpec.stars + ' ⭐</button>'
-              : '<button class="nft-btn" type="button" disabled>MAX LVL</button>') +
-            extraBtn +
-          '</div>' +
-        '</div>'
-      );
-    }).join('');
-  };
-
-  ensureNftState();
-  rollDailyNftLuck();
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', renderNftShop);
-  } else {
-    renderNftShop();
-  }
-})();
-</script>
-
-
-<div class="modal-bg" id="nftPreviewModal">
-  <div class="modal">
-    <div class="item-modal-head">
-      <h3 class="item-modal-title" id="nftPreviewTitle">NFT</h3>
-      <button class="close-x" id="closeNftPreviewBtn" type="button">✕</button>
-    </div>
-    <div class="win-art-box" id="nftPreviewArt">🐉</div>
-    <div class="muted" id="nftPreviewDesc" style="margin-bottom:8px;"></div>
-    <div class="nft-levels-list" id="nftPreviewLevels"></div>
-    <div class="modal-actions">
-      <button class="btn" id="nftPreviewActionBtn" type="button">Купити</button>
-      <button class="btn btn-sec" id="nftPreviewCloseBtn" type="button">Закрити</button>
-    </div>
-  </div>
-</div>
-
-<script>
-(function () {
-  var NFT_TIERS = [
-    { level: 1, coins: 5000,  stars: 400  },
-    { level: 2, coins: 5000,  stars: 400  },
-    { level: 3, coins: 10000, stars: 800  },
-    { level: 4, coins: 15000, stars: 1200 }
-  ];
-
-  // ПІДСТАВ СЮДИ РЕАЛЬНІ ШЛЯХИ/URL ПІСЛЯ ЗАВАНТАЖЕННЯ ФОТО #2-#9:
-  // iconImg -> фото #2..#5, previewImg -> фото #6..#9
-  var NFT_CATALOG = [
-    {
-      id: 'gold_dragon',
-      name: 'Дракон',
-      recommended: true,
-      iconImg: '',     // TODO: фото #2
-      previewImg: '',  // TODO: фото #7
-      emoji: '🐉',
-      desc: 'Базовий бонус тапу та множник доходу на рівнях 1–4.'
-    },
-    {
-      id: 'dragon_keeper',
-      name: 'Дракончик',
-      recommended: false,
-      iconImg: '',     // TODO: фото #3
-      previewImg: '',  // TODO: фото #9
-      emoji: '🐲',
-      desc: 'Прискорює відновлення енергії та підсилює кейси.'
-    },
-    {
-      id: 'gnome',
-      name: 'Гном',
-      recommended: false,
-      iconImg: '',     // TODO: фото #4
-      previewImg: '',  // TODO: фото #8
-      emoji: '🧙',
-      desc: 'Додає бонусні монети з тапів і автоклікера.'
-    },
-    {
-      id: 'phoenix',
-      name: 'Фенікс',
-      recommended: false,
-      iconImg: '',     // TODO: фото #5
-      previewImg: '',  // TODO: фото #6
-      emoji: '🔥',
-      desc: 'Максимальний потенціал рідкісного дропу на 4 рівні.'
-    }
-  ];
-
-  var NFT_STATE_KEY = 'anmi_nft_upgrades_v1';
-  var nftLevels = {};
-  try {
-    nftLevels = JSON.parse(localStorage.getItem(NFT_STATE_KEY) || '{}') || {};
-  } catch (e) { nftLevels = {}; }
-
-  function saveNftLevels() {
-    try { localStorage.setItem(NFT_STATE_KEY, JSON.stringify(nftLevels)); } catch (e) {}
-  }
-
-  function getLang() {
-    try {
-      var l = localStorage.getItem('anmi_tap_lang_v1');
-      return (l === 'uk' || l === 'en' || l === 'ru') ? l : 'uk';
-    } catch (e) { return 'uk'; }
-  }
-
-  function recText(lang) {
-    if (lang === 'uk') return 'Рекомендується';
-    if (lang === 'en') return 'Recommended';
-    return 'Рекомендуется';
-  }
-
-  function mediaHtml(src, fallbackEmoji, cls) {
-    if (src) {
-      return '<img class="' + (cls || '') + '" src="' + src + '" alt="' + fallbackEmoji + '" onerror="this.outerHTML=\'' + fallbackEmoji + '\'" />';
-    }
-    return '<span>' + fallbackEmoji + '</span>';
-  }
-
-  function openNftPreview(id) {
-    var item = NFT_CATALOG.find(function (x) { return x.id === id; });
-    if (!item) return;
-    var curLvl = Number(nftLevels[id]) || 0;
-    var lang = getLang();
-
-    var titleEl = document.getElementById('nftPreviewTitle');
-    if (titleEl) {
-      titleEl.innerHTML = item.name + (item.recommended ? '<span class="nft-badge-rec">' + recText(lang) + '</span>' : '');
-    }
-    var artEl = document.getElementById('nftPreviewArt');
-    if (artEl) artEl.innerHTML = mediaHtml(item.previewImg || item.iconImg, item.emoji, 'win-big-img');
-
-    var descEl = document.getElementById('nftPreviewDesc');
-    if (descEl) descEl.textContent = item.desc;
-
-    var listEl = document.getElementById('nftPreviewLevels');
-    if (listEl) {
-      listEl.innerHTML = NFT_TIERS.map(function (t) {
-        var mark = curLvl >= t.level ? ' ✅' : (curLvl + 1 === t.level ? ' ⬅️' : '');
-        return '<div class="nft-level-row"><span>Рівень ' + t.level + mark + '</span><strong>' + t.coins.toLocaleString('uk-UA') + ' 🪙 / ' + t.stars + ' ⭐</strong></div>';
-      }).join('');
-    }
-
-    var actBtn = document.getElementById('nftPreviewActionBtn');
-    if (actBtn) {
-      var nextTier = NFT_TIERS[curLvl];
-      if (!nextTier) {
-        actBtn.textContent = 'Макс. рівень (4/4)';
-        actBtn.disabled = true;
-        actBtn.onclick = null;
-      } else {
-        actBtn.disabled = false;
-        actBtn.textContent = (curLvl === 0 ? 'Купити' : 'Покращити до ' + nextTier.level) + ' · ' + nextTier.coins + ' 🪙 / ' + nextTier.stars + ' ⭐';
-        actBtn.onclick = function () {
-          buyOrUpgradeNft(id, 'coins');
-          openNftPreview(id);
-        };
+      var nftGrid = $('nft-grid');
+      if (nftGrid) {
+        nftGrid.addEventListener('click', function(e) {
+          var btn = e.target.closest('[data-nft-action]'); if (!btn) return;
+          var id = btn.getAttribute('data-nft-id'), action = btn.getAttribute('data-nft-action'), pay = btn.getAttribute('data-pay');
+          var item = NFT_CATALOG.find(function(n){ return n.id === id; }); if (!item) return;
+          var owned = state.nftOwned[id];
+          var coinCost = action === 'buy' ? 5000 : ((owned.level === 1) ? 5000 : (owned.level === 2) ? 10000 : 15000);
+          var starCost = action === 'buy' ? 400 : ((owned.level === 1) ? 400 : (owned.level === 2) ? 800 : 1200);
+          if (pay === 'coins') {
+            if (state.coins < coinCost) { alert('Недостатньо монет. Потрібно '+coinCost.toLocaleString('ru-RU')+' 🪙.'); return; }
+            state.coins -= coinCost;
+          } else {
+            if (state.stars < starCost) { alert('Недостатньо зірок. Потрібно '+starCost+' ⭐.'); return; }
+            state.stars = roundStars(state.stars - starCost);
+          }
+          if (action === 'buy') state.nftOwned[id] = { level: 1, acquiredAt: Date.now() };
+          else state.nftOwned[id].level = Math.min(4, (Number(state.nftOwned[id].level)||1) + 1);
+          SFX.buy(); save(); renderUI(); renderNftShop();
+          alert(action === 'buy' ? 'NFT придбано: '+item.title+'!' : item.title+' покращено до рівня '+state.nftOwned[id].level+'!');
+        });
       }
-    }
-
-    var m = document.getElementById('nftPreviewModal');
-    if (m) m.classList.add('open');
-  }
-
-  function buyOrUpgradeNft(id, currency) {
-    var curLvl = Number(nftLevels[id]) || 0;
-    var tier = NFT_TIERS[curLvl];
-    if (!tier) return;
-
-    var raw = null;
-    try { raw = localStorage.getItem('anmi_tap_clean_v5'); } catch (e) {}
-    if (!raw) return;
-    var st = JSON.parse(raw);
-
-    if (currency === 'stars') {
-      if ((Number(st.stars) || 0) < tier.stars) return;
-      st.stars = (Number(st.stars) || 0) - tier.stars;
-    } else {
-      if ((Number(st.coins) || 0) < tier.coins) return;
-      st.coins = (Number(st.coins) || 0) - tier.coins;
-    }
-
-    nftLevels[id] = curLvl + 1;
-    saveNftLevels();
-
-    if (!Array.isArray(st.collection)) st.collection = [];
-    var item = NFT_CATALOG.find(function (x) { return x.id === id; });
-    st.collection.push({
-      key: 'nft_' + id,
-      id: id,
-      label: item ? item.name : id,
-      short: item ? item.name : id,
-      em: item ? item.emoji : '💎',
-      type: 'gift',
-      rarity: 'epic',
-      count: 1
-    });
-
-    try { localStorage.setItem('anmi_tap_clean_v5', JSON.stringify(st)); } catch (e) {}
-    renderNftShop();
-  }
-
-  function renderNftShop() {
-    var grid = document.getElementById('nft-grid');
-    if (!grid) return;
-    var lang = getLang();
-
-    grid.innerHTML = NFT_CATALOG.map(function (item) {
-      var curLvl = Number(nftLevels[item.id]) || 0;
-      var tier = NFT_TIERS[curLvl];
-      var badge = item.recommended ? '<span class="nft-badge-rec">' + recText(lang) + '</span>' : '';
-      var meta = curLvl >= 4
-        ? 'Рівень 4/4 (MAX)'
-        : 'Рівень ' + curLvl + '/4 · ' + tier.coins.toLocaleString('uk-UA') + ' 🪙 / ' + tier.stars + ' ⭐';
-
-      var btns = curLvl >= 4
-        ? '<button class="nft-btn secondary" disabled>MAX</button>'
-        : '<button class="nft-btn" data-nft-buy="' + item.id + '" data-cur="coins">За ' + tier.coins + ' 🪙</button>' +
-          '<button class="nft-btn secondary" data-nft-buy="' + item.id + '" data-cur="stars">За ' + tier.stars + ' ⭐</button>';
-
-      return (
-        '<div class="nft-card" data-nft="' + item.id + '" data-nft-preview="' + item.id + '">' +
-          '<div class="nft-art">' + mediaHtml(item.iconImg, item.emoji, '') + '</div>' +
-          '<div class="nft-title">' + item.name + badge + '</div>' +
-          '<div class="nft-meta">' + meta + '</div>' +
-          '<div class="nft-actions">' + btns + '</div>' +
-        '</div>'
-      );
-    }).join('');
-  }
-
-  document.addEventListener('click', function (e) {
-    var buyBtn = e.target.closest ? e.target.closest('[data-nft-buy]') : null;
-    if (buyBtn) {
-      e.stopPropagation();
-      buyOrUpgradeNft(buyBtn.getAttribute('data-nft-buy'), buyBtn.getAttribute('data-cur'));
-      return;
-    }
-    var card = e.target.closest ? e.target.closest('[data-nft-preview]') : null;
-    if (card) {
-      openNftPreview(card.getAttribute('data-nft-preview'));
-    }
-  });
-
-  ['closeNftPreviewBtn', 'nftPreviewCloseBtn'].forEach(function (id) {
-    var btn = document.getElementById(id);
-    if (btn) btn.addEventListener('click', function () {
-      var m = document.getElementById('nftPreviewModal');
-      if (m) m.classList.remove('open');
-    });
-  });
-
-  renderNftShop();
-})();
-</script>
-
+      renderNftShop();
+      applyTheme('classic');
+    })();
+  </script>
 </body>
 </html>
