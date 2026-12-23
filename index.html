@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>AnMi Tap v4</title>
+  <title>AnMi Tap v4 (Оновлено)</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style> 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -2291,6 +2291,44 @@ body.theme-emerald .theme-frame {
 #page-shop .shop-card { position:relative; }
 #page-shop .shop-card button[data-shop-action] { position:relative; z-index:2; pointer-events:auto !important; cursor:pointer; touch-action:manipulation; }
 #page-shop .shop-card button[data-shop-action]:disabled { pointer-events:none !important; }
+
+/* === NFT Detail Modal (3 Languages) === */
+.nft-card .nft-art, .nft-card .nft-title, .nft-card .nft-meta {
+  cursor: pointer;
+}
+.nft-card .nft-art:active {
+  transform: scale(0.96);
+  transition: transform 0.1s ease;
+}
+.nft-info-hint {
+  font-size: 10px;
+  opacity: 0.65;
+  text-align: center;
+  margin-top: -2px;
+}
+.nft-desc-box {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 11px 12px;
+  text-align: left;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #e5e7eb;
+  margin-bottom: 12px;
+}
+.nft-detail-rar {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  margin-top: 4px;
+}
+.nft-rar-rare { background: rgba(168, 85, 247, 0.25); color: #e9d5ff; border: 1px solid rgba(168, 85, 247, 0.5); }
+.nft-rar-epic { background: rgba(34, 197, 94, 0.22); color: #bbf7d0; border: 1px solid rgba(34, 197, 94, 0.5); }
+.nft-rar-mythic { background: rgba(56, 189, 248, 0.22); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.5); }
+.nft-rar-legendary { background: rgba(245, 158, 11, 0.25); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.55); }
 </style>
 </head>
 <body>
@@ -2335,7 +2373,7 @@ body.theme-emerald .theme-frame {
         </button>
       </div>
       <!-- Кнопка-значок на головному екрані (показується на вкладці Играть) -->
-      <button class="wallet-fab wallet-btn" id="openWalletFab" type="button" aria-label="Кошелёк" title="Кошелёк">
+      <button class="wallet-fab wallet-btn" id="openWalletFab" type="button" aria-label="Гаманець" title="Гаманець">
         <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
           <path d="M18 4H6C3.79 4 2 5.79 2 8v8c0 2.21 1.79 4 4 4h12c2.21 0 4-1.79 4-4v-1.28c.59-.35 1-.98 1-1.72v-2c0-.74-.41-1.37-1-1.72V8c0-2.21-1.79-4-4-4zm2 10h-4c-.55 0-1-.45-1-1s.45-1 1-1h4v2zm0-4h-4c-1.66 0-3 1.34-3 3s1.34 3 3 3h4v0c0 1.1-.9 2-2 2H6c-1.1 0-2-.9-2-2V8c0-1.1.9-2 2-2h12c1.1 0 2 .9 2 2v2z"/>
         </svg>
@@ -2456,10 +2494,10 @@ body.theme-emerald .theme-frame {
         <!-- Платні бусти -->
         <div class="shop-panel active" id="shop-panel-boosts">
           <div class="shop-grid">
-            <div class="shop-card"><div class="shop-card__icon">💰</div><div class="shop-card__title">Золотий множник x2</div><div class="shop-card__desc">Подвійні монети за тапи. Тривалість: 1 година.</div><button type="button" class="shop-card__btn" data-shop-action="buy_boost" data-item-id="gold_x2" data-price="50">Купити · 50 ⭐</button></div>
-            <div class="shop-card"><div class="shop-card__icon">🔋</div><div class="shop-card__title">Нескінченна енергія</div><div class="shop-card__desc">Енергія не витрачається під час тапів. Тривалість: 30 хвилин.</div><button type="button" class="shop-card__btn" data-shop-action="buy_boost" data-item-id="infinite_energy" data-price="50">Купити · 50 ⭐</button></div>
+            <div class="shop-card"><div class="shop-card__icon">💰</div><div class="shop-card__title">Золотий множник x2</div><div class="shop-card__desc">Двойные тапы (x2). Длительность: 30 мин. Раз в 1 день.</div><button type="button" class="shop-card__btn" data-shop-action="buy_boost" data-item-id="gold_x2" data-price="50">Купити · 50 ⭐</button></div>
+            <div class="shop-card"><div class="shop-card__icon">🔋</div><div class="shop-card__title">Нескінченна енергія</div><div class="shop-card__desc">Энергия не тратится при тапах. 30 мин. Раз в 2 дня.</div><button type="button" class="shop-card__btn" data-shop-action="buy_boost" data-item-id="infinite_energy" data-price="50">Купити · 50 ⭐</button></div>
             <div class="shop-card"><div class="shop-card__icon">🪙</div><div class="shop-card__title">Монетний дощ</div><div class="shop-card__desc">Миттєво видає 10 000 монет.</div><button type="button" class="shop-card__btn" data-shop-action="buy_boost" data-item-id="coin_rain" data-price="50">Купити · 50 ⭐</button></div>
-            <div class="shop-card"><div class="shop-card__icon">⏱️</div><div class="shop-card__title">Часовий прискорювач</div><div class="shop-card__desc">Природне відновлення енергії ×2 · 3 години</div><button type="button" class="shop-card__btn" data-shop-action="buy_boost" data-item-id="time_accelerator" data-price="60">Купити · 60 ⭐</button></div>
+            <div class="shop-card"><div class="shop-card__icon">⏱️</div><div class="shop-card__title">Часовий прискорювач</div><div class="shop-card__desc">Восстановление энергии ×2 · 1 час. Раз в 1 день.</div><button type="button" class="shop-card__btn" data-shop-action="buy_boost" data-item-id="time_accelerator" data-price="60">Купити · 60 ⭐</button></div>
             <div class="shop-card"><div class="shop-card__icon">👑</div><div class="shop-card__title">VIP-статус</div><div class="shop-card__desc">Постійний VIP, ексклюзивна рамка та щоденний подарунок</div><button type="button" class="shop-card__btn" data-shop-action="buy_boost" data-item-id="vip_status" data-price="299">Купити · 299 ⭐</button></div>
             <div class="shop-card"><div class="shop-card__icon">🎁</div><div class="shop-card__title">VIP-подарунок</div><div class="shop-card__desc">Щоденна нагорода для власників VIP</div><button type="button" class="shop-card__btn" data-shop-action="buy_boost" data-item-id="vip_daily" data-price="0">Забрати подарунок</button></div>
           </div>
@@ -2516,19 +2554,19 @@ body.theme-emerald .theme-frame {
 
     <section id="page-bonuses" class="page">
       <div class="wrap">
-        <div class="bonus-head"><h2 id="bonusTitle">🎁 Бонусы</h2><span class="quest-tag" id="bonusTimerLabel">Обновление</span></div>
+        <div class="bonus-head"><h2 id="bonusTitle">🎁 Бонуси</h2><span class="quest-tag" id="bonusTimerLabel">Обновление</span></div>
         <div class="bonus-tabs">
-          <button class="bonus-subtab active" data-bonus-tab="tasks" type="button" id="bonusTasksTab">📋 Задания</button>
-          <button class="bonus-subtab" data-bonus-tab="earn" type="button" id="bonusEarnTab">💰 Заработок</button>
+          <button class="bonus-subtab active" data-bonus-tab="tasks" type="button" id="bonusTasksTab">📋 Завдання</button>
+          <button class="bonus-subtab" data-bonus-tab="earn" type="button" id="bonusEarnTab">💰 Заробіток</button>
           <button class="bonus-subtab" data-bonus-tab="upgrade" type="button" id="bonusUpgradeTab">⚡ Апгрейдер</button>
         </div>
         <div class="bonus-panel active" id="bonus-panel-tasks">
           <div class="bonus-timer" id="bonusCountdown"></div>
           <div id="bonusQuestContent"></div>
-          <h3 id="bonusHistoryTitle">📚 История заданий</h3><div class="quest-card quest-history" id="bonusHistory">Пока нет выполненных заданий.</div>
+          <h3 id="bonusHistoryTitle">📚 Історія завдань</h3><div class="quest-card quest-history" id="bonusHistory">Пока нет выполненных заданий.</div>
         </div>
-        <div class="bonus-panel" id="bonus-panel-earn"><div class="bonus-placeholder">💰<h3 id="earnSoonTitle">Заработок</h3><span id="earnSoonText">Раздел появится в одном из следующих обновлений.</span></div></div>
-        <div class="bonus-panel" id="bonus-panel-upgrade"><div class="bonus-placeholder">⚡<h3 id="upgradeSoonTitle">Апгрейдер</h3><span id="upgradeSoonText">Функционал апгрейдера додамо пізніше.</span></div></div>
+        <div class="bonus-panel" id="bonus-panel-earn"><div class="bonus-placeholder">💰<h3 id="earnSoonTitle">Заробіток</h3><span id="earnSoonText">Розділ з’явиться в одному з наступних оновлень.</span></div></div>
+        <div class="bonus-panel" id="bonus-panel-upgrade"><div class="bonus-placeholder">⚡<h3 id="upgradeSoonTitle">Апгрейдер</h3><span id="upgradeSoonText">Функціонал апгрейдера додамо пізніше.</span></div></div>
       </div>
     </section>
   </div>
@@ -2550,17 +2588,17 @@ body.theme-emerald .theme-frame {
         <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
           <path d="M18 4H6C3.79 4 2 5.79 2 8v8c0 2.21 1.79 4 4 4h12c2.21 0 4-1.79 4-4v-1.28c.59-.35 1-.98 1-1.72v-2c0-.74-.41-1.37-1-1.72V8c0-2.21-1.79-4-4-4zm2 10h-4c-.55 0-1-.45-1-1s.45-1 1-1h4v2zm0-4h-4c-1.66 0-3 1.34-3 3s1.34 3 3 3h4v0c0 1.1-.9 2-2 2H6c-1.1 0-2-.9-2-2V8c0-1.1.9-2 2-2h12c1.1 0 2 .9 2 2v2z"/>
         </svg>
-        <span>Кошелёк</span>
+        <span>Гаманець</span>
       </div>
 
       <div class="wallet-top-right">
-        <button class="wallet-icon-btn" id="walletHistoryBtn" type="button" title="Инвентарь">
+        <button class="wallet-icon-btn" id="walletHistoryBtn" type="button" title="Інвентар">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="9"></circle>
             <polyline points="12 7 12 12 15 14"></polyline>
           </svg>
         </button>
-        <button class="wallet-icon-btn" id="walletSettingsBtn" type="button" title="Профиль">
+        <button class="wallet-icon-btn" id="walletSettingsBtn" type="button" title="Профіль">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="3"></circle>
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
@@ -2596,7 +2634,7 @@ body.theme-emerald .theme-frame {
       <div class="item-hero">
         <div class="item-badge-box rar-common" id="itemBadgeBox">🎁</div>
         <div>
-          <div class="item-sub-name" id="itemModalName">Мишка</div>
+          <div class="item-sub-name" id="itemModalName">Ведмедик</div>
           <div class="item-rar-line rar-label-common" id="itemModalRarity">● Звичайний</div>
         </div>
       </div>
@@ -2611,7 +2649,7 @@ body.theme-emerald .theme-frame {
         </div>
       </div>
       <div class="modal-actions">
-        <button class="btn btn-sec" id="itemOkBtn" type="button">Закрыть</button>
+        <button class="btn btn-sec" id="itemOkBtn" type="button">Закрити</button>
       </div>
     </div>
   </div>
@@ -2619,10 +2657,10 @@ body.theme-emerald .theme-frame {
   <div class="modal-bg" id="profileModal">
     <div class="modal">
       <div class="profile-top-bar">
-        <div class="win-badge" id="pBadge" style="margin-bottom:0;">ПРОФИЛЬ ИГРОКА</div>
-        <button class="close-x" id="topCloseProfileBtn" type="button" title="Закрыть">✕</button>
+        <div class="win-badge" id="pBadge" style="margin-bottom:0;">ПРОФІЛЬ ГРАВЦЯ</div>
+        <button class="close-x" id="topCloseProfileBtn" type="button" title="Закрити">✕</button>
       </div>
-      <div class="win-kicker" id="pName">Игрок</div>
+      <div class="win-kicker" id="pName">Гравець</div>
       <div class="win-sub" id="pLeagueSub">Ліга: Bronze</div>
 
       <div class="league-card clickable" id="openLeaguesCard">
@@ -2677,7 +2715,7 @@ body.theme-emerald .theme-frame {
       <div class="modal-actions">
         <button class="btn" id="openInventoryBtn" type="button">🎒 Інвентар (0)</button>
         <button class="btn" id="profileDonateBtn" type="button">Підтримка / Донат (@AnMitupbot)</button>
-        <button class="btn btn-sec" id="closeProfileBtn" type="button">Закрыть</button>
+        <button class="btn btn-sec" id="closeProfileBtn" type="button">Закрити</button>
       </div>
     </div>
   </div>
@@ -2710,7 +2748,7 @@ body.theme-emerald .theme-frame {
 
       <div class="preview-reels-wrap" id="previewReelsWrap"></div>
 
-      <button class="case-open-btn-big" id="previewOpenBtn" type="button">Открыть</button>
+      <button class="case-open-btn-big" id="previewOpenBtn" type="button">Відкрити</button>
 
       <div class="case-controls-row" id="caseMultRow">
         <div class="mult-group">
@@ -2724,7 +2762,7 @@ body.theme-emerald .theme-frame {
         <button class="case-sound-btn" id="caseSoundToggleBtn" type="button" title="Звук">🔊</button>
       </div>
 
-      <div style="text-align:left;font-size:15px;font-weight:800;margin:8px 0 8px;" id="previewDropsHeading">Что может выпасть</div>
+      <div style="text-align:left;font-size:15px;font-weight:800;margin:8px 0 8px;" id="previewDropsHeading">Що може випасти</div>
       <div class="preview-drops" id="previewDropsGrid" style="max-height:220px;"></div>
       <div id="more-cases" style="margin-top:12px;"></div>
     </div>
@@ -2733,7 +2771,7 @@ body.theme-emerald .theme-frame {
   <div class="modal-bg" id="winModal">
     <div class="modal">
       <div class="item-modal-head" style="margin-bottom:6px;">
-        <div class="muted" id="winCaseSub" style="font-size:13px;font-weight:700;margin:0;">Выпало</div>
+        <div class="muted" id="winCaseSub" style="font-size:13px;font-weight:700;margin:0;">Випало</div>
         <button class="close-x" id="winCloseXBtn" type="button">✕</button>
       </div>
       <div class="win-total-stars" id="winTotalStars" style="display:none;">0 ⭐</div>
@@ -2753,7 +2791,7 @@ body.theme-emerald .theme-frame {
       <div class="modal-actions">
         <button class="btn" id="winSellBtn" type="button" style="display:none;border-radius:999px;">Продать все</button>
         <button class="win-respin-btn" id="winRespinBtn" type="button" style="display:none;">↻ Крутить еще</button>
-        <button class="btn btn-sec" id="winClaimBtn" type="button" style="border-radius:999px;">ЗАБРАТЬ В ИНВЕНТАРЬ</button>
+        <button class="btn btn-sec" id="winClaimBtn" type="button" style="border-radius:999px;">ЗАБРАТИ В ІНВЕНТАР</button>
       </div>
     </div>
   </div>
@@ -2761,13 +2799,13 @@ body.theme-emerald .theme-frame {
   <div class="modal-bg" id="leaguesModal">
     <div class="modal">
       <div class="profile-top-bar">
-        <div class="win-badge" id="leaguesBadge" style="margin-bottom:0;">ЛИГИ И НАГРАДЫ</div>
-        <button class="close-x" id="closeLeaguesBtn" type="button" title="Закрыть">✕</button>
+        <div class="win-badge" id="leaguesBadge" style="margin-bottom:0;">ЛІГИ ТА НАГОРОДИ</div>
+        <button class="close-x" id="closeLeaguesBtn" type="button" title="Закрити">✕</button>
       </div>
       <div class="win-sub" id="leaguesSub">Забирай монети за досягнення нових ліг</div>
       <div id="leaguesList"></div>
       <div class="modal-actions">
-        <button class="btn btn-sec" id="leaguesOkBtn" type="button">Закрыть</button>
+        <button class="btn btn-sec" id="leaguesOkBtn" type="button">Закрити</button>
       </div>
     </div>
   </div>
@@ -2775,13 +2813,13 @@ body.theme-emerald .theme-frame {
   <div class="modal-bg" id="inventoryModal">
     <div class="modal">
       <div class="profile-top-bar">
-        <div class="win-badge" id="invBadge" style="margin-bottom:0;">ИНВЕНТАРЬ / КОЛЛЕКЦИЯ</div>
-        <button class="close-x" id="closeInventoryBtn" type="button" title="Закрыть">✕</button>
+        <div class="win-badge" id="invBadge" style="margin-bottom:0;">ІНВЕНТАР / КОЛЕКЦІЯ</div>
+        <button class="close-x" id="closeInventoryBtn" type="button" title="Закрити">✕</button>
       </div>
       <div class="win-sub" id="invSub">Натисни на іграшку або NFT, щоб вивести (комісія 30 ⭐)</div>
       <div class="inv-grid" id="inventoryGrid"></div>
       <div class="modal-actions">
-        <button class="btn btn-sec" id="inventoryOkBtn" type="button">Закрыть</button>
+        <button class="btn btn-sec" id="inventoryOkBtn" type="button">Закрити</button>
       </div>
     </div>
   </div>
@@ -2812,7 +2850,7 @@ body.theme-emerald .theme-frame {
       <div class="modal-actions">
         <button class="btn" id="invWithdrawBtn" type="button">📤 Вивести (30 ⭐)</button>
         <button class="btn btn-sec" id="invSellBtn" type="button">Продати у зірки</button>
-        <button class="btn btn-sec" id="invCancelBtn" type="button">Закрыть</button>
+        <button class="btn btn-sec" id="invCancelBtn" type="button">Закрити</button>
       </div>
     </div>
   </div>
@@ -2839,7 +2877,7 @@ body.theme-emerald .theme-frame {
         <button class="btn btn-sec" id="copyGramBtn" type="button">💎 Скопіювати адресу GRAM / TON</button>
         <button class="btn test-star-btn" data-stars="30" type="button">Тест: +30 ⭐</button>
         <button class="btn test-star-btn" data-stars="90" type="button">Тест: +90 ⭐</button>
-        <button class="btn btn-sec" id="closeDonateBtn" type="button">Закрыть</button>
+        <button class="btn btn-sec" id="closeDonateBtn" type="button">Закрити</button>
       </div>
     </div>
   </div>
@@ -2873,8 +2911,8 @@ body.theme-emerald .theme-frame {
           <div class="p-user-left">
             <div class="p-avatar-lg" id="pageProfileAvatar">Г</div>
             <div>
-              <div style="font-size:18px;font-weight:900;" id="pageProfileName">Игрок</div>
-              <div class="muted" id="pageProfileFriends">Друзей: 0</div>
+              <div style="font-size:18px;font-weight:900;" id="pageProfileName">Гравець</div>
+              <div class="muted" id="pageProfileFriends">Друзів: 0</div>
             </div>
           </div>
           <button class="btn btn-sec" id="pageInviteBtn" type="button">+ Друг</button>
@@ -2883,7 +2921,7 @@ body.theme-emerald .theme-frame {
         <div class="p-balance-card">
           <div class="muted" style="margin-top:0;">Баланс</div>
           <div class="p-balance-stars" id="pageStarsVal">⭐ 0</div>
-          <div class="muted" id="pageCoinsTapsVal">🪙 50 · Тапов: 0</div>
+          <div class="muted" id="pageCoinsTapsVal">🪙 50 · Тапів: 0</div>
         </div>
 
         <div class="promo-box">
@@ -2893,8 +2931,8 @@ body.theme-emerald .theme-frame {
         <div class="muted" id="pagePromoMsg" style="margin-bottom:10px;"></div>
 
         <div class="p-actions-2">
-          <button class="btn" id="pageTopupBtn" type="button">+ Пополнить</button>
-          <button class="p-btn-withdraw" id="pageWithdrawBtn" type="button">📤 Вывести</button>
+          <button class="btn" id="pageTopupBtn" type="button">+ Поповнити</button>
+          <button class="p-btn-withdraw" id="pageWithdrawBtn" type="button">📤 Вивести</button>
         </div>
 
         <button class="p-menu-item" id="pageLeagueCard" type="button">
@@ -2996,9 +3034,9 @@ body.theme-emerald .theme-frame {
           <div style="font-size:16px;font-weight:900;">🎒 Инвентарь</div>
           <button class="p-all-pill" id="pageInvAllBtn" type="button">Все ›</button>
         </div>
-        <div class="muted" id="pageInvPreview">Хранилище пусто</div>
+        <div class="muted" id="pageInvPreview">Сховище порожнє</div>
 
-        <div style="font-size:15px;font-weight:800;margin-top:14px;">📊 Рекорды и кейсы</div>
+        <div id="recordsSecTitle" style="font-size:15px;font-weight:800;margin-top:14px;">📊 Рекорды и кейсы</div>
         <div class="p-records-grid">
           <div class="p-rec-card">
             <div class="p-rec-lbl">Макс. звёзд</div>
@@ -3020,7 +3058,7 @@ body.theme-emerald .theme-frame {
       </div>
 
       <div class="p-panel">
-        <div style="font-size:15px;font-weight:800;">🌐 Язык игры / Правил</div>
+        <div id="langSecTitle" style="font-size:15px;font-weight:800;">🌐 Язык игры / Правил</div>
         <div class="p-lang-grid">
           <button class="p-lang-btn" data-set-lang="uk" type="button">🇺🇦 УКР</button>
           <button class="p-lang-btn active" data-set-lang="ru" type="button">🇷🇺 РУС</button>
@@ -3035,13 +3073,13 @@ body.theme-emerald .theme-frame {
   <div class="modal-bg" id="infoModal">
     <div class="modal">
       <div class="item-modal-head">
-        <h3 class="item-modal-title" id="infoModalTitle">Информация</h3>
+        <h3 class="item-modal-title" id="infoModalTitle">Інформація</h3>
         <button class="close-x" id="closeInfoModalBtn" type="button">✕</button>
       </div>
       <div class="muted" id="infoModalBody" style="text-align:left;line-height:1.5;margin-bottom:14px;"></div>
       <div class="modal-actions">
         <button class="btn" id="infoActionBtn" type="button" style="display:none;">Открыть @Anmihelpbot</button>
-        <button class="btn btn-sec" id="closeInfoModalOk" type="button">Закрыть</button>
+        <button class="btn btn-sec" id="closeInfoModalOk" type="button">Закрити</button>
       </div>
     </div>
   </div>
@@ -4306,8 +4344,11 @@ body.theme-emerald .theme-frame {
           dailyCoinsCaseOpens: 0,
           dailyCoinsCaseDay: '',
           goldX2Until: 0,
+          goldX2LastBuy: 0,
           infiniteEnergyUntil: 0,
+          infiniteEnergyLastBuy: 0,
           timeAcceleratorUntil: 0,
+          timeAcceleratorLastBuy: 0,
           coinRainBought: false,
           isVip: false,
           vipLastGift: 0,
@@ -4475,7 +4516,31 @@ body.theme-emerald .theme-frame {
         if (recLabels[1]) recLabels[1].textContent = tr('recCoins');
         if (recLabels[2]) recLabels[2].textContent = tr('recTaps');
         if (recLabels[3]) recLabels[3].textContent = tr('recFavCase');
-        var langSec = document.querySelector('#profilePage .p-panel:last-child > div');
+        var recSecEl = document.getElementById('recordsSecTitle');
+        if (recSecEl) recSecEl.textContent = tr('recordsSec');
+        var btLbl = document.getElementById('bonusTimerLabel');
+        if (btLbl) btLbl.textContent = currentLang === 'en' ? 'Refresh' : (currentLang === 'uk' ? 'Оновлення' : 'Обновление');
+                var v4t = document.getElementById('v4ToolsTitle');
+        if (v4t) {
+          var _cl = currentLang;
+          v4t.textContent = _cl === 'en' ? '🛠️ v4 Tools & Save' : (_cl === 'ru' ? '🛠️ v4 Инструменты и сейв' : '🛠️ v4 Інструменти та сейв');
+          var _ex = document.getElementById('v4ExportSaveBtn');
+          if (_ex) _ex.textContent = _cl === 'en' ? '📤 Export save' : (_cl === 'ru' ? '📤 Экспорт сейва' : '📤 Експорт сейву');
+          var _im = document.getElementById('v4ImportSaveBtn');
+          if (_im) _im.textContent = _cl === 'en' ? '📥 Import save' : (_cl === 'ru' ? '📥 Импорт сейва' : '📥 Імпорт сейву');
+          var _bt = document.getElementById('v4BatteryBtn');
+          if (_bt) {
+            var _st = _bt.textContent.indexOf('ON') !== -1 ? 'ON' : 'OFF';
+            _bt.textContent = (_cl === 'en' ? '🔋 Quiet mode: ' : (_cl === 'ru' ? '🔋 Тихий режим: ' : '🔋 Тихий режим: ')) + _st;
+          }
+          var _sk = document.getElementById('v4StreakBtn');
+          if (_sk) {
+            var _m = _sk.textContent.match(/\d+\/\d+/);
+            var _val = _m ? _m[0] : '1/7';
+            _sk.textContent = (_cl === 'en' ? '🔥 Streak: ' : (_cl === 'ru' ? '🔥 Стрик: ' : '🔥 Стрік: ')) + _val;
+          }
+        }
+        var langSec = document.getElementById('langSecTitle');
         if (langSec) langSec.textContent = tr('langSec');
         setText('pBadge', tr('profileBadge'));
         setText('pBalLbl', tr('pBal'));
@@ -7478,22 +7543,31 @@ syncProfilePage();
         } else if (act === 'buy_boost') {
           var itemId = btn.getAttribute('data-item-id');
           var priceStars = Number(btn.getAttribute('data-price')) || 0;
+          var nowTs = Date.now();
           if (itemId === 'vip_daily') {
-            if (!state.isVip) { alert('Щоденний подарунок доступний лише VIP-гравцям.'); return; }
-            if (Date.now() - (Number(state.vipLastGift) || 0) < 86400000) { alert('Наступний VIP-подарунок буде доступний через 24 години.'); return; }
+            if (!state.isVip) { alert('Ежедневный подарок доступен только VIP-игрокам.'); return; }
+            var lastVip = Number(state.vipLastGift) || 0;
+            if (lastVip > 0 && nowTs - lastVip < 86400000) {
+              var remH = Math.ceil((86400000 - (nowTs - lastVip)) / 3600000);
+              alert('Следующий VIP-подарок будет доступен через ~' + remH + ' ч.');
+              return;
+            }
             state.coins += 500;
-            state.vipLastGift = Date.now();
-            alert('VIP-подарунок отримано: +500 монет!');
+            state.vipLastGift = nowTs;
+            state.vipDailyDay = new Date(nowTs).toISOString().slice(0, 10);
+            alert('VIP-подарок получен: +500 монет!');
           } else {
-            if (itemId === 'coin_rain' && state.coinRainBought) { alert('Монетний дощ можна придбати лише один раз.'); return; }
-            if (itemId === 'vip_status' && state.isVip) { alert('VIP-статус уже активний.'); return; }
-            if (state.stars < priceStars) { alert('Недостатньо зірок.'); return; }
+            if (itemId === 'coin_rain' && state.coinRainBought) { alert('Монетный дождь можно купить только один раз.'); return; }
+            if (itemId === 'vip_status' && state.isVip) { alert('VIP-статус уже активен.'); return; }
+            if (itemId === 'gold_x2' && nowTs - (Number(state.goldX2LastBuy) || 0) < 86400000) { alert('Золотой множитель x2 можно покупать раз в 1 день.'); return; }
+            if (itemId === 'infinite_energy' && nowTs - (Number(state.infiniteEnergyLastBuy) || 0) < 172800000) { alert('Бесконечную энергию можно покупать раз в 2 дня.'); return; }
+            if (itemId === 'time_accelerator' && nowTs - (Number(state.timeAcceleratorLastBuy) || 0) < 86400000) { alert('Ускоритель времени можно покупать раз в 1 день.'); return; }
+            if (state.stars < priceStars) { alert('Недостаточно звёзд.'); return; }
             state.stars = roundStars(state.stars - priceStars);
-            var until = Date.now();
-            if (itemId === 'gold_x2') state.goldX2Until = Math.max(Number(state.goldX2Until)||0, until) + 3600000;
-            else if (itemId === 'infinite_energy') state.infiniteEnergyUntil = Math.max(Number(state.infiniteEnergyUntil)||0, until) + 1800000;
+            if (itemId === 'gold_x2') { state.goldX2Until = Math.max(Number(state.goldX2Until)||0, nowTs) + 1800000; state.goldX2LastBuy = nowTs; }
+            else if (itemId === 'infinite_energy') { state.infiniteEnergyUntil = Math.max(Number(state.infiniteEnergyUntil)||0, nowTs) + 1800000; state.infiniteEnergyLastBuy = nowTs; }
             else if (itemId === 'coin_rain') { state.coins += 10000; state.coinRainBought = true; }
-            else if (itemId === 'time_accelerator') state.timeAcceleratorUntil = Math.max(Number(state.timeAcceleratorUntil)||0, until) + 10800000;
+            else if (itemId === 'time_accelerator') { state.timeAcceleratorUntil = Math.max(Number(state.timeAcceleratorUntil)||0, nowTs) + 3600000; state.timeAcceleratorLastBuy = nowTs; }
             else if (itemId === 'vip_status') state.isVip = true;
           }
           SFX.buy();
@@ -7756,5 +7830,1257 @@ syncProfilePage();
   renderThemesShop();
 })();
   </script>
+<script id="anmi-v4-anim-prefs">
+// === 1. Збереження індивідуальних анімацій у localStorage ===
+var ANIM_KEY = 'anmi_tap_anim_prefs_v4';
+var DEFAULT_ANIMS = {
+  crown: true, aura: true, shine: true, ripple: true,
+  sparks: true, combo: true, particles: true, frame: true
+};
+
+function loadAnimPrefs() {
+  try {
+    var saved = JSON.parse(localStorage.getItem(ANIM_KEY) || '{}');
+    return Object.assign({}, DEFAULT_ANIMS, saved);
+  } catch (e) {
+    return Object.assign({}, DEFAULT_ANIMS);
+  }
+}
+
+function applyAnimPrefs(prefs) {
+  window.__ANMI_ANIMS = prefs;
+  Object.keys(DEFAULT_ANIMS).forEach(function (key) {
+    var enabled = prefs[key] !== false;
+    document.body.classList.toggle('anim-off-' + key, !enabled);
+    var inp = document.querySelector('#animSettingsBox input[data-anim-key="' + key + '"]');
+    if (inp) inp.checked = enabled;
+  });
+}
+
+function saveAnimPrefs(prefs) {
+  try { localStorage.setItem(ANIM_KEY, JSON.stringify(prefs)); } catch (e) {}
+  applyAnimPrefs(prefs);
+}
+
+var animPrefs = loadAnimPrefs();
+applyAnimPrefs(animPrefs);
+
+var animBoxEl = document.getElementById('animSettingsBox');
+if (animBoxEl) {
+  animBoxEl.addEventListener('change', function (e) {
+    var inp = e.target;
+    var key = inp && inp.getAttribute ? inp.getAttribute('data-anim-key') : '';
+    if (!key) return;
+    animPrefs[key] = Boolean(inp.checked);
+    saveAnimPrefs(animPrefs);
+  });
+}
+
+var animAllOnBtn = document.getElementById('animAllOnBtn');
+if (animAllOnBtn) {
+  animAllOnBtn.addEventListener('click', function () {
+    animPrefs = Object.assign({}, DEFAULT_ANIMS);
+    saveAnimPrefs(animPrefs);
+  });
+}
+</script>
+<script id="anmi-v4-upgrades">
+(function () {
+  var V4_KEY = 'anmi_tap_v4_meta';
+  var meta = {
+    streakDay: 0,
+    lastStreakDate: '',
+    prestigeCount: 0,
+    prestigeMult: 1,
+    batterySaver: false,
+    pity: {},
+    recentDrops: [],
+    quickStartDone: false
+  };
+
+  function loadMeta() {
+    try {
+      var saved = JSON.parse(localStorage.getItem(V4_KEY) || '{}');
+      if (saved && typeof saved === 'object') Object.assign(meta, saved);
+    } catch (e) {}
+  }
+  function saveMeta() {
+    try { localStorage.setItem(V4_KEY, JSON.stringify(meta)); } catch (e) {}
+  }
+  loadMeta();
+
+  // 1. Тихий режим / економія батареї
+  function applyBatterySaver() {
+    document.body.classList.toggle('battery-saver', Boolean(meta.batterySaver));
+    if (meta.batterySaver) {
+      ['crown','aura','shine','particles','frame'].forEach(function (k) {
+        document.body.classList.add('anim-off-' + k);
+      });
+    }
+  }
+  applyBatterySaver();
+
+  // 2. Прогрес-бар до наступної ліги під балансом
+  function injectLeagueBar() {
+    var balEl = document.getElementById('bal');
+    if (!balEl || document.getElementById('mainLeagueBarWrap')) return;
+    var wrap = document.createElement('div');
+    wrap.id = 'mainLeagueBarWrap';
+    wrap.style.cssText = 'width:180px;margin:8px auto 0;text-align:center;';
+    wrap.innerHTML =
+      '<div style="height:6px;background:rgba(255,255,255,0.14);border-radius:999px;overflow:hidden;">' +
+        '<div id="mainLeagueFill" style="height:100%;width:0%;background:linear-gradient(90deg,var(--t-primary),var(--t-primary-2));transition:width .25s ease;"></div>' +
+      '</div>' +
+      '<div id="mainLeagueText" style="font-size:11px;color:var(--t-accent-text);margin-top:3px;font-weight:700;"></div>';
+    balEl.parentNode.appendChild(wrap);
+  }
+  injectLeagueBar();
+
+  // 3. Mini-event (Золотий / Крижаний спалах x3 на 10 сек)
+  var activeFlashUntil = 0;
+  function maybeTriggerMiniEvent() {
+    if (Date.now() < activeFlashUntil) return;
+    if (Math.random() < 0.018) {
+      activeFlashUntil = Date.now() + 10000;
+      var coin = document.getElementById('coinBtn');
+      if (coin) {
+        coin.style.boxShadow = '0 0 55px #fde047, 0 0 25px #38bdf8';
+        setTimeout(function () { coin.style.boxShadow = ''; }, 10000);
+      }
+      if (typeof showLeagueToast === 'function') {
+        var toast = document.getElementById('leagueToast');
+        var tt = document.getElementById('leagueToastTitle');
+        var ts = document.getElementById('leagueToastSub');
+        if (tt) tt.textContent = '⚡ Спалах x3!';
+        if (ts) ts.textContent = '10 секунд потрійні монети за тап';
+        if (toast) {
+          toast.classList.add('show');
+          setTimeout(function () { toast.classList.remove('show'); }, 2600);
+        }
+      }
+    }
+  }
+
+  // 4. Анти-чит по інтервалу кліків + Haptic Feedback
+  var lastTapTs = 0;
+  var coinBtn = document.getElementById('coinBtn');
+  if (coinBtn) {
+    coinBtn.addEventListener('click', function (ev) {
+      var now = Date.now();
+      if (lastTapTs && (now - lastTapTs) < 25) {
+        ev.stopImmediatePropagation();
+        return;
+      }
+      lastTapTs = now;
+      maybeTriggerMiniEvent();
+      try {
+        var h = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback;
+        if (h) h.impactOccurred(Date.now() < activeFlashUntil ? 'medium' : 'light');
+      } catch (e) {}
+    }, true);
+  }
+
+  // 5. Експорт / Імпорт сейву (для тестів на GitHub Pages)
+  function injectDevToolsInProfile() {
+    var profileWrap = document.querySelector('#profilePage .profile-wrap');
+    return; // v4ToolsPanel disabled by user request
+    var panel = document.createElement('div');
+    panel.id = 'v4ToolsPanel';
+    panel.className = 'p-panel';
+    panel.innerHTML =
+      '<div style="font-size:15px;font-weight:800;margin-bottom:8px;">🛠️ v4 Інструменти та сейв</div>' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">' +
+        '<button class="btn btn-sec" id="v4ExportSaveBtn" type="button">📤 Експорт сейву</button>' +
+        '<button class="btn btn-sec" id="v4ImportSaveBtn" type="button">📥 Імпорт сейву</button>' +
+      '</div>' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">' +
+        '<button class="btn btn-sec" id="v4BatteryBtn" type="button">🔋 Тихий режим: ' + (meta.batterySaver ? 'ON' : 'OFF') + '</button>' +
+        '<button class="btn btn-sec" id="v4StreakBtn" type="button">🔥 Стрік: ' + meta.streakDay + '/7</button>' +
+      '</div>';
+    profileWrap.appendChild(panel);
+
+    document.getElementById('v4BatteryBtn').addEventListener('click', function () {
+      meta.batterySaver = !meta.batterySaver;
+      saveMeta();
+      applyBatterySaver();
+      this.textContent = '🔋 Тихий режим: ' + (meta.batterySaver ? 'ON' : 'OFF');
+    });
+
+    document.getElementById('v4ExportSaveBtn').addEventListener('click', function () {
+      var dump = JSON.stringify({
+        main: localStorage.getItem('anmi_tap_clean_v5'),
+        anims: localStorage.getItem('anmi_tap_anim_prefs_v4'),
+        v4: localStorage.getItem(V4_KEY)
+      });
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(dump).then(function () { alert('Сейв скопійовано в буфер обміну!'); });
+      } else {
+        prompt('Скопіюй сейв:', dump);
+      }
+    });
+
+    document.getElementById('v4ImportSaveBtn').addEventListener('click', function () {
+      var raw = prompt('Встав JSON сейву:');
+      if (!raw) return;
+      try {
+        var obj = JSON.parse(raw);
+        if (obj.main) localStorage.setItem('anmi_tap_clean_v5', obj.main);
+        if (obj.anims) localStorage.setItem('anmi_tap_anim_prefs_v4', obj.anims);
+        if (obj.v4) localStorage.setItem(V4_KEY, obj.v4);
+        alert('Сейв відновлено! Перезавантажую сторінку...');
+        location.reload();
+      } catch (e) {
+        alert('Помилка формату JSON.');
+      }
+    });
+
+    document.getElementById('v4StreakBtn').addEventListener('click', function () {
+      var today = new Date().toISOString().slice(0, 10);
+      if (meta.lastStreakDate === today) {
+        alert('Сьогоднішня нагорода стріку вже забрана (' + meta.streakDay + '/7).');
+        return;
+      }
+      meta.streakDay = (meta.streakDay % 7) + 1;
+      meta.lastStreakDate = today;
+      var reward = meta.streakDay * 100;
+      if (typeof state !== 'undefined' && state) state.coins = (Number(state.coins) || 0) + reward;
+      saveMeta();
+      if (typeof save === 'function') save();
+      if (typeof renderUI === 'function') renderUI();
+      this.textContent = '🔥 Стрік: ' + meta.streakDay + '/7';
+      alert('🔥 День ' + meta.streakDay + '! Отримано +' + reward + ' монет!');
+    });
+  }
+  injectDevToolsInProfile();
+
+  // 6. Deep-link підтримка (?case=rich або ?theme=ice)
+  try {
+    var params = new URLSearchParams(location.search);
+    var deepCase = params.get('case');
+    var deepTheme = params.get('theme');
+    if (deepTheme && typeof applyTheme === 'function') applyTheme(deepTheme);
+    if (deepCase && typeof switchTab === 'function') {
+      switchTab('cases');
+      var card = document.querySelector('.case-card[data-case-id="' + deepCase + '"]');
+      if (card) card.click();
+    }
+  } catch (e) {}
+})();
+</script>
+
+<script id="anmiV4HotfixScript">
+(function () {
+  var SHOP_I18N = {
+    uk: {
+      shopTitle: 'Магазин',
+      tabBoosts: '⚡ Бусти',
+      tabThemes: '🎨 Стилі',
+      tabNft: '💎 NFT',
+      buyBtn: 'Купити',
+      boughtBtn: 'Вже придбано ✓',
+      vipActiveBtn: 'VIP активний ✓',
+      selectBtn: 'Вибрати',
+      equippedBtn: 'Активно ✓',
+      claimGiftBtn: 'Забрати подарунок',
+      giftClaimedBtn: 'Забрано сьогодні ✓',
+      notEnoughStars: 'Не вистачає ⭐ для покупки!',
+      notEnoughCoins: 'Не вистачає 🪙 для покупки!',
+      boostBought: 'Буст активовано!',
+      themeBought: 'Тему активовано!',
+      vipDailyOk: 'VIP-подарунок отримано: +500 🪙 та +5 ⭐!',
+      autoVerifyTitle: 'Автоперевірка підписок',
+      autoVerifyInfo: 'У чистому HTML/JS клієнт Telegram WebApp не може сам перевірити підписку на канал без серверного бота (getChatMember). Підключіть endpoint /api/check-sub на вашому бекенді з токеном бота та викличте checkSubscriptionAuto(channelUsername).'
+    },
+    ru: {
+      shopTitle: 'Магазин',
+      tabBoosts: '⚡ Бусты',
+      tabThemes: '🎨 Стили',
+      tabNft: '💎 NFT',
+      buyBtn: 'Купить',
+      boughtBtn: 'Уже куплено ✓',
+      vipActiveBtn: 'VIP активен ✓',
+      selectBtn: 'Выбрать',
+      equippedBtn: 'Активно ✓',
+      claimGiftBtn: 'Забрать подарок',
+      giftClaimedBtn: 'Забрано сегодня ✓',
+      notEnoughStars: 'Не хватает ⭐ для покупки!',
+      notEnoughCoins: 'Не хватает 🪙 для покупки!',
+      boostBought: 'Буст активирован!',
+      themeBought: 'Тема активирована!',
+      vipDailyOk: 'VIP-подарок получен: +500 🪙 и +5 ⭐!',
+      autoVerifyTitle: 'Автопроверка подписок',
+      autoVerifyInfo: 'В чистом HTML/JS клиент Telegram WebApp не может сам проверить подписку на канал без серверного бота (getChatMember). Подключите endpoint /api/check-sub на вашем бэкенде с токеном бота и вызовите checkSubscriptionAuto(channelUsername).'
+    },
+    en: {
+      shopTitle: 'Shop',
+      tabBoosts: '⚡ Boosts',
+      tabThemes: '🎨 Themes',
+      tabNft: '💎 NFT',
+      buyBtn: 'Buy',
+      boughtBtn: 'Purchased ✓',
+      vipActiveBtn: 'VIP Active ✓',
+      selectBtn: 'Select',
+      equippedBtn: 'Active ✓',
+      claimGiftBtn: 'Claim gift',
+      giftClaimedBtn: 'Claimed today ✓',
+      notEnoughStars: 'Not enough ⭐!',
+      notEnoughCoins: 'Not enough 🪙!',
+      boostBought: 'Boost activated!',
+      themeBought: 'Theme activated!',
+      vipDailyOk: 'VIP gift claimed: +500 🪙 and +5 ⭐!',
+      autoVerifyTitle: 'Auto-verification',
+      autoVerifyInfo: 'In pure HTML/JS, Telegram WebApp cannot verify channel membership alone without a backend bot calling getChatMember. Connect /api/check-sub on your server with your bot token and call checkSubscriptionAuto(channelUsername).'
+    }
+  };
+
+  function getLang() {
+    try {
+      var l = localStorage.getItem('anmi_tap_lang_v1');
+      if (l === 'uk' || l === 'ru' || l === 'en') return l;
+    } catch (e) {}
+    return 'uk';
+  }
+
+  function t(key) {
+    var lang = getLang();
+    return (SHOP_I18N[lang] && SHOP_I18N[lang][key]) || SHOP_I18N.uk[key] || key;
+  }
+
+  function toast(title, sub) {
+    var el = document.getElementById('leagueToast');
+    var ti = document.getElementById('leagueToastTitle');
+    var su = document.getElementById('leagueToastSub');
+    if (ti) ti.textContent = title;
+    if (su) su.textContent = sub;
+    if (el) {
+      el.classList.add('show');
+      clearTimeout(window.__anmiToastTimer);
+      window.__anmiToastTimer = setTimeout(function () { el.classList.remove('show'); }, 3500);
+    }
+  }
+
+  function getOwnedThemes() {
+    try {
+      var raw = localStorage.getItem('anmi_owned_themes_v1');
+      var arr = raw ? JSON.parse(raw) : ['classic'];
+      if (!Array.isArray(arr)) arr = ['classic'];
+      if (arr.indexOf('classic') === -1) arr.push('classic');
+      return arr;
+    } catch (e) { return ['classic']; }
+  }
+
+  function saveOwnedThemes(arr) {
+    try { localStorage.setItem('anmi_owned_themes_v1', JSON.stringify(arr)); } catch (e) {}
+  }
+
+  function getActiveTheme() {
+    try { return localStorage.getItem('anmi_active_theme_v1') || 'classic'; } catch (e) { return 'classic'; }
+  }
+
+  function applyThemeNow(theme) {
+    var th = theme || 'classic';
+    try { localStorage.setItem('anmi_active_theme_v1', th); } catch (e) {}
+    document.body.classList.remove('theme-ice', 'theme-neon', 'theme-emerald');
+    if (th === 'ice') document.body.classList.add('theme-ice');
+    else if (th === 'neon') document.body.classList.add('theme-neon');
+    else if (th === 'emerald') document.body.classList.add('theme-emerald');
+    syncShopUI();
+  }
+
+  function readState() {
+    var keys = ['anmi_tap_clean_v5', 'anmi_tap_clean_v4', 'anmi_tap_clean_v3'];
+    for (var i = 0; i < keys.length; i++) {
+      try {
+        var raw = localStorage.getItem(keys[i]);
+        if (raw) return { key: keys[i], data: JSON.parse(raw) };
+      } catch (e) {}
+    }
+    return { key: 'anmi_tap_clean_v5', data: { coins: 50, stars: 0, bal: 0 } };
+  }
+
+  function writeState(key, data) {
+    try {
+      localStorage.setItem(key, JSON.stringify(data));
+      localStorage.setItem('anmi_tap_clean_v5', JSON.stringify(data));
+    } catch (e) {}
+  }
+
+  function syncTopBalances(data) {
+    var uCoins = document.getElementById('uCoins');
+    var uStars = document.getElementById('uStars');
+    var bal = document.getElementById('bal');
+    if (uCoins) uCoins.textContent = '🪙 ' + (Number(data.coins) || 0);
+    if (uStars) uStars.textContent = '⭐ ' + (Number(data.stars) || 0);
+    if (bal) bal.textContent = String(Number(data.bal) || 0);
+  }
+
+  function syncShopUI() {
+    var st = readState().data;
+    var owned = getOwnedThemes();
+    var active = getActiveTheme();
+
+    // Sync theme cards (fix "Купить" after purchase)
+    var cards = document.querySelectorAll('#shop-panel-themes .shop-card');
+    cards.forEach(function (card) {
+      var mainBtn = card.querySelector('.shop-card__btn[data-theme]');
+      var subBtn = card.querySelector('.shop-card__subbtn[data-theme]');
+      if (!mainBtn) return;
+      var th = mainBtn.getAttribute('data-theme');
+      var isOwned = owned.indexOf(th) !== -1;
+      var isActive = active === th;
+
+      card.classList.toggle('is-active', isActive);
+      if (isActive) {
+        mainBtn.textContent = t('equippedBtn');
+        mainBtn.className = 'shop-card__btn btn-equipped';
+        mainBtn.disabled = true;
+        if (subBtn) subBtn.style.display = 'none';
+      } else if (isOwned) {
+        mainBtn.textContent = t('selectBtn');
+        mainBtn.className = 'shop-card__btn btn-select';
+        mainBtn.disabled = false;
+        if (subBtn) subBtn.style.display = 'none';
+      } else {
+        var price = mainBtn.getAttribute('data-price') || '400';
+        mainBtn.textContent = t('buyBtn') + ' · ' + price + ' ⭐';
+        mainBtn.className = 'shop-card__btn';
+        mainBtn.disabled = false;
+        if (subBtn) subBtn.style.display = '';
+      }
+    });
+
+    // Sync paid boosts
+    var boostBtns = document.querySelectorAll('#shop-panel-boosts [data-item-id]');
+    boostBtns.forEach(function (btn) {
+      var id = btn.getAttribute('data-item-id');
+      var price = Number(btn.getAttribute('data-price') || 0);
+      if (id === 'coin_rain' && st.coinRainBought) {
+        btn.textContent = t('boughtBtn');
+        btn.disabled = true;
+      } else if (id === 'vip_status' && st.isVip) {
+        btn.textContent = t('vipActiveBtn');
+        btn.disabled = true;
+      } else if (id === 'vip_daily') {
+        var lastVipTs = Number(st.vipLastGift) || 0;
+        var claimed = lastVipTs > 0 && (Date.now() - lastVipTs < 86400000);
+        btn.textContent = claimed ? t('giftClaimedBtn') : t('claimGiftBtn');
+        btn.disabled = claimed;
+      } else {
+        btn.textContent = t('buyBtn') + ' · ' + price + ' ⭐';
+        btn.disabled = false;
+      }
+    });
+  }
+
+  // Shop subtabs
+  document.addEventListener('click', function (e) {
+    var tabBtn = e.target && e.target.closest ? e.target.closest('.shop-subtab[data-shop-tab]') : null;
+    if (tabBtn) {
+      var target = tabBtn.getAttribute('data-shop-tab');
+      document.querySelectorAll('.shop-subtab').forEach(function (b) { b.classList.remove('active'); });
+      document.querySelectorAll('.shop-panel').forEach(function (p) { p.classList.remove('active'); });
+      tabBtn.classList.add('active');
+      var panel = document.getElementById('shop-panel-' + target);
+      if (panel) panel.classList.add('active');
+      syncShopUI();
+      return;
+    }
+
+    // Shop actions (boosts & themes)
+    var actBtn = e.target && e.target.closest ? e.target.closest('#page-shop button[data-shop-action]') : null;
+    if (!actBtn) return;
+
+    var action = actBtn.getAttribute('data-shop-action');
+    var stObj = readState();
+    var st = stObj.data;
+    st.coins = Number(st.coins) || 0;
+    st.stars = Number(st.stars) || 0;
+
+    if (action === 'theme') {
+      var th = actBtn.getAttribute('data-theme') || 'classic';
+      var priceStars = Number(actBtn.getAttribute('data-price') || 0);
+      var owned = getOwnedThemes();
+      if (owned.indexOf(th) === -1) {
+        if (st.stars < priceStars) {
+          toast('⭐', t('notEnoughStars'));
+          return;
+        }
+        st.stars -= priceStars;
+        owned.push(th);
+        saveOwnedThemes(owned);
+        writeState(stObj.key, st);
+        syncTopBalances(st);
+        toast('🎨', t('themeBought'));
+      }
+      applyThemeNow(th);
+      return;
+    }
+
+    if (action === 'theme_coins') {
+      var thC = actBtn.getAttribute('data-theme') || 'ice';
+      var priceCoins = Number(actBtn.getAttribute('data-price') || 10000);
+      var ownedC = getOwnedThemes();
+      if (ownedC.indexOf(thC) === -1) {
+        if (st.coins < priceCoins) {
+          toast('🪙', t('notEnoughCoins'));
+          return;
+        }
+        st.coins -= priceCoins;
+        ownedC.push(thC);
+        saveOwnedThemes(ownedC);
+        writeState(stObj.key, st);
+        syncTopBalances(st);
+        toast('🎨', t('themeBought'));
+      }
+      applyThemeNow(thC);
+      return;
+    }
+
+    if (action === 'buy_boost') {
+      var itemId = actBtn.getAttribute('data-item-id');
+      var priceB = Number(actBtn.getAttribute('data-price') || 0);
+      var now = Date.now();
+
+      if (itemId === 'vip_daily') {
+        var lastVipTs2 = Number(st.vipLastGift) || 0;
+        if (lastVipTs2 > 0 && now - lastVipTs2 < 86400000) return;
+        st.vipLastGift = now;
+        st.vipDailyDay = new Date(now).toISOString().slice(0, 10);
+        st.coins += 500;
+        st.stars += 5;
+        writeState(stObj.key, st);
+        syncTopBalances(st);
+        syncShopUI();
+        toast('🎁', t('vipDailyOk'));
+        return;
+      }
+
+      if (itemId === 'coin_rain' && st.coinRainBought) return;
+      if (itemId === 'vip_status' && st.isVip) return;
+      if (itemId === 'gold_x2' && now - (Number(st.goldX2LastBuy) || 0) < 86400000) return;
+      if (itemId === 'infinite_energy' && now - (Number(st.infiniteEnergyLastBuy) || 0) < 172800000) return;
+      if (itemId === 'time_accelerator' && now - (Number(st.timeAcceleratorLastBuy) || 0) < 86400000) return;
+
+      if (st.stars < priceB) {
+        toast('⭐', t('notEnoughStars'));
+        return;
+      }
+      st.stars -= priceB;
+
+      if (itemId === 'gold_x2') { st.goldX2Until = Math.max(now, Number(st.goldX2Until) || 0) + 1800 * 1000; st.goldX2LastBuy = now; }
+      else if (itemId === 'infinite_energy') { st.infiniteEnergyUntil = Math.max(now, Number(st.infiniteEnergyUntil) || 0) + 1800 * 1000; st.infiniteEnergyLastBuy = now; }
+      else if (itemId === 'coin_rain') { st.coins += 10000; st.coinRainBought = true; }
+      else if (itemId === 'time_accelerator') { st.timeAcceleratorUntil = Math.max(now, Number(st.timeAcceleratorUntil) || 0) + 3600 * 1000; st.timeAcceleratorLastBuy = now; }
+      else if (itemId === 'vip_status') st.isVip = true;
+
+      writeState(stObj.key, st);
+      syncTopBalances(st);
+      syncShopUI();
+      toast('⚡', t('boostBought'));
+    }
+  });
+
+  // Auto-verification helper for backend integration
+  window.checkSubscriptionAuto = async function (channelUsername, endpointUrl) {
+    var url = endpointUrl || '/api/check-sub';
+    var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    var initData = tg ? (tg.initData || '') : '';
+    var userId = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user.id : null;
+    var res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ channel: channelUsername, userId: userId, initData: initData })
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return await res.json();
+  };
+
+  // Language buttons sync for shop
+  function translateShopStatic() {
+    var h = document.getElementById('shopHeading');
+    if (h) h.textContent = t('shopTitle');
+    var tb = document.querySelector('.shop-subtab[data-shop-tab="boosts"]');
+    var tt = document.querySelector('.shop-subtab[data-shop-tab="themes"]');
+    var tn = document.querySelector('.shop-subtab[data-shop-tab="nft"]');
+    if (tb) tb.textContent = t('tabBoosts');
+    if (tt) tt.textContent = t('tabThemes');
+    if (tn) tn.textContent = t('tabNft');
+    syncShopUI();
+  }
+
+  document.addEventListener('click', function (e) {
+    var lb = e.target && e.target.closest ? e.target.closest('[data-set-lang], #langBtn, #langRuBtn, #langUkBtn, #langEnBtn') : null;
+    if (lb) setTimeout(translateShopStatic, 30);
+  });
+
+  // Initial apply
+  applyThemeNow(getActiveTheme());
+  translateShopStatic();
+})();
+</script>
+
+
+  <!-- NFT Detail Modal (3 Languages) -->
+  <div class="modal-bg" id="nftDetailModal" style="z-index:26000;">
+    <div class="modal">
+      <div class="item-modal-head">
+        <h3 class="item-modal-title" id="nftDetailHeader">NFT</h3>
+        <button class="close-x" id="closeNftDetailBtn" type="button">✕</button>
+      </div>
+      <div class="item-hero">
+        <div class="item-badge-box" id="nftDetailArt" style="overflow:hidden;padding:0;">🧙</div>
+        <div>
+          <div class="item-sub-name" id="nftDetailTitle">Gnome Keeper</div>
+          <div class="nft-detail-rar nft-rar-rare" id="nftDetailRarity">Rare</div>
+          <div class="muted" id="nftDetailStatus" style="font-size:11px;margin-top:5px;"></div>
+        </div>
+      </div>
+      <div class="nft-desc-box" id="nftDetailDesc"></div>
+      <div class="nft-levels-list" id="nftDetailLevels"></div>
+      <div class="modal-actions">
+        <button class="btn btn-sec" id="nftDetailOkBtn" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* === FULL 3-LANGUAGE TRANSLATION & NFT DESCRIPTION SYSTEM (v4 Final) === */
+(function () {
+  var LANG_KEY = 'anmi_tap_lang_v1';
+
+  function getLang() {
+    try {
+      var l = localStorage.getItem(LANG_KEY);
+      if (l === 'uk' || l === 'ru' || l === 'en') return l;
+    } catch (e) {}
+    return 'uk';
+  }
+
+  function t3(uk, ru, en) {
+    var l = getLang();
+    return l === 'ru' ? ru : (l === 'en' ? en : uk);
+  }
+
+  var NFT_DETAILS = {
+    gnome: {
+      rarClass: 'nft-rar-rare',
+      title: { uk: 'Gnome Keeper', ru: 'Gnome Keeper', en: 'Gnome Keeper' },
+      rarity: { uk: 'Рідкісний', ru: 'Редкий', en: 'Rare' },
+      meta: {
+        uk: 'Рідкісний · +5% до дропу',
+        ru: 'Редкий · +5% к дропу',
+        en: 'Rare · +5% drop bonus'
+      },
+      desc: {
+        uk: 'Магічний хранитель підземних скарбів. Gnome Keeper підвищує вашу удачу під час відкриття кейсів, збільшуючи шанс на цінні подарунки та рідкісні NFT. Ідеальний перший NFT для колекціонерів, які хочуть частіше ловити топ-дроп.',
+        ru: 'Магический хранитель подземных сокровищ. Gnome Keeper повышает вашу удачу при открытии кейсов, увеличивая шанс на ценные подарки и редкие NFT. Идеальный первый NFT для коллекционеров, которые хотят чаще ловить топ-дроп.',
+        en: 'A magical guardian of underground treasures. Gnome Keeper boosts your luck when opening cases, increasing the chance for valuable gifts and rare NFTs. The ideal starter NFT for collectors aiming for top drops.'
+      },
+      levels: [
+        { lvl: 1, bonus: { uk: '+5% до дропу', ru: '+5% к дропу', en: '+5% drop luck' }, cost: '5 000 🪙 / 400 ⭐' },
+        { lvl: 2, bonus: { uk: '+8% до дропу', ru: '+8% к дропу', en: '+8% drop luck' }, cost: '5 000 🪙 / 400 ⭐' },
+        { lvl: 3, bonus: { uk: '+12% до дропу', ru: '+12% к дропу', en: '+12% drop luck' }, cost: '10 000 🪙 / 800 ⭐' },
+        { lvl: 4, bonus: { uk: '+18% до дропу (MAX)', ru: '+18% к дропу (MAX)', en: '+18% drop luck (MAX)' }, cost: '15 000 🪙 / 1 200 ⭐' }
+      ],
+      colors: ['#8b5cf6', '#312e81'],
+      emoji: '🧙'
+    },
+    dragon_keeper: {
+      rarClass: 'nft-rar-epic',
+      title: { uk: 'Dragon Keeper', ru: 'Dragon Keeper', en: 'Dragon Keeper' },
+      rarity: { uk: 'Епічний', ru: 'Эпический', en: 'Epic' },
+      meta: {
+        uk: 'Епічний · +10% до монет',
+        ru: 'Эпический · +10% к монетам',
+        en: 'Epic · +10% coin bonus'
+      },
+      desc: {
+        uk: 'Стародавній приборкувач смарагдових драконів. Dragon Keeper постійно примножує кількість монет, які ви отримуєте за кожен тап. Чим вищий рівень — тим швидше ви накопичуєте баланс на бусти та нові кейси.',
+        ru: 'Древний укротитель изумрудных драконов. Dragon Keeper постоянно приумножает количество монет, которые вы получаете за каждый тап. Чем выше уровень — тем быстрее вы копите баланс на бусты и новые кейсы.',
+        en: 'An ancient tamer of emerald dragons. Dragon Keeper permanently multiplies the coins earned from every tap. The higher the level, the faster you stack coins for boosts and new cases.'
+      },
+      levels: [
+        { lvl: 1, bonus: { uk: '+10% до монет', ru: '+10% к монетам', en: '+10% coins' }, cost: '5 000 🪙 / 400 ⭐' },
+        { lvl: 2, bonus: { uk: '+15% до монет', ru: '+15% к монетам', en: '+15% coins' }, cost: '5 000 🪙 / 400 ⭐' },
+        { lvl: 3, bonus: { uk: '+22% до монет', ru: '+22% к монетам', en: '+22% coins' }, cost: '10 000 🪙 / 800 ⭐' },
+        { lvl: 4, bonus: { uk: '+30% до монет (MAX)', ru: '+30% к монетам (MAX)', en: '+30% coins (MAX)' }, cost: '15 000 🪙 / 1 200 ⭐' }
+      ],
+      colors: ['#22c55e', '#14532d'],
+      emoji: '🐉'
+    },
+    phoenix: {
+      rarClass: 'nft-rar-mythic',
+      title: { uk: 'Ice Phoenix', ru: 'Ice Phoenix', en: 'Ice Phoenix' },
+      rarity: { uk: 'Міфічний', ru: 'Мифический', en: 'Mythic' },
+      meta: {
+        uk: 'Міфічний · +15% до регену',
+        ru: 'Мифический · +15% к регену',
+        en: 'Mythic · +15% energy regen'
+      },
+      desc: {
+        uk: 'Легендарний крижаний фенікс півночі. Його морозне сяйво прискорює відновлення вашої енергії на 15% вже з першого рівня. Повертайтесь у гру частіше й тапайте без довгих пауз!',
+        ru: 'Легендарный ледяной феникс севера. Его морозное сияние ускоряет восстановление вашей энергии на 15% уже с первого уровня. Возвращайтесь в игру чаще и тапайте без долгих пауз!',
+        en: 'The legendary ice phoenix of the north. Its frosty aura speeds up your energy regeneration by 15% starting at level 1. Come back more often and tap without long waits!'
+      },
+      levels: [
+        { lvl: 1, bonus: { uk: '+15% до регену', ru: '+15% к регену', en: '+15% regen' }, cost: '5 000 🪙 / 400 ⭐' },
+        { lvl: 2, bonus: { uk: '+22% до регену', ru: '+22% к регену', en: '+22% regen' }, cost: '5 000 🪙 / 400 ⭐' },
+        { lvl: 3, bonus: { uk: '+30% до регену', ru: '+30% к регену', en: '+30% regen' }, cost: '10 000 🪙 / 800 ⭐' },
+        { lvl: 4, bonus: { uk: '+40% до регену (MAX)', ru: '+40% к регену (MAX)', en: '+40% regen (MAX)' }, cost: '15 000 🪙 / 1 200 ⭐' }
+      ],
+      colors: ['#38bdf8', '#1e3a8a'],
+      emoji: '🪽'
+    },
+    gold_dragon: {
+      rarClass: 'nft-rar-legendary',
+      title: { uk: 'Gold Dragon', ru: 'Gold Dragon', en: 'Gold Dragon' },
+      rarity: { uk: 'Легендарний', ru: 'Легендарный', en: 'Legendary' },
+      meta: {
+        uk: 'Легендарний · x2 бонус',
+        ru: 'Легендарный · x2 бонус',
+        en: 'Legendary · x2 bonus'
+      },
+      desc: {
+        uk: 'Король золотої скарбниці AnMi Tap. Найрідкісніший NFT у колекції, що подвоює ключові ігрові бонуси та надає статус елітного гравця. Прокачай до 4 рівня, щоб отримати абсолютну перевагу!',
+        ru: 'Король золотой сокровищницы AnMi Tap. Самый редкий NFT в коллекции, удваивающий ключевые игровые бонусы и дающий статус элитного игрока. Прокачай до 4 уровня для абсолютного преимущества!',
+        en: 'The king of the AnMi Tap golden treasury. The rarest NFT in the collection, doubling key in-game bonuses and granting elite player status. Upgrade to level 4 for the ultimate edge!'
+      },
+      levels: [
+        { lvl: 1, bonus: { uk: 'x2 бонус', ru: 'x2 бонус', en: 'x2 bonus' }, cost: '5 000 🪙 / 400 ⭐' },
+        { lvl: 2, bonus: { uk: 'x2.3 бонус', ru: 'x2.3 бонус', en: 'x2.3 bonus' }, cost: '5 000 🪙 / 400 ⭐' },
+        { lvl: 3, bonus: { uk: 'x2.6 бонус', ru: 'x2.6 бонус', en: 'x2.6 bonus' }, cost: '10 000 🪙 / 800 ⭐' },
+        { lvl: 4, bonus: { uk: 'x3 бонус (MAX)', ru: 'x3 бонус (MAX)', en: 'x3 bonus (MAX)' }, cost: '15 000 🪙 / 1 200 ⭐' }
+      ],
+      colors: ['#fbbf24', '#78350f'],
+      emoji: '🐲'
+    }
+  };
+
+  function makeNftSvg(n) {
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="' + n.colors[0] + '"/><stop offset="1" stop-color="' + n.colors[1] + '"/></linearGradient></defs><rect width="160" height="160" rx="22" fill="url(#g)"/><circle cx="80" cy="80" r="58" fill="none" stroke="white" stroke-opacity=".35" stroke-width="3"/><text x="80" y="100" font-size="76" text-anchor="middle">' + n.emoji + '</text><path d="M22 32l5 10 10 5-10 5-5 10-5-10-10-5 10-5z" fill="#fff" opacity=".8"/></svg>';
+    return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+  }
+
+  function getOwnedNft(id) {
+    try {
+      var raw = localStorage.getItem('anmi_tap_clean_v5');
+      if (!raw) return null;
+      var st = JSON.parse(raw);
+      return (st && st.nftOwned && st.nftOwned[id]) ? st.nftOwned[id] : null;
+    } catch (e) { return null; }
+  }
+
+  window.openNftDetailModal = function (id) {
+    var data = NFT_DETAILS[id];
+    if (!data) return;
+    var lang = getLang();
+    var owned = getOwnedNft(id);
+    var curLvl = owned ? Math.max(1, Math.min(4, Number(owned.level) || 1)) : 0;
+
+    var modal = document.getElementById('nftDetailModal');
+    if (!modal) return;
+    document.getElementById('nftDetailHeader').textContent = t3('Опис NFT', 'Описание NFT', 'NFT Details');
+    document.getElementById('nftDetailTitle').textContent = data.title[lang] || data.title.en;
+
+    var rarEl = document.getElementById('nftDetailRarity');
+    rarEl.className = 'nft-detail-rar ' + data.rarClass;
+    rarEl.textContent = '● ' + (data.rarity[lang] || data.rarity.en);
+
+    var artEl = document.getElementById('nftDetailArt');
+    artEl.innerHTML = '<img src="' + makeNftSvg(data) + '" alt="' + data.title[lang] + '" style="width:100%;height:100%;object-fit:cover;border-radius:16px;" />';
+
+    var statusEl = document.getElementById('nftDetailStatus');
+    statusEl.textContent = owned
+      ? t3('У власності · Рівень ' + curLvl + '/4', 'В собственности · Уровень ' + curLvl + '/4', 'Owned · Level ' + curLvl + '/4')
+      : t3('Не придбано', 'Не куплено', 'Not owned');
+
+    document.getElementById('nftDetailDesc').textContent = data.desc[lang] || data.desc.en;
+
+    var lvlsEl = document.getElementById('nftDetailLevels');
+    var hdr = '<div style="font-weight:800;margin-bottom:6px;color:#fde047;">' +
+      t3('Рівні та бонуси', 'Уровни и бонусы', 'Levels & Bonuses') + '</div>';
+    lvlsEl.innerHTML = hdr + data.levels.map(function (lv) {
+      var activeMark = (curLvl === lv.lvl) ? ' ✅' : '';
+      return '<div class="nft-level-row"><span><strong>Lv.' + lv.lvl + activeMark + '</strong> · ' +
+        (lv.bonus[lang] || lv.bonus.en) + '</span><span style="opacity:.8;">' + lv.cost + '</span></div>';
+    }).join('');
+
+    document.getElementById('nftDetailOkBtn').textContent = t3('Закрити', 'Закрыть', 'Close');
+    modal.classList.add('open');
+  };
+
+  function closeNftDetail() {
+    var m = document.getElementById('nftDetailModal');
+    if (m) m.classList.remove('open');
+  }
+
+  document.addEventListener('click', function (e) {
+    if (e.target && (e.target.id === 'closeNftDetailBtn' || e.target.id === 'nftDetailOkBtn' || e.target.id === 'nftDetailModal')) {
+      closeNftDetail();
+      return;
+    }
+    var card = e.target && e.target.closest ? e.target.closest('#nft-grid .nft-card') : null;
+    if (card && !e.target.closest('button')) {
+      var nftId = card.getAttribute('data-nft');
+      if (nftId && NFT_DETAILS[nftId]) {
+        window.openNftDetailModal(nftId);
+      }
+    }
+  });
+
+  function applyExtraTranslations() {
+    var lang = getLang();
+
+    // Bottom nav shop tab
+    var tabShop = document.getElementById('tab-shop');
+    if (tabShop) tabShop.textContent = t3('Магазин', 'Магазин', 'Shop');
+    var shopHead = document.getElementById('shopHeading');
+    if (shopHead) shopHead.textContent = t3('Магазин', 'Магазин', 'Shop');
+
+    // Shop subtabs
+    var stBoosts = document.querySelector('.shop-subtab[data-shop-tab="boosts"]');
+    var stThemes = document.querySelector('.shop-subtab[data-shop-tab="themes"]');
+    var stNft = document.querySelector('.shop-subtab[data-shop-tab="nft"]');
+    if (stBoosts) stBoosts.textContent = t3('⚡ Бусти', '⚡ Бусты', '⚡ Boosts');
+    if (stThemes) stThemes.textContent = t3('🎨 Стилі', '🎨 Стили', '🎨 Styles');
+    if (stNft) stNft.textContent = '💎 NFT';
+
+    // Shop boost cards
+    var boostCopy = {
+      gold_x2: {
+        t: ['Золотий множник x2', 'Золотой множитель x2', 'Golden Multiplier x2'],
+        d: ['Подвійні монети за тапи (x2). Тривалість: 30 хв. Раз на 1 день.', 'Двойные монеты за тапы (x2). Длительность: 30 мин. Раз в 1 день.', 'Double coins per tap (x2). Duration: 30 min. Once a day.'],
+        b: ['Купити · 50 ⭐', 'Купить · 50 ⭐', 'Buy · 50 ⭐']
+      },
+      infinite_energy: {
+        t: ['Нескінченна енергія', 'Бесконечная энергия', 'Infinite Energy'],
+        d: ['Енергія не витрачається під час тапів. Тривалість: 30 хвилин.', 'Энергия не тратится при тапах. Длительность: 30 минут.', 'Energy is not spent while tapping. Duration: 30 minutes.'],
+        b: ['Купити · 50 ⭐', 'Купить · 50 ⭐', 'Buy · 50 ⭐']
+      },
+      coin_rain: {
+        t: ['Монетний дощ', 'Монетный дождь', 'Coin Rain'],
+        d: ['Миттєво видає 10 000 монет.', 'Мгновенно выдаёт 10 000 монет.', 'Instantly grants 10,000 coins.'],
+        b: ['Купити · 50 ⭐', 'Купить · 50 ⭐', 'Buy · 50 ⭐']
+      },
+      time_accelerator: {
+        t: ['Часовий прискорювач', 'Ускоритель времени', 'Time Accelerator'],
+        d: ['Природне відновлення енергії ×2 · 3 години', 'Естественное восстановление энергии ×2 · 3 часа', 'Natural energy regen ×2 · 3 hours'],
+        b: ['Купити · 60 ⭐', 'Купить · 60 ⭐', 'Buy · 60 ⭐']
+      },
+      vip_status: {
+        t: ['VIP-статус', 'VIP-статус', 'VIP Status'],
+        d: ['Постійний VIP, ексклюзивна рамка та щоденний подарунок', 'Постоянный VIP, эксклюзивная рамка и ежедневный подарок', 'Permanent VIP, exclusive frame & daily gift'],
+        b: ['Купити · 299 ⭐', 'Купить · 299 ⭐', 'Buy · 299 ⭐']
+      },
+      vip_daily: {
+        t: ['VIP-подарунок', 'VIP-подарок', 'VIP Daily Gift'],
+        d: ['Щоденна нагорода для власників VIP', 'Ежедневная награда для владельцев VIP', 'Daily reward for VIP owners'],
+        b: ['Забрати подарунок', 'Забрать подарок', 'Claim Gift']
+      }
+    };
+    var li = lang === 'ru' ? 1 : (lang === 'en' ? 2 : 0);
+    Object.keys(boostCopy).forEach(function (id) {
+      var btn = document.querySelector('[data-item-id="' + id + '"]');
+      if (!btn) return;
+      var card = btn.closest('.shop-card');
+      if (!card) return;
+      var titleEl = card.querySelector('.shop-card__title');
+      var descEl = card.querySelector('.shop-card__desc');
+      if (titleEl) titleEl.textContent = boostCopy[id].t[li];
+      if (descEl) descEl.textContent = boostCopy[id].d[li];
+      if (!btn.disabled) btn.textContent = boostCopy[id].b[li];
+      else if (id === 'coin_rain') btn.textContent = t3('Вже придбано ✓', 'Уже куплено ✓', 'Purchased ✓');
+      else if (id === 'vip_status') btn.textContent = t3('VIP активний ✓', 'VIP активен ✓', 'VIP Active ✓');
+    });
+
+    // Themes panel subtitle & cards
+    var themesHint = document.querySelector('#shop-panel-themes > .muted');
+    if (themesHint) themesHint.textContent = t3('Оформлення (перефарбовує все)', 'Оформление (перекрашивает всё)', 'Themes (recolors everything)');
+
+    var themeCopy = {
+      classic: { d: ['Класичне золото AnMi Tap', 'Классическое золото AnMi Tap', 'Classic AnMi Tap gold'] },
+      ice: { d: ['Крига, іній та сніг', 'Лёд, иней и снег', 'Ice, frost and snow'] },
+      neon: { d: ['Фіолетовий кібер-неон', 'Фиолетовый кибер-неон', 'Purple cyber neon'] },
+      emerald: { d: ['Смарагдове світіння', 'Изумрудное свечение', 'Emerald glow'] }
+    };
+    Object.keys(themeCopy).forEach(function (k) {
+      var c = document.getElementById('card-theme-' + k);
+      if (!c) return;
+      var d = c.querySelector('.shop-card__desc');
+      if (d) d.textContent = themeCopy[k].d[li];
+      var sub = c.querySelector('.shop-card__subbtn');
+      if (sub) sub.textContent = t3('або 10 000 🪙', 'или 10 000 🪙', 'or 10,000 🪙');
+      var mb = c.querySelector('.shop-card__btn');
+      if (mb) {
+        if (mb.classList.contains('btn-equipped')) mb.textContent = t3('Придбано ✓ (Активна)', 'Куплено ✓ (Активна)', 'Owned ✓ (Active)');
+        else if (mb.classList.contains('btn-select')) mb.textContent = t3('Придбано · Вибрати', 'Куплено · Выбрать', 'Owned · Select');
+        else if (k !== 'classic') mb.textContent = t3('Купити · 400 ⭐', 'Купить · 400 ⭐', 'Buy · 400 ⭐');
+      }
+    });
+
+    // Wallet screen
+    var walletPill = document.querySelector('#walletScreen .wallet-pill span');
+    if (walletPill) walletPill.textContent = t3('Гаманець', 'Кошелёк', 'Wallet');
+    var walletTaps = document.getElementById('walletTapsVal');
+    if (walletTaps) {
+      var numMatch = walletTaps.textContent.match(/\d[\d\s]*/);
+      var num = numMatch ? numMatch[0].trim() : '0';
+      walletTaps.textContent = '👆 ' + num + ' ' + t3('тапів', 'тапов', 'taps');
+    }
+
+    // Animation settings box in Profile
+    var animBox = document.getElementById('animSettingsBox');
+    if (animBox) {
+      var aTitle = animBox.querySelector('.anim-settings-title > span');
+      if (aTitle) aTitle.textContent = t3('✨ Анімації (вибір кожної)', '✨ Анимации (выбор каждой)', '✨ Animations (toggle each)');
+      var aAll = document.getElementById('animAllOnBtn');
+      if (aAll) aAll.textContent = t3('Усі увімк.', 'Все вкл', 'All on');
+      var animLabels = {
+        crown: ['👑 Корона над монетою', '👑 Корона над монетой', '👑 Crown above coin'],
+        aura: ['⭕ Аура та кільце', '⭕ Аура и кольцо', '⭕ Aura & ring'],
+        shine: ['✨ Блік на монеті', '✨ Блик на монете', '✨ Coin shine'],
+        ripple: ['🌊 Хвилі при тапі (ripple)', '🌊 Волны при тапе (ripple)', '🌊 Tap ripple'],
+        sparks: ['⚡ Іскри при тапі', '⚡ Искры при тапе', '⚡ Tap sparks'],
+        combo: ['🔥 Комбо-бейдж (x2/FEVER)', '🔥 Комбо-бейдж (x2/FEVER)', '🔥 Combo badge (x2/FEVER)'],
+        particles: ['❄️ Частинки та фон теми', '❄️ Частицы и фон темы', '❄️ Theme particles'],
+        frame: ['🧊 Рамка та лід по кутах', '🧊 Рамка и лёд по углам', '🧊 Frame & corner ice']
+      };
+      Object.keys(animLabels).forEach(function (ak) {
+        var inp = animBox.querySelector('input[data-anim-key="' + ak + '"]');
+        if (!inp) return;
+        var span = inp.closest('label').querySelector('span');
+        if (span) span.textContent = animLabels[ak][li];
+      });
+    }
+
+    // NFT cards metadata + clickable hint
+    document.querySelectorAll('#nft-grid .nft-card').forEach(function (card) {
+      var id = card.getAttribute('data-nft');
+      var d = NFT_DETAILS[id];
+      if (!d) return;
+      var meta = card.querySelector('.nft-meta');
+      if (meta) meta.textContent = d.meta[lang] || d.meta.en;
+      card.querySelectorAll('[data-nft-action]').forEach(function (btn) {
+        var act = btn.getAttribute('data-nft-action');
+        var txt = btn.textContent || '';
+        var num = txt.match(/[\d\s]+(?=🪙|⭐)/);
+        var costStr = num ? num[0].trim() : '';
+        var icon = btn.getAttribute('data-pay') === 'coins' ? '🪙' : '⭐';
+        if (act === 'buy') btn.textContent = t3('Купити · ', 'Купить · ', 'Buy · ') + costStr + ' ' + icon;
+        else if (act === 'upgrade') btn.textContent = t3('Покращити · ', 'Улучшить · ', 'Upgrade · ') + costStr + ' ' + icon;
+      });
+      if (!card.querySelector('.nft-info-hint')) {
+        var hint = document.createElement('div');
+        hint.className = 'nft-info-hint';
+        card.insertBefore(hint, card.querySelector('.nft-actions'));
+      }
+      var hintEl = card.querySelector('.nft-info-hint');
+      if (hintEl) hintEl.textContent = t3('ℹ️ Натисни для опису', 'ℹ️ Нажми для описания', 'ℹ️ Tap for details');
+    });
+  }
+
+  // Run on load and whenever any language button is clicked
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('#langBtn, #langRuBtn, #langUkBtn, #langEnBtn, [data-set-lang], .shop-subtab[data-shop-tab="nft"], [data-tab="shop"]') : null;
+    if (b) {
+      setTimeout(applyExtraTranslations, 60);
+      setTimeout(applyExtraTranslations, 250);
+    }
+  });
+  window.addEventListener('load', function () {
+    setTimeout(applyExtraTranslations, 150);
+  });
+  setTimeout(applyExtraTranslations, 400);
+})();
+</script>
+
+<script>
+(function () {
+  var COOLDOWNS = {
+    gold_x2: { key: 'goldX2LastBuy', ms: 86400000, price: 50 },
+    infinite_energy: { key: 'infiniteEnergyLastBuy', ms: 172800000, price: 50 },
+    time_accelerator: { key: 'timeAcceleratorLastBuy', ms: 86400000, price: 60 }
+  };
+
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+  function fmtCd(ms) {
+    var s = Math.max(0, Math.floor(ms / 1000));
+    var h = Math.floor(s / 3600);
+    var m = Math.floor((s % 3600) / 60);
+    var sec = s % 60;
+    return pad(h) + ':' + pad(m) + ':' + pad(sec);
+  }
+
+  function updateBoostTimers() {
+    var st = null;
+    try {
+      var raw = localStorage.getItem('anmi_tap_clean_v5');
+      if (raw) st = JSON.parse(raw);
+    } catch (e) {}
+    if (!st) return;
+
+    var now = Date.now();
+    Object.keys(COOLDOWNS).forEach(function (id) {
+      var cfg = COOLDOWNS[id];
+      var last = Number(st[cfg.key]) || 0;
+      var left = Math.max(0, cfg.ms - (now - last));
+      var btns = document.querySelectorAll('[data-shop-action="buy_boost"][data-item-id="' + id + '"]');
+      btns.forEach(function (btn) {
+        if (left > 0) {
+          btn.disabled = true;
+          btn.textContent = fmtCd(left);
+        } else {
+          if (btn.disabled && btn.textContent.indexOf(':') !== -1) {
+            btn.disabled = false;
+            var lang = 'uk';
+            try { lang = localStorage.getItem('anmi_tap_lang_v1') || 'uk'; } catch (e) {}
+            var buyWord = lang === 'en' ? 'Buy' : (lang === 'ru' ? 'Купить' : 'Купити');
+            btn.textContent = buyWord + ' · ' + cfg.price + ' ⭐';
+          }
+        }
+      });
+    });
+  }
+
+  // Periodic autosave & save on page hide/unload
+  function doAutosave() {
+    try {
+      if (typeof save === 'function') save();
+    } catch (e) {}
+  }
+
+  setInterval(updateBoostTimers, 1000);
+  setInterval(doAutosave, 15000);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) doAutosave();
+  });
+  window.addEventListener('beforeunload', doAutosave);
+  setTimeout(updateBoostTimers, 500);
+})();
+</script>
+
+<script>
+/* === NFT 1..4 Photo Binding (v4 updated) === */
+(function () {
+  var NFT_BASE = "https://raw.githubusercontent.com/mykhailobogdan507-coder/anmi-tap-/main/";
+  var NFT_DEFS = [
+    {
+      id: "gold_dragon",
+      photoNum: 1,
+      title: { uk: "Золотий дракон", ru: "Золотой дракон", en: "Golden Dragon" },
+      rarity: { uk: "Легендарний", ru: "Легендарный", en: "Legendary" },
+      rarClass: "nft-rar-legendary",
+      bonus: { uk: "+25% до тапу та бонус до кейсів", ru: "+25% к тапу и бонус к кейсам", en: "+25% tap power & case bonus" },
+      desc: {
+        uk: "Фото #1 прив'язано до NFT «Золотий дракон». Підсилює баланс і статус у колекції.",
+        ru: "Фото #1 привязано к NFT «Золотой дракон». Усиливает баланс и статус в коллекции.",
+        en: "Photo #1 is bound to the Golden Dragon NFT. Boosts balance and collection status."
+      },
+      img: NFT_BASE + "nft_1_gold_dragon.jpg",
+      fallbackEmoji: "🐉",
+      priceStars: 499
+    },
+    {
+      id: "gnome",
+      photoNum: 2,
+      title: { uk: "Гном", ru: "Гном", en: "Gnome" },
+      rarity: { uk: "Рідкісний", ru: "Редкий", en: "Rare" },
+      rarClass: "nft-rar-rare",
+      bonus: { uk: "+10% до відновлення енергії", ru: "+10% к восстановлению энергии", en: "+10% energy regeneration" },
+      desc: {
+        uk: "Фото #2 прив'язано до NFT «Гном». Допомагає швидше відновлювати енергію.",
+        ru: "Фото #2 привязано к NFT «Гном». Помогает быстрее восстанавливать энергию.",
+        en: "Photo #2 is bound to the Gnome NFT. Speeds up energy recovery."
+      },
+      img: NFT_BASE + "nft_2_gnome.jpg",
+      fallbackEmoji: "🧙‍♂️",
+      priceStars: 149
+    },
+    {
+      id: "phoenix",
+      photoNum: 3,
+      title: { uk: "Фенікс", ru: "Феникс", en: "Phoenix" },
+      rarity: { uk: "Міфічний", ru: "Мифический", en: "Mythic" },
+      rarClass: "nft-rar-mythic",
+      bonus: { uk: "+20% до сили тапу та крит-шанс", ru: "+20% к силе тапа и крит-шанс", en: "+20% tap power & crit chance" },
+      desc: {
+        uk: "Фото #3 прив'язано до NFT «Фенікс». Відроджує серію тапів і підсилює нагороди.",
+        ru: "Фото #3 привязано к NFT «Феникс». Возрождает серию тапов и усиливает награды.",
+        en: "Photo #3 is bound to the Phoenix NFT. Revives tap streaks and boosts rewards."
+      },
+      img: NFT_BASE + "nft_3_phoenix.jpg",
+      fallbackEmoji: "🔥",
+      priceStars: 349
+    },
+    {
+      id: "dragon_keeper",
+      photoNum: 4,
+      title: { uk: "Дракончик", ru: "Дракончик", en: "Baby Dragon" },
+      rarity: { uk: "Епічний", ru: "Эпический", en: "Epic" },
+      rarClass: "nft-rar-epic",
+      bonus: { uk: "+15% до монет за активність", ru: "+15% к монетам за активность", en: "+15% coins from activity" },
+      desc: {
+        uk: "Фото #4 прив'язано до NFT «Дракончик». Компаньйон для щоденних тапів і кейсів.",
+        ru: "Фото #4 привязано к NFT «Дракончик». Компаньон для ежедневных тапов и кейсов.",
+        en: "Photo #4 is bound to the Baby Dragon NFT. Companion for daily taps and cases."
+      },
+      img: NFT_BASE + "nft_4_dragon_keeper.jpg",
+      fallbackEmoji: "🐲",
+      priceStars: 249
+    }
+  ];
+
+  function getLang() {
+    try {
+      var l = localStorage.getItem('anmi_tap_lang_v1');
+      if (l === 'uk' || l === 'ru' || l === 'en') return l;
+    } catch (e) {}
+    return 'uk';
+  }
+
+  function getOwnedMap() {
+    try {
+      var raw = localStorage.getItem('anmi_tap_clean_v5');
+      if (raw) {
+        var st = JSON.parse(raw);
+        if (st && st.nftOwned && typeof st.nftOwned === 'object') return st.nftOwned;
+      }
+    } catch (e) {}
+    return {};
+  }
+
+  function saveOwnedMap(map) {
+    try {
+      var raw = localStorage.getItem('anmi_tap_clean_v5');
+      var st = raw ? JSON.parse(raw) : {};
+      st.nftOwned = map;
+      localStorage.setItem('anmi_tap_clean_v5', JSON.stringify(st));
+    } catch (e) {}
+  }
+
+  function renderNftShopGrid() {
+    var grid = document.getElementById('nft-grid');
+    if (!grid) return;
+    var lang = getLang();
+    var owned = getOwnedMap();
+
+    var bar = document.getElementById('nft-reserve-bar');
+    if (bar) {
+      bar.textContent = lang === 'ru'
+        ? 'Привязка фото: 1 — Золотой дракон, 2 — Гном, 3 — Феникс, 4 — Дракончик'
+        : (lang === 'en'
+          ? 'Photo binding: 1 — Golden Dragon, 2 — Gnome, 3 — Phoenix, 4 — Baby Dragon'
+          : 'Прив’язка фото: 1 — Золотий дракон, 2 — Гном, 3 — Фенікс, 4 — Дракончик');
+    }
+
+    grid.innerHTML = NFT_DEFS.map(function (nft) {
+      var own = owned[nft.id];
+      var lvl = own ? (Number(own.level) || 1) : 0;
+      var title = nft.title[lang] || nft.title.uk;
+      var rar = nft.rarity[lang] || nft.rarity.uk;
+      var bonus = nft.bonus[lang] || nft.bonus.uk;
+      var desc = nft.desc[lang] || nft.desc.uk;
+      var btnLabel = own
+        ? (lang === 'ru' ? ('Уровень ' + lvl + '/4 · Улучшить') : (lang === 'en' ? ('Lv.' + lvl + '/4 · Upgrade') : ('Рівень ' + lvl + '/4 · Покращити')))
+        : (lang === 'ru' ? ('Купить · ' + nft.priceStars + ' ⭐') : (lang === 'en' ? ('Buy · ' + nft.priceStars + ' ⭐') : ('Купити · ' + nft.priceStars + ' ⭐')));
+
+      return (
+        '<div class="nft-card" data-nft="' + nft.id + '">' +
+          '<div class="nft-art" data-nft-inspect="' + nft.id + '">' +
+            '<img src="' + nft.img + '" alt="' + title + '" onerror="this.onerror=null;this.outerHTML=\'<span style=\\\'font-size:48px\\\'>' + nft.fallbackEmoji + '</span>\';" />' +
+          '</div>' +
+          '<div class="nft-title" data-nft-inspect="' + nft.id + '">#' + nft.photoNum + ' · ' + title + '</div>' +
+          '<div class="nft-meta"><span class="nft-detail-rar ' + nft.rarClass + '">' + rar + '</span> · ' + bonus + '</div>' +
+          '<div class="nft-info-hint">' + desc + '</div>' +
+          '<div class="nft-actions">' +
+            '<button type="button" class="nft-btn" data-nft-buy="' + nft.id + '"' + (lvl >= 4 ? ' disabled' : '') + '>' + (lvl >= 4 ? 'MAX Lv.4' : btnLabel) + '</button>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join('');
+  }
+
+  document.addEventListener('click', function (e) {
+    var buyBtn = e.target && e.target.closest ? e.target.closest('[data-nft-buy]') : null;
+    if (buyBtn) {
+      var id = buyBtn.getAttribute('data-nft-buy');
+      var def = NFT_DEFS.find(function (x) { return x.id === id; });
+      if (!def) return;
+      var owned = getOwnedMap();
+      var cur = owned[id] ? (Number(owned[id].level) || 1) : 0;
+      if (cur >= 4) return;
+      owned[id] = { level: cur + 1, photoNum: def.photoNum, updatedAt: Date.now() };
+      saveOwnedMap(owned);
+      renderNftShopGrid();
+      return;
+    }
+
+    var insp = e.target && e.target.closest ? e.target.closest('[data-nft-inspect]') : null;
+    if (insp) {
+      var nid = insp.getAttribute('data-nft-inspect');
+      var item = NFT_DEFS.find(function (x) { return x.id === nid; });
+      if (!item) return;
+      var lang = getLang();
+      var mTitle = document.getElementById('itemModalName');
+      var mRarity = document.getElementById('itemModalRarity');
+      var mPrice = document.getElementById('itemModalPrice');
+      var mChance = document.getElementById('itemModalChance');
+      var mBadge = document.getElementById('itemBadgeBox');
+      var mModal = document.getElementById('itemModal');
+      if (mTitle) mTitle.textContent = '#' + item.photoNum + ' · ' + (item.title[lang] || item.title.uk);
+      if (mRarity) mRarity.textContent = (item.rarity[lang] || item.rarity.uk) + ' — ' + (item.desc[lang] || item.desc.uk);
+      if (mPrice) mPrice.textContent = item.priceStars + ' ⭐';
+      if (mChance) mChance.textContent = 'Фото #' + item.photoNum;
+      if (mBadge) mBadge.innerHTML = '<img src="' + item.img + '" style="width:100%;height:100%;object-fit:cover;border-radius:16px;" onerror="this.outerHTML=\'' + item.fallbackEmoji + '\'" />';
+      if (mModal) mModal.classList.add('open');
+    }
+  });
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', renderNftShopGrid);
+  } else {
+    renderNftShopGrid();
+  }
+  setTimeout(renderNftShopGrid, 300);
+})();
+</script>
+
+<script>
+      const CASE_TITLE = 'Богатый';
+
+      function openItemModal(item) {
+        if (!item) return;
+        const chanceText = `${Number(item.chance || 0).toFixed(4).replace('.', ',')} %`;
+        const mTitle = document.getElementById('itemModalName');
+        const mRarity = document.getElementById('itemModalRarity');
+        const mPrice = document.getElementById('itemModalPrice');
+        const mChance = document.getElementById('itemModalChance');
+        const mModal = document.getElementById('itemModal');
+        if (mTitle) mTitle.textContent = item.name || item.label || '';
+        if (mRarity) mRarity.textContent = item.rarity || item.rarityLabel || '';
+        if (mPrice) mPrice.textContent = `${item.price != null ? item.price : (item.sellStars || 0)} ★`;
+        if (mChance) mChance.textContent = chanceText;
+        if (mModal) mModal.classList.add('open');
+      }
+
+      function renderMoreCases(cases, currentCaseId, onSelectCase) {
+        const container = document.getElementById('more-cases');
+        if (!container || !Array.isArray(cases)) return;
+        container.innerHTML = '';
+        cases.forEach(function (c) {
+          if (!c || c.id === currentCaseId) return;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn btn-sec';
+          btn.style.margin = '4px';
+          btn.textContent = c.title || c.id;
+          btn.addEventListener('click', function () {
+            if (typeof onSelectCase === 'function') onSelectCase(c.id);
+          });
+          container.appendChild(btn);
+        });
+      }
+
+</script>
 </body>
 </html>
