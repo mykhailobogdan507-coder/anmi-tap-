@@ -9044,7 +9044,7 @@ window.ANMI_NFT_PHOTOS = {"gold_dragon": "nft_gold_dragon.jpg", "gnome": "nft_gn
 @media (prefers-reduced-motion:reduce){.nftx-pic img{animation:none}}
 </style>
 <script>
-window.ANMI_NFT_CARDS = {"gnome": ["card_gnome_uk.jpg", "card_gnome_ru.jpg", "card_gnome_en.jpg"], "dragon_keeper": ["card_dragon_keeper_uk.jpg", "card_dragon_keeper_ru.jpg", "card_dragon_keeper_en.jpg"], "phoenix": ["card_phoenix_uk.jpg", "card_phoenix_ru.jpg", "card_phoenix_en.jpg"], "gold_dragon": ["card_gold_dragon_uk.jpg", "card_gold_dragon_ru.jpg", "card_gold_dragon_en.jpg"]};
+window.ANMI_NFT_CARDS = {"gnome": ["card_gnome_uk_v2.jpg", "card_gnome_ru_v2.jpg", "card_gnome_en_v2.jpg"], "dragon_keeper": ["card_dragon_keeper_uk_v2.jpg", "card_dragon_keeper_ru_v2.jpg", "card_dragon_keeper_en_v2.jpg"], "phoenix": ["card_phoenix_uk.jpg", "card_phoenix_ru.jpg", "card_phoenix_en.jpg"], "gold_dragon": ["card_gold_dragon_uk_v2.jpg", "card_gold_dragon_ru_v2.jpg", "card_gold_dragon_en_v2.jpg"]};
 /* === NFT: здібності, локації, сон, картки === */
 (function () {
   var KEY = 'anmi_nft_fx_v1', DAY = 86400000, HOUR = 3600000, IDLE = DAY;
@@ -9086,16 +9086,16 @@ window.ANMI_NFT_CARDS = {"gnome": ["card_gnome_uk.jpg", "card_gnome_ru.jpg", "ca
   window.anmiNftTap = function (s, gain) {
     var g = lvl('gnome');
     if (g && awake('gnome')) {
-      if (Math.random() < [0, 0.01, 0.02, 0.03, 0.05][g]) {
+      if (Math.random() < [0, 0.001, 0.002, 0.003, 0.005][g]) {
         var c = rnd(10, [0, 100, 250, 500, 1000][g]); s.coins += c; toast('💎 +' + c + ' 🪙');
       }
-      if (g === 4 && Math.random() < 0.05) { s.coins += 5000; toast('💰 +5000 🪙'); }
+      if (g === 4 && Math.random() < 0.0005) { s.coins += 5000; toast('💰 +5000 🪙'); }
     }
     var d = lvl('gold_dragon');
     if (d && awake('gold_dragon')) {
       fx.frac = (fx.frac || 0) + gain * [0, 2, 4, 6, 10][d] / 100;
       var extra = Math.floor(fx.frac + 1e-9); fx.frac -= extra; s.bal += extra;
-      if (d === 4 && Math.random() < 0.05) {
+      if (d === 4 && Math.random() < 0.0005) {
         s.coins += 10000; fx.goldUntil = Date.now() + 6 * HOUR; toast('🐉 +10 000 🪙');
       }
       store(); draw();
@@ -9109,7 +9109,8 @@ window.ANMI_NFT_CARDS = {"gnome": ["card_gnome_uk.jpg", "card_gnome_ru.jpg", "ca
     var s = A().s, got = false;
     if (lvl('dragon_keeper') && awake('dragon_keeper') && fx.dkDay !== today()) {
       var e = [0, 500, 1000, 2000, 4000][lvl('dragon_keeper')];
-      s.en += e; fx.dkDay = today(); got = true; toast('🐲 +' + e + ' ⚡');
+      s.coins += e; fx.dkDay = today(); got = true; toast('🐲 +' + e + ' 🪙');
+      if (lvl('dragon_keeper') === 4) { s.en += 4000; toast('🐲 +4000 ⚡'); }
     }
     if (lvl('phoenix') === 4 && awake('phoenix') && fx.phBonusDay !== today()) {
       var p = Math.round(s.maxEn * 0.25);
