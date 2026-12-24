@@ -2288,9 +2288,9 @@ body.theme-emerald .theme-frame {
 /* V4 hotfix: shop controls and five-tab navigation */
 #bottomNav { display:grid !important; grid-template-columns:repeat(5,minmax(0,1fr)) !important; z-index:10050 !important; pointer-events:auto !important; }
 #bottomNav .tab { pointer-events:auto !important; min-width:0; }
-#page-shop .shop-card { position:relative; }
-#page-shop .shop-card button[data-shop-action] { position:relative; z-index:2; pointer-events:auto !important; cursor:pointer; touch-action:manipulation; }
-#page-shop .shop-card button[data-shop-action]:disabled { pointer-events:none !important; }
+#page-boosts .shop-card { position:relative; }
+#page-boosts .shop-card button[data-shop-action] { position:relative; z-index:2; pointer-events:auto !important; cursor:pointer; touch-action:manipulation; }
+#page-boosts .shop-card button[data-shop-action]:disabled { pointer-events:none !important; }
 
 /* === NFT Detail Modal (3 Languages) === */
 .nft-card .nft-art, .nft-card .nft-title, .nft-card .nft-meta {
@@ -2380,7 +2380,23 @@ body.theme-emerald .theme-frame {
       </button>
     </div>
 
-    <section id="page-play" class="page active">
+<section id="page-home" class="page active"><div class="wrap">
+<div class="hm-car" id="hmCar"><button class="hm-promo" data-open="daily" type="button"><img src="banner_daily.jpg" alt="Ежедневный вход"></button><button class="hm-promo" data-open="sub" type="button"><img src="banner_subscribe.jpg" alt="Подписаться на Telegram"></button><button class="hm-promo" data-open="upgrade" type="button"><img src="banner_upgrade.jpg" alt="К апгрейду"></button><button class="hm-promo" id="hmPromo" type="button"><img src="banner_promo.jpg" alt="Промокод HAPPYNYANMI: +25% к депозиту"></button></div><div class="hm-dots" id="hmDots"><i class="on"></i><i></i><i></i><i></i></div><div class="hm-live"><b>● LIVE</b><div id="hmLive"></div></div>
+<h2>Игры</h2><div class="hm-grid">
+<button class="hm-tile hm-wide" data-open="play" type="button"><img src="tile_tap.jpg" alt="Тапалка"></button>
+<button class="hm-tile" data-open="upgrade" type="button"><img src="tile_upgrade.jpg" alt="Апгрейд"></button>
+<button class="hm-tile" data-open="cases" type="button"><img src="tile_cases.jpg" alt="Кейсы"></button>
+<button class="hm-tile hm-gifts" data-open="gifts" type="button"><img src="banner_gifts.jpg" alt="Подарки Telegram"></button>
+</div></div></section>
+<section id="page-upgrade" class="page"><button class="hm-close" type="button" aria-label="Закрыть">✕</button><div class="wrap"><h2>Апгрейд</h2>
+<label class="up-l">Ставка<select id="upStake"></select></label>
+<label class="up-l">Цель<select id="upMode"><option value="gift">Подарок</option><option value="stars">Звёзды на баланс</option></select></label>
+<select id="upTarget"></select>
+<div class="up-wheel" id="upWheel"><div class="up-arrow" id="upArrow"><i></i></div><div class="up-center"><b id="upPct">—</b><span>шанс</span></div></div>
+<button class="btn up-go" id="upGo" type="button">Улучшить</button><div class="up-msg" id="upMsg"></div>
+<p class="muted">Шанс = 70% ÷ множитель, от 1% до 70%. Каждая попытка независима. ❄️ Снежный кэшбэк: при проигрыше 5% ставки возвращается монетами.</p><h3>NFT коллекция</h3><div class="up-grid" id="upGrid"></div></div></section>
+<section id="page-play" class="page">
+<button class="hm-close" type="button" aria-label="Закрыть">✕</button>
       <div class="play-inner">
         <div class="center">
           <div class="bal" id="bal">0</div>
@@ -2471,6 +2487,16 @@ body.theme-emerald .theme-frame {
           </div>
           <button class="btn" id="bBot" type="button">Купити</button>
         </div>
+        <div class="shop-panel active" style="margin-top:12px" id="shop-panel-boosts">
+          <div class="shop-grid">
+            <div class="shop-card"><div class="shop-card__icon">💰</div><div class="shop-card__title">Золотий множник x2</div><div class="shop-card__desc">Двойные тапы (x2). Длительность: 30 мин. Раз в 1 день.</div><button type="button" class="shop-card__btn" data-shop-action="buy_boost" data-item-id="gold_x2" data-price="50">Купити · 50 ⭐</button></div>
+            <div class="shop-card"><div class="shop-card__icon">🔋</div><div class="shop-card__title">Нескінченна енергія</div><div class="shop-card__desc">Энергия не тратится при тапах. 30 мин. Раз в 2 дня.</div><button type="button" class="shop-card__btn" data-shop-action="buy_boost" data-item-id="infinite_energy" data-price="50">Купити · 50 ⭐</button></div>
+            <div class="shop-card"><div class="shop-card__icon">🪙</div><div class="shop-card__title">Монетний дощ</div><div class="shop-card__desc">Миттєво видає 10 000 монет.</div><button type="button" class="shop-card__btn" data-shop-action="buy_boost" data-item-id="coin_rain" data-price="50">Купити · 50 ⭐</button></div>
+            <div class="shop-card"><div class="shop-card__icon">⏱️</div><div class="shop-card__title">Часовий прискорювач</div><div class="shop-card__desc">Восстановление энергии ×2 · 1 час. Раз в 1 день.</div><button type="button" class="shop-card__btn" data-shop-action="buy_boost" data-item-id="time_accelerator" data-price="60">Купити · 60 ⭐</button></div>
+            <div class="shop-card"><div class="shop-card__icon">👑</div><div class="shop-card__title">VIP-статус</div><div class="shop-card__desc">Постійний VIP, ексклюзивна рамка та щоденний подарунок</div><button type="button" class="shop-card__btn" data-shop-action="buy_boost" data-item-id="vip_status" data-price="299">Купити · 299 ⭐</button></div>
+            <div class="shop-card"><div class="shop-card__icon">🎁</div><div class="shop-card__title">VIP-подарунок</div><div class="shop-card__desc">Щоденна нагорода для власників VIP</div><button type="button" class="shop-card__btn" data-shop-action="buy_boost" data-item-id="vip_daily" data-price="0">Забрати подарунок</button></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -2481,76 +2507,7 @@ body.theme-emerald .theme-frame {
       </div>
     </section>
 
-    <section id="page-shop" class="page">
-      <div class="wrap">
-        <h2 id="shopHeading">Магазин</h2>
 
-        <div class="shop-tabs">
-          <button class="shop-subtab active" data-shop-tab="boosts" type="button">⚡ Бусти</button>
-          <button class="shop-subtab" data-shop-tab="themes" type="button">🎨 Стилі</button>
-          <button class="shop-subtab" data-shop-tab="nft" type="button">💎 NFT</button>
-        </div>
-
-        <!-- Платні бусти -->
-        <div class="shop-panel active" id="shop-panel-boosts">
-          <div class="shop-grid">
-            <div class="shop-card"><div class="shop-card__icon">💰</div><div class="shop-card__title">Золотий множник x2</div><div class="shop-card__desc">Двойные тапы (x2). Длительность: 30 мин. Раз в 1 день.</div><button type="button" class="shop-card__btn" data-shop-action="buy_boost" data-item-id="gold_x2" data-price="50">Купити · 50 ⭐</button></div>
-            <div class="shop-card"><div class="shop-card__icon">🔋</div><div class="shop-card__title">Нескінченна енергія</div><div class="shop-card__desc">Энергия не тратится при тапах. 30 мин. Раз в 2 дня.</div><button type="button" class="shop-card__btn" data-shop-action="buy_boost" data-item-id="infinite_energy" data-price="50">Купити · 50 ⭐</button></div>
-            <div class="shop-card"><div class="shop-card__icon">🪙</div><div class="shop-card__title">Монетний дощ</div><div class="shop-card__desc">Миттєво видає 10 000 монет.</div><button type="button" class="shop-card__btn" data-shop-action="buy_boost" data-item-id="coin_rain" data-price="50">Купити · 50 ⭐</button></div>
-            <div class="shop-card"><div class="shop-card__icon">⏱️</div><div class="shop-card__title">Часовий прискорювач</div><div class="shop-card__desc">Восстановление энергии ×2 · 1 час. Раз в 1 день.</div><button type="button" class="shop-card__btn" data-shop-action="buy_boost" data-item-id="time_accelerator" data-price="60">Купити · 60 ⭐</button></div>
-            <div class="shop-card"><div class="shop-card__icon">👑</div><div class="shop-card__title">VIP-статус</div><div class="shop-card__desc">Постійний VIP, ексклюзивна рамка та щоденний подарунок</div><button type="button" class="shop-card__btn" data-shop-action="buy_boost" data-item-id="vip_status" data-price="299">Купити · 299 ⭐</button></div>
-            <div class="shop-card"><div class="shop-card__icon">🎁</div><div class="shop-card__title">VIP-подарунок</div><div class="shop-card__desc">Щоденна нагорода для власників VIP</div><button type="button" class="shop-card__btn" data-shop-action="buy_boost" data-item-id="vip_daily" data-price="0">Забрати подарунок</button></div>
-          </div>
-        </div>
-
-        <!-- Оформлення: теми + скіни монети -->
-        <div class="shop-panel" id="shop-panel-themes">
-          <div class="muted" style="margin-bottom:8px;font-weight:700;">Оформлення (перефарбовує все)</div>
-          <div class="shop-grid">
-            <!-- 1. Gold (Безкоштовна базова) -->
-            <div class="shop-card" id="card-theme-classic">
-              <div class="shop-card__icon">👑</div>
-              <div class="shop-card__title">Gold Theme</div>
-              <div class="shop-card__desc">Класичне золото AnMi Tap</div>
-              <button class="shop-card__btn" data-shop-action="theme" data-theme="classic" data-price="0" type="button">Вибрати</button>
-            </div>
-
-            <!-- 2. Ice -->
-            <div class="shop-card" id="card-theme-ice">
-              <div class="shop-card__icon">❄️</div>
-              <div class="shop-card__title">Ice Theme</div>
-              <div class="shop-card__desc">Крига, іній та сніг</div>
-              <button class="shop-card__btn" data-shop-action="theme" data-theme="ice" data-price="400" type="button">Купити · 400 ⭐</button>
-              <button class="shop-card__subbtn" id="buyIceCoinsBtn" data-shop-action="theme_coins" data-theme="ice" data-price="10000" type="button">або 10 000 🪙</button>
-            </div>
-
-            <!-- 3. Neon -->
-            <div class="shop-card" id="card-theme-neon">
-              <div class="shop-card__icon">💜</div>
-              <div class="shop-card__title">Neon Theme</div>
-              <div class="shop-card__desc">Фіолетовий кібер-неон</div>
-              <button class="shop-card__btn" data-shop-action="theme" data-theme="neon" data-price="400" type="button">Купити · 400 ⭐</button>
-              <button class="shop-card__subbtn" id="buyNeonCoinsBtn" data-shop-action="theme_coins" data-theme="neon" data-price="10000" type="button">або 10 000 🪙</button>
-            </div>
-
-            <!-- 4. Emerald -->
-            <div class="shop-card" id="card-theme-emerald">
-              <div class="shop-card__icon">💚</div>
-              <div class="shop-card__title">Emerald Theme</div>
-              <div class="shop-card__desc">Смарагдове світіння</div>
-              <button class="shop-card__btn" data-shop-action="theme" data-theme="emerald" data-price="400" type="button">Купити · 400 ⭐</button>
-              <button class="shop-card__subbtn" id="buyEmeraldCoinsBtn" data-shop-action="theme_coins" data-theme="emerald" data-price="10000" type="button">або 10 000 🪙</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- NFT -->
-        <div class="shop-panel" id="shop-panel-nft">
-  <div id="nft-reserve-bar" class="nft-meta" style="margin-bottom:8px;"></div>
-  <div id="nft-grid" class="nft-grid"></div>
-</div>
-      </div>
-    </section>
 
     <section id="page-bonuses" class="page">
       <div class="wrap">
@@ -2558,7 +2515,7 @@ body.theme-emerald .theme-frame {
         <div class="bonus-tabs">
           <button class="bonus-subtab active" data-bonus-tab="tasks" type="button" id="bonusTasksTab">📋 Завдання</button>
           <button class="bonus-subtab" data-bonus-tab="earn" type="button" id="bonusEarnTab">💰 Заробіток</button>
-          <button class="bonus-subtab" data-bonus-tab="upgrade" type="button" id="bonusUpgradeTab">⚡ Апгрейдер</button>
+
         </div>
         <div class="bonus-panel active" id="bonus-panel-tasks">
           <div class="bonus-timer" id="bonusCountdown"></div>
@@ -2566,7 +2523,7 @@ body.theme-emerald .theme-frame {
           <h3 id="bonusHistoryTitle">📚 Історія завдань</h3><div class="quest-card quest-history" id="bonusHistory">Пока нет выполненных заданий.</div>
         </div>
         <div class="bonus-panel" id="bonus-panel-earn"><div class="bonus-placeholder">💰<h3 id="earnSoonTitle">Заробіток</h3><span id="earnSoonText">Розділ з’явиться в одному з наступних оновлень.</span></div></div>
-        <div class="bonus-panel" id="bonus-panel-upgrade"><div class="bonus-placeholder">⚡<h3 id="upgradeSoonTitle">Апгрейдер</h3><span id="upgradeSoonText">Функціонал апгрейдера додамо пізніше.</span></div></div>
+
       </div>
     </section>
   </div>
@@ -2618,10 +2575,10 @@ body.theme-emerald .theme-frame {
 </div>
 
   <nav class="nav" id="bottomNav">
-    <button class="tab active" id="tab-play" data-tab="play" type="button">Играть</button>
+<button class="tab active" id="tab-home" data-tab="home" type="button">Игры</button>
     <button class="tab" id="tab-boosts" data-tab="boosts" type="button">Бусты</button>
     <button class="tab" id="tab-cases" data-tab="cases" type="button">Кейсы</button>
-    <button class="tab" id="tab-shop" data-tab="shop" type="button">Магазин</button>
+
     <button class="tab" id="tab-bonuses" data-tab="bonuses" type="button">🎁 Бонусы</button>
   </nav>
 
@@ -3017,6 +2974,7 @@ body.theme-emerald .theme-frame {
           </label>
         </div>
 
+        <div class="anim-settings-box hm-snow"><label><span>❄️ Снежное оформление (бесплатно)</span><input type="checkbox" id="hmSnow"></label></div>
         <button class="p-menu-item" data-info="fair" type="button">
           <div class="p-menu-left">
             <div class="p-menu-icon">🛡️</div>
@@ -4470,7 +4428,7 @@ body.theme-emerald .theme-frame {
         var ustx=$('upgradeSoonText');if(ustx)ustx.textContent=currentLang==='uk'?'Функціонал апгрейдера додамо пізніше.':(currentLang==='en'?'Upgrader features will be added later.':'Функции апгрейдера добавим позже.');
         var spSub = document.querySelector('.splash-sub');
         if (spSub) spSub.textContent = tr('loading');
-        setText('tab-play', tr('play'));
+        
         setText('tab-boosts', tr('boosts'));
         setText('tab-cases', tr('cases'));
         setText('boostsHeading', tr('boostsTitle'));
@@ -5850,6 +5808,8 @@ body.theme-emerald .theme-frame {
       // Track energy spent when the game UI refreshes.
       var _bonusOriginalRenderMarker = false;
 
+      var NFTS=[{"id": "nft01", "label": "Candy Cane", "type": "gift", "em": "\ud83c\udf81", "sellStars": 306, "img": "nft_01.png", "rarity": "rare"}, {"id": "nft02", "label": "Lunar Snake", "type": "gift", "em": "\ud83c\udf81", "sellStars": 306, "img": "nft_02.png", "rarity": "rare"}, {"id": "nft03", "label": "Snake Box", "type": "gift", "em": "\ud83c\udf81", "sellStars": 306, "img": "nft_03.png", "rarity": "rare"}, {"id": "nft04", "label": "Xmas Stocking", "type": "gift", "em": "\ud83c\udf81", "sellStars": 306, "img": "nft_04.png", "rarity": "rare"}, {"id": "nft05", "label": "Whip Cupcake", "type": "gift", "em": "\ud83c\udf81", "sellStars": 306, "img": "nft_05.png", "rarity": "rare"}, {"id": "nft06", "label": "Ice Cream", "type": "gift", "em": "\ud83c\udf81", "sellStars": 308, "img": "nft_06.png", "rarity": "rare"}, {"id": "nft07", "label": "Instant Ramen", "type": "gift", "em": "\ud83c\udf81", "sellStars": 308, "img": "nft_07.png", "rarity": "rare"}, {"id": "nft08", "label": "Vice Cream", "type": "gift", "em": "\ud83c\udf81", "sellStars": 308, "img": "nft_08.png", "rarity": "rare"}, {"id": "nft09", "label": "Easter Egg", "type": "gift", "em": "\ud83c\udf81", "sellStars": 309, "img": "nft_09.png", "rarity": "rare"}, {"id": "nft10", "label": "Lol Pop", "type": "gift", "em": "\ud83c\udf81", "sellStars": 309, "img": "nft_10.png", "rarity": "rare"}, {"id": "nft11", "label": "Pool Float", "type": "gift", "em": "\ud83c\udf81", "sellStars": 309, "img": "nft_11.png", "rarity": "rare"}, {"id": "nft12", "label": "Chill Flame", "type": "gift", "em": "\ud83c\udf81", "sellStars": 309, "img": "nft_12.png", "rarity": "rare"}, {"id": "nft13", "label": "Happy Brownie", "type": "gift", "em": "\ud83c\udf81", "sellStars": 309, "img": "nft_13.png", "rarity": "rare"}, {"id": "nft14", "label": "Pet Snake", "type": "gift", "em": "\ud83c\udf81", "sellStars": 310, "img": "nft_14.png", "rarity": "rare"}, {"id": "nft15", "label": "Jack-in-the-Box", "type": "gift", "em": "\ud83c\udf81", "sellStars": 310, "img": "nft_15.png", "rarity": "rare"}, {"id": "nft16", "label": "Big Year", "type": "gift", "em": "\ud83c\udf81", "sellStars": 311, "img": "nft_16.png", "rarity": "rare"}, {"id": "nft17", "label": "Jester Hat", "type": "gift", "em": "\ud83c\udf81", "sellStars": 311, "img": "nft_17.png", "rarity": "rare"}, {"id": "nft18", "label": "Mirage Lamp", "type": "gift", "em": "\ud83c\udf81", "sellStars": 311, "img": "nft_18.png", "rarity": "rare"}, {"id": "nft19", "label": "Tama Gadget", "type": "gift", "em": "\ud83c\udf81", "sellStars": 312, "img": "nft_19.png", "rarity": "rare"}, {"id": "nft20", "label": "Mood Pack", "type": "gift", "em": "\ud83c\udf81", "sellStars": 312, "img": "nft_20.png", "rarity": "rare"}, {"id": "nft21", "label": "Fresh Socks", "type": "gift", "em": "\ud83c\udf81", "sellStars": 313, "img": "nft_21.png", "rarity": "rare"}, {"id": "nft22", "label": "Victory Medal", "type": "gift", "em": "\ud83c\udf81", "sellStars": 314, "img": "nft_22.png", "rarity": "rare"}, {"id": "nft23", "label": "B-Day Candle", "type": "gift", "em": "\ud83c\udf81", "sellStars": 317, "img": "nft_23.png", "rarity": "rare"}, {"id": "nft24", "label": "Hypno Lollipop", "type": "gift", "em": "\ud83c\udf81", "sellStars": 319, "img": "nft_24.png", "rarity": "rare"}, {"id": "nft25", "label": "Party Sparkler", "type": "gift", "em": "\ud83c\udf81", "sellStars": 321, "img": "nft_25.png", "rarity": "rare"}, {"id": "nft26", "label": "Stellar Rocket", "type": "gift", "em": "\ud83c\udf81", "sellStars": 323, "img": "nft_26.png", "rarity": "rare"}, {"id": "nft27", "label": "Spiced Wine", "type": "gift", "em": "\ud83c\udf81", "sellStars": 332, "img": "nft_27.png", "rarity": "rare"}, {"id": "nft28", "label": "Money Pot", "type": "gift", "em": "\ud83c\udf81", "sellStars": 333, "img": "nft_28.png", "rarity": "rare"}, {"id": "nft29", "label": "Mousse Cake", "type": "gift", "em": "\ud83c\udf81", "sellStars": 337, "img": "nft_29.png", "rarity": "rare"}, {"id": "nft30", "label": "Holiday Drink", "type": "gift", "em": "\ud83c\udf81", "sellStars": 337, "img": "nft_30.png", "rarity": "rare"}, {"id": "nft31", "label": "Homemade Cake", "type": "gift", "em": "\ud83c\udf81", "sellStars": 337, "img": "nft_31.png", "rarity": "rare"}, {"id": "nft32", "label": "Cookie Heart", "type": "gift", "em": "\ud83c\udf81", "sellStars": 341, "img": "nft_32.png", "rarity": "rare"}, {"id": "nft33", "label": "Clover Pin", "type": "gift", "em": "\ud83c\udf81", "sellStars": 341, "img": "nft_33.png", "rarity": "rare"}, {"id": "nft34", "label": "Ginger Cookie", "type": "gift", "em": "\ud83c\udf81", "sellStars": 342, "img": "nft_34.png", "rarity": "rare"}, {"id": "nft35", "label": "Star Notepad", "type": "gift", "em": "\ud83c\udf81", "sellStars": 342, "img": "nft_35.png", "rarity": "rare"}, {"id": "nft36", "label": "Desk Calendar", "type": "gift", "em": "\ud83c\udf81", "sellStars": 346, "img": "nft_36.png", "rarity": "rare"}, {"id": "nft37", "label": "Timeless Book", "type": "gift", "em": "\ud83c\udf81", "sellStars": 352, "img": "nft_37.png", "rarity": "rare"}, {"id": "nft38", "label": "Hex Pot", "type": "gift", "em": "\ud83c\udf81", "sellStars": 354, "img": "nft_38.png", "rarity": "rare"}, {"id": "nft39", "label": "Winter Wreath", "type": "gift", "em": "\ud83c\udf81", "sellStars": 359, "img": "nft_39.png", "rarity": "rare"}, {"id": "nft40", "label": "Pretty Posy", "type": "gift", "em": "\ud83c\udf81", "sellStars": 369, "img": "nft_40.png", "rarity": "rare"}, {"id": "nft41", "label": "Swag Bag", "type": "gift", "em": "\ud83c\udf81", "sellStars": 372, "img": "nft_41.png", "rarity": "rare"}, {"id": "nft42", "label": "Restless Jar", "type": "gift", "em": "\ud83c\udf81", "sellStars": 381, "img": "nft_42.png", "rarity": "rare"}, {"id": "nft43", "label": "Liberty Figure", "type": "gift", "em": "\ud83c\udf81", "sellStars": 382, "img": "nft_43.png", "rarity": "rare"}, {"id": "nft44", "label": "Spring Basket", "type": "gift", "em": "\ud83c\udf81", "sellStars": 382, "img": "nft_44.png", "rarity": "rare"}, {"id": "nft45", "label": "Witch Hat", "type": "gift", "em": "\ud83c\udf81", "sellStars": 387, "img": "nft_45.png", "rarity": "rare"}, {"id": "nft46", "label": "Faith Amulet", "type": "gift", "em": "\ud83c\udf81", "sellStars": 387, "img": "nft_46.png", "rarity": "rare"}, {"id": "nft47", "label": "Bow Tie", "type": "gift", "em": "\ud83c\udf81", "sellStars": 399, "img": "nft_47.png", "rarity": "rare"}, {"id": "nft48", "label": "Snoop Dogg", "type": "gift", "em": "\ud83c\udf81", "sellStars": 408, "img": "nft_48.png", "rarity": "rare"}, {"id": "nft49", "label": "Santa Hat", "type": "gift", "em": "\ud83c\udf81", "sellStars": 415, "img": "nft_49.png", "rarity": "rare"}, {"id": "nft50", "label": "Input Key", "type": "gift", "em": "\ud83c\udf81", "sellStars": 430, "img": "nft_50.png", "rarity": "rare"}, {"id": "nft51", "label": "Surge Board", "type": "gift", "em": "\ud83c\udf81", "sellStars": 431, "img": "nft_51.png", "rarity": "rare"}, {"id": "nft52", "label": "Spy Agaric", "type": "gift", "em": "\ud83c\udf81", "sellStars": 441, "img": "nft_52.png", "rarity": "rare"}, {"id": "nft53", "label": "Lush Bouquet", "type": "gift", "em": "\ud83c\udf81", "sellStars": 442, "img": "nft_53.png", "rarity": "rare"}, {"id": "nft54", "label": "Moon Pendant", "type": "gift", "em": "\ud83c\udf81", "sellStars": 456, "img": "nft_54.png", "rarity": "rare"}, {"id": "nft55", "label": "Eternal Candle", "type": "gift", "em": "\ud83c\udf81", "sellStars": 462, "img": "nft_55.png", "rarity": "rare"}, {"id": "nft56", "label": "Light Sword", "type": "gift", "em": "\ud83c\udf81", "sellStars": 463, "img": "nft_56.png", "rarity": "rare"}, {"id": "nft57", "label": "Snow Mittens", "type": "gift", "em": "\ud83c\udf81", "sellStars": 484, "img": "nft_57.png", "rarity": "rare"}, {"id": "nft58", "label": "Jolly Chimp", "type": "gift", "em": "\ud83c\udf81", "sellStars": 524, "img": "nft_58.png", "rarity": "rare"}, {"id": "nft59", "label": "Snow Globe", "type": "gift", "em": "\ud83c\udf81", "sellStars": 526, "img": "nft_59.png", "rarity": "rare"}, {"id": "nft60", "label": "Fine Pen", "type": "gift", "em": "\ud83c\udf81", "sellStars": 568, "img": "nft_60.png", "rarity": "rare"}, {"id": "nft61", "label": "Evil Eye", "type": "gift", "em": "\ud83c\udf81", "sellStars": 580, "img": "nft_61.png", "rarity": "rare"}, {"id": "nft62", "label": "Jelly Bunny", "type": "gift", "em": "\ud83c\udf81", "sellStars": 582, "img": "nft_62.png", "rarity": "rare"}, {"id": "nft63", "label": "Jingle Bells", "type": "gift", "em": "\ud83c\udf81", "sellStars": 587, "img": "nft_63.png", "rarity": "rare"}, {"id": "nft64", "label": "Myth Mask", "type": "gift", "em": "\ud83c\udf81", "sellStars": 592, "img": "nft_64.png", "rarity": "rare"}, {"id": "nft65", "label": "Joyful Bundle", "type": "gift", "em": "\ud83c\udf81", "sellStars": 610, "img": "nft_65.png", "rarity": "epic"}, {"id": "nft66", "label": "Hanging Star", "type": "gift", "em": "\ud83c\udf81", "sellStars": 611, "img": "nft_66.png", "rarity": "epic"}, {"id": "nft67", "label": "Berry Box", "type": "gift", "em": "\ud83c\udf81", "sellStars": 639, "img": "nft_67.png", "rarity": "epic"}, {"id": "nft68", "label": "Bunny Muffin", "type": "gift", "em": "\ud83c\udf81", "sellStars": 653, "img": "nft_68.png", "rarity": "epic"}, {"id": "nft69", "label": "Sakura Flower", "type": "gift", "em": "\ud83c\udf81", "sellStars": 675, "img": "nft_69.png", "rarity": "epic"}, {"id": "nft70", "label": "Top Hat", "type": "gift", "em": "\ud83c\udf81", "sellStars": 687, "img": "nft_70.png", "rarity": "epic"}, {"id": "nft71", "label": "Sleigh Bell", "type": "gift", "em": "\ud83c\udf81", "sellStars": 734, "img": "nft_71.png", "rarity": "epic"}, {"id": "nft72", "label": "Love Candle", "type": "gift", "em": "\ud83c\udf81", "sellStars": 763, "img": "nft_72.png", "rarity": "epic"}, {"id": "nft73", "label": "Mad Pumpkin", "type": "gift", "em": "\ud83c\udf81", "sellStars": 789, "img": "nft_73.png", "rarity": "epic"}, {"id": "nft74", "label": "Flying Broom", "type": "gift", "em": "\ud83c\udf81", "sellStars": 796, "img": "nft_74.png", "rarity": "epic"}, {"id": "nft75", "label": "Record Player", "type": "gift", "em": "\ud83c\udf81", "sellStars": 816, "img": "nft_75.png", "rarity": "epic"}, {"id": "nft76", "label": "Skull Flower", "type": "gift", "em": "\ud83c\udf81", "sellStars": 836, "img": "nft_76.png", "rarity": "epic"}, {"id": "nft77", "label": "Crystal Ball", "type": "gift", "em": "\ud83c\udf81", "sellStars": 897, "img": "nft_77.png", "rarity": "epic"}, {"id": "nft78", "label": "Valentine Watch", "type": "gift", "em": "\ud83c\udf81", "sellStars": 941, "img": "nft_78.png", "rarity": "epic"}, {"id": "nft79", "label": "Snoop Cigar", "type": "gift", "em": "\ud83c\udf81", "sellStars": 995, "img": "nft_79.png", "rarity": "epic"}, {"id": "nft80", "label": "Ionic Dryer", "type": "gift", "em": "\ud83c\udf81", "sellStars": 996, "img": "nft_80.png", "rarity": "epic"}, {"id": "nft81", "label": "Love Potion", "type": "gift", "em": "\ud83c\udf81", "sellStars": 1050, "img": "nft_81.png", "rarity": "epic"}, {"id": "nft82", "label": "Mask", "type": "gift", "em": "\ud83c\udf81", "sellStars": 1088, "img": "nft_82.png", "rarity": "epic"}, {"id": "nft83", "label": "Trapped Heart", "type": "gift", "em": "\ud83c\udf81", "sellStars": 1102, "img": "nft_83.png", "rarity": "epic"}, {"id": "nft84", "label": "UFC Strike", "type": "gift", "em": "\ud83c\udf81", "sellStars": 1157, "img": "nft_84.png", "rarity": "epic"}, {"id": "nft85", "label": "Cupid Charm", "type": "gift", "em": "\ud83c\udf81", "sellStars": 1420, "img": "nft_85.png", "rarity": "epic"}, {"id": "nft86", "label": "Bling Binky", "type": "gift", "em": "\ud83c\udf81", "sellStars": 1628, "img": "nft_86.png", "rarity": "epic"}, {"id": "nft87", "label": "Khabib's Medal", "type": "gift", "em": "\ud83c\udf81", "sellStars": 1771, "img": "nft_87.png", "rarity": "epic"}, {"id": "nft88", "label": "Eternal Rose", "type": "gift", "em": "\ud83c\udf81", "sellStars": 1776, "img": "nft_88.png", "rarity": "epic"}, {"id": "nft89", "label": "Rare Bird", "type": "gift", "em": "\ud83c\udf81", "sellStars": 1806, "img": "nft_89.png", "rarity": "epic"}, {"id": "nft90", "label": "Sky Stilettos", "type": "gift", "em": "\ud83c\udf81", "sellStars": 1826, "img": "nft_90.png", "rarity": "epic"}, {"id": "nft91", "label": "Electric Skull", "type": "gift", "em": "\ud83c\udf81", "sellStars": 1934, "img": "nft_91.png", "rarity": "epic"}, {"id": "nft92", "label": "Toy Bear", "type": "gift", "em": "\ud83c\udf81", "sellStars": 1952, "img": "nft_92.png", "rarity": "epic"}, {"id": "nft93", "label": "Signet Ring", "type": "gift", "em": "\ud83c\udf81", "sellStars": 2142, "img": "nft_93.png", "rarity": "epic"}, {"id": "nft94", "label": "Genie Lamp", "type": "gift", "em": "\ud83c\udf81", "sellStars": 2284, "img": "nft_94.png", "rarity": "epic"}, {"id": "nft95", "label": "Coffin", "type": "gift", "em": "\ud83c\udf81", "sellStars": 2352, "img": "nft_95.png", "rarity": "epic"}, {"id": "nft96", "label": "Diamond Ring", "type": "gift", "em": "\ud83c\udf81", "sellStars": 2381, "img": "nft_96.png", "rarity": "epic"}, {"id": "nft97", "label": "Neko Helmet", "type": "gift", "em": "\ud83c\udf81", "sellStars": 2395, "img": "nft_97.png", "rarity": "epic"}, {"id": "nft98", "label": "Bonded Ring", "type": "gift", "em": "\ud83c\udf81", "sellStars": 2561, "img": "nft_98.png", "rarity": "epic"}, {"id": "nft99", "label": "Vintage Cigar", "type": "gift", "em": "\ud83c\udf81", "sellStars": 2712, "img": "nft_99.png", "rarity": "epic"}, {"id": "nft100", "label": "Sharp Tongue", "type": "gift", "em": "\ud83c\udf81", "sellStars": 2972, "img": "nft_100.png", "rarity": "epic"}, {"id": "nft101", "label": "Kissed Frog", "type": "gift", "em": "\ud83c\udf81", "sellStars": 3290, "img": "nft_101.png", "rarity": "epic"}, {"id": "nft102", "label": "Swiss Watch", "type": "gift", "em": "\ud83c\udf81", "sellStars": 3424, "img": "nft_102.png", "rarity": "epic"}, {"id": "nft103", "label": "Magic Potion", "type": "gift", "em": "\ud83c\udf81", "sellStars": 3686, "img": "nft_103.png", "rarity": "epic"}, {"id": "nft104", "label": "Voodoo Doll", "type": "gift", "em": "\ud83c\udf81", "sellStars": 3700, "img": "nft_104.png", "rarity": "epic"}, {"id": "nft105", "label": "Gem Signet", "type": "gift", "em": "\ud83c\udf81", "sellStars": 3748, "img": "nft_105.png", "rarity": "epic"}, {"id": "nft106", "label": "UFC Box", "type": "gift", "em": "\ud83c\udf81", "sellStars": 3920, "img": "nft_106.png", "rarity": "epic"}, {"id": "nft107", "label": "Mini Oscar", "type": "gift", "em": "\ud83c\udf81", "sellStars": 4064, "img": "nft_107.png", "rarity": "epic"}, {"id": "nft108", "label": "Artisan Brick", "type": "gift", "em": "\ud83c\udf81", "sellStars": 4126, "img": "nft_108.png", "rarity": "epic"}, {"id": "nft109", "label": "Perfume Bottle", "type": "gift", "em": "\ud83c\udf81", "sellStars": 4273, "img": "nft_109.png", "rarity": "epic"}, {"id": "nft110", "label": "Ion Gem", "type": "gift", "em": "\ud83c\udf81", "sellStars": 4428, "img": "nft_110.png", "rarity": "epic"}, {"id": "nft111", "label": "Low Rider", "type": "gift", "em": "\ud83c\udf81", "sellStars": 4639, "img": "nft_111.png", "rarity": "epic"}, {"id": "nft112", "label": "Khabib's Papakha", "type": "gift", "em": "\ud83c\udf81", "sellStars": 4704, "img": "nft_112.png", "rarity": "epic"}, {"id": "nft113", "label": "Gravestone", "type": "gift", "em": "\ud83c\udf81", "sellStars": 6212, "img": "nft_113.png", "rarity": "epic"}, {"id": "nft114", "label": "Hoarse Horse", "type": "gift", "em": "\ud83c\udf81", "sellStars": 6880, "img": "nft_114.png", "rarity": "epic"}, {"id": "nft115", "label": "Astral Shard", "type": "gift", "em": "\ud83c\udf81", "sellStars": 6970, "img": "nft_115.png", "rarity": "epic"}, {"id": "nft116", "label": "Nail Bracelet", "type": "gift", "em": "\ud83c\udf81", "sellStars": 7138, "img": "nft_116.png", "rarity": "epic"}, {"id": "nft117", "label": "Mighty Arm", "type": "gift", "em": "\ud83c\udf81", "sellStars": 7903, "img": "nft_117.png", "rarity": "epic"}, {"id": "nft118", "label": "Loot Bag", "type": "gift", "em": "\ud83c\udf81", "sellStars": 7964, "img": "nft_118.png", "rarity": "epic"}, {"id": "nft119", "label": "Westside Sign", "type": "gift", "em": "\ud83c\udf81", "sellStars": 8158, "img": "nft_119.png", "rarity": "epic"}, {"id": "nft120", "label": "Trojan Horse", "type": "gift", "em": "\ud83c\udf81", "sellStars": 8648, "img": "nft_120.png", "rarity": "epic"}, {"id": "nft121", "label": "Heroic Helmet", "type": "gift", "em": "\ud83c\udf81", "sellStars": 9219, "img": "nft_121.png", "rarity": "epic"}, {"id": "nft122", "label": "Durov's Sneakers", "type": "gift", "em": "\ud83c\udf81", "sellStars": 9618, "img": "nft_122.png", "rarity": "epic"}, {"id": "nft123", "label": "Durov's Goggles", "type": "gift", "em": "\ud83c\udf81", "sellStars": 9707, "img": "nft_123.png", "rarity": "epic"}, {"id": "nft124", "label": "Durov's Sweater", "type": "gift", "em": "\ud83c\udf81", "sellStars": 10800, "img": "nft_124.png", "rarity": "epic"}, {"id": "nft125", "label": "Precious Peach", "type": "gift", "em": "\ud83c\udf81", "sellStars": 13999, "img": "nft_125.png", "rarity": "epic"}, {"id": "nft126", "label": "Scared Cat", "type": "gift", "em": "\ud83c\udf81", "sellStars": 14158, "img": "nft_126.png", "rarity": "epic"}, {"id": "nft127", "label": "Durov's Cap", "type": "gift", "em": "\ud83c\udf81", "sellStars": 22359, "img": "nft_127.png", "rarity": "epic"}, {"id": "nft128", "label": "Resistance Dog", "type": "gift", "em": "\ud83c\udf81", "sellStars": 27744, "img": "nft_128.png", "rarity": "epic"}];NFTS.forEach(function(p){RICH_PRIZE_IMG[p.id]=p.img});
+      window.ANMIB={nfts:NFTS,state:function(){return state},cases:CASES,add:addPrizeToCollection,icon:function(p){return prizeIconHtml(p,'prize-img')},commit:function(){save();renderUI()}};
       function switchTab(name) {
         if (!name) return;
         var pages = document.querySelectorAll('.page');
@@ -5952,6 +5912,7 @@ body.theme-emerald .theme-frame {
 
       function addPrizeToCollection(prize, caseObj) {
         if (!prize) return;
+        if (prize.type === 'gift') { try { var lv = JSON.parse(localStorage.getItem('anmi_live') || '[]'); lv.unshift({ l: prize.label, e: prize.em, c: caseObj ? caseObj.id : 'daily' }); localStorage.setItem('anmi_live', JSON.stringify(lv.slice(0, 20))); window.dispatchEvent(new Event('anmilive')); } catch (e) {} }
         if (prize.type === 'energy' || prize.type === 'coins' || prize.type === 'stars') return;
         if (!Array.isArray(state.collection)) state.collection = [];
         var key = String(prize.id || prize.label || '');
@@ -7469,7 +7430,7 @@ syncProfilePage();
         if (grid) {
           var list = Array.isArray(state.collection) ? state.collection : [];
           if (!list.length) {
-            grid.innerHTML = '<div class="wallet-nft-empty">Пока нет NFT или подарков</div>';
+            grid.innerHTML = '<div class="wallet-nft-empty">Пока нет подарков</div>';
           } else {
             var h = '';
             for (var i = 0; i < list.length; i++) {
@@ -7587,7 +7548,7 @@ syncProfilePage();
 
       // V4 hotfix: capture taps on every paid boost button reliably on mobile.
       document.addEventListener('click', function (e) {
-        var b = e.target && e.target.closest ? e.target.closest('#page-shop button[data-shop-action="buy_boost"]') : null;
+        var b = e.target && e.target.closest ? e.target.closest('#page-boosts button[data-shop-action="buy_boost"]') : null;
         if (!b) return;
         // The primary delegated shop handler below owns the purchase logic.
         // Stop only accidental propagation from nested card elements; do not prevent default.
@@ -7621,63 +7582,7 @@ syncProfilePage();
         }
       }
 
-      // NFT shop: ownership and upgrades are saved with the player's game state.
-      var NFT_CATALOG = [
-        { id: 'gnome', title: 'Gnome Keeper', meta: 'Рідкісний · +5% до дропу', emoji: '🧙', colors: ['#8b5cf6','#312e81'] },
-        { id: 'dragon_keeper', title: 'Dragon Keeper', meta: 'Епічний · +10% до монет', emoji: '🐉', colors: ['#22c55e','#14532d'] },
-        { id: 'phoenix', title: 'Ice Phoenix', meta: 'Міфічний · +15% до регену', emoji: '🪽', colors: ['#38bdf8','#1e3a8a'] },
-        { id: 'gold_dragon', title: 'Gold Dragon', meta: 'Легендарний · x2 бонус', emoji: '🐲', colors: ['#fbbf24','#78350f'] }
-      ];
-      function nftArtwork(n) {
-        var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+n.colors[0]+'"/><stop offset="1" stop-color="'+n.colors[1]+'"/></linearGradient></defs><rect width="160" height="160" rx="22" fill="url(#g)"/><circle cx="80" cy="80" r="58" fill="none" stroke="white" stroke-opacity=".35" stroke-width="3"/><text x="80" y="100" font-size="76" text-anchor="middle">'+n.emoji+'</text><path d="M22 32l5 10 10 5-10 5-5 10-5-10-10-5 10-5z" fill="#fff" opacity=".8"/></svg>';
-        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
-      }
-      function renderNftShop() {
-        var grid = $('nft-grid'); if (!grid) return;
-        grid.innerHTML = NFT_CATALOG.map(function(n) {
-          var owned = state.nftOwned && state.nftOwned[n.id];
-          var level = owned ? Math.max(1, Math.min(4, Number(owned.level)||1)) : 0;
-          var actions = '';
-          if (!owned) {
-            actions = '<button class="nft-btn" type="button" data-nft-action="buy" data-nft-id="'+n.id+'" data-pay="coins">Купити · 5 000 🪙</button>' +
-              '<button class="nft-btn secondary" type="button" data-nft-action="buy" data-nft-id="'+n.id+'" data-pay="stars">Купити · 400 ⭐</button>';
-          } else if (level < 4) {
-            var coinCost = level === 1 ? 5000 : level === 2 ? 10000 : 15000;
-            var starCost = level === 1 ? 400 : level === 2 ? 800 : 1200;
-            actions = '<div class="nft-meta">Рівень '+level+'/4</div>' +
-              '<button class="nft-btn" type="button" data-nft-action="upgrade" data-nft-id="'+n.id+'" data-pay="coins">Покращити · '+coinCost.toLocaleString('ru-RU')+' 🪙</button>' +
-              '<button class="nft-btn secondary" type="button" data-nft-action="upgrade" data-nft-id="'+n.id+'" data-pay="stars">Покращити · '+starCost+' ⭐</button>';
-          } else { actions = '<div class="nft-meta">Максимальний рівень · 4/4 ✓</div>'; }
-          return '<div class="nft-card" data-nft="'+n.id+'">' +
-            '<div class="nft-art"><img src="'+nftArtwork(n)+'" alt="'+n.title+'" loading="eager"></div>' +
-            '<div class="nft-title">'+n.title+'</div><div class="nft-meta">'+n.meta+'</div>' +
-            (owned ? '<div class="nft-badge-rec">ВЛАСНИЙ · РІВЕНЬ '+level+'</div>' : '') +
-            '<div class="nft-actions">'+actions+'</div></div>';
-        }).join('');
-      }
-      var nftGrid = $('nft-grid');
-      if (nftGrid) {
-        nftGrid.addEventListener('click', function(e) {
-          var btn = e.target.closest('[data-nft-action]'); if (!btn) return;
-          var id = btn.getAttribute('data-nft-id'), action = btn.getAttribute('data-nft-action'), pay = btn.getAttribute('data-pay');
-          var item = NFT_CATALOG.find(function(n){ return n.id === id; }); if (!item) return;
-          var owned = state.nftOwned[id];
-          var coinCost = action === 'buy' ? 5000 : ((owned.level === 1) ? 5000 : (owned.level === 2) ? 10000 : 15000);
-          var starCost = action === 'buy' ? 400 : ((owned.level === 1) ? 400 : (owned.level === 2) ? 800 : 1200);
-          if (pay === 'coins') {
-            if (state.coins < coinCost) { alert('Недостатньо монет. Потрібно '+coinCost.toLocaleString('ru-RU')+' 🪙.'); return; }
-            state.coins -= coinCost;
-          } else {
-            if (state.stars < starCost) { alert('Недостатньо зірок. Потрібно '+starCost+' ⭐.'); return; }
-            state.stars = roundStars(state.stars - starCost);
-          }
-          if (action === 'buy') state.nftOwned[id] = { level: 1, acquiredAt: Date.now() };
-          else state.nftOwned[id].level = Math.min(4, (Number(state.nftOwned[id].level)||1) + 1);
-          SFX.buy(); save(); renderUI(); renderNftShop();
-          alert(action === 'buy' ? 'NFT придбано: '+item.title+'!' : item.title+' покращено до рівня '+state.nftOwned[id].level+'!');
-        });
-      }
-      renderNftShop();
+
       })();
   </script>
   <script>
@@ -8295,7 +8200,7 @@ if (animAllOnBtn) {
     }
 
     // Shop actions (boosts & themes)
-    var actBtn = e.target && e.target.closest ? e.target.closest('#page-shop button[data-shop-action]') : null;
+    var actBtn = e.target && e.target.closest ? e.target.closest('#page-boosts button[data-shop-action]') : null;
     if (!actBtn) return;
 
     var action = actBtn.getAttribute('data-shop-action');
@@ -8429,31 +8334,7 @@ if (animAllOnBtn) {
 
 
   <!-- NFT Detail Modal (3 Languages) -->
-  <div class="modal-bg" id="nftDetailModal" style="z-index:26000;">
-    <div class="modal">
-      <div class="item-modal-head">
-        <h3 class="item-modal-title" id="nftDetailHeader">NFT</h3>
-        <button class="close-x" id="closeNftDetailBtn" type="button">✕</button>
-      </div>
-      <div class="item-hero">
-        <div class="item-badge-box" id="nftDetailArt" style="overflow:hidden;padding:0;">🧙</div>
-        <div>
-          <div class="item-sub-name" id="nftDetailTitle">Gnome Keeper</div>
-          <div class="nft-detail-rar nft-rar-rare" id="nftDetailRarity">Rare</div>
-          <div class="muted" id="nftDetailStatus" style="font-size:11px;margin-top:5px;"></div>
-        </div>
-      </div>
-      <div class="nft-desc-box" id="nftDetailDesc"></div>
-      <div class="nft-levels-list" id="nftDetailLevels"></div>
-      <div class="modal-actions">
-        <button class="btn btn-sec" id="nftDetailOkBtn" type="button">Close</button>
-      </div>
-    </div>
-  </div>
 
-<script>
-window.ANMI_NFT_PHOTOS = {"gold_dragon": "nft_gold_dragon.jpg", "gnome": "nft_gnome.jpg", "phoenix": "nft_phoenix.jpg", "dragon_keeper": "nft_dragon_keeper.jpg"};
-</script>
 
 <script>
 /* === FULL 3-LANGUAGE TRANSLATION & NFT DESCRIPTION SYSTEM (v4 Final) === */
@@ -8849,142 +8730,7 @@ window.ANMI_NFT_PHOTOS = {"gold_dragon": "nft_gold_dragon.jpg", "gnome": "nft_gn
 })();
 </script>
 
-<script>
-/* === NFT 1..4 Photo Binding (v4 updated) === */
-(function () {
-  var NFT_BASE = "https://raw.githubusercontent.com/mykhailobogdan507-coder/anmi-tap-/main/";
-  var NFT_DEFS = [
-    {
-      id: "gold_dragon",
-      photoNum: 1,
-      title: { uk: "Золотий Дракон", ru: "Золотой Дракон", en: "Golden Dragon" },
-      rarity: { uk: "Легендарний", ru: "Легендарный", en: "Legendary" },
-      rarClass: "nft-rar-legendary",
-      bonus: { uk: "монети й бонус до тапів", ru: "монеты и бонус к тапам", en: "coins and tap bonus" },
-      desc: { uk: "Король золотої скарбниці AnMi Tap. Найрідкісніший NFT колекції з подвійним бонусом і статусом елітного гравця.", ru: "Король золотой сокровищницы AnMi Tap. Самый редкий NFT коллекции с двойным бонусом и статусом элитного игрока.", en: "King of the AnMi Tap golden treasury. The rarest NFT in the collection, with a double bonus and elite status." },
-      img: window.ANMI_NFT_PHOTOS.gold_dragon,
-      fallbackEmoji: "🐉",
-      priceStars: 499
-    },
-    {
-      id: "gnome",
-      photoNum: 2,
-      title: { uk: "Кристальний Гном", ru: "Кристальный Гном", en: "Crystal Gnome" },
-      rarity: { uk: "Рідкісний", ru: "Редкий", en: "Rare" },
-      rarClass: "nft-rar-rare",
-      bonus: { uk: "бонусні монети за тапи", ru: "бонусные монеты за тапы", en: "bonus coins on taps" },
-      desc: { uk: "Хранитель підземних скарбів. Приносить удачу під час відкриття кейсів і допомагає ловити цінні призи.", ru: "Хранитель подземных сокровищ. Приносит удачу при открытии кейсов и помогает ловить ценные призы.", en: "Guardian of underground treasures. Brings luck when opening cases and helps you catch valuable prizes." },
-      img: window.ANMI_NFT_PHOTOS.gnome,
-      fallbackEmoji: "🧙‍♂️",
-      priceStars: 149
-    },
-    {
-      id: "phoenix",
-      photoNum: 3,
-      title: { uk: "Блискавичний Фенікс", ru: "Молниеносный Феникс", en: "Lightning Phoenix" },
-      rarity: { uk: "Міфічний", ru: "Мифический", en: "Mythic" },
-      rarClass: "nft-rar-mythic",
-      bonus: { uk: "відновлення енергії", ru: "восстановление энергии", en: "energy recovery" },
-      desc: { uk: "Вогняний птах, що відроджується знову й знову. Пришвидшує відновлення енергії, щоб ти тапав довше.", ru: "Огненная птица, возрождающаяся снова и снова. Ускоряет восстановление энергии, чтобы ты тапал дольше.", en: "A fiery bird that is reborn again and again. Speeds up energy recovery so you can tap longer." },
-      img: window.ANMI_NFT_PHOTOS.phoenix,
-      fallbackEmoji: "🔥",
-      priceStars: 349
-    },
-    {
-      id: "dragon_keeper",
-      photoNum: 4,
-      title: { uk: "Драконохранитель", ru: "Драконохранитель", en: "Dragon Keeper" },
-      rarity: { uk: "Епічний", ru: "Эпический", en: "Epic" },
-      rarClass: "nft-rar-epic",
-      bonus: { uk: "завдання й енергія", ru: "задания и энергия", en: "quests and energy" },
-      desc: { uk: "Маленький вартовий скарбів. Вірний компаньйон, який приносить більше монет за твої тапи.", ru: "Маленький страж сокровищ. Верный компаньон, который приносит больше монет за твои тапы.", en: "A little treasure guard. A loyal companion that brings more coins for your taps." },
-      img: window.ANMI_NFT_PHOTOS.dragon_keeper,
-      fallbackEmoji: "🐲",
-      priceStars: 249
-    }
-  ];
 
-  function getLang() {
-    if (window.ANMI) return window.ANMI.lang;
-    try {
-      var l = localStorage.getItem('anmi_tap_lang_v1');
-      if (l === 'uk' || l === 'ru' || l === 'en') return l;
-    } catch (e) {}
-    return 'uk';
-  }
-
-  function getOwnedMap() {
-    return (window.ANMI && window.ANMI.s.nftOwned) || {};
-  }
-
-  function renderNftShopGrid() {
-    var grid = document.getElementById('nft-grid');
-    if (!grid) return;
-    var lang = getLang();
-    var owned = getOwnedMap();
-
-    var bar = document.getElementById('nft-reserve-bar');
-    if (bar) bar.style.display = 'none';
-
-    grid.innerHTML = NFT_DEFS.map(function (nft) {
-      var own = owned[nft.id];
-      var lvl = own ? (Number(own.level) || 1) : 0;
-      var title = nft.title[lang] || nft.title.uk;
-      var rar = nft.rarity[lang] || nft.rarity.uk;
-      var bonus = nft.bonus[lang] || nft.bonus.uk;
-      var desc = nft.desc[lang] || nft.desc.uk;
-      var btnLabel = own
-        ? (lang === 'ru' ? ('Уровень ' + lvl + '/4 · ' + nft.priceStars + ' ⭐') : (lang === 'en' ? ('Lv.' + lvl + '/4 · ' + nft.priceStars + ' ⭐') : ('Рівень ' + lvl + '/4 · ' + nft.priceStars + ' ⭐')))
-        : (lang === 'ru' ? ('Купить · ' + nft.priceStars + ' ⭐') : (lang === 'en' ? ('Buy · ' + nft.priceStars + ' ⭐') : ('Купити · ' + nft.priceStars + ' ⭐')));
-
-      return (
-        '<div class="nft-card" data-nft="' + nft.id + '">' +
-          '<div class="nft-art" data-nft-inspect="' + nft.id + '">' +
-            '<img src="' + nft.img + '" alt="' + title + '" onerror="this.onerror=null;this.outerHTML=\'<span style=\\\'font-size:48px\\\'>' + nft.fallbackEmoji + '</span>\';" />' +
-          '</div>' +
-          '<div class="nft-title" data-nft-inspect="' + nft.id + '">' + title + '</div>' +
-          '<div class="nft-meta"><span class="nft-detail-rar ' + nft.rarClass + '">' + rar + '</span> · ' + bonus + '</div>' +
-          '<div class="nft-info-hint">' + (lang === 'ru' ? 'ℹ️ Нажми для описания' : (lang === 'en' ? 'ℹ️ Tap for details' : 'ℹ️ Натисни для опису')) + '</div>' +
-          '<div class="nft-actions">' +
-            '<button type="button" class="nft-btn" data-nft-buy="' + nft.id + '"' + (lvl >= 4 ? ' disabled' : '') + '>' + (lvl >= 4 ? 'MAX Lv.4' : btnLabel) + '</button>' +
-          '</div>' +
-        '</div>'
-      );
-    }).join('');
-  }
-
-  document.addEventListener('click', function (e) {
-    var buyBtn = e.target && e.target.closest ? e.target.closest('[data-nft-buy]') : null;
-    if (buyBtn) {
-      var id = buyBtn.getAttribute('data-nft-buy');
-      var def = NFT_DEFS.find(function (x) { return x.id === id; });
-      if (!def) return;
-      var s = window.ANMI.s;
-      s.nftOwned = s.nftOwned || {};
-      var cur = s.nftOwned[id] ? (Number(s.nftOwned[id].level) || 1) : 0;
-      if (cur >= 4) return;
-      if ((Number(s.stars) || 0) < def.priceStars) {
-        alert(getLang() === 'ru' ? 'Недостаточно звёзд' : (getLang() === 'en' ? 'Not enough stars' : 'Недостатньо зірок'));
-        return;
-      }
-      s.stars = Number(s.stars) - def.priceStars;
-      s.nftOwned[id] = { level: cur + 1, photoNum: def.photoNum, updatedAt: Date.now() };
-      window.ANMI.save();
-      if (window.anmiNftRefresh) window.anmiNftRefresh();
-      renderNftShopGrid();
-      return;
-    }
-  });
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', renderNftShopGrid);
-  } else {
-    renderNftShopGrid();
-  }
-  setTimeout(renderNftShopGrid, 300);
-  window.anmiLangChanged = function () { renderNftShopGrid(); if (window.anmiNftRedraw) window.anmiNftRedraw(); };
-})();
-</script>
 
 <script>
       const CASE_TITLE = 'Богатый';
@@ -9043,154 +8789,116 @@ window.ANMI_NFT_PHOTOS = {"gold_dragon": "nft_gold_dragon.jpg", "gnome": "nft_gn
 @keyframes nftxBob{50%{transform:translateY(-4px)}}
 @media (prefers-reduced-motion:reduce){.nftx-pic img{animation:none}}
 </style>
+
+<style>
+:root,body:not(.theme-ice){--t-bg:radial-gradient(circle at top,#4a0710 0%,#000 62%);--t-primary:#e5213d;--t-accent-text:#ff9aa6;--t-btn-text:#fff;--t-border:rgba(229,33,61,.5);--t-card-bg:linear-gradient(160deg,#2a070c,#100305);--t-nav-bg:rgba(20,6,8,.96);--t-nav-active-bg:rgba(229,33,61,.24);--t-coin-border:#ff4d63;--t-coin-bg:radial-gradient(circle at 32% 28%,#ff8a95,#e5213d 42%,#9d0b20 78%,#4a0009);--t-coin-glow:rgba(229,33,61,.6);--t-coin-stroke:#3a0008;--t-bar:linear-gradient(90deg,#9d0b20,#ff4d63);--t-tag-bg:rgba(229,33,61,.16)}
+body:not(.theme-ice),body:not(.theme-ice) .app{background:var(--t-bg)}
+.hm-promo,.hm-tile{display:block;width:100%;padding:0;border:1px solid var(--t-border);border-radius:18px;overflow:hidden;background:var(--t-card-bg);color:#fff;cursor:pointer}
+.hm-promo img,.hm-tile img{display:block;width:100%;height:100%;object-fit:cover}
+.hm-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:20px}
+.hm-wide{grid-column:span 2;aspect-ratio:16/9}
+.hm-tile:not(.hm-wide){aspect-ratio:1}
+.hm-daily{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font:900 italic 17px/1.2 sans-serif;text-transform:uppercase}
+.hm-daily span{font-size:64px}
+.hm-close{display:none}
+#bottomNav .tab{flex:1}
+body.hm-window #bottomNav{display:none}
+body.hm-window .hm-close{display:block;position:sticky;top:8px;z-index:50;margin:8px 0 0 12px;width:40px;height:40px;border-radius:50%;border:1px solid var(--t-border);background:#1a0508;color:#fff;font-size:18px}
+.hm-snow label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800}
+.hm-snow input{width:24px;height:24px;accent-color:#38bdf8}
+</style>
 <script>
-window.ANMI_NFT_CARDS = {"gnome": ["card_gnome_uk_v2.jpg", "card_gnome_ru_v2.jpg", "card_gnome_en_v2.jpg"], "dragon_keeper": ["card_dragon_keeper_uk_v2.jpg", "card_dragon_keeper_ru_v2.jpg", "card_dragon_keeper_en_v2.jpg"], "phoenix": ["card_phoenix_uk.jpg", "card_phoenix_ru.jpg", "card_phoenix_en.jpg"], "gold_dragon": ["card_gold_dragon_uk_v2.jpg", "card_gold_dragon_ru_v2.jpg", "card_gold_dragon_en_v2.jpg"]};
-/* === NFT: здібності, локації, сон, картки === */
-(function () {
-  var KEY = 'anmi_nft_fx_v1', DAY = 86400000, HOUR = 3600000, IDLE = DAY;
-  var IDS = ['gnome', 'dragon_keeper', 'phoenix', 'gold_dragon'];
-  var NAMES = {
-    gnome: ['Кристальний Гном', 'Кристальный Гном', 'Crystal Gnome'],
-    dragon_keeper: ['Маленький Драконохранитель', 'Маленький Драконохранитель', 'Tiny Dragon Keeper'],
-    phoenix: ['Блискавичний Фенікс', 'Молниеносный Феникс', 'Lightning Phoenix'],
-    gold_dragon: ['Золотий Дракон', 'Золотой Дракон', 'Golden Dragon']
-  };
-  var PLACE = { gnome: '#page-play', gold_dragon: '#page-play', phoenix: '#page-boosts', dragon_keeper: '#page-bonuses' };
-  function lang() { var l = window.ANMI ? window.ANMI.lang : 'uk'; return l === 'ru' ? 1 : (l === 'en' ? 2 : 0); }
-  function T(a, b, c) { return [a, b, c][lang()]; }
-  function A() { return window.ANMI; }
-  function lvl(id) { var o = A() && A().s.nftOwned; return o && o[id] ? Math.max(1, Math.min(4, Number(o[id].level) || 1)) : 0; }
-  var fx = {};
-  try { fx = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
-  fx.tired = fx.tired || {};
-  function store() { try { localStorage.setItem(KEY, JSON.stringify(fx)); } catch (e) {} }
-  function today() { return new Date().toDateString(); }
-  function phoenixMax() { return [0, 0, 2, 2, 3][lvl('phoenix')]; }
-  function phoenixUsed() { return fx.phDay === today() ? (fx.phUsed || 0) : 0; }
-  function recovering(id) {
-    if (id === 'gold_dragon' && fx.goldUntil > Date.now()) {
-      var m = Math.ceil((fx.goldUntil - Date.now()) / 60000);
-      return Math.floor(m / 60) + ':' + ('0' + (m % 60)).slice(-2);
-    }
-    if (id === 'phoenix' && phoenixMax() && phoenixUsed() >= phoenixMax()) return T('до завтра', 'до завтра', 'until tomorrow');
-    return '';
-  }
-  function awake(id) { return lvl(id) > 0 && !fx.tired[id] && !recovering(id); }
-  function toast(text) {
-    var d = document.createElement('div'); d.className = 'nftx-toast'; d.textContent = text;
-    document.body.appendChild(d); setTimeout(function () { d.remove(); }, 2600);
-  }
-  function rnd(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
-
-  /* Тап: Гном і Золотий Дракон */
-  window.anmiNftTap = function (s, gain) {
-    var g = lvl('gnome');
-    if (g && awake('gnome')) {
-      if (Math.random() < [0, 0.001, 0.002, 0.003, 0.005][g]) {
-        var c = rnd(10, [0, 100, 250, 500, 1000][g]); s.coins += c; toast('💎 +' + c + ' 🪙');
-      }
-      if (g === 4 && Math.random() < 0.0005) { s.coins += 5000; toast('💰 +5000 🪙'); }
-    }
-    var d = lvl('gold_dragon');
-    if (d && awake('gold_dragon')) {
-      fx.frac = (fx.frac || 0) + gain * [0, 2, 4, 6, 10][d] / 100;
-      var extra = Math.floor(fx.frac + 1e-9); fx.frac -= extra; s.bal += extra;
-      if (d === 4 && Math.random() < 0.0005) {
-        s.coins += 10000; fx.goldUntil = Date.now() + 6 * HOUR; toast('🐉 +10 000 🪙');
-      }
-      store(); draw();
-    }
-  };
-  /* Фенікс: швидкість відновлення */
-  window.anmiRegenMult = function () { return lvl('phoenix') === 4 && awake('phoenix') ? 1.1 : 1; };
-
-  /* Щоденна енергія */
-  function daily() {
-    var s = A().s, got = false;
-    if (lvl('dragon_keeper') && awake('dragon_keeper') && fx.dkDay !== today()) {
-      var e = [0, 500, 1000, 2000, 4000][lvl('dragon_keeper')];
-      s.coins += e; fx.dkDay = today(); got = true; toast('🐲 +' + e + ' 🪙');
-      if (lvl('dragon_keeper') === 4) { s.en += 4000; toast('🐲 +4000 ⚡'); }
-    }
-    if (lvl('phoenix') === 4 && awake('phoenix') && fx.phBonusDay !== today()) {
-      var p = Math.round(s.maxEn * 0.25);
-      s.en += p; fx.phBonusDay = today(); got = true; toast('🐦 +' + p + ' ⚡');
-    }
-    if (got) { store(); A().save(); A().ui(); }
-  }
-
-  /* Драконохранитель: щоденні завдання */
-  window.anmiQuests = function (list, m) {
-    var l = lvl('dragon_keeper');
-    if (!l || !awake('dragon_keeper')) return list;
-    if (l === 4) list.push({ id: 'd:dragon', group: 'daily', name: ['Завдання дракончика', 'Задание дракончика', 'Dragon quest'], desc: ['Зробити 1 000 тапів за день', 'Сделать 1 000 тапов за день', 'Make 1,000 taps today'], goal: 1000, val: window.anmiDailyTaps(), reward: 200 });
-    var k = 1 + [0, 10, 20, 35, 50][l] / 100;
-    list.forEach(function (t) { if (t.group === 'daily' && !t.frame) t.reward = Math.round(t.reward * k); });
-    return list;
-  };
-
-  /* Персонажі на локаціях */
-  function draw() {
-    if (!A()) return;
-    IDS.forEach(function (id) {
-      var el = document.getElementById('nftx-' + id);
-      if (!lvl(id)) { if (el) el.remove(); return; }
-      var host = document.querySelector(PLACE[id]); if (!host) return;
-      if (!el) {
-        el = document.createElement('button'); el.type = 'button'; el.id = 'nftx-' + id; el.className = 'nftx nftx-' + id;
-        el.innerHTML = '<span class="nftx-pic"><img alt="" src="' + window.ANMI_NFT_PHOTOS[id] + '"><i>💤</i></span><small></small>';
-        el.addEventListener('click', function () { tapNft(id); });
-        if (PLACE[id] === '#page-play') host.appendChild(el);
-        else { var w = host.querySelector('.wrap') || host; w.insertBefore(el, w.children[1] || null); }
-      }
-      var rec = recovering(id), sleep = !!(rec || fx.tired[id]);
-      el.classList.toggle('sleep', sleep);
-      var label = fx.tired[id] ? T('Розбуди мене', 'Разбуди меня', 'Wake me up')
-        : rec ? '⏳ ' + rec
-        : (id === 'phoenix' && phoenixMax()) ? '⚡ ' + (phoenixMax() - phoenixUsed()) + '/' + phoenixMax()
-        : 'Lv.' + lvl(id);
-      el.querySelector('small').textContent = label;
-      el.setAttribute('aria-label', NAMES[id][lang()] + ': ' + label);
-    });
-  }
-  function tapNft(id) {
-    if (fx.tired[id]) { delete fx.tired[id]; store(); draw(); toast('☀️ ' + NAMES[id][lang()]); daily(); return; }
-    if (id === 'phoenix' && !recovering(id) && phoenixMax()) {
-      var s = A().s;
-      if (s.en >= s.maxEn) { toast(T('Енергія вже повна', 'Энергия уже полная', 'Energy is already full')); return; }
-      fx.phUsed = phoenixUsed() + 1; fx.phDay = today(); s.en = s.maxEn; store(); A().save(); A().ui(); draw(); toast('⚡ 100%');
-      return;
-    }
-    window.openNftDetailModal(id);
-  }
-
-  /* Картка-опис мовою гравця */
-  window.openNftDetailModal = function (id) {
-    var i = lang(), card = window.ANMI_NFT_CARDS[id];
-    var box = document.getElementById('nftxCard');
-    if (!box) {
-      box = document.createElement('div'); box.id = 'nftxCard';
-      box.addEventListener('click', function () { box.classList.remove('open'); });
-      document.body.appendChild(box);
-    }
-    box.innerHTML = '<div class="nftx-sheet"><button type="button" aria-label="Close">✕</button><img alt=""></div>';
-    var img = box.querySelector('img');
-    img.alt = NAMES[id][i];
-    img.src = card[i];
-    box.classList.add('open');
-  };
-
-  function seen() {
-    var now = Date.now();
-    if (fx.seen && now - fx.seen > IDLE) IDS.forEach(function (id) { if (lvl(id)) fx.tired[id] = true; });
-    fx.seen = now; store();
-  }
-  function tick() { if (!A() || document.hidden) return; seen(); daily(); draw(); }
-  document.addEventListener('visibilitychange', tick);
-  setInterval(tick, 30000);
-  window.anmiNftRedraw = draw;
-  window.anmiNftRefresh = function () { daily(); draw(); A().ui(); };
-  tick();
+(function(){
+var $=function(i){return document.getElementById(i)};
+function go(name){document.querySelectorAll('.page').forEach(function(p){p.classList.toggle('active',p.id==='page-'+name)});
+ document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('active',t.id==='tab-'+name)});}
+document.addEventListener('click',function(e){
+ if(!e.target.closest)return;
+ var t=e.target.closest('[data-open]');
+ if(t){var n=t.getAttribute('data-open');
+  if(n==='sub'||n==='gifts')return;
+  if(n==='cases'||n==='daily'){$('tab-cases').click();if(n==='daily'){var c=document.querySelector('#caseCatalog [data-case-id="daily"]');if(c)c.click();}}
+  else{go(n);document.body.classList.add('hm-window');
+   if(n==='upgrade'&&!$('page-upgrade').querySelector('.hm-close'))$('page-upgrade').insertAdjacentHTML('afterbegin','<button class="hm-close" type="button" aria-label="Закрыть">✕</button>');}
+  return;}
+ if(e.target.closest('.hm-close')){document.body.classList.remove('hm-window');$('tab-home').click();}
+ if(e.target.closest('#hmPromo')){try{navigator.clipboard.writeText('HAPPYNYANMI')}catch(x){}var b=$('pagePromoInput');if(b)b.value='HAPPYNYANMI';if(window.alert)alert('Промокод HAPPYNYANMI скопирован');}
+});
+var sn=$('hmSnow'),K='anmi_active_theme_v1';
+function theme(on){[document.body,document.querySelector('.app')].forEach(function(el){if(!el)return;el.classList.remove('theme-neon','theme-emerald');el.classList.toggle('theme-ice',on)});
+ try{localStorage.setItem(K,on?'ice':'classic')}catch(x){}}
+var saved=false;try{saved=localStorage.getItem(K)==='ice'}catch(x){}
+sn.checked=saved;theme(saved);sn.addEventListener('change',function(){theme(sn.checked)});
+})();
+</script>
+<style>
+.hm-car{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.hm-car::-webkit-scrollbar{display:none}
+.hm-car .hm-promo{flex:0 0 100%;aspect-ratio:3/2;scroll-snap-align:center}
+.hm-car .hm-promo img{object-fit:contain}
+.hm-dots{display:flex;justify-content:center;gap:6px;margin:8px}
+.hm-dots i{width:7px;height:7px;border-radius:4px;background:#63202a}.hm-dots i.on{width:20px;background:var(--t-primary)}
+.hm-live{display:flex;align-items:center;gap:8px}.hm-live>b{color:#ff3b4f;font-size:12px}
+#hmLive{display:flex;gap:8px;overflow-x:auto;flex:1;min-height:40px;align-items:center}
+#hmLive button,#hmLive span{flex:none;padding:9px 12px;border-radius:12px;border:1px solid var(--t-border);background:var(--t-card-bg);color:#fff;font-size:13px}
+.hm-gifts{grid-column:span 2;aspect-ratio:1366/480}.hm-grid .hm-tile.hm-gifts{aspect-ratio:1366/480}
+.up-l{display:block;font-weight:800;margin-top:8px}
+#page-upgrade select{width:100%;padding:12px;margin:5px 0;border-radius:12px;border:1px solid var(--t-border);background:#1a0508;color:#fff}
+.up-wheel{width:240px;height:240px;margin:16px auto;border-radius:50%;position:relative;background:#2a0b10}
+.up-center{position:absolute;inset:22px;border-radius:50%;background:#0d0203;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.up-center b{font-size:34px}
+.up-arrow{position:absolute;inset:0;z-index:2}.up-arrow i{position:absolute;left:112px;top:-4px;border:8px solid transparent;border-top:22px solid #fff}
+.up-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.up-grid button{padding:6px;border-radius:12px;border:1px solid var(--t-border);background:var(--t-card-bg);color:#fff;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px}.up-grid img{width:100%;border-radius:8px}.up-go{width:100%}.up-msg{text-align:center;font-weight:900;min-height:24px;margin:8px}
+</style>
+<script>
+(function(){
+var A=window.ANMIB;if(!A)return;var $=function(i){return document.getElementById(i)};
+var cat={};A.nfts.forEach(function(p){cat[p.label]=Object.assign({},p,{v:p.sellStars})});A.cases.forEach(function(c){c.prizes.forEach(function(p){var v=Math.ceil(p.sellStars||0);if(p.type==='gift'&&v>0&&!cat[p.label])cat[p.label]=Object.assign({},p,{v:v})})});
+cat=Object.keys(cat).map(function(k){return cat[k]}).sort(function(a,b){return a.v-b.v});
+var stakes=[],targets=[],busy=false,turn=0;
+function opt(sel,list,text){var old=sel.value;sel.innerHTML=list.map(function(x,i){return '<option value="'+i+'">'+text(x)+'</option>'}).join('');if(old&&old<list.length)sel.value=old}
+function fill(){
+ var st=A.state();
+ stakes=(st.collection||[]).filter(function(i){return i.type==='gift'&&i.sellStars>0&&!i.noWithdraw&&!i.foreverVault}).map(function(i){return{own:i,v:Math.floor(i.sellStars),n:'Мой: '+i.label}})
+  .concat(cat.map(function(p){return{v:p.v,n:'Купить: '+p.label}}));
+ opt($('upStake'),stakes,function(x){return x.e||(x.n+' — '+x.v+' ⭐')});tg();
+}
+function tg(){
+ var s=stakes[$('upStake').value];if(!s)return;
+ targets=$('upMode').value==='stars'?[1,1.5,2,3,5,10,25,50,70].map(function(m){return{v:Math.floor(s.v*m),n:'x'+m}})
+  :cat.filter(function(p){return p.v>=s.v&&p.v<=s.v*70}).map(function(p){return{v:p.v,n:p.label,p:p}});
+ opt($('upTarget'),targets,function(x){return x.n+' — '+x.v+' ⭐'});odds();
+}
+function chance(){var s=stakes[$('upStake').value],t=targets[$('upTarget').value];return s&&t?Math.min(.7,.7*s.v/t.v):0}
+function odds(){var p=chance();$('upPct').textContent=p?(Math.floor(p*1000)/10)+'%':'—';$('upWheel').style.background='conic-gradient(#e5213d 0 '+p*360+'deg,#2a0b10 0)';$('upGo').disabled=busy||!p}
+function rnd(){var a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/4294967296}
+function go(){
+ var s=stakes[$('upStake').value],t=targets[$('upTarget').value],p=chance(),st=A.state();if(busy||!p)return;
+ if(s.own){if(st.collection.indexOf(s.own)<0){fill();return}s.own.count=(s.own.count||1)-1;if(s.own.count<1)st.collection.splice(st.collection.indexOf(s.own),1)}
+ else{if(st.stars<s.v){$('upMsg').textContent='Недостаточно звёзд';return}st.stars-=s.v}
+ var r=rnd(),win=r<p;
+ if(win){if(t.p)A.add(t.p,{id:'upgrade'});else st.stars+=t.v}else st.coins=(st.coins||0)+s.v*10;
+ busy=true;A.commit();odds();$('upMsg').textContent='';
+ var el=$('upArrow');turn=Math.ceil(turn/360)*360+1800+r*360;el.style.transition='transform 3.5s cubic-bezier(.15,.8,.2,1)';el.style.transform='rotate('+turn+'deg)';
+ setTimeout(function(){busy=false;$('upMsg').textContent=win?'🎉 Выигрыш: '+t.n:'❄️ Не повезло. Кэшбэк +'+s.v*10+' 🪙';fill()},3600);
+}
+A.nfts.forEach(function(p){var b=document.createElement('button');b.type='button';b.innerHTML='<img loading="lazy" src="'+p.img+'" alt=""><span></span><b>'+p.sellStars+' ⭐</b>';b.querySelector('span').textContent=p.label;
+ b.onclick=function(){if(busy)return;$('upMode').value='gift';tg();var i=targets.findIndex(function(t){return t.n===p.label});
+  if(i<0){$('upMsg').textContent='Выберите другую ставку для этого подарка';}else{$('upTarget').value=i;odds();$('upMsg').textContent='Цель: '+p.label}$('upWheel').scrollIntoView({block:'center'})};$('upGrid').appendChild(b)});
+$('upStake').onchange=tg;$('upMode').onchange=tg;$('upTarget').onchange=odds;$('upGo').onclick=go;
+function live(){var l=[];try{l=JSON.parse(localStorage.getItem('anmi_live')||'[]')}catch(e){}
+ var h=$('hmLive');h.textContent='';if(!l.length){h.innerHTML='<span>Здесь появятся ваши выигрыши</span>';return}
+ l.forEach(function(x){var b=document.createElement('button');b.textContent=x.e+' '+x.l;b.onclick=function(){
+  if(x.c==='upgrade'){open_('upgrade')}else openCase(x.c)};h.appendChild(b)})}
+function openCase(id){$('tab-cases').click();var c=document.querySelector('#caseCatalog [data-case-id="'+id+'"]');if(c)c.click()}
+function open_(n){var b=document.querySelector('.hm-grid [data-open="'+n+'"]');if(b)b.click()}
+window.addEventListener('anmilive',live);live();
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-open]');if(!t)return;var n=t.getAttribute('data-open');
+ if(n==='upgrade')fill();
+ if(n==='sub'){var u='https://t.me/anmitap',w=window.Telegram&&Telegram.WebApp;if(w&&w.openTelegramLink)w.openTelegramLink(u);else window.open(u,'_blank')}
+ if(n==='gifts'){var c=A.cases.filter(function(c){return c.prizes.some(function(p){return p.id==='g1'})})[0];if(c)openCase(c.id)}
+},true);
+$('hmCar').addEventListener('scroll',function(){var i=Math.round(this.scrollLeft/(this.clientWidth+10));[].forEach.call($('hmDots').children,function(d,k){d.className=k===i?'on':''})});
 })();
 </script>
 </body>
