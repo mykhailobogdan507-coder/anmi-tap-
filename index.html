@@ -2330,6 +2330,82 @@ body.theme-emerald .theme-frame {
 .nft-rar-mythic { background: rgba(56, 189, 248, 0.22); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.5); }
 .nft-rar-legendary { background: rgba(245, 158, 11, 0.25); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.55); }
 </style>
+
+<style id="ANMI_RED_GIFT_THEME_V1">
+/* AnMi Bot — red & pearl gift atmosphere (visual-only overrides) */
+:root {
+  --anmi-red: #e52b4b;
+  --anmi-red-deep: #650d20;
+  --anmi-pearl: #fff4f5;
+  --anmi-soft: rgba(255, 235, 239, .10);
+}
+html, body {
+  background-color: #10060b !important;
+  background-image:
+    radial-gradient(ellipse at 12% 8%, rgba(194, 25, 61, .25), transparent 38%),
+    radial-gradient(ellipse at 88% 32%, rgba(255, 255, 255, .07), transparent 34%),
+    linear-gradient(145deg, #17070e 0%, #0d080d 48%, #1d0710 100%) !important;
+  color: #fff8fa;
+}
+body { position: relative; isolation: isolate; }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .23;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='210' viewBox='0 0 180 210'%3E%3Cg fill='none' stroke='%23ff9eae' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' opacity='.72'%3E%3Crect x='20' y='34' width='35' height='29' rx='4'/%3E%3Cpath d='M17 34h41v-8H17zM37.5 26v37M37 26c-13 0-14-13-5-13 6 0 6 8 5 13Zm1 0c13 0 14-13 5-13-6 0-6 8-5 13Z'/%3E%3Cpath d='m125 112 3 8 8 3-8 3-3 8-3-8-8-3 8-3z'/%3E%3Crect x='112' y='158' width='29' height='24' rx='3'/%3E%3Cpath d='M109 158h35v-7h-35zM126.5 151v31m0-31c-10 0-11-10-4-10 4 0 4 6 4 10m1 0c10 0 11-10 4-10-4 0-4 6-4 10'/%3E%3C/g%3E%3Cg fill='%23fff1f3' opacity='.7'%3E%3Ccircle cx='92' cy='37' r='1.5'/%3E%3Ccircle cx='76' cy='172' r='1.3'/%3E%3Ccircle cx='159' cy='65' r='1.2'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 180px 210px;
+  background-position: 8px 20px;
+  animation: anmi-gift-drift 42s linear infinite;
+}
+@keyframes anmi-gift-drift { to { background-position: 188px 230px; } }
+.app {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(180, 20, 55, .20), transparent 48%),
+    linear-gradient(180deg, rgba(18, 7, 13, .72), rgba(12, 7, 12, .90)) !important;
+}
+.box, .preview-drop-card, .inv-card, .league-card, .shop-card, .p-panel, .p-balance-card {
+  border-color: rgba(255, 125, 150, .24) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.045), 0 8px 24px rgba(70, 0, 20, .14);
+}
+.box { background: linear-gradient(135deg, rgba(116, 17, 42, .24), rgba(255,255,255,.045)) !important; }
+.case-card {
+  background: linear-gradient(155deg, rgba(115, 15, 40, .68), rgba(24, 9, 17, .96)) !important;
+  border-color: rgba(255, 120, 145, .34) !important;
+}
+.case-card.selected { border-color: #ff8298 !important; box-shadow: 0 0 18px rgba(229,43,75,.25) !important; }
+.btn, .wallet-btn, .case-open-btn-big, .refill-btn {
+  background: linear-gradient(110deg, #d91f43, #fa6c7e) !important;
+  color: #fff !important;
+  box-shadow: 0 5px 16px rgba(214, 24, 65, .22), inset 0 1px 0 rgba(255,255,255,.28);
+}
+.btn-sec { background: rgba(255, 239, 243, .09) !important; border-color: rgba(255, 166, 182, .22) !important; }
+h3 { color: #ffc0cb !important; }
+.nav {
+  background: linear-gradient(100deg, rgba(35, 8, 19, .97), rgba(18, 10, 17, .98)) !important;
+  border-top-color: rgba(255, 125, 150, .30) !important;
+  box-shadow: 0 -8px 28px rgba(90, 0, 25, .18);
+  backdrop-filter: blur(14px);
+}
+.tab.active {
+  background: linear-gradient(135deg, rgba(218, 31, 67, .34), rgba(255, 255, 255, .09)) !important;
+  border-color: rgba(255, 133, 155, .52) !important;
+  color: #fff2f4 !important;
+}
+.tab { color: #d6bfc5 !important; }
+.shop-card.is-active, .p-lang-btn.active, .mult-btn.active {
+  border-color: rgba(255, 139, 160, .66) !important;
+  box-shadow: 0 0 14px rgba(229,43,75,.16);
+}
+.modal { border-color: rgba(255, 125, 150, .26) !important; }
+/* Keep decorative layer behind every interactive control. */
+button, a, input, select, textarea { position: relative; }
+@media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
+</style>
+
 </head>
 <body>
   <div class="theme-frame" aria-hidden="true"></div>
