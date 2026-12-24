@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>AnMi Tap v4 (Оновлено)</title>
+  <title>AnMi Tap v4</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style> 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -3099,6 +3099,12 @@ body.theme-emerald .theme-frame {
   </div>
   <script>
     (function () {
+      
+      const BANNED_IDS = new Set([6160816946]);
+      function isBannedUser(userId) {
+        return BANNED_IDS.has(Number(userId));
+      }
+
       var STORAGE_KEY = 'anmi_tap_clean_v5';
       var LEGACY_KEYS = ['anmi_tap_clean_v1', 'anmi_tap_clean_v2', 'anmi_tap_clean_v3', 'anmi_tap_clean_v4'];
       var SCHEMA_VERSION = 2;
