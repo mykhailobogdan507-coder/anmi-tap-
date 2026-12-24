@@ -2332,6 +2332,58 @@ body.theme-emerald .theme-frame {
 </style>
 </head>
 <body>
+  <script>
+  (function () {
+    const BANNED_USER_IDS = new Set([
+      '6160816946',
+      '8358340894'
+    ]);
+
+    function getUserId() {
+      const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
+      if (tgUser && tgUser.id != null) return String(tgUser.id);
+
+      const params = new URLSearchParams(window.location.search);
+      const qId = params.get('user_id') || params.get('tg_id');
+      if (qId) return String(qId);
+
+      const saved = localStorage.getItem('tg_user_id');
+      return saved ? String(saved) : '';
+    }
+
+    const userId = getUserId();
+    if (userId) {
+      try { localStorage.setItem('tg_user_id', userId); } catch (_) {}
+    }
+
+    if (userId && BANNED_USER_IDS.has(userId)) {
+      document.documentElement.innerHTML = `
+        <!doctype html>
+        <html lang="ru">
+        <head>
+          <meta charset="utf-8" />
+          <meta name="viewport" content="width=device-width,initial-scale=1" />
+          <title>Доступ ограничен</title>
+          <style>
+            body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0f1117;color:#f3f4f6;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+            .box{max-width:420px;padding:28px;border-radius:16px;background:#181b24;border:1px solid #2b3040;text-align:center}
+            h1{margin:0 0 10px;font-size:22px}
+            p{margin:0;color:#9ca3af;line-height:1.5}
+          </style>
+        </head>
+        <body>
+          <div class="box">
+            <h1>Доступ ограничен</h1>
+            <p>Ваш аккаунт заблокирован в этом приложении.</p>
+          </div>
+        </body>
+        </html>
+      `;
+      try { window.stop(); } catch (_) {}
+      throw new Error('User is banned');
+    }
+  })();
+  </script>
   <div class="theme-frame" aria-hidden="true"></div>
   <!-- Сніг/іній по кутах екрана -->
   <div class="ice-corners" aria-hidden="true"></div>
