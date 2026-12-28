@@ -9171,47 +9171,60 @@ function rnd(){var a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/42
 /* own vector icons: body colour + head shape + eyes + extra */
 function ico(bg,c,top,angry,extra){return '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="'+bg+'" stroke="#ffd45a" stroke-width="4"/>'+top.replace(/C/g,c)+'<circle cx="50" cy="57" r="28" fill="'+c+'"/><circle cx="40" cy="52" r="6" fill="#fff"/><circle cx="60" cy="52" r="6" fill="#fff"/><circle cx="41" cy="53" r="3" fill="#10131f"/><circle cx="59" cy="53" r="3" fill="#10131f"/>'+(angry?'<path d="M30 40l16 7M70 40l-16 7" stroke="#10131f" stroke-width="4"/><path d="M36 70q14-10 28 0l-5-1-4 6-5-6-5 6-4-6z" fill="#fff" stroke="#10131f"/>':'<path d="M40 68q10 9 20 0" fill="none" stroke="#10131f" stroke-width="3" stroke-linecap="round"/>')+(extra||'')+'</svg>'}
 var horns='<path d="M28 42Q10 30 20 12Q28 28 42 32M72 42Q90 30 80 12Q72 28 58 32" fill="#d9c7a3"/>',ears='<path d="M24 50L22 16L46 34M76 50L78 16L54 34" fill="C"/>',hat='<path d="M24 38L56 4L76 38Z" fill="#3b2366"/><rect x="18" y="35" width="64" height="7" rx="3" fill="#3b2366"/>',tuft='<circle cx="30" cy="34" r="12" fill="C"/><circle cx="70" cy="34" r="12" fill="C"/>',cap='<path d="M24 42Q50 -8 76 42Z" fill="#d6283f"/><circle cx="50" cy="14" r="7" fill="#fff"/>';
-var FR=[{n:'Пингвин Пончик',d:'Комната без риска',s:ico('#1d4d7a','#2b3350','',0,'<path d="M43 61h14l-7 9z" fill="#ffab2e"/>')},
-{n:'Сова Аврора',d:'×1.5 к выигрышу',s:ico('#32286b','#9a6b4b',ears,0,'<path d="M44 59h12l-6 10z" fill="#ffcf4d"/>')},
-{n:'Гном Кузьма',d:'×2 или половина',s:ico('#14563f','#f0b995',cap,0,'<path d="M28 68Q50 104 72 68Q50 80 28 68" fill="#fff"/>')},
-{n:'Лисичка Искра',d:'×2 до конца раунда',s:ico('#6b2a12','#f47b2a',ears,0,'<circle cx="50" cy="63" r="4" fill="#10131f"/>')}];
-var MN=[['Йети',ico('#3a0d18','#dbeeff',tuft,1)],['Ледяной волк',ico('#3a0d18','#6d7d99',ears,1)],['Снежная ведьма',ico('#3a0d18','#8fd694',hat,1)],['Крампус',ico('#3a0d18','#7a3b2e',horns,1)]];
+var FR=[{n:'Пингвин Пончик',d:'Комната без риска',s:'<img src="ch_penguin.jpg" alt="">'},{n:'Сова Аврора',d:'×1.5 к выигрышу',s:'<img src="ch_owl.jpg" alt="">'},{n:'Гном Кузьма',d:'×2 или половина',s:'<img src="ch_gnome.jpg" alt="">'},{n:'Лисичка Искра',d:'×2 до конца раунда',s:'<img src="ch_fox.jpg" alt="">'}];
+var MN=[['Йети','<img src="ch_yeti.jpg" alt="">'],['Ледяной волк','<img src="ch_wolf.jpg" alt="">'],['Снежная ведьма','<img src="ch_witch.jpg" alt="">'],['Крампус','<img src="ch_krampus.jpg" alt="">']];
+var LOC=0;function newLoc(){var n;do{n=1+Math.floor(rnd()*12)}while(n===LOC);LOC=n;$('kpScene').style.backgroundImage='linear-gradient(#000b 0,#0000 32%,#0000 70%,#000a),url(loc_'+n+'.jpg)'}
 var ROOMS=['Ворота','Оружейная','Кухня','Каминный зал','Зимний сад','Обсерватория','Галерея','Колодец','Тронный зал','Клад короля'];
-var D=[{n:'Иней',p:.76},{n:'Вьюга',p:.62},{n:'Буран',p:.46}];
+var D=[{n:'Иней',p:[.85,.82,.79,.76,.73,.7,.66,.62,.58,.54],m:[1.08,1.28,1.55,1.95,2.5,3.4,4.8,7,11,18]},
+{n:'Вьюга',p:[.8,.75,.7,.64,.58,.52,.46,.4,.34,.28],m:[1.15,1.5,2.1,3,4.6,7.5,12,19,30,40]},
+{n:'Буран',p:[.78,.7,.62,.52,.42,.32,.24,.18,.14,.07],m:[1.2,1.6,2.4,3.8,6,10,17,30,55,100]}];
 var pool={};A.nfts.forEach(function(p){pool[p.label]=p});A.cases.forEach(function(c){c.prizes.forEach(function(p){if(p.type==='gift'&&p.sellStars>0&&!p.noWithdraw&&!p.foreverVault&&!pool[p.label])pool[p.label]=p})});
 pool=Object.keys(pool).map(function(k){return pool[k]}).sort(function(a,b){return a.sellStars-b.sellStars});
 function gift(v){var g=null;pool.forEach(function(p){if(p.sellStars<=v)g=p});return g}
 function art(p){return p?(p.img?'<img src="'+p.img+'" alt="">':A.icon(p)):'⭐'}
 var G=null,sel=1,busy=false;
-function mult(d,n){return Math.min(100,Math.pow(.92/D[d].p,n))}
-function win(n){return Math.floor(Math.min(100,mult(G.d,n)*G.b)*G.bet)}
+function mult(d,n){return D[d].m[n-1]}
+function win(n){var M=D[G.d].m;return Math.floor(Math.min(n<10?M[8]*1.2:M[9],mult(G.d,n)*G.b)*G.bet)}
 function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstChild}
-$('page-home').parentNode.appendChild(el('<section id="page-keep" class="page"><button class="hm-close" type="button">✕</button><div class="wrap"><div class="kp-scene"><div class="kp-title"><b id="kpRoom"></b><small id="kpSub"></small></div><div class="kp-doors" id="kpDoors"></div><div class="kp-pop" id="kpPop"></div></div><div class="up-msg" id="kpMsg"></div><div id="kpLadder"></div><div class="mn-box"><div class="mn-row"><label>⭐<input id="kpBet" type="number" min="10" max="1000" value="10"></label><button type="button" data-b="h">½</button><button type="button" data-b="d">2×</button><button type="button" data-b="m">Макс</button></div><button type="button" id="kpGo"></button></div><div class="mn-box"><p>Открой дверь: получишь награду или встретишь монстра. Монстр сжигает ставку. Забрать можно после любой комнаты, дорогой выигрыш приходит подарком и сдачей. Исход зависит от шанса сложности, а не от выбранной двери.</p><h3>Друзья крепости</h3><div class="kp-folk">'+FR.map(function(f){return'<div>'+f.s+'<b>'+f.n+'</b><br>'+f.d+'</div>'}).join('')+'</div><h3>Монстры крепости</h3><div class="kp-folk">'+MN.map(function(m){return'<div>'+m[1]+'<b>'+m[0]+'</b></div>'}).join('')+'</div></div></div></section>'));
+$('page-home').parentNode.appendChild(el('<section id="page-keep" class="page"><button class="hm-close" type="button">✕</button><div class="wrap"><div class="kp-scene" id="kpScene"><div class="kp-title"><b id="kpRoom"></b><small id="kpSub"></small></div><div class="kp-doors" id="kpDoors"></div><div class="kp-pop" id="kpPop"></div></div><div class="up-msg" id="kpMsg"></div><div id="kpLadder"></div><div class="mn-box"><div class="mn-row"><label>⭐<input id="kpBet" type="number" min="10" max="10000" value="10"></label><button type="button" data-b="h">½</button><button type="button" data-b="d">2×</button><button type="button" data-b="m">Макс</button></div><button type="button" id="kpGo"></button></div><div class="mn-box"><p>Открой дверь: получишь награду или встретишь монстра. Монстр сжигает ставку. Забрать можно после любой комнаты, дорогой выигрыш приходит подарком и сдачей. Исход зависит от шанса сложности, а не от выбранной двери. С каждой комнатой шанс меньше. Пройти все 10: Иней ≈2.7%, Вьюга ≈0.14%, Буран ≈0.001%.</p><h3>Друзья крепости</h3><div class="kp-folk">'+FR.map(function(f){return'<div>'+f.s+'<b>'+f.n+'</b><br>'+f.d+'</div>'}).join('')+'</div><h3>Монстры крепости</h3><div class="kp-folk">'+MN.map(function(m){return'<div>'+m[1]+'<b>'+m[0]+'</b></div>'}).join('')+'</div></div></div></section>'));
 function draw(){var d=G?G.d:sel,n=G?G.n:0,bet=G?G.bet:Math.floor(+$('kpBet').value)||0;
- $('kpRoom').textContent=ROOMS[Math.min(n,9)];$('kpSub').textContent=D[d].n+' · комната '+Math.min(n+1,10)+' из 10 · шанс '+(G&&G.safe?100:Math.round(D[d].p*100))+'%';
- $('kpDoors').innerHTML=(G?['❄','❄','❄']:D.map(function(x){return x.n+'<br>до ×'+mult(D.indexOf(x),10).toFixed(1)})).map(function(t,i){return'<button type="button" class="kp-door" data-i="'+i+'"'+(!G&&i===sel?' style="border-color:#ffd45a"':'')+'><span>'+t+'</span>🔘</button>'}).join('');
+ $('kpRoom').textContent=ROOMS[Math.min(n,9)];$('kpSub').textContent=D[d].n+' · комната '+Math.min(n+1,10)+' из 10 · шанс '+(G&&G.safe?100:Math.round(D[d].p[Math.min(n,9)]*100))+'%';
+ $('kpDoors').innerHTML=[0,1,2].map(function(i){var k=G?d:i;return'<button type="button" class="kp-door'+(!G&&i===sel?' sel':'')+'" data-i="'+i+'"><img src="door_'+(k+1)+'.jpg" alt="">'+(G?'':'<span>'+D[i].n+'<br>до ×'+mult(i,10).toFixed(1)+'</span>')+'</button>'}).join('');
  var h='';for(var i=1;i<=10;i++){var w=G?win(i):Math.floor(bet*mult(d,i));h+='<div class="'+(i<=n?'ok':i===n+1?'on':'')+'"><i>'+art(gift(w))+'</i>×'+(w/(bet||1)).toFixed(2)+'<br>'+w+'⭐</div>'}
  $('kpLadder').innerHTML=h;var c=$('kpLadder').children[Math.max(0,n-1)];$('kpLadder').scrollLeft=c.offsetLeft-$('kpLadder').firstChild.offsetLeft;
  $('kpGo').textContent=G?(n?'Забрать '+win(n)+' ⭐ или открыть дверь':'Выбери дверь'):'Начать: '+D[sel].n;$('kpGo').disabled=busy||(!!G&&!n)}
 function pop(html,bad,ms){var p=$('kpPop');p.className='kp-pop'+(bad?' bad':'');p.innerHTML=html;p.style.display='flex';setTimeout(function(){p.style.display='none';busy=false;draw()},ms)}
 function cash(){var st=A.state(),w=win(G.n),g=gift(w);G=null;if(g){A.add(g,{id:'upgrade'});st.stars+=w-Math.ceil(g.sellStars)>0?w-Math.ceil(g.sellStars):0}else st.stars+=w;A.commit();if(window.ANMIwin)ANMIwin();
  busy=true;pop('<div>🎉 Твой выигрыш</div><div>'+(g?g.label+(w>Math.ceil(g.sellStars)?' + '+(w-Math.ceil(g.sellStars))+' ⭐':''):w+' ⭐')+'</div>',false,2000)}
-function open_(i){var b=$('kpDoors').children[i];busy=true;b.className+=' open';$('kpGo').disabled=true;if(window.ANMIac)ANMIac();
- setTimeout(function(){var ok=G.safe||rnd()<D[G.d].p;G.safe=false;
+function open_(i){var b=$('kpDoors').children[i];busy=true;b.className+=' open';var v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.poster='door_'+(G.d+1)+'.jpg';v.src='door_'+(G.d+1)+'.mp4';v.onloadedmetadata=function(){v.playbackRate=Math.max(.5,v.duration/1.2)};b.replaceChild(v,b.firstChild);var pl=v.play();if(pl)pl.catch(function(){});$('kpGo').disabled=true;if(window.ANMIac)ANMIac();
+ setTimeout(function(){newLoc();var ok=G.safe||rnd()<D[G.d].p[G.n];G.safe=false;
   if(!ok){var m=MN[Math.floor(rnd()*4)],bet=G.bet;G=null;if(window.ANMIboom){ANMIboom();setTimeout(ANMIlose,200)}pop(m[1]+'<div>'+m[0]+'!</div><div>Ставка сгорела −'+bet+' ⭐</div>',true,2200);return}
   G.n++;var f=rnd()<.06?Math.floor(rnd()*4):-1,extra='';if(f===3&&G.fox)f=1;
   if(f===0){G.safe=true;extra='следующая комната без риска'}if(f===1){G.b*=1.5;extra='×1.5 к выигрышу'}if(f===2){var c=rnd()<.5;G.b*=c?2:.5;extra=c?'удача: ×2':'половина выигрыша'}if(f===3){G.fox=1;G.b*=2;extra='×2 до конца раунда'}
-  var w=win(G.n);if(G.n===10||w>=G.bet*100){cash();return}
-  pop(f<0?'<div style="font-size:64px">🎁</div><div>+'+w+' ⭐</div>':FR[f].s+'<div>'+FR[f].n+'</div><div>'+extra+'</div>',false,f<0?900:2000)},850)}
+  var w=win(G.n);if(G.n===10){cash();return}
+  pop(f<0?'<div style="font-size:64px">🎁</div><div>+'+w+' ⭐</div>':FR[f].s+'<div>'+FR[f].n+'</div><div>'+extra+'</div>',false,f<0?900:2000)},1500)}
 $('kpDoors').onclick=function(e){var b=e.target.closest('.kp-door');if(!b||busy)return;if(!G){sel=+b.dataset.i;draw()}else open_(+b.dataset.i)};
-$('kpGo').onclick=function(){if(busy)return;if(G){cash();return}var st=A.state(),bet=Math.floor(+$('kpBet').value);if(!(bet>=10&&bet<=1000)){$('kpMsg').textContent='Ставка от 10 до 1000';return}if(st.stars<bet){$('kpMsg').textContent='Недостаточно звёзд';return}
- st.stars-=bet;A.commit();G={bet:bet,d:sel,n:0,b:1};$('kpMsg').textContent='';draw()};
-$('page-keep').addEventListener('click',function(e){var b=e.target.closest('[data-b]');if(!b||G)return;var v=+$('kpBet').value,k=b.dataset.b;$('kpBet').value=Math.max(10,Math.min(1000,Math.floor(k==='h'?v/2:k==='d'?v*2:A.state().stars)));draw()});$('kpBet').oninput=draw;
+$('kpGo').onclick=function(){if(busy)return;if(G){cash();return}var st=A.state(),bet=Math.floor(+$('kpBet').value);if(!(bet>=10&&bet<=10000)){$('kpMsg').textContent='Ставка от 10 до 10000';return}if(st.stars<bet){$('kpMsg').textContent='Недостаточно звёзд';return}
+ st.stars-=bet;A.commit();G={bet:bet,d:sel,n:0,b:1};newLoc();$('kpMsg').textContent='';draw()};
+$('page-keep').addEventListener('click',function(e){var b=e.target.closest('[data-b]');if(!b||G)return;var v=+$('kpBet').value,k=b.dataset.b;$('kpBet').value=Math.max(10,Math.min(10000,Math.floor(k==='h'?v/2:k==='d'?v*2:A.state().stars)));draw()});$('kpBet').oninput=draw;
 /* home tile */
 var t=el('<button type="button" class="hm-tile kp-tile"><svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#0b1c3a"/><circle cx="150" cy="42" r="24" fill="#e8f4ff"/><path d="M28 150V70h12V55h10v15h10V55h10v15h8v30h44V70h8V55h10v15h10V55h10v15h12v80z" fill="#6fa8dc"/><path d="M82 150v-30a18 18 0 0136 0v30z" fill="#ffd45a"/><path d="M0 150q50-22 100 0t100 0v50H0z" fill="#e8f4ff"/><text x="100" y="184" text-anchor="middle" font-size="25" font-weight="900" fill="#0b1c3a" font-family="sans-serif">КРЕПОСТЬ</text></svg></button>');
 var grid=document.querySelector('.hm-grid');grid.insertBefore(t,grid.querySelector('.hm-gifts'));
-t.onclick=function(){document.querySelectorAll('.page').forEach(function(p){p.classList.toggle('active',p.id==='page-keep')});document.body.classList.add('hm-window');window.scrollTo(0,0);draw()};
+t.onclick=function(){document.querySelectorAll('.page').forEach(function(p){p.classList.toggle('active',p.id==='page-keep')});document.body.classList.add('hm-window');window.scrollTo(0,0);if(!G)newLoc();draw()};
 })();
 </script>
+<style>
+.kp-scene{background-size:cover!important;background-position:center!important;min-height:400px;display:flex;flex-direction:column;justify-content:space-between}
+.kp-doors{align-items:flex-end;padding:10px 6px 14px!important;gap:5px!important}
+.kp-door{height:auto!important;aspect-ratio:3/4;padding:0!important;border:2px solid #ffffff33!important;border-radius:14px!important;background:#000!important;overflow:hidden;position:relative;box-shadow:0 8px 18px #000c!important}
+.kp-door img,.kp-door video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.kp-door span{position:absolute;left:4px;right:4px;bottom:5px;z-index:2}.kp-door.sel{border-color:#ffd45a!important;box-shadow:0 0 20px #ffd45a!important;transform:translateY(-8px)}
+.kp-door.open{animation:none!important;transform:scale(1.14);z-index:3;filter:none!important;transition:transform 1.3s}
+.kp-pop{perspective:700px;z-index:9}.kp-pop img{width:min(210px,60%);border-radius:22px;border:3px solid #ffd45a;box-shadow:0 18px 40px #000,0 0 30px #6fb7ff;animation:kp3d .9s cubic-bezier(.2,1.4,.4,1),kpfl 2.4s ease-in-out .9s infinite alternate}
+.kp-pop.bad img{border-color:#ff2d4b;box-shadow:0 18px 40px #000,0 0 38px #ff2d4b}
+@keyframes kp3d{from{transform:rotateY(-110deg) scale(.2);opacity:0}to{transform:rotateY(0) scale(1)}}
+@keyframes kpfl{from{transform:rotateY(-12deg) rotateX(4deg)}to{transform:rotateY(12deg) rotateX(-4deg) translateY(-6px)}}
+.kp-folk img{width:100%;max-width:80px;aspect-ratio:1;object-fit:cover;border-radius:16px;border:2px solid #ffd45a;box-shadow:0 8px 14px #000a}
+</style>
 </body>
 </html>
