@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head><script src="config.js"></script><script>try{localStorage.setItem('anmi_tap_lang_v1','ru')}catch(e){}</script>
+<head><script>
+  const CONFIG = {
+    BOT_NAME: "AnMitupbot",
+    BOT_URL: "https://t.me/AnMitupbot",
+    API_URL: "https://anmi-tap-api.mykhailobogdan507.workers.dev",
+    TON_WALLET: "UQARROda4iYlCzZM8uJ3HoNyX-lTiGGQR6hDc3-1nyvrl-zJ",
+  };
+</script><script>try{localStorage.setItem('anmi_tap_lang_v1','ru')}catch(e){}</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>AnMi Tap v4 (Оновлено)</title>
@@ -9328,6 +9335,68 @@ var names=['gold','energy','rain','time','vip','vipgift'];[].forEach.call(docume
 function clean(){[].forEach.call(document.querySelectorAll('h2,h3,h4,strong,b'),function(h){if(h.textContent.indexOf('Приглашай друзей и получай')<0||h.closest('#page-bonuses'))return;var box=h.parentElement;if(box&&box.textContent.indexOf('Инвентарь')<0&&box.textContent.length<900)box.remove()})}
 clean();setTimeout(clean,1500);new MutationObserver(clean).observe(document.body,{childList:true,subtree:true});
 })();
+</script>
+<script>
+(function () {
+  var CASE_ICONS = {
+    'Волшебный сад': 'box_x_party.jpg',
+    'Путешественник': 'box_x_traveler.jpg',
+    'Карманный': 'box_x_pocket.jpg',
+    'Счастливый шанс': 'box_x_jackpot.jpg',
+    'Ледяной замок': 'box_x_icecastle.jpg',
+    'Салют желаний': 'box_x_fireworks.jpg',
+    'Северное сияние': 'box_x_aurora.jpg',
+    'Сани Санты': 'box_x_sleigh.jpg',
+    'Мандариновый': 'box_x_tangerine.jpg',
+    'Первый снег': 'box_x_snowflake.jpg',
+    'Какао у камина': 'box_x_cocoa.jpg',
+    'Гирлянда': 'box_x_garland.jpg',
+    'Первая симпатия': 'box_x_crush.jpg',
+    'Свидание': 'box_x_date.jpg',
+    'Стрела Амура': 'box_x_cupid.jpg',
+    'Предложение': 'box_x_wedding.jpg',
+    'Сладкоежка': 'box_x_candy.jpg',
+    'Сладкий пир': 'box_x_lollipop.jpg',
+    'Замок вампира': 'box_x_pumpkin.jpg',
+    'Хеллоуин': 'box_x_pumpkin.jpg',
+    'Склеп': 'box_x_crypt.jpg',
+    'Мистика': 'box_x_mystic.jpg',
+    'Мечта': 'box_x_durov.jpg',
+    'Император': 'box_x_emperor.jpg',
+    'Олигарх': 'box_x_oligarch.jpg',
+    'Королевский': 'box_x_royal.jpg',
+    'Чемпион': 'box_x_fighter.jpg'
+  };
+
+  function applyCaseIcons() {
+    document.querySelectorAll('img').forEach(function (img) {
+      var card = img.closest('div');
+      if (!card) return;
+      var text = (card.textContent || '').trim();
+      for (var name in CASE_ICONS) {
+        if (text.indexOf(name) !== -1 && img.getAttribute('src') !== CASE_ICONS[name]) {
+          img.src = CASE_ICONS[name];
+          break;
+        }
+      }
+    });
+  }
+
+  setInterval(applyCaseIcons, 800);
+  applyCaseIcons();
+})();
+</script>
+<script>
+window.anmiCopyToClipboard = function (link) {
+  var ta = document.createElement('textarea');
+  ta.value = link;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch (x) {}
+  document.body.removeChild(ta);
+};
 </script>
 </body>
 </html>
