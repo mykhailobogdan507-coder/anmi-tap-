@@ -2329,6 +2329,66 @@ body.theme-emerald .theme-frame {
 .nft-rar-epic { background: rgba(34, 197, 94, 0.22); color: #bbf7d0; border: 1px solid rgba(34, 197, 94, 0.5); }
 .nft-rar-mythic { background: rgba(56, 189, 248, 0.22); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.5); }
 .nft-rar-legendary { background: rgba(245, 158, 11, 0.25); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.55); }
+
+/* Напівкруглі двері зверху */
+.kp-door {
+  border-radius: 999px 999px 12px 12px !important;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+.kp-door img, .kp-door video {
+  border-radius: 999px 999px 10px 10px !important;
+}
+.kp-door.open {
+  opacity: 0;
+  transform: scale(0.92);
+  pointer-events: none;
+}
+
+/* Повноекранна кімната на виграш / програш */
+.kp-pop {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 9999 !important;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-size: cover !important;
+  background-position: center !important;
+  background-color: rgba(15, 12, 24, 0.94);
+  backdrop-filter: blur(4px);
+}
+.kp-pop.bad {
+  animation: kpShake 0.45s ease;
+  box-shadow: inset 0 0 120px rgba(255, 45, 75, 0.45);
+}
+.kp-runner {
+  font-size: 86px;
+  animation: kpRunAcross 0.9s ease-in forwards;
+}
+.kp-item {
+  animation: kpDropFloor 0.45s cubic-bezier(.2,.9,.3,1.2) both;
+}
+@keyframes kpShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-10px); }
+  40% { transform: translateX(10px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+@keyframes kpRunAcross {
+  0% { transform: translateX(-140%) scale(0.8); opacity: 0; }
+  45% { transform: translateX(0) scale(1.1); opacity: 1; }
+  100% { transform: translateX(140%) scale(0.9); opacity: 0; }
+}
+@keyframes kpDropFloor {
+  0% { transform: translateY(-40px) scale(0.6); opacity: 0; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
 </style>
 
 <style id="ANMI_RED_GIFT_THEME_V1">
@@ -3073,6 +3133,14 @@ button, a, input, select, textarea { position: relative; }
           <button class="p-all-pill" id="pageInvAllBtn" type="button">Все ›</button>
         </div>
         <div class="muted" id="pageInvPreview">Сховище порожнє</div>
+
+<!-- Реферальна програма 10% (AnMi Tap v4) -->
+<div class="ref-bonus-card" id="refProgramCard" style="margin:12px 0;padding:13px 14px;border-radius:16px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,133,155,0.32);text-align:left;">
+  <h3>Приглашай друзей и получай 10%</h3>
+  <p>Делись своей личной ссылкой. Когда приглашённый игрок впервые заходит по ней и выводит выигранный подарок, тебе начисляется <b>10% от его стоимости в звёздах</b>. Выигрыш друга при этом не уменьшается, а бонус приходит автоматически после подтверждения вывода.</p>
+  <p><b>Пример:</b> друг вывел подарок за 500 ⭐ — на твой баланс падает 50 ⭐.</p>
+</div>
+
 
         <div id="recordsSecTitle" style="font-size:15px;font-weight:800;margin-top:14px;">📊 Рекорды и кейсы</div>
         <div class="p-records-grid">
@@ -5190,7 +5258,7 @@ button, a, input, select, textarea { position: relative; }
       var brokenImgs = {};
       function caseMediaHtml(c) {
         if (c && c.img && !brokenImgs[c.img]) {
-          return '<img class="case-card__img" src="' + escHtml(/^box_x_/.test(c.img) ? c.img : assetUrl(c.img)) + '" alt="" loading="eager" decoding="async" onerror="window.__markBrokenImg && window.__markBrokenImg(this, \'' + c.img + '\', \'' + c.icon + '\')" />';
+          return '<img class="case-card__img" src="' + escHtml(assetUrl(c.img)) + '" alt="" loading="eager" decoding="async" onerror="window.__markBrokenImg && window.__markBrokenImg(this, \'' + c.img + '\', \'' + c.icon + '\')" />';
         }
         return '<span class="case-card__emoji">' + (c ? c.icon : '🎁') + '</span>';
       }
