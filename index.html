@@ -5190,7 +5190,7 @@ button, a, input, select, textarea { position: relative; }
       var brokenImgs = {};
       function caseMediaHtml(c) {
         if (c && c.img && !brokenImgs[c.img]) {
-          return '<img class="case-card__img" src="' + escHtml(assetUrl(c.img)) + '" alt="" loading="eager" decoding="async" onerror="window.__markBrokenImg && window.__markBrokenImg(this, \'' + c.img + '\', \'' + c.icon + '\')" />';
+          return '<img class="case-card__img" src="' + escHtml(/^box_x_/.test(c.img) ? c.img : assetUrl(c.img)) + '" alt="" loading="eager" decoding="async" onerror="window.__markBrokenImg && window.__markBrokenImg(this, \'' + c.img + '\', \'' + c.icon + '\')" />';
         }
         return '<span class="case-card__emoji">' + (c ? c.icon : '🎁') + '</span>';
       }
