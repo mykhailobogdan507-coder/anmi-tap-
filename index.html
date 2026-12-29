@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head><script>try{localStorage.setItem('anmi_tap_lang_v1','ru')}catch(e){}</script>
+<head><script src="config.js"></script><script>try{localStorage.setItem('anmi_tap_lang_v1','ru')}catch(e){}</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>AnMi Tap v4 (Оновлено)</title>
@@ -2329,66 +2329,6 @@ body.theme-emerald .theme-frame {
 .nft-rar-epic { background: rgba(34, 197, 94, 0.22); color: #bbf7d0; border: 1px solid rgba(34, 197, 94, 0.5); }
 .nft-rar-mythic { background: rgba(56, 189, 248, 0.22); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.5); }
 .nft-rar-legendary { background: rgba(245, 158, 11, 0.25); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.55); }
-
-/* Напівкруглі двері зверху */
-.kp-door {
-  border-radius: 999px 999px 12px 12px !important;
-  overflow: hidden;
-  border: 2px solid rgba(255, 255, 255, 0.22);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
-  transition: transform 0.25s ease, opacity 0.25s ease;
-}
-.kp-door img, .kp-door video {
-  border-radius: 999px 999px 10px 10px !important;
-}
-.kp-door.open {
-  opacity: 0;
-  transform: scale(0.92);
-  pointer-events: none;
-}
-
-/* Повноекранна кімната на виграш / програш */
-.kp-pop {
-  position: fixed !important;
-  inset: 0 !important;
-  z-index: 9999 !important;
-  display: none;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background-size: cover !important;
-  background-position: center !important;
-  background-color: rgba(15, 12, 24, 0.94);
-  backdrop-filter: blur(4px);
-}
-.kp-pop.bad {
-  animation: kpShake 0.45s ease;
-  box-shadow: inset 0 0 120px rgba(255, 45, 75, 0.45);
-}
-.kp-runner {
-  font-size: 86px;
-  animation: kpRunAcross 0.9s ease-in forwards;
-}
-.kp-item {
-  animation: kpDropFloor 0.45s cubic-bezier(.2,.9,.3,1.2) both;
-}
-@keyframes kpShake {
-  0%, 100% { transform: translateX(0); }
-  20% { transform: translateX(-10px); }
-  40% { transform: translateX(10px); }
-  60% { transform: translateX(-6px); }
-  80% { transform: translateX(6px); }
-}
-@keyframes kpRunAcross {
-  0% { transform: translateX(-140%) scale(0.8); opacity: 0; }
-  45% { transform: translateX(0) scale(1.1); opacity: 1; }
-  100% { transform: translateX(140%) scale(0.9); opacity: 0; }
-}
-@keyframes kpDropFloor {
-  0% { transform: translateY(-40px) scale(0.6); opacity: 0; }
-  100% { transform: translateY(0) scale(1); opacity: 1; }
-}
-
 </style>
 
 <style id="ANMI_RED_GIFT_THEME_V1">
@@ -2969,105 +2909,6 @@ button, a, input, select, textarea { position: relative; }
           </div>
           <div class="muted" id="tonPreviewText">2 TON = 80 ⭐</div>
         </div>
-
-<div class="ton-topup" id="tonTopupBlock">
-  <label for="tonAmountInput">Сума (TON)</label>
-  <input id="tonAmountInput" type="number" min="0.01" step="0.01" placeholder="Наприклад, 1.5" />
-  <div id="starsPreview">Отримаєте: 0 зірок</div>
-  <button id="sendTonBtn" type="button">Оплатити TON</button>
-  <div id="tonStatus"></div>
-</div>
-
-<script>
-  (function () {
-    const TON_RECEIVER = "UQARROda4iYlCzZM8uJ3HoNyX-lTiGGQR6hDc3-1nyvrl-zJ";
-    const STARS_PER_TON = 40; // за потреби змінюй курс тут
-
-    const tonInput = document.getElementById("tonAmountInput");
-    const starsPreview = document.getElementById("starsPreview");
-    const sendTonBtn = document.getElementById("sendTonBtn");
-    const tonStatus = document.getElementById("tonStatus");
-    if (!tonInput || !starsPreview || !sendTonBtn || !tonStatus) return;
-
-    function parseTonAmount() {
-      const raw = String(tonInput.value || "").replace(",", ".").trim();
-      const amount = Number(raw);
-      if (!Number.isFinite(amount) || amount <= 0) return null;
-      return amount;
-    }
-
-    function updatePreview() {
-      const amount = parseTonAmount();
-      if (!amount) {
-        starsPreview.textContent = "Отримаєте: 0 зірок";
-        return;
-      }
-      const stars = Math.floor(amount * STARS_PER_TON);
-      starsPreview.textContent = `Отримаєте: ${stars} зірок`;
-    }
-
-    tonInput.addEventListener("input", updatePreview);
-
-    async function requestTonPayment(tonConnectUI, userId) {
-      const amount = parseTonAmount();
-      if (!amount) {
-        tonStatus.textContent = "Вкажи коректну суму в TON. Запит скасовано.";
-        return;
-      }
-
-      const expectedStars = Math.floor(amount * STARS_PER_TON);
-      const nanoAmount = Math.round(amount * 1e9).toString();
-      const orderId = `ton_${userId}_${Date.now()}`;
-
-      const tx = {
-        validUntil: Math.floor(Date.now() / 1000) + 300,
-        messages: [
-          {
-            address: TON_RECEIVER,
-            amount: nanoAmount
-          }
-        ]
-      };
-
-      try {
-        tonStatus.textContent = "Підтвердь переказ у гаманці...";
-        const result = await tonConnectUI.sendTransaction(tx);
-        tonStatus.textContent = `Запит на перевірку відправлено (${amount} TON ≈ ${expectedStars} зірок).`;
-      } catch (err) {
-        tonStatus.textContent = "Оплату скасовано. Зірки не нараховано.";
-      }
-    }
-
-    sendTonBtn.addEventListener("click", function () {
-      const tonConnectUI = window.tonConnectUI || window.anmiTonConnectUI || null;
-      const tgUser = (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user) || null;
-      const userId = (tgUser && tgUser.id) || "guest";
-      if (!tonConnectUI || typeof tonConnectUI.sendTransaction !== "function") {
-        const amount = parseTonAmount();
-        if (!amount) {
-          tonStatus.textContent = "Вкажи коректну суму в TON. Запит скасовано.";
-          return;
-        }
-        const expectedStars = Math.floor(amount * STARS_PER_TON);
-        const orderId = `ton_${userId}_${Date.now()}`;
-        const tonUrl = `ton://transfer/${TON_RECEIVER}?amount=${Math.round(amount * 1e9)}&text=${encodeURIComponent(orderId)}`;
-        tonStatus.textContent = `TonConnect не підключено. Гаманець: ${TON_RECEIVER} (${amount} TON ≈ ${expectedStars} зірок).`;
-        try {
-          if (window.Telegram && window.Telegram.WebApp && typeof window.Telegram.WebApp.openLink === "function") {
-            window.Telegram.WebApp.openLink(tonUrl);
-          } else {
-            window.open(tonUrl, "_blank", "noopener");
-          }
-        } catch (e) {}
-        return;
-      }
-      requestTonPayment(tonConnectUI, userId);
-    });
-
-    updatePreview();
-  })();
-</script>
-
         <button class="btn" id="buyTon2Btn" type="button">💎 Поповнити 2 TON → +80 ⭐</button>
         <button class="btn" id="donateBotBtn" type="button">⭐ Оплатити в @AnMitupbot</button>
         <button class="btn btn-sec" id="copyGramBtn" type="button">💎 Скопіювати адресу GRAM / TON</button>
@@ -3232,14 +3073,6 @@ button, a, input, select, textarea { position: relative; }
           <button class="p-all-pill" id="pageInvAllBtn" type="button">Все ›</button>
         </div>
         <div class="muted" id="pageInvPreview">Сховище порожнє</div>
-
-<!-- Реферальна програма 10% (AnMi Tap v4) -->
-<div class="ref-bonus-card" id="refProgramCard" style="margin:12px 0;padding:13px 14px;border-radius:16px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,133,155,0.32);text-align:left;">
-  <h3>Приглашай друзей и получай 10%</h3>
-  <p>Делись своей личной ссылкой. Когда приглашённый игрок впервые заходит по ней и выводит выигранный подарок, тебе начисляется <b>10% от его стоимости в звёздах</b>. Выигрыш друга при этом не уменьшается, а бонус приходит автоматически после подтверждения вывода.</p>
-  <p><b>Пример:</b> друг вывел подарок за 500 ⭐ — на твой баланс падает 50 ⭐.</p>
-</div>
-
 
         <div id="recordsSecTitle" style="font-size:15px;font-weight:800;margin-top:14px;">📊 Рекорды и кейсы</div>
         <div class="p-records-grid">
@@ -9402,10 +9235,7 @@ t.onclick=function(){document.querySelectorAll('.page').forEach(function(p){p.cl
 <script>
 (function(){
 /* ===== НАСТРОЙКИ: заполните эти три строки ===== */
-var API='';            // адрес вашего Cloudflare Worker, например https://anmi.имя.workers.dev
-var TON_WALLET='';     // адрес TON-кошелька (начинается с UQ...)
-var GIFT_TO='Anmihelpbot'; // @username, куда слать NFT-подарки (без @)
-var BOT_NAME='';         // @username вашего бота без @ (для реферальной ссылки)
+var C=window.ANMI||{},API=(C.API||'').replace(/\/+$/,''),TON_WALLET=C.TON_WALLET||'',GIFT_TO=C.GIFT_TO||'Anmihelpbot',BOT_NAME=C.BOT_NAME||'';
 var ADMINS=[8358340894];   // кто видит бесплатные 90 звёзд
 var A=window.ANMIB;if(!A)return;var $=function(i){return document.getElementById(i)},tg=window.Telegram&&Telegram.WebApp;
 var me=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user)||{id:0};
@@ -9441,16 +9271,16 @@ var p=$('bonus-panel-earn');if(p){p.innerHTML='<div class="tp-tabs"><button type
  p.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.ea){p.querySelectorAll('[data-ea]').forEach(function(x){x.classList.toggle('on',x===b)});p.querySelectorAll('[data-ep]').forEach(function(x){x.hidden=x.dataset.ep!==b.dataset.ea})}if(b.dataset.l)open_('https://t.me/'+b.dataset.l);
   if(b.dataset.ref){if(!BOT_NAME||!API){say('Реферальная программа ещё не подключена');return}var link='https://t.me/'+BOT_NAME+'?startapp=ref'+me.id;if(b.dataset.ref==='share')open_('https://t.me/share/url?url='+encodeURIComponent(link)+'&text='+encodeURIComponent('Играй со мной в AnMi!'));else{try{navigator.clipboard.writeText(link)}catch(x){}say('Ссылка скопирована')}}})}
 /* auto tapper: 12h, once per 3 days, 1 tap per 2 s, spends energy */
-var old=$('bBot');if(old){var bb=old.cloneNode(true);old.parentNode.replaceChild(bb,old);var H=3600000,COST=20000;
+var old=$('bBot');if(old){var bb=old.cloneNode(true);bb.id='bBot2';old.style.display='none';old.parentNode.appendChild(bb);var oi=$('botInfo'),ni=document.createElement('div');ni.id='botInfo2';ni.className='muted';oi.style.display='none';oi.parentNode.appendChild(ni);var H=3600000,COST=20000;
  function bot(){try{return JSON.parse(ls('anmi_bot2'))||{}}catch(e){return{}}}
  bb.addEventListener('click',function(){var st=A.state(),d=bot(),now=Date.now();if(d.buy&&now-d.buy<72*H)return;if(st.coins<COST){say('Нужно 20 000 монет');return}st.coins-=COST;ls('anmi_bot2',JSON.stringify({buy:now,last:now}));A.commit();run()});
  function run(){var d=bot(),st=A.state(),now=Date.now(),end=(d.buy||0)+12*H;st.hasTapBot=false;
   if(d.buy&&d.last<end){var n=Math.floor((Math.min(now,end)-d.last)/2000);if(n>0){var k=Math.min(n,Math.floor(st.en/st.pow));if(k>0){st.en-=k*st.pow;st.coins+=k*st.pow;st.bal+=k*st.pow;A.commit()}d.last+=n*2000;ls('anmi_bot2',JSON.stringify(d))}}
-  var on=d.buy&&now<end,cd=d.buy&&now-d.buy<72*H,info=$('botInfo');bb.disabled=!!cd;bb.textContent=on?'Работает':cd?'Позже':'Купить';
+  var on=d.buy&&now<end,cd=d.buy&&now-d.buy<72*H,info=$('botInfo2');bb.disabled=!!cd;bb.textContent=on?'Работает':cd?'Позже':'Купить';
   if(info)info.textContent=on?'Тапает сам и тратит энергию. Осталось '+Math.ceil((end-now)/H)+' ч':cd?'Снова через '+Math.ceil((d.buy+72*H-now)/H)+' ч':'12 часов, 1 тап в 2 сек. Раз в 3 дня. 20 000 🪙'}
  setInterval(run,1000);run()}
 /* Russian only: leftovers */
-var W={"Серце": "Сердце", "Подарунок": "Подарок", "Шампанське": "Шампанское", "Автоклікер": "Автокликер", "Ведмедик": "Мишка", "Троянда": "Роза", "Троянди": "Розы", "Квіти": "Цветы", "Ракета": "Ракета", "Кільце": "Кольцо", "Діамант": "Алмаз", "Алмаз": "Алмаз", "Кубок": "Кубок", "Букет": "Букет", "Торт": "Торт", "Нова ліга!": "Новая лига!", "Ліги": "Лиги", "Бонус за друзів": "Бонус за друзей", "Копіювати": "Копировать", "Відкрити": "Открыть", "енергії": "энергии", "ІНВЕНТАР / КОЛЕКЦІЯ": "ИНВЕНТАРЬ / КОЛЛЕКЦИЯ", "Натисни на іграшку або NFT, щоб вивести (комісія 30 ⭐)": "Нажми на подарок или NFT, чтобы вывести (комиссия 30 ⭐)", "Кількість": "Количество", "Продаж:": "Продажа:", "Комісія передачі": "Комиссия передачи", "Твій баланс зірок": "Твой баланс звёзд", "Продати у зірки": "Продать за звёзды", "Інформація": "Информация", "Вивести": "Вывести", "Закрити": "Закрыть", "Купити": "Купить", "Поповнити": "Пополнить", "зірок": "звёзд", "Друзів": "Друзей"},re=new RegExp(Object.keys(W).sort(function(a,b){return b.length-a.length}).map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}).join('|'),'g');
+var W={"Вже придбано": "Уже куплено", "VIP активний": "VIP активен", "Забрано сьогодні": "Забрано сегодня", "VIP-подарунок отримано": "VIP-подарок получен", "VIP-подарунок": "VIP-подарок", " та ": " и ", "Активний (майнить до 12 год)": "Активен (до 12 ч)", "Активний гравець": "Активный игрок", "Придбано": "Куплено", "Вибрати": "Выбрать", "Недостатньо зірок! Потрібно": "Недостаточно звёзд! Нужно", "Недостатньо монет! Потрібно": "Недостаточно монет! Нужно", "Купити": "Купить", "Заробіток": "Заработок", "Оформлення (перефарбовує все)": "Оформление (перекрашивает всё)", "Історія завдань": "История заданий", "Імпорт сейву": "Импорт сохранения", "Інструменти та сейв": "Инструменты и сохранение", "Анімації (вибір кожної)": "Анимации (выбор каждой)", "Усі увімк.": "Все вкл.", "У власності · Рівень": "Уже есть · Уровень", "тапів": "тапов", "Стрік": "Серия", "Стилі": "Стили", "Серце": "Сердце", "Подарунок": "Подарок", "Шампанське": "Шампанское", "Автоклікер": "Автокликер", "Ведмедик": "Мишка", "Троянда": "Роза", "Троянди": "Розы", "Квіти": "Цветы", "Ракета": "Ракета", "Кільце": "Кольцо", "Діамант": "Алмаз", "Алмаз": "Алмаз", "Кубок": "Кубок", "Букет": "Букет", "Торт": "Торт", "Нова ліга!": "Новая лига!", "Ліги": "Лиги", "Бонус за друзів": "Бонус за друзей", "Копіювати": "Копировать", "Відкрити": "Открыть", "енергії": "энергии", "ІНВЕНТАР / КОЛЕКЦІЯ": "ИНВЕНТАРЬ / КОЛЛЕКЦИЯ", "Натисни на іграшку або NFT, щоб вивести (комісія 30 ⭐)": "Нажми на подарок или NFT, чтобы вывести (комиссия 30 ⭐)", "Кількість": "Количество", "Продаж:": "Продажа:", "Комісія передачі": "Комиссия передачи", "Твій баланс зірок": "Твой баланс звёзд", "Продати у зірки": "Продать за звёзды", "Інформація": "Информация", "Вивести": "Вывести", "Закрити": "Закрыть", "Купити": "Купить", "Поповнити": "Пополнить", "зірок": "звёзд", "Друзів": "Друзей"},re=new RegExp(Object.keys(W).sort(function(a,b){return b.length-a.length}).map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}).join('|'),'g');
 function tr_(v){return v.replace(re,function(x){return W[x]})}
 A.cases.forEach(function(c){c.prizes.forEach(function(p){if(p.label)p.label=tr_(p.label);if(p.short)p.short=tr_(p.short)})});(A.state().collection||[]).forEach(function(i){if(i.label)i.label=tr_(i.label)});A.commit();
 function ru(n){if(n.nodeType===3){var v=n.nodeValue.replace(re,function(x){return W[x]});if(v!==n.nodeValue)n.nodeValue=v}else if(n.nodeType===1&&!/SCRIPT|STYLE/.test(n.tagName)){if(n.placeholder){var q=n.placeholder.replace(re,function(x){return W[x]}).replace(' (ANMI100)','');if(q!==n.placeholder)n.placeholder=q}[].forEach.call(n.childNodes,ru)}}
@@ -9482,5 +9312,22 @@ ru(document.body);new MutationObserver(function(l){l.forEach(function(r){if(r.ty
 .up-add{display:block;margin-top:10px;font-weight:800;font-size:13px}.up-add input{width:100%;box-sizing:border-box;margin-top:5px;padding:13px;border-radius:14px;border:1px solid #ffd45a88;background:#12060a;color:#fff;font:800 18px sans-serif}
 .up-lock{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:22px 14px;border-radius:20px;border:1px solid #ffd45a88;background:#1a080c;font-size:34px}.up-lock b{font-size:19px}.up-lock span{font-size:14px;color:#e7c9cf}
 </style>
+<style>
+.bz-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;align-items:stretch}
+.bz-grid>.box{display:flex!important;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;gap:10px;margin:0!important;padding:14px 10px!important}
+.bz-grid>.box>div{display:flex;flex-direction:column;align-items:center;gap:6px}.bz-grid .btn{width:100%}
+.bz-ico{width:96px;height:88px;object-fit:cover;border-radius:16px;border:1px solid #6b3038;display:block;margin:0 auto}
+</style>
+<script>
+(function(){
+function ico(n){var i=document.createElement('img');i.src='bz_'+n+'.jpg';i.className='bz-ico';i.alt='';return i}
+var grid=null;[['bMult','tap'],['bCap','max'],['bReg','speed'],['bBot','bot']].forEach(function(p){var b=document.getElementById(p[0]);if(!b)return;var box=b.closest('.box');if(!box)return;
+ if(!grid){grid=document.createElement('div');grid.className='bz-grid';box.parentNode.insertBefore(grid,box)}grid.appendChild(box);box.firstElementChild.insertBefore(ico(p[1]),box.firstElementChild.firstChild)});
+var names=['gold','energy','rain','time','vip','vipgift'];[].forEach.call(document.querySelectorAll('#page-boosts .shop-card'),function(c,i){if(names[i]&&c.firstElementChild)c.replaceChild(ico(names[i]),c.firstElementChild)});
+/* the referral text belongs only to Бонусы > Заработок */
+function clean(){[].forEach.call(document.querySelectorAll('h2,h3,h4,strong,b'),function(h){if(h.textContent.indexOf('Приглашай друзей и получай')<0||h.closest('#page-bonuses'))return;var box=h.parentElement;if(box&&box.textContent.indexOf('Инвентарь')<0&&box.textContent.length<900)box.remove()})}
+clean();setTimeout(clean,1500);new MutationObserver(clean).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 </body>
 </html>
