@@ -2969,6 +2969,105 @@ button, a, input, select, textarea { position: relative; }
           </div>
           <div class="muted" id="tonPreviewText">2 TON = 80 ⭐</div>
         </div>
+
+<div class="ton-topup" id="tonTopupBlock">
+  <label for="tonAmountInput">Сума (TON)</label>
+  <input id="tonAmountInput" type="number" min="0.01" step="0.01" placeholder="Наприклад, 1.5" />
+  <div id="starsPreview">Отримаєте: 0 зірок</div>
+  <button id="sendTonBtn" type="button">Оплатити TON</button>
+  <div id="tonStatus"></div>
+</div>
+
+<script>
+  (function () {
+    const TON_RECEIVER = "UQARROda4iYlCzZM8uJ3HoNyX-lTiGGQR6hDc3-1nyvrl-zJ";
+    const STARS_PER_TON = 40; // за потреби змінюй курс тут
+
+    const tonInput = document.getElementById("tonAmountInput");
+    const starsPreview = document.getElementById("starsPreview");
+    const sendTonBtn = document.getElementById("sendTonBtn");
+    const tonStatus = document.getElementById("tonStatus");
+    if (!tonInput || !starsPreview || !sendTonBtn || !tonStatus) return;
+
+    function parseTonAmount() {
+      const raw = String(tonInput.value || "").replace(",", ".").trim();
+      const amount = Number(raw);
+      if (!Number.isFinite(amount) || amount <= 0) return null;
+      return amount;
+    }
+
+    function updatePreview() {
+      const amount = parseTonAmount();
+      if (!amount) {
+        starsPreview.textContent = "Отримаєте: 0 зірок";
+        return;
+      }
+      const stars = Math.floor(amount * STARS_PER_TON);
+      starsPreview.textContent = `Отримаєте: ${stars} зірок`;
+    }
+
+    tonInput.addEventListener("input", updatePreview);
+
+    async function requestTonPayment(tonConnectUI, userId) {
+      const amount = parseTonAmount();
+      if (!amount) {
+        tonStatus.textContent = "Вкажи коректну суму в TON. Запит скасовано.";
+        return;
+      }
+
+      const expectedStars = Math.floor(amount * STARS_PER_TON);
+      const nanoAmount = Math.round(amount * 1e9).toString();
+      const orderId = `ton_${userId}_${Date.now()}`;
+
+      const tx = {
+        validUntil: Math.floor(Date.now() / 1000) + 300,
+        messages: [
+          {
+            address: TON_RECEIVER,
+            amount: nanoAmount
+          }
+        ]
+      };
+
+      try {
+        tonStatus.textContent = "Підтвердь переказ у гаманці...";
+        const result = await tonConnectUI.sendTransaction(tx);
+        tonStatus.textContent = `Запит на перевірку відправлено (${amount} TON ≈ ${expectedStars} зірок).`;
+      } catch (err) {
+        tonStatus.textContent = "Оплату скасовано. Зірки не нараховано.";
+      }
+    }
+
+    sendTonBtn.addEventListener("click", function () {
+      const tonConnectUI = window.tonConnectUI || window.anmiTonConnectUI || null;
+      const tgUser = (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user) || null;
+      const userId = (tgUser && tgUser.id) || "guest";
+      if (!tonConnectUI || typeof tonConnectUI.sendTransaction !== "function") {
+        const amount = parseTonAmount();
+        if (!amount) {
+          tonStatus.textContent = "Вкажи коректну суму в TON. Запит скасовано.";
+          return;
+        }
+        const expectedStars = Math.floor(amount * STARS_PER_TON);
+        const orderId = `ton_${userId}_${Date.now()}`;
+        const tonUrl = `ton://transfer/${TON_RECEIVER}?amount=${Math.round(amount * 1e9)}&text=${encodeURIComponent(orderId)}`;
+        tonStatus.textContent = `TonConnect не підключено. Гаманець: ${TON_RECEIVER} (${amount} TON ≈ ${expectedStars} зірок).`;
+        try {
+          if (window.Telegram && window.Telegram.WebApp && typeof window.Telegram.WebApp.openLink === "function") {
+            window.Telegram.WebApp.openLink(tonUrl);
+          } else {
+            window.open(tonUrl, "_blank", "noopener");
+          }
+        } catch (e) {}
+        return;
+      }
+      requestTonPayment(tonConnectUI, userId);
+    });
+
+    updatePreview();
+  })();
+</script>
+
         <button class="btn" id="buyTon2Btn" type="button">💎 Поповнити 2 TON → +80 ⭐</button>
         <button class="btn" id="donateBotBtn" type="button">⭐ Оплатити в @AnMitupbot</button>
         <button class="btn btn-sec" id="copyGramBtn" type="button">💎 Скопіювати адресу GRAM / TON</button>
