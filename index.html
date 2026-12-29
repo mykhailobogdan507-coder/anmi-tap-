@@ -2467,7 +2467,7 @@ button, a, input, select, textarea { position: relative; }
 <section id="page-upgrade" class="page"><button class="hm-close" type="button" aria-label="Закрыть">✕</button><div class="wrap"><h2>Апгрейд</h2>
 <div class="up-dial"><div class="up-ticks"></div><div id="upRing"></div><div class="up-core"><b id="upPct">❄</b><span>шанс</span></div><div id="upArrow"></div></div>
 <div class="up-slots"><button type="button" class="up-slot" id="upS" data-slot="stake"></button><button type="button" class="up-slot" id="upT" data-slot="target"></button></div>
-<button class="btn up-go" id="upGo" type="button" disabled>⏫ Улучшить</button><div class="up-seg"><button type="button" id="upTurbo">⚡ Турбо: выкл</button></div><div class="up-msg" id="upMsg"></div>
+<label class="up-add">Добавить звёзды с баланса (до 20 000)<input id="upExtra" type="number" min="0" max="20000" placeholder="0"></label><div class="up-msg" id="upExtraOut"></div><button class="btn up-go" id="upGo" type="button" disabled>⏫ Улучшить</button><div class="up-seg"><button type="button" id="upTurbo">⚡ Турбо: выкл</button></div><div class="up-msg" id="upMsg"></div>
 <div class="up-seg" id="upTabs"><button type="button" data-tab-up="stake">Моя ставка</button><button type="button" data-tab-up="target">Желаемые</button></div>
 <div class="up-seg" id="upSrc"><button type="button" data-src="own">Мои подарки</button><button type="button" data-src="shop">Магазин</button></div>
 <div class="up-seg" id="upMul"><button type="button" data-x="1.2">x1.2</button><button type="button" data-x="1.5">x1.5</button><button type="button" data-x="2">x2</button><button type="button" data-x="4">x4</button><button type="button" data-x="10">x10</button><button type="button" data-x="20">x20</button></div>
@@ -5149,6 +5149,7 @@ button, a, input, select, textarea { position: relative; }
       GIFT_IMG['Astral Shard'] = RICH_PRIZE_IMG['astral-shard-6826'];
 
 
+      function GL(l) { return ({'Подарок':'Подарунок','Шампанское':'Шампанське','Сердце':'Серце','Роза':'Троянда','Розы':'Троянди','Цветы':'Квіти','Кольцо':'Кільце','Мишка':(GIFT_IMG['Мишка']?'Мишка':'Ведмедик')})[l] || l; }
       function prizeIconHtml(prize, cls) {
         if (prize && prize.type === 'energy') {
           return '<img class="' + cls + '" src="' + assetUrl(BOLT_SRC) + '" alt="⚡" onerror="this.outerHTML=\'⚡\'" />';
@@ -5168,14 +5169,16 @@ button, a, input, select, textarea { position: relative; }
           imgSrc = SUMMER_DESSERT_IMG[prize.id];
         } else if (prize && prize.id && WINTER_PRIZE_IMG[prize.id]) {
           imgSrc = WINTER_PRIZE_IMG[prize.id];
-        } else if (prize && GIFT_IMG[prize.label]) {
-          imgSrc = GIFT_IMG[prize.label];
+        } else if (prize && /^(Сердце|Серце)$/.test(prize.label)) {
+          imgSrc = 'gift_heart.jpg';
+        } else if (prize && GIFT_IMG[GL(prize.label)]) {
+          imgSrc = GIFT_IMG[GL(prize.label)];
         }
         if (imgSrc) {
           if (imgSrc.indexOf('http') !== 0 && imgSrc.indexOf('data:') !== 0 && imgSrc.indexOf('./') !== 0) {
             imgSrc = BASE + imgSrc;
           }
-          var fb = GIFT_FALLBACK_SVG[prize.label] || '';
+          var fb = GIFT_FALLBACK_SVG[GL(prize.label)] || '';
           var onerr = fb
             ? 'this.onerror=function(){this.outerHTML=\'' + prize.em + '\';};this.src=\'' + fb + '\';'
             : 'this.outerHTML=\'' + prize.em + '\';';
@@ -5897,7 +5900,7 @@ low=take(low.slice(-24),4);high=take(high.slice(0,24),3);function avg(l){return 
 var f=Math.min(1,Math.max(0,(price*.75-avg(low))/(avg(high)-avg(low))));
 var pr=low.map(function(p){return Object.assign({short:p.label},p,{priceText:Math.ceil(p.sellStars)+' ★',w:(1-f)/low.length*1000})}).concat(high.map(function(p){return Object.assign({short:p.label},p,{priceText:Math.ceil(p.sellStars)+' ★',w:f/high.length*1000})}));
 var id='x_'+d[0];ANMInewCat[id]=d[5];['ru','uk','en'].forEach(function(l,i){if(I18N[l]&&I18N[l].caseTitles)I18N[l].caseTitles[id]=d[i+1]});
-CASES.push({id:id,title:d[1],icon:'🎁',img:["x_fighter", "x_mystic", "x_durov", "x_oligarch", "x_emperor", "x_jackpot", "x_royal", "x_crypt", "x_potion", "x_pumpkin", "x_traveler", "x_candy", "x_cupid", "x_wedding", "x_party", "x_date", "x_cocoa", "x_garland", "x_snowflake", "x_tangerine"].indexOf(id)>-1?'box_'+id+'.jpg':high[high.length-1].img||'case_allin.jpg',costType:'stars',cost:price,hint:'Шансы: '+pr.map(function(p){return p.label+' '+(p.w/10).toFixed(1)+'%'}).join(', '),prizes:pr})})})();
+CASES.push({id:id,title:d[1],icon:'🎁',img:["x_fighter", "x_mystic", "x_durov", "x_oligarch", "x_emperor", "x_jackpot", "x_royal", "x_crypt", "x_potion", "x_pumpkin", "x_traveler", "x_candy", "x_cupid", "x_wedding", "x_party", "x_date", "x_cocoa", "x_garland", "x_snowflake", "x_tangerine", "x_sleigh", "x_aurora", "x_fireworks", "x_icecastle", "x_pocket", "x_crush", "x_lollipop", "x_pets"].indexOf(id)>-1?'box_'+id+'.jpg':high[high.length-1].img||'case_allin.jpg',costType:'stars',cost:price,hint:'Шансы: '+pr.map(function(p){return p.label+' '+(p.w/10).toFixed(1)+'%'}).join(', '),prizes:pr})})})();
       window.ANMIB={newCat:window.ANMInewCat,nfts:NFTS,state:function(){return state},cases:CASES,add:addPrizeToCollection,icon:function(p){return prizeIconHtml(p,'prize-img')},commit:function(){save();renderUI()}};
       function switchTab(name) {
         if (!name) return;
@@ -6447,7 +6450,7 @@ CASES.push({id:id,title:d[1],icon:'🎁',img:["x_fighter", "x_mystic", "x_durov"
               list.splice(selectedInvIndex, 1);
             }
             if (!Array.isArray(state.withdrawals)) state.withdrawals = [];
-            state.withdrawals.push({ label: item.label, fee: WITHDRAW_FEE_STARS, at: Date.now() });(function(){var u='https://t.me/Anmihelpbot?text='+encodeURIComponent('Вывод подарка: '+item.label+'. Комиссия 30 ⭐ списана.'),tg=window.Telegram&&Telegram.WebApp;if(tg&&tg.openTelegramLink)tg.openTelegramLink(u);else window.open(u,'_blank')})();
+            state.withdrawals.push({ label: item.label, fee: WITHDRAW_FEE_STARS, at: Date.now() });window.ANMIwd&&window.ANMIwd(item);
             SFX.buy();
             save();
             closeModal('inventoryItemModal');
@@ -8948,7 +8951,8 @@ var tab='stake',src='own',S=null,T=null,busy=false,turn=180,desc=false,EDGE=.7;
 function esc(x){return String(x).replace(/[&<>"]/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
 function art(x){var n=x.p&&A.nfts.filter(function(f){return f.id===x.p.id})[0];if(n)return '<img loading="lazy" src="'+n.img+'" alt="">';return x.p?A.icon(x.p):'<span class="up-star">⭐</span>'}
 function card(x){return art(x)+'<span>'+esc(x.n)+'</span><b>'+x.v+' ⭐</b>'}
-function chance(){if(!S||!T)return 0;var r=T.m||T.v/S.v,P=[[1.2,.8],[1.5,.75],[2,.5],[4,.25],[10,.1],[20,.05]];if(r<=1.2)return .8;for(var i=1;i<P.length;i++)if(r<=P[i][0]){var a=P[i-1],b=P[i];return a[1]+(b[1]-a[1])*(r-a[0])/(b[0]-a[0])}return 1/r}
+function X(){if(!S)return 0;var v=Math.floor(+$('upExtra').value)||0,bal=Math.floor(A.state().stars)-(S.own?0:S.v),max=Math.min(20000,bal);if(T&&!T.m)max=Math.min(max,Math.floor(T.v/1.2-S.v));return Math.max(0,Math.min(v,max))}
+function chance(){if(!S||!T)return 0;var r=T.m||T.v/(S.v+X()),P=[[1.2,.8],[1.5,.75],[2,.5],[4,.25],[10,.1],[20,.05]];if(r<=1.2)return .8;for(var i=1;i<P.length;i++)if(r<=P[i][0]){var a=P[i-1],b=P[i];return a[1]+(b[1]-a[1])*(r-a[0])/(b[0]-a[0])}return 1/r}
 function items(){
  var st=A.state(),l;
  if(tab==='stake'){l=src==='own'?(st.collection||[]).filter(function(i){return i.type==='gift'&&i.sellStars>0&&!i.noWithdraw&&!i.foreverVault}).map(function(i){return{own:i,p:i,n:i.label,v:Math.floor(i.sellStars),c:i.count||1}})
@@ -8957,18 +8961,18 @@ function items(){
  var a=+$('upMin').value||0,b=+$('upMax').value||1e12,f=$('upFind').value.toLowerCase();
  return l.filter(function(x){return x.v>=a&&x.v<=b&&x.n.toLowerCase().indexOf(f)>-1}).sort(function(x,y){return desc?y.v-x.v:x.v-y.v})
 }
-function draw(){
+function draw(){if(S&&T&&T.m)T.v=Math.floor((S.v+X())*T.m);$('upExtraOut').textContent=X()?'Ставка с добавкой: '+(S.v+X())+' ⭐':'';
  var p=chance(),w=$('upRing');
  w.style.background='conic-gradient(from '+(180-p*180)+'deg,#ffd45a 0,#ff2d4b '+p*360+'deg,#26151a 0)';
  $('upPct').textContent=p?(Math.floor(p*1000)/10)+'%':'❄';
  $('upS').innerHTML=S?card(S):'<i>⌄</i><span>Выберите ставку</span>';$('upT').innerHTML=T?card(T):'<i>⌃</i><span>Выберите цель</span>';
  $('upGo').disabled=busy||!p;
 }
-function grid(){
+function grid(){var dp=0;try{dp=+localStorage.getItem('anmi_dep')||0}catch(e){}
  q('[data-tab-up]').forEach(function(b){b.classList.toggle('on',b.dataset.tabUp===tab)});
  q('[data-src]').forEach(function(b){b.classList.toggle('on',b.dataset.src===src)});
  $('upSrc').style.display=tab==='stake'?'':'none';$('upMul').style.display=tab==='target'&&S?'':'none';
- var g=$('upGrid'),l=items();g.textContent='';
+ var g=$('upGrid'),l=items();g.textContent='';if(tab==='stake'&&src==='own'&&dp<10){g.innerHTML='<div class="up-lock">🔒<b>Инвентарь пока закрыт</b><span>Пополните баланс от 10 ⭐, чтобы прокачивать свои подарки. Подарки из магазина можно прокачивать уже сейчас.</span><button type="button" class="btn" data-pay="1">Пополнить баланс</button></div>';return}
  if(!l.length){g.innerHTML='<p>'+(tab==='stake'&&src==='own'?'У вас пока нет подарков. Купите во вкладке «Магазин».':'Ничего не найдено')+'</p>';return}
  l.forEach(function(x){var b=document.createElement('button'),sel=tab==='stake'?S:T;b.type='button';b.className='up-item'+(sel&&sel.n===x.n&&sel.v===x.v&&!sel.own===!x.own?' on':'');
   b.innerHTML=card(x)+(x.c>1?'<em>×'+x.c+'</em>':'');
@@ -8981,11 +8985,11 @@ function noise(d,freq,vol,when){var n=Math.floor(AC.sampleRate*d),buf=AC.createB
 function loseSound(){try{noise(.18,7000,.35,0);[[523,.1],[415,.28],[311,.46]].forEach(function(q){var t=AC.currentTime+q[1],o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=q[0];g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.45);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.5)})}catch(e){}}
 function boom(){try{noise(.7,500,.9,0)}catch(e){}}
 window.ANMIboom=boom;window.ANMIlose=loseSound;window.ANMIac=function(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}};
-$('upGo').onclick=function(){var dep=0;try{dep=+localStorage.getItem('anmi_dep')||0}catch(e){}if(dep<10){$('upMsg').textContent='Пополните баланс на 10 ⭐, чтобы открыть апгрейд';return}
- var st=A.state(),p=chance(),s=S,t=T;if(busy||!p)return;
+$('upGo').onclick=function(){var dep=0;try{dep=+localStorage.getItem('anmi_dep')||0}catch(e){}if(S&&S.own&&dep<10){$('upMsg').textContent='Для прокачки своих подарков пополните баланс от 10 ⭐';return}
+ var st=A.state(),p=chance(),s=S,t=T,x=X();if(busy||!p)return;
  if(s.own){var i=st.collection.indexOf(s.own);if(i<0){S=null;grid();draw();return}s.own.count=(s.own.count||1)-1;if(s.own.count<1)st.collection.splice(i,1)}
  else{if(st.stars<s.v){$('upMsg').textContent='Недостаточно звёзд';return}st.stars-=s.v}
- var r=rnd(),win=r<p;
+ st.stars-=x;var r=rnd(),win=r<p;
  if(win){if(t.p)A.add(t.p,{id:'upgrade'});else st.stars+=t.v}
  busy=true;A.commit();$('upGo').disabled=true;$('upMsg').textContent='';
  var el=$('upArrow'),dur=turbo?1300:7000;el.style.transitionDuration=dur+'ms';spinSound(dur);turn=Math.ceil(turn/360)*360+(turbo?1080:2880)+180-p*180+r*360;el.style.transform='rotate('+turn+'deg)';
@@ -8996,6 +9000,7 @@ q('[data-src]').forEach(function(b){b.onclick=function(){src=b.dataset.src;grid(
 q('[data-slot]').forEach(function(b){b.onclick=function(){tab=b.dataset.slot;grid();$('upTabs').scrollIntoView({behavior:'smooth'})}});
 q('[data-x]').forEach(function(b){b.onclick=function(){if(busy||!S)return;var m=+b.dataset.x;T={n:'Баланс x'+m,m:m,v:Math.floor(S.v*m)};grid();draw()}});
 ['upMin','upMax','upFind'].forEach(function(i){$(i).oninput=grid});
+$('upExtra').oninput=function(){draw()};$('upGrid').addEventListener('click',function(e){if(e.target.closest('[data-pay]'))$('openDonateBtn').click()});
 $('upSort').onclick=function(){desc=!desc;this.textContent=desc?'↓':'↑';grid()};
 function live(){var l=[];try{l=JSON.parse(localStorage.getItem('anmi_live')||'[]')}catch(e){}
  var h=$('hmLive');h.textContent='';if(!l.length){h.innerHTML='<span>Здесь появятся ваши выигрыши</span>';return}
@@ -9188,21 +9193,22 @@ function win(n){var M=D[G.d].m;return Math.floor(Math.min(n<10?M[8]*1.2:M[9],mul
 function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstChild}
 $('page-home').parentNode.appendChild(el('<section id="page-keep" class="page"><button class="hm-close" type="button">✕</button><div class="wrap"><div class="kp-scene" id="kpScene"><div class="kp-title"><b id="kpRoom"></b><small id="kpSub"></small></div><div class="kp-doors" id="kpDoors"></div><div class="kp-pop" id="kpPop"></div></div><div class="up-msg" id="kpMsg"></div><div id="kpLadder"></div><div class="mn-box"><div class="mn-row"><label>⭐<input id="kpBet" type="number" min="10" max="10000" value="10"></label><button type="button" data-b="h">½</button><button type="button" data-b="d">2×</button><button type="button" data-b="m">Макс</button></div><button type="button" id="kpGo"></button></div><div class="mn-box"><p>Открой дверь: получишь награду или встретишь монстра. Монстр сжигает ставку. Забрать можно после любой комнаты, дорогой выигрыш приходит подарком и сдачей. Исход зависит от шанса сложности, а не от выбранной двери. С каждой комнатой шанс меньше. Пройти все 10: Иней ≈2.7%, Вьюга ≈0.14%, Буран ≈0.001%.</p><h3>Друзья крепости</h3><div class="kp-folk">'+FR.map(function(f){return'<div>'+f.s+'<b>'+f.n+'</b><br>'+f.d+'</div>'}).join('')+'</div><h3>Монстры крепости</h3><div class="kp-folk">'+MN.map(function(m){return'<div>'+m[1]+'<b>'+m[0]+'</b></div>'}).join('')+'</div></div></div></section>'));
 function draw(){var d=G?G.d:sel,n=G?G.n:0,bet=G?G.bet:Math.floor(+$('kpBet').value)||0;
- $('kpRoom').textContent=ROOMS[Math.min(n,9)];$('kpSub').textContent=D[d].n+' · комната '+Math.min(n+1,10)+' из 10 · шанс '+(G&&G.safe?100:Math.round(D[d].p[Math.min(n,9)]*100))+'%';
+ $('kpRoom').textContent=ROOMS[Math.min(n,9)];$('kpSub').textContent=D[d].n+' · комната '+Math.min(n+1,10)+' из 10 · рекорд '+(function(){try{return localStorage.getItem('anmi_kp_best')||0}catch(e){return 0}})()+' · шанс '+(G&&G.safe?100:Math.round(D[d].p[Math.min(n,9)]*100))+'%';
  $('kpDoors').innerHTML=[0,1,2].map(function(i){var k=G?d:i;return'<button type="button" class="kp-door'+(!G&&i===sel?' sel':'')+'" data-i="'+i+'"><img src="door_'+(k+1)+'.jpg" alt="">'+(G?'':'<span>'+D[i].n+'<br>до ×'+mult(i,10).toFixed(1)+'</span>')+'</button>'}).join('');
  var h='';for(var i=1;i<=10;i++){var w=G?win(i):Math.floor(bet*mult(d,i));h+='<div class="'+(i<=n?'ok':i===n+1?'on':'')+'"><i>'+art(gift(w))+'</i>×'+(w/(bet||1)).toFixed(2)+'<br>'+w+'⭐</div>'}
  $('kpLadder').innerHTML=h;var c=$('kpLadder').children[Math.max(0,n-1)];$('kpLadder').scrollLeft=c.offsetLeft-$('kpLadder').firstChild.offsetLeft;
  $('kpGo').textContent=G?(n?'Забрать '+win(n)+' ⭐ или открыть дверь':'Выбери дверь'):'Начать: '+D[sel].n;$('kpGo').disabled=busy||(!!G&&!n)}
-function pop(html,bad,ms){var p=$('kpPop');p.className='kp-pop'+(bad?' bad':'');p.innerHTML=html;p.style.display='flex';setTimeout(function(){p.style.display='none';busy=false;draw()},ms)}
+function pop(html,bad,ms){var p=$('kpPop');if(p.parentNode!==document.body)document.body.appendChild(p);var bg=$('kpScene').style.backgroundImage;p.className='kp-pop'+(bad?' bad':'');p.innerHTML=html;p.style.backgroundImage=bg;p.style.display='flex';setTimeout(function(){p.style.display='none';busy=false;draw()},ms)}
 function cash(){var st=A.state(),w=win(G.n),g=gift(w);G=null;if(g){A.add(g,{id:'upgrade'});st.stars+=w-Math.ceil(g.sellStars)>0?w-Math.ceil(g.sellStars):0}else st.stars+=w;A.commit();if(window.ANMIwin)ANMIwin();
- busy=true;pop('<div>🎉 Твой выигрыш</div><div>'+(g?g.label+(w>Math.ceil(g.sellStars)?' + '+(w-Math.ceil(g.sellStars))+' ⭐':''):w+' ⭐')+'</div>',false,2000)}
+ busy=true;pop('<div class="kp-res">Забрано!</div><div class="kp-floor"><div class="kp-item">'+art(g)+'</div></div><div class="kp-sum">'+(g?g.label+(w>Math.ceil(g.sellStars)?' + '+(w-Math.ceil(g.sellStars))+' ⭐':''):w+' ⭐')+'</div>',false,2000)}
 function open_(i){var b=$('kpDoors').children[i];busy=true;b.className+=' open';var v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.poster='door_'+(G.d+1)+'.jpg';v.src='door_'+(G.d+1)+'.mp4';v.onloadedmetadata=function(){v.playbackRate=Math.max(.5,v.duration/1.2)};b.replaceChild(v,b.firstChild);var pl=v.play();if(pl)pl.catch(function(){});$('kpGo').disabled=true;if(window.ANMIac)ANMIac();
  setTimeout(function(){newLoc();var ok=G.safe||rnd()<D[G.d].p[G.n];G.safe=false;
-  if(!ok){var m=MN[Math.floor(rnd()*4)],bet=G.bet;G=null;if(window.ANMIboom){ANMIboom();setTimeout(ANMIlose,200)}pop(m[1]+'<div>'+m[0]+'!</div><div>Ставка сгорела −'+bet+' ⭐</div>',true,2200);return}
+  if(!ok){var m=MN[Math.floor(rnd()*4)],bet=G.bet;G=null;if(window.ANMIboom){ANMIboom();setTimeout(ANMIlose,200)}pop('<div class="kp-res">'+m[0]+'!</div><div class="kp-runner">'+m[1]+'</div><div class="kp-floor"><div class="kp-sum">Вы проиграли · −'+bet+' ⭐</div></div>',true,2800);return}
   G.n++;var f=rnd()<.06?Math.floor(rnd()*4):-1,extra='';if(f===3&&G.fox)f=1;
   if(f===0){G.safe=true;extra='следующая комната без риска'}if(f===1){G.b*=1.5;extra='×1.5 к выигрышу'}if(f===2){var c=rnd()<.5;G.b*=c?2:.5;extra=c?'удача: ×2':'половина выигрыша'}if(f===3){G.fox=1;G.b*=2;extra='×2 до конца раунда'}
   var w=win(G.n);if(G.n===10){cash();return}
-  pop(f<0?'<div style="font-size:64px">🎁</div><div>+'+w+' ⭐</div>':FR[f].s+'<div>'+FR[f].n+'</div><div>'+extra+'</div>',false,f<0?900:2000)},1500)}
+  try{if(G.n>(+localStorage.getItem('anmi_kp_best')||0))localStorage.setItem('anmi_kp_best',G.n)}catch(e){}
+  pop('<div class="kp-res">Удача ×'+(w/G.bet).toFixed(2)+'</div>'+(f<0?'':'<div class="kp-friend">'+FR[f].s+'</div><div class="kp-note">'+FR[f].n+': '+extra+'</div>')+'<div class="kp-floor"><div class="kp-item">'+art(gift(w))+'</div><div class="kp-sum">'+(gift(w)?gift(w).label+' · ':'')+w+' ⭐</div></div>',false,f<0?1900:2700)},1500)}
 $('kpDoors').onclick=function(e){var b=e.target.closest('.kp-door');if(!b||busy)return;if(!G){sel=+b.dataset.i;draw()}else open_(+b.dataset.i)};
 $('kpGo').onclick=function(){if(busy)return;if(G){cash();return}var st=A.state(),bet=Math.floor(+$('kpBet').value);if(!(bet>=10&&bet<=10000)){$('kpMsg').textContent='Ставка от 10 до 10000';return}if(st.stars<bet){$('kpMsg').textContent='Недостаточно звёзд';return}
  st.stars-=bet;A.commit();G={bet:bet,d:sel,n:0,b:1};newLoc();$('kpMsg').textContent='';draw()};
@@ -9232,6 +9238,7 @@ t.onclick=function(){document.querySelectorAll('.page').forEach(function(p){p.cl
 var API='';            // адрес вашего Cloudflare Worker, например https://anmi.имя.workers.dev
 var TON_WALLET='';     // адрес TON-кошелька (начинается с UQ...)
 var GIFT_TO='Anmihelpbot'; // @username, куда слать NFT-подарки (без @)
+var BOT_NAME='';         // @username вашего бота без @ (для реферальной ссылки)
 var ADMINS=[8358340894];   // кто видит бесплатные 90 звёзд
 var A=window.ANMIB;if(!A)return;var $=function(i){return document.getElementById(i)},tg=window.Telegram&&Telegram.WebApp;
 var me=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user)||{id:0};
@@ -9242,8 +9249,10 @@ function open_(u){if(tg&&tg.openTelegramLink)tg.openTelegramLink(u);else window.
 function credit(n){var st=A.state();st.stars+=n;ls('anmi_dep',(+ls('anmi_dep')||0)+n);A.commit()}
 function claim(){if(!API)return;api('/claim').then(function(r){if(r.stars){credit(r.stars);say('Зачислено '+r.stars+' ⭐')}}).catch(function(){})}
 claim();
+if(API&&tg)api('/ref').catch(function(){});
+window.ANMIwd=function(item){var t='Вывод подарка: '+item.label+'. Комиссия 30 ⭐ списана.';if(!API){open_('https://t.me/Anmihelpbot?text='+encodeURIComponent(t));return}api('/withdraw',{item:item.label,value:Math.ceil(item.sellStars||0)}).then(function(r){say(r.ok?'Заявка на вывод отправлена':'Не удалось отправить, напишите в поддержку')}).catch(function(){open_('https://t.me/Anmihelpbot?text='+encodeURIComponent(t))})};
 /* case icons */
-var BOX=["x_fighter", "x_mystic", "x_durov", "x_oligarch", "x_emperor", "x_jackpot", "x_royal", "x_crypt", "x_potion", "x_pumpkin", "x_traveler", "x_candy", "x_cupid", "x_wedding", "x_party", "x_date", "x_cocoa", "x_garland", "x_snowflake", "x_tangerine"];A.cases.forEach(function(c){if(BOX.indexOf(c.id)>-1)c.img='box_'+c.id+'.jpg'});A.commit();
+var BOX=["x_fighter", "x_mystic", "x_durov", "x_oligarch", "x_emperor", "x_jackpot", "x_royal", "x_crypt", "x_potion", "x_pumpkin", "x_traveler", "x_candy", "x_cupid", "x_wedding", "x_party", "x_date", "x_cocoa", "x_garland", "x_snowflake", "x_tangerine", "x_sleigh", "x_aurora", "x_fireworks", "x_icecastle", "x_pocket", "x_crush", "x_lollipop", "x_pets"];A.cases.forEach(function(c){if(BOX.indexOf(c.id)>-1)c.img='box_'+c.id+'.jpg'});A.commit();
 /* top-up window */
 var m=$('donateModal');
 if(m){m.querySelector('.modal').innerHTML='<h3>Пополнить баланс</h3><div class="win-sub tp-note">Промокод <b>HAPPYNYANMI</b>: +25% к первому пополнению за Stars</div><div class="tp-tabs"><button type="button" data-tp="s" class="on">⭐<br>Stars</button><button type="button" data-tp="t">💎<br>TON</button><button type="button" data-tp="g">🎁<br>Подарком</button></div><div data-pane="s"><input id="tpAmt" type="number" min="10" value="100"><div class="tp-tabs"><button type="button" data-add="100">+100</button><button type="button" data-add="500">+500</button><button type="button" data-add="1000">+1000</button></div><button type="button" class="btn tp-go" id="tpPay">Пополнить Stars</button></div><div data-pane="t" hidden><p>'+(TON_WALLET?'Отправьте TON на кошелёк и обязательно укажите в комментарии свой ID. Звёзды начислим после проверки.':'Пополнение в TON скоро заработает.')+'</p><p class="tp-code">'+TON_WALLET+'</p><p class="tp-code">ID: '+me.id+'</p>'+(TON_WALLET?'<button type="button" class="btn tp-go" data-copy="'+TON_WALLET+'">Копировать адрес</button>':'')+'</div><div data-pane="g" hidden><p>Принимаем <b>NFT-подарки</b> по рыночной цене. Отправьте подарок на @'+GIFT_TO+' и напишите свой ID.</p><p class="tp-code">ID: '+me.id+'</p><button type="button" class="btn tp-go" data-copy="'+me.id+'">Копировать ID</button><button type="button" class="btn tp-go" id="tpGift">Открыть @'+GIFT_TO+'</button></div>'+(ADMINS.indexOf(me.id)>-1?'<button type="button" class="btn tp-go" id="tpFree">Бесплатно +90 ⭐ (только админ)</button>':'')+'<button type="button" class="btn btn-sec tp-go" id="tpClose">Закрыть</button>';
@@ -9261,8 +9270,9 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
   api('/check',{channel:ch}).then(function(r){if(!r.ok){say('Вы ещё не подписаны на канал');return}if(!r.first){say('Награда уже получена');return}var st=A.state();st.coins+=100;st.stars+=2;A.commit();say('Награда: 100 монет и 2 ⭐')}).catch(function(){say('Нет связи с сервером')});return}
  var inp=$(t.id==='pagePromoBtn'?'pagePromoInput':'promoCodeInput'),msg=$(t.id==='pagePromoBtn'?'pagePromoMsg':'promoMsg'),ok=inp.value.trim().toUpperCase()==='HAPPYNYANMI';if(ok)ls('anmi_promo','HAPPYNYANMI');msg.textContent=ok?'Промокод принят: +25% к первому пополнению за Stars.':'Такого промокода нет.'},true);
 /* earn: TikTok and referrals */
-var p=$('bonus-panel-earn');if(p){p.innerHTML='<div class="tp-tabs"><button type="button" data-ea="k" class="on">🎬 TikTok</button><button type="button" data-ea="r">🤝 Друзья +10%</button></div><div class="er" data-ep="k"><img src="banner_promo.jpg" alt=""><h3>Зарабатывай на нарезках</h3><p>Снимай и монтируй короткие видео про AnMi, добавляй наш баннер и выкладывай в TikTok. Чем больше людей увидят ролик, тем лучше.</p><p><b>1.</b> Смонтируй нарезку с нашим баннером.<br><b>2.</b> Опубликуй её в TikTok.<br><b>3.</b> Пришли ссылку в поддержку: расскажем условия оплаты.</p><button type="button" class="btn tp-go" data-l="Anmicointiktok">Канал AnMi TikTok</button><button type="button" class="btn tp-go" data-l="Anmihelpbot">Отправить ролик</button></div><div class="er" data-ep="r" hidden><h3>10% от вывода друзей</h3><p>Приглашай друзей и получай бонус: друг вывел 1000 ⭐, тебе 100 ⭐ сверху. Его сумма не уменьшается.</p><p><b>Программа скоро запустится.</b> Начисления пока не действуют.</p></div>';
- p.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.ea){p.querySelectorAll('[data-ea]').forEach(function(x){x.classList.toggle('on',x===b)});p.querySelectorAll('[data-ep]').forEach(function(x){x.hidden=x.dataset.ep!==b.dataset.ea})}if(b.dataset.l)open_('https://t.me/'+b.dataset.l)})}
+var p=$('bonus-panel-earn');if(p){p.innerHTML='<div class="tp-tabs"><button type="button" data-ea="k" class="on">🎬 TikTok</button><button type="button" data-ea="r">🤝 Друзья +10%</button></div><div class="er" data-ep="k"><img src="banner_promo.jpg" alt=""><h3>Зарабатывай на нарезках</h3><p>Снимай и монтируй короткие видео про AnMi, добавляй наш баннер и выкладывай в TikTok. Чем больше людей увидят ролик, тем лучше.</p><p><b>1.</b> Смонтируй нарезку с нашим баннером.<br><b>2.</b> Опубликуй её в TikTok.<br><b>3.</b> Пришли ссылку в поддержку: расскажем условия оплаты.</p><button type="button" class="btn tp-go" data-l="Anmicointiktok">Канал AnMi TikTok</button><button type="button" class="btn tp-go" data-l="Anmihelpbot">Отправить ролик</button></div><div class="er" data-ep="r" hidden><img src="ref_banner.jpg" alt="Бонус за друга +10%"><h3>Приглашай друзей и получай 10%</h3><p>Отправь другу свою ссылку. Когда он выведет выигранный подарок, тебе придёт <b>10% от стоимости этого подарка</b> в звёздах.</p><p><b>Пример:</b> друг вывел подарок за 500 ⭐, ты получаешь 50 ⭐.</p><p>Друг ничего не теряет. Бонус приходит после подтверждения вывода и только за новых игроков, впервые зашедших по твоей ссылке.</p><button type="button" class="btn tp-go" data-ref="copy">Скопировать ссылку</button><button type="button" class="btn tp-go" data-ref="share">Отправить другу</button></div>';
+ p.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.ea){p.querySelectorAll('[data-ea]').forEach(function(x){x.classList.toggle('on',x===b)});p.querySelectorAll('[data-ep]').forEach(function(x){x.hidden=x.dataset.ep!==b.dataset.ea})}if(b.dataset.l)open_('https://t.me/'+b.dataset.l);
+  if(b.dataset.ref){if(!BOT_NAME||!API){say('Реферальная программа ещё не подключена');return}var link='https://t.me/'+BOT_NAME+'?startapp=ref'+me.id;if(b.dataset.ref==='share')open_('https://t.me/share/url?url='+encodeURIComponent(link)+'&text='+encodeURIComponent('Играй со мной в AnMi!'));else{try{navigator.clipboard.writeText(link)}catch(x){}say('Ссылка скопирована')}}})}
 /* auto tapper: 12h, once per 3 days, 1 tap per 2 s, spends energy */
 var old=$('bBot');if(old){var bb=old.cloneNode(true);old.parentNode.replaceChild(bb,old);var H=3600000,COST=20000;
  function bot(){try{return JSON.parse(ls('anmi_bot2'))||{}}catch(e){return{}}}
@@ -9285,6 +9295,25 @@ ru(document.body);new MutationObserver(function(l){l.forEach(function(r){if(r.ty
 .tp-tabs{display:flex;gap:8px;margin:10px 0}.tp-tabs button{flex:1;padding:12px 4px;border-radius:14px;border:1px solid var(--t-border);background:#120709;color:#fff;font-weight:800}.tp-tabs .on{background:#5a1520;border-color:#ff4d63}
 #donateModal .modal{max-height:86vh;overflow:auto}.tp-go{width:100%;margin-top:8px}#tpAmt{width:100%;box-sizing:border-box;padding:18px;border-radius:16px;border:1px solid var(--t-border);background:#0b0405;color:#fff;font:800 32px sans-serif;text-align:center}
 .tp-code{word-break:break-all;font-weight:800}.er{text-align:left;border:1px solid var(--t-border);border-radius:18px;padding:14px;background:var(--t-card-bg)}.er img{width:100%;border-radius:14px}
+</style>
+<style>
+.kp-door{border-radius:50% 50% 10px 10px/38% 38% 10px 10px!important}
+#kpPop{position:fixed!important;inset:0!important;z-index:9999!important;background-size:cover!important;background-position:center!important;justify-content:flex-start!important;padding:90px 16px 0!important;overflow:hidden}
+#kpPop.bad{box-shadow:inset 0 0 120px 40px #b00014;animation:kpshake .5s 3}
+@keyframes kpshake{25%{transform:translate(-9px,4px)}75%{transform:translate(9px,-4px)}}
+.kp-res{font-size:40px;font-weight:900;color:#fff;text-shadow:0 0 20px #000,0 0 30px #ffd45a}
+.kp-floor{position:absolute;left:0;right:0;bottom:9%;display:flex;flex-direction:column;align-items:center}
+.kp-item{font-size:110px;line-height:1;animation:kpdrop .9s cubic-bezier(.3,1.6,.5,1);filter:drop-shadow(0 26px 10px #000c) drop-shadow(0 0 28px #ffd45a)}
+#kpPop .kp-item img{width:170px;height:170px;object-fit:contain;border:0;box-shadow:none;animation:none}
+@keyframes kpdrop{from{transform:translateY(-60vh) rotate(-25deg)}to{transform:none}}
+.kp-sum{margin-top:14px;padding:10px 16px;border-radius:14px;background:#000b;font-weight:900;font-size:20px;z-index:2}
+.kp-note{font-size:16px;background:#000b;padding:6px 12px;border-radius:10px}
+#kpPop .kp-friend img{width:190px;height:190px}
+.kp-runner{position:absolute;bottom:12%;left:0;right:0;animation:kprun 1.1s ease-out both}
+#kpPop .kp-runner img{width:105%;max-width:520px;margin-left:-2.5%;border:0!important;box-shadow:none!important;border-radius:0;animation:none;-webkit-mask-image:radial-gradient(ellipse 50% 52% at 50% 52%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 50% 52% at 50% 52%,#000 62%,transparent 100%)}
+@keyframes kprun{0%{transform:translateX(90vw) scale(.3)}60%{transform:translateX(0) scale(.95)}80%{transform:scale(1.2)}100%{transform:scale(1.08)}}
+.up-add{display:block;margin-top:10px;font-weight:800;font-size:13px}.up-add input{width:100%;box-sizing:border-box;margin-top:5px;padding:13px;border-radius:14px;border:1px solid #ffd45a88;background:#12060a;color:#fff;font:800 18px sans-serif}
+.up-lock{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:22px 14px;border-radius:20px;border:1px solid #ffd45a88;background:#1a080c;font-size:34px}.up-lock b{font-size:19px}.up-lock span{font-size:14px;color:#e7c9cf}
 </style>
 </body>
 </html>
