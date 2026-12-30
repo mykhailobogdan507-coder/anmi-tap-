@@ -2420,16 +2420,22 @@ button, a, input, select, textarea { position: relative; }
   pointer-events: none !important;
   transition: opacity 0.25s ease;
 }
+.kp-door { transform-origin: left center; transform-style: preserve-3d; backface-visibility: hidden; }
 .kp-door.open {
-  animation: kpo 0.8s forwards !important;
-  transform: scale(1.16) !important;
-  z-index: 3;
-  transition: transform 0.8s ease;
+  animation: kpo 0.86s cubic-bezier(.2,.72,.18,1) forwards !important;
+  z-index: 5;
+  pointer-events: none;
 }
+.kp-door.open img { animation: kpDoorGlow 0.86s ease-out forwards; }
 @keyframes kpo {
-  0% { transform: scale(1); filter: brightness(1); }
-  60% { transform: scale(1.18); filter: brightness(1.6); }
-  100% { transform: scale(1.18); filter: brightness(2.0); opacity: 0.25; }
+  0% { transform: perspective(900px) rotateY(0deg) scale(1); filter: brightness(1); opacity: 1; }
+  32% { transform: perspective(900px) rotateY(-22deg) scale(1.035); filter: brightness(1.35); opacity: 1; }
+  72% { transform: perspective(900px) rotateY(-78deg) scale(1.06); filter: brightness(1.8); opacity: .9; }
+  100% { transform: perspective(900px) rotateY(-105deg) scale(1.08); filter: brightness(2.1); opacity: .35; }
+}
+@keyframes kpDoorGlow {
+  0%,100% { filter: brightness(1); }
+  45% { filter: brightness(1.8) drop-shadow(0 0 18px #ff405d); }
 }
 .bonus-earn-banner {
   display: flex;
@@ -2640,7 +2646,7 @@ button, a, input, select, textarea { position: relative; }
     <section id="page-cases" class="page">
       <div class="wrap">
         <h2 id="casesHeading">Кейсы</h2>
-        <img src="images/10532.png" alt="Крепость" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block;">
+        <img src="images/10513.png" alt="Крепость" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block;">
         <div class="cases-grid" id="caseCatalog"></div>
       </div>
     </section>
@@ -3202,7 +3208,7 @@ button, a, input, select, textarea { position: relative; }
           id: 'daily',
           title: 'Ежедневный кейс',
           icon: '🎁',
-          img: 'file_000000001ca8820a8e69bbf18df5779d.png',
+          img: 'images/case_schastlivy_shans.jpg',
           costType: 'free',
           cost: 0,
           hint: '50% монети (10–100) / 50% енергія (20–100)',
@@ -3221,7 +3227,7 @@ button, a, input, select, textarea { position: relative; }
           id: 'star_case',
           title: 'Звездный кейс',
           icon: '⭐',
-          img: './IMG_20261220_114831_259.jpg',
+          img: 'images/case_puteshestvennik.jpg',
           costType: 'free_2d',
           cost: 0,
           hint: 'Раз в 2 дня · 1, 5, 10, 15 звезд, Мишка (3%), Ракета (2%)',
@@ -3238,7 +3244,7 @@ button, a, input, select, textarea { position: relative; }
           id: 'energy_box',
           title: 'Энерго-кейс',
           icon: '⚡',
-          img: 'file_000000004344820a8c1b72a6999b0c9e.png',
+          img: 'images/case_severnoe_siyanie.jpg',
           costType: 'coins',
           cost: 50,
           hint: 'Вартість: 50 🪙 — виграй запас енергії!',
@@ -3253,7 +3259,7 @@ button, a, input, select, textarea { position: relative; }
           id: 'stars30',
           title: 'Подарки Telegram',
           icon: '⭐',
-          img: 'IMG_20261219_182447_161.jpg',
+          img: 'images/case_karmanny.jpg',
           costType: 'stars',
           cost: 30,
           hint: 'Донатний кейс за 30 ⭐ — призи з можливістю продажу',
@@ -3268,7 +3274,7 @@ button, a, input, select, textarea { position: relative; }
           id: 'snow_queen',
           title: 'Ледяная королева',
           icon: '👑',
-          img: './file_00000000f2248210aa0de9fb4e9403cd.png',
+          img: 'images/case_ledyanoi_zamok.jpg',
           costType: 'stars',
           cost: 440,
           hint: 'Кейс «Ледяная королева» за 440 ★',
@@ -3287,7 +3293,7 @@ button, a, input, select, textarea { position: relative; }
           id: 'ny_snowmen',
           title: 'Снежный двор (🏰)',
           icon: '⛄',
-          img: '1797701831439.jpg',
+          img: 'images/case_pervyi_sneg.jpg',
           costType: 'stars',
           cost: 50,
           hint: 'Новогодний кейс за 50 ★',
@@ -3305,7 +3311,7 @@ button, a, input, select, textarea { position: relative; }
           id: 'ny_frost',
           title: 'Морозный сюрприз (🌨️)',
           icon: '❄️',
-          img: '1797702086714.jpg',
+          img: 'images/case_salut_zhelanii.jpg',
           costType: 'stars',
           cost: 65,
           hint: 'Новогодний кейс за 65 ★',
@@ -3324,7 +3330,7 @@ button, a, input, select, textarea { position: relative; }
           id: 'ny_toys',
           title: 'Ледяное сокровище (💎)',
           icon: '🎄',
-          img: 'file_00000000195c82109070598c23415eec.png',
+          img: 'images/case_mandarinovyi.jpg',
           costType: 'stars',
           cost: 75,
           hint: 'Новогодний кейс за 75 ★',
@@ -3344,7 +3350,7 @@ button, a, input, select, textarea { position: relative; }
           id: 'ny_snowball',
           title: 'Снежная сказка (❄️)',
           icon: '☃️',
-          img: 'file_00000000b3188210a5c862df5a1484da.png',
+          img: 'images/case_girlyanda.jpg',
           costType: 'stars',
           cost: 90,
           hint: 'Новогодний кейс за 90 ★',
@@ -3362,7 +3368,7 @@ button, a, input, select, textarea { position: relative; }
           id: 'all_or_nothing',
           title: 'Всё или ничего',
           icon: '🍜',
-          img: 'case_allin.jpg',
+          img: 'images/case_chempion.jpg',
           costType: 'stars',
           cost: 120,
           hint: 'Кейс «Всё или ничего» за 120 ★: 70% Торт (50 ★), 30% Instant Ramen (280 ★)',
@@ -3375,7 +3381,7 @@ button, a, input, select, textarea { position: relative; }
           id: 'sweet_fantasy',
           title: 'Сладкая Фантазия',
           icon: '🍭',
-          img: 'IMG_20261220_112609_455.jpg',
+          img: 'images/case_sladkoezhka.jpg',
           costType: 'stars',
           cost: 150,
           hint: 'Кейс «Сладкая Фантазия» за 150 ★',
@@ -3397,7 +3403,7 @@ button, a, input, select, textarea { position: relative; }
           id: 'coins_daily_10',
           title: 'Кейс монет',
           icon: '🪙',
-          img: 'IMG_20261220_112818_495.jpg',
+          img: 'images/case_oligarh.jpg',
           costType: 'stars',
           cost: 100,
           dailyLimit: 10,
@@ -3415,7 +3421,7 @@ button, a, input, select, textarea { position: relative; }
           id: 'nft_referral_5_once',
           title: 'NFT-кейс',
           icon: '🎁',
-          img: 'file_0000000079d082108343b451c917650b~2.jpg',
+          img: 'images/case_ohotnik_za_nft.jpg',
           costType: 'referrals',
           cost: 5,
           maxOpens: 1,
@@ -3443,7 +3449,7 @@ button, a, input, select, textarea { position: relative; }
           id: 'summer_dessert',
           title: 'Летний десерт',
           icon: '🍨',
-          img: 'https://raw.githubusercontent.com/mykhailobogdan507-coder/anmi-tap-/main/IMG_20261221_213553_716.jpg',
+          img: 'images/case_sladkii_pir.jpg',
           costType: 'stars',
           cost: 200,
           hint: 'Кейс «Летний десерт» за 200 ★',
@@ -3462,7 +3468,7 @@ button, a, input, select, textarea { position: relative; }
           id: 'winter',
           title: 'Зима',
           icon: '❄️',
-          img: 'https://raw.githubusercontent.com/mykhailobogdan507-coder/anmi-tap-/main/IMG_20261221_213602_787.jpg',
+          img: 'images/case_kakao_u_kamina.jpg',
           costType: 'stars',
           cost: 250,
           hint: 'Зимовий кейс за 250 ★',
@@ -3484,7 +3490,7 @@ button, a, input, select, textarea { position: relative; }
           id: 'summer',
           title: 'Лето',
           icon: '☀️',
-          img: 'https://raw.githubusercontent.com/mykhailobogdan507-coder/anmi-tap-/main/IMG_20261221_213557_222.jpg',
+          img: 'images/case_mechta.jpg',
           costType: 'stars',
           cost: 250,
           hint: 'Літній кейс за 250 ★',
@@ -3506,7 +3512,7 @@ button, a, input, select, textarea { position: relative; }
           id: 'halloween',
           title: 'Хэллоуин',
           icon: '🎃',
-          img: 'https://raw.githubusercontent.com/mykhailobogdan507-coder/anmi-tap-/main/IMG_20261221_213549_744.jpg',
+          img: 'images/case_mistika.jpg',
           costType: 'stars',
           cost: 700,
           hint: 'Хеллоуинский кейс за 700 ★',
@@ -3525,7 +3531,7 @@ button, a, input, select, textarea { position: relative; }
           id: 'novogodnyaya-radost',
           title: 'Новогодняя радость',
           icon: '🎄',
-          img: 'https://raw.githubusercontent.com/mykhailobogdan507-coder/anmi-tap-/main/IMG_20261221_213605_967.jpg',
+          img: 'images/case_santa_santa.jpg',
           costType: 'stars',
           cost: 349,
           hint: 'Кейс «Новогодняя радость» за 349 ★',
@@ -3546,7 +3552,7 @@ button, a, input, select, textarea { position: relative; }
           id: 'edible_case',
           title: 'Кейс Съедобный',
           icon: '🍰',
-          img: 'https://raw.githubusercontent.com/mykhailobogdan507-coder/anmi-tap-/main/IMG_20261221_213551_995.jpg',
+          img: 'images/case_pervaya_simpatia.jpg',
           costType: 'stars',
           cost: 450,
           hint: 'Кейс «Съедобный» за 450 ★',
@@ -3567,7 +3573,7 @@ button, a, input, select, textarea { position: relative; }
           id: 'budget_nft',
           title: 'Бюджетные NFT',
           icon: '🎁',
-          img: 'https://raw.githubusercontent.com/mykhailobogdan507-coder/anmi-tap-/main/IMG_20261221_213549_315.jpg',
+          img: 'images/case_legendarnyi.jpg',
           costType: 'stars',
           cost: 499,
           hint: 'Кейс «бюджетные нфт» за 499 ★',
@@ -3585,7 +3591,7 @@ button, a, input, select, textarea { position: relative; }
           id: 'accessories',
           title: 'Аксессуары',
           icon: '🕶️',
-          img: 'https://raw.githubusercontent.com/mykhailobogdan507-coder/anmi-tap-/main/IMG_20261221_213549_315.jpg',
+          img: 'images/case_volshebny_sad.jpg',
           costType: 'stars',
           cost: 699,
           hint: 'Кейс «Аксесуари» за 699 ★',
@@ -3602,7 +3608,7 @@ button, a, input, select, textarea { position: relative; }
           id: 'horror',
           title: 'Хоррор',
           icon: '👻',
-          img: 'https://raw.githubusercontent.com/mykhailobogdan507-coder/anmi-tap-/main/IMG_20261221_213608_498.jpg',
+          img: 'images/case_zamok_vampira.jpg',
           costType: 'stars',
           cost: 1599,
           hint: 'Кейс «Хоррор» за 1599 ★',
@@ -3620,7 +3626,7 @@ button, a, input, select, textarea { position: relative; }
           id: 'historical',
           title: 'Исторический',
           icon: '🏺',
-          img: 'https://raw.githubusercontent.com/mykhailobogdan507-coder/anmi-tap-/main/IMG_20261221_145649_282.jpg',
+          img: 'images/case_istoricheskii.jpg',
           costType: 'stars',
           cost: 1299,
           hint: 'Кейс «Исторический» за 1299 ★',
@@ -3638,7 +3644,7 @@ button, a, input, select, textarea { position: relative; }
           id: 'rich',
           title: 'Богатый',
           icon: '💎',
-          img: 'https://raw.githubusercontent.com/mykhailobogdan507-coder/anmi-tap-/main/IMG_20261221_151827_795.jpg',
+          img: 'images/case_imperator.jpg',
           costType: 'stars',
           cost: 6499,
           hint: 'Кейс «Богатый» за 6499 ★',
@@ -4973,7 +4979,7 @@ button, a, input, select, textarea { position: relative; }
       }
 
       const BASE = "https://raw.githubusercontent.com/mykhailobogdan507-coder/anmi-tap-/main/";
-      function assetUrl(src) { if (!src) return ''; src = String(src); return (/^(https?:|data:|blob:)/i.test(src)) ? src : BASE + src.replace(/^\.\//, ''); }
+      function assetUrl(src) { if (!src) return ''; src = String(src); if (/^(https?:|data:|blob:)/i.test(src)) return src; src = src.replace(/^\.\//, ''); return src.indexOf("images/") === 0 ? src : BASE + src; }
       const summerDessertItems = [
         { name: "Надувне коло (Лайм)", icon: "7498.jpg" },
         { name: "Фіолетова ракета", icon: "7506.jpg" },
@@ -8973,8 +8979,9 @@ document.addEventListener('click',function(e){
  if(!e.target.closest)return;
  var t=e.target.closest('[data-open]');
  if(t){var n=t.getAttribute('data-open');
-  if(n==='sub'||n==='gifts')return;
-  if(n==='cases'||n==='daily'){$('tab-cases').click();if(n==='daily'){var c=document.querySelector('#caseCatalog [data-case-id="daily"]');if(c)c.click();}}
+  if(n==='sub')return;
+  if(n==='gifts'){$('tab-cases').click();setTimeout(function(){var giftCase=document.querySelector('#caseCatalog [data-case-id="stars30"]');if(giftCase)giftCase.click();},80);return;}
+  if(n==='cases'||n==='daily'){$('tab-cases').click();if(n==='daily'){setTimeout(function(){var c=document.querySelector('#caseCatalog [data-case-id="daily"]');if(c)c.click();},80);}}
   else{go(n);document.body.classList.add('hm-window');
    if(n==='upgrade'&&!$('page-upgrade').querySelector('.hm-close'))$('page-upgrade').insertAdjacentHTML('afterbegin','<button class="hm-close" type="button" aria-label="Закрыть">✕</button>');}
   return;}
@@ -9016,7 +9023,7 @@ var tab='stake',src='own',S=null,T=null,busy=false,turn=180,desc=false,EDGE=.7;
 function esc(x){return String(x).replace(/[&<>"]/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
 function art(x){var n=x.p&&A.nfts.filter(function(f){return f.id===x.p.id})[0];if(n)return '<img loading="lazy" src="'+n.img+'" alt="">';return x.p?A.icon(x.p):'<span class="up-star">⭐</span>'}
 function card(x){return art(x)+'<span>'+esc(x.n)+'</span><b>'+x.v+' ⭐</b>'}
-function X(){if(!S)return 0;var v=Math.floor(+$('upExtra').value)||0,bal=Math.floor(A.state().stars)-(S.own?0:S.v),max=Math.min(20000,bal);if(T&&!T.m)max=Math.min(max,Math.floor(T.v/1.2-S.v));return Math.max(0,Math.min(v,max))}
+function X(){if(!S)return 0;var v=Math.floor(+$('upExtra').value)||0,bal=Math.floor(A.state().stars)-(S.own?0:S.v),max=bal;if(T&&!T.m)max=Math.min(max,Math.floor(T.v/1.2-S.v));return Math.max(0,Math.min(v,max))}
 function chance(){if(!S||!T)return 0;var r=T.m||T.v/(S.v+X()),P=[[1.2,.8],[1.5,.75],[2,.5],[4,.25],[10,.1],[20,.05]];if(r<=1.2)return .8;for(var i=1;i<P.length;i++)if(r<=P[i][0]){var a=P[i-1],b=P[i];return a[1]+(b[1]-a[1])*(r-a[0])/(b[0]-a[0])}return 1/r}
 function items(){
  var st=A.state(),l;
@@ -9037,7 +9044,7 @@ function grid(){var dp=0;try{dp=+localStorage.getItem('anmi_dep')||0}catch(e){}
  q('[data-tab-up]').forEach(function(b){b.classList.toggle('on',b.dataset.tabUp===tab)});
  q('[data-src]').forEach(function(b){b.classList.toggle('on',b.dataset.src===src)});
  $('upSrc').style.display=tab==='stake'?'':'none';$('upMul').style.display=tab==='target'&&S?'':'none';
- var g=$('upGrid'),l=items();g.textContent='';if(tab==='stake'&&src==='own'&&dp<10){g.innerHTML='<div class="up-lock">🔒<b>Инвентарь пока закрыт</b><span>Пополните баланс от 10 ⭐, чтобы прокачивать свои подарки. Подарки из магазина можно прокачивать уже сейчас.</span><button type="button" class="btn" data-pay="1">Пополнить баланс</button></div>';return}
+ var g=$('upGrid'),l=items();g.textContent='';
  if(!l.length){g.innerHTML='<p>'+(tab==='stake'&&src==='own'?'У вас пока нет подарков. Купите во вкладке «Магазин».':'Ничего не найдено')+'</p>';return}
  l.forEach(function(x){var b=document.createElement('button'),sel=tab==='stake'?S:T;b.type='button';b.className='up-item'+(sel&&sel.n===x.n&&sel.v===x.v&&!sel.own===!x.own?' on':'');
   b.innerHTML=card(x)+(x.c>1?'<em>×'+x.c+'</em>':'');
@@ -9266,7 +9273,7 @@ function draw(){var d=G?G.d:sel,n=G?G.n:0,bet=G?G.bet:Math.floor(+$('kpBet').val
 function pop(html,bad,ms){var p=$('kpPop');if(p.parentNode!==document.body)document.body.appendChild(p);var bg=$('kpScene').style.backgroundImage;p.className='kp-pop'+(bad?' bad':'');p.innerHTML=html;p.style.backgroundImage=bg;p.style.display='flex';setTimeout(function(){p.style.display='none';busy=false;draw()},ms)}
 function cash(){var st=A.state(),w=win(G.n),g=gift(w);G=null;if(g){A.add(g,{id:'upgrade'});st.stars+=w-Math.ceil(g.sellStars)>0?w-Math.ceil(g.sellStars):0}else st.stars+=w;A.commit();if(window.ANMIwin)ANMIwin();
  busy=true;pop('<div class="kp-res">Забрано!</div><div class="kp-floor"><div class="kp-item">'+art(g)+'</div></div><div class="kp-sum">'+(g?g.label+(w>Math.ceil(g.sellStars)?' + '+(w-Math.ceil(g.sellStars))+' ⭐':''):w+' ⭐')+'</div>',false,2000)}
-function open_(i){var dWrap=$('kpDoors');var b=dWrap.children[i];busy=true;b.className+=' open';setTimeout(function(){dWrap.classList.add('kp-hidden');},900);var v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.poster='door_'+(G.d+1)+'.jpg';v.src='door_'+(G.d+1)+'.mp4';v.onloadedmetadata=function(){v.playbackRate=Math.max(.5,v.duration/1.2)};b.replaceChild(v,b.firstChild);var pl=v.play();if(pl)pl.catch(function(){});$('kpGo').disabled=true;if(window.ANMIac)ANMIac();
+function open_(i){var dWrap=$('kpDoors');var b=dWrap.children[i];if(!b)return;busy=true;b.classList.add('open');setTimeout(function(){dWrap.classList.add('kp-hidden');},900);$('kpGo').disabled=true;if(window.ANMIac)ANMIac();
  setTimeout(function(){newLoc();var ok=G.safe||rnd()<D[G.d].p[G.n];G.safe=false;
   if(!ok){var m=MN[Math.floor(rnd()*4)],bet=G.bet;G=null;if(window.ANMIboom){ANMIboom();setTimeout(ANMIlose,200)}pop('<div class="kp-res">'+m[0]+'!</div><div class="kp-runner">'+m[1]+'</div><div class="kp-floor"><div class="kp-sum">Вы проиграли · −'+bet+' ⭐</div></div>',true,2800);return}
   G.n++;var f=rnd()<.06?Math.floor(rnd()*4):-1,extra='';if(f===3&&G.fox)f=1;
@@ -9397,36 +9404,36 @@ clean();setTimeout(clean,1500);new MutationObserver(clean).observe(document.body
 <script id="anmi-case-icons-script">
 (function () {
   var CASE_ICONS = {
-    'Волшебный сад': 'images/box_x_party.jpg',
-    'Путешественник': 'images/box_x_traveler.jpg',
-    'Карманный': 'images/box_x_pocket.jpg',
-    'Счастливый шанс': 'images/box_x_jackpot.jpg',
-    'Ледяной замок': 'images/box_x_icecastle.jpg',
-    'Салют желаний': 'images/box_x_fireworks.jpg',
-    'Северное сияние': 'images/box_x_aurora.jpg',
-    'Сани Санты': 'images/box_x_sleigh.jpg',
-    'Мандариновый': 'images/box_x_tangerine.jpg',
-    'Первый снег': 'images/box_x_snowflake.jpg',
-    'Какао у камина': 'images/box_x_cocoa.jpg',
-    'Гирлянда': 'images/box_x_garland.jpg',
-    'Первая симпатия': 'images/box_x_crush.jpg',
-    'Свидание': 'images/box_x_date.jpg',
-    'Стрела Амура': 'images/box_x_cupid.jpg',
-    'Предложение': 'images/box_x_wedding.jpg',
-    'Сладкоежка': 'images/box_x_candy.jpg',
-    'Сладкий пир': 'images/box_x_lollipop.jpg',
-    'Замок вампира': 'images/box_x_pumpkin.jpg',
-    'Хеллоуин': 'images/box_x_pumpkin.jpg',
-    'Склеп': 'images/box_x_crypt.jpg',
-    'Мистика': 'images/box_x_mystic.jpg',
-    'Охотник за NFT': 'images/10204.jpg',
-    'Мечта': 'images/box_x_durov.jpg',
-    'Император': 'images/box_x_emperor.jpg',
-    'Олигарх': 'images/box_x_oligarch.jpg',
-    'Легендарный': 'images/10208.jpg',
-    'Королевский': 'images/box_x_royal.jpg',
-    'Чемпион': 'images/box_x_fighter.jpg',
-    'Исторический': 'images/10547.png'
+    'Волшебный сад': 'images/case_volshebny_sad.jpg',
+    'Путешественник': 'images/case_puteshestvennik.jpg',
+    'Карманный': 'images/case_karmanny.jpg',
+    'Счастливый шанс': 'images/case_schastlivy_shans.jpg',
+    'Ледяной замок': 'images/case_ledyanoi_zamok.jpg',
+    'Салют желаний': 'images/case_salut_zhelanii.jpg',
+    'Северное сияние': 'images/case_severnoe_siyanie.jpg',
+    'Сани Санты': 'images/case_santa_santa.jpg',
+    'Мандариновый': 'images/case_mandarinovyi.jpg',
+    'Первый снег': 'images/case_pervyi_sneg.jpg',
+    'Какао у камина': 'images/case_kakao_u_kamina.jpg',
+    'Гирлянда': 'images/case_girlyanda.jpg',
+    'Первая симпатия': 'images/case_pervaya_simpatia.jpg',
+    'Свидание': 'images/case_svidanie.jpg',
+    'Стрела Амура': 'images/case_strela_amura.jpg',
+    'Предложение': 'images/case_predlozhenie.jpg',
+    'Сладкоежка': 'images/case_sladkoezhka.jpg',
+    'Сладкий пир': 'images/case_sladkii_pir.jpg',
+    'Замок вампира': 'images/case_zamok_vampira.jpg',
+    'Хеллоуин': 'images/case_zamok_vampira.jpg',
+    'Склеп': 'images/case_sklep.jpg',
+    'Мистика': 'images/case_mistika.jpg',
+    'Охотник за NFT': 'images/case_ohotnik_za_nft.jpg',
+    'Мечта': 'images/case_mechta.jpg',
+    'Император': 'images/case_imperator.jpg',
+    'Олигарх': 'images/case_oligarh.jpg',
+    'Легендарный': 'images/case_legendarnyi.jpg',
+    'Королевский': 'images/case_korolevskii.jpg',
+    'Чемпион': 'images/case_chempion.jpg',
+    'Исторический': 'images/case_istoricheskii.jpg'
   };
 
   function applyCaseIcons() {
@@ -9465,8 +9472,8 @@ window.anmiCopyToClipboard = function (link) {
 
 <script id="anmi-bonus-banner-script">
 (function () {
-  var BANNER_TASKS = 'images/10537.png';
-  var BANNER_EARN = 'images/10533.png';
+  var BANNER_TASKS = 'images/10514.png';
+  var BANNER_EARN = 'images/10515.png';
 
   function ensureBonusBanner() {
     var titleEl = document.getElementById('bonusTitle');
