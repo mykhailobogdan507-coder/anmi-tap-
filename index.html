@@ -9646,5 +9646,53 @@ window.CASES_DATA = CASES_DATA;
 })();
 </script>
 
+<script>
+  // User-provided case image mapping (v4 update)
+  const CASE_IMAGES_V4 = [
+    { id: 'emperor', img: 'box_x_emperor.jpg' },
+    { id: 'mystic', img: 'box_x_mystic.jpg' },
+    { id: 'fighter', img: 'box_x_fighter.jpg' },
+    { id: 'date', img: 'box_x_date.jpg' },
+    { id: 'crypt', img: 'box_x_crypt.jpg' },
+    { id: 'cocoa', img: 'box_x_cocoa.jpg' },
+    { id: 'party', img: 'box_x_party.jpg' },
+    { id: 'garland', img: 'box_x_garland.jpg' },
+    { id: 'candy', img: 'box_x_candy.jpg' },
+    { id: 'oligarch', img: 'box_x_oligarch.jpg' },
+    { id: 'cupid', img: 'box_x_cupid.jpg' },
+    { id: 'jackpot', img: 'box_x_jackpot.jpg' },
+    { id: 'durov', img: 'box_x_durov.jpg' },
+    { id: 'tangerine', img: 'box_x_tangerine.jpg' },
+    { id: 'wedding', img: 'box_x_wedding.jpg' },
+    { id: 'royal', img: 'box_x_royal.jpg' },
+    { id: 'pumpkin', img: 'box_x_pumpkin.jpg' },
+    { id: 'snowflake', img: 'box_x_snowflake.jpg' },
+    { id: 'potion', img: 'box_x_potion.jpg' },
+    { id: 'traveler', img: 'box_x_traveler.jpg' },
+    { id: 'fireworks', img: 'box_x_fireworks.jpg' },
+    { id: 'pocket', img: 'box_x_pocket.jpg' },
+    { id: 'aurora', img: 'box_x_aurora.jpg' },
+    { id: 'pets', img: 'box_x_pets.jpg' },
+    { id: 'lollipop', img: 'box_x_lollipop.jpg' },
+    { id: 'crush', img: 'box_x_crush.jpg' },
+    { id: 'icecastle', img: 'box_x_icecastle.jpg' },
+    { id: 'sleigh', img: 'box_x_sleigh.jpg' },
+  ];
+  window.CASE_IMAGES_V4 = CASE_IMAGES_V4;
+  (function applyCaseImagesV4() {
+    if (typeof CASES !== 'undefined' && Array.isArray(CASES)) {
+      var imgMap = {};
+      for (var i = 0; i < CASE_IMAGES_V4.length; i++) {
+        imgMap[CASE_IMAGES_V4[i].id] = CASE_IMAGES_V4[i].img;
+      }
+      for (var j = 0; j < CASES.length; j++) {
+        var cid = CASES[j] && CASES[j].id;
+        if (cid && imgMap[cid]) {
+          CASES[j].img = imgMap[cid];
+        }
+      }
+    }
+  })();
+</script>
 </body>
 </html>
