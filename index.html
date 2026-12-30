@@ -4915,6 +4915,41 @@ button, a, input, select, textarea { position: relative; }
       }
 
       const BASE = "https://raw.githubusercontent.com/mykhailobogdan507-coder/anmi-tap-/main/";
+      const CASE_IMG_BASE = "https://raw.githubusercontent.com/mykhailobogdan507-coder/anmi-tap-/main/img/cases/";
+      const CASE_IMAGES = {
+        volshebny_sad: `${CASE_IMG_BASE}box_volshebny_sad.jpg`,
+        puteshestvennik: `${CASE_IMG_BASE}box_puteshestvennik.jpg`,
+        karmannyy: `${CASE_IMG_BASE}box_karmannyy.jpg`,
+        ledyanoy_zamok: `${CASE_IMG_BASE}box_ledyanoy_zamok.jpg`,
+        salyut_zhelaniy: `${CASE_IMG_BASE}box_salyut_zhelaniy.jpg`,
+        severnoe_siyanie: `${CASE_IMG_BASE}box_severnoe_siyanie.jpg`,
+        sani_santy: `${CASE_IMG_BASE}box_sani_santy.jpg`,
+        mandarinovyy: `${CASE_IMG_BASE}box_mandarinovyy.jpg`,
+        pervyy_sneg: `${CASE_IMG_BASE}box_pervyy_sneg.jpg`,
+        x_cocoa: `${CASE_IMG_BASE}box_kakao_u_kamina.jpg`,
+        x_garland: `${CASE_IMG_BASE}box_girlyanda.jpg`,
+        pervaya_simpatiya: `${CASE_IMG_BASE}box_pervaya_simpatiya_v2.jpg`,
+        svidanie: `${CASE_IMG_BASE}box_svidanie.jpg`,
+        strela_amura: `${CASE_IMG_BASE}box_strela_amura.jpg`,
+        predlozhenie: `${CASE_IMG_BASE}box_predlozhenie.jpg`,
+        sladkoezhka: `${CASE_IMG_BASE}box_sladkoezhka.jpg`,
+        sladkiy_pir: `${CASE_IMG_BASE}box_sladkiy_pir.jpg`,
+        zamok_vampira: `${CASE_IMG_BASE}box_zamok_vampira.jpg`,
+        sklep: `${CASE_IMG_BASE}box_sklep.jpg`,
+        budget_nft: `${CASE_IMG_BASE}box_okhotnik_za_nft.jpg`,
+        mechta: `${CASE_IMG_BASE}box_mechta.jpg`,
+        imperator: `${CASE_IMG_BASE}box_imperator.jpg`,
+        oligarh: `${CASE_IMG_BASE}box_oligarh.jpg`,
+        legendarnyy: `${CASE_IMG_BASE}box_legendarnyy.jpg`,
+        korolevskyy: `${CASE_IMG_BASE}box_korolevskyy.jpg`,
+        chempion: `${CASE_IMG_BASE}box_chempion.jpg`,
+        historical: `${CASE_IMG_BASE}box_istoricheskiy.png`,
+      };
+      if (typeof CASES !== 'undefined' && Array.isArray(CASES)) {
+        CASES.forEach(function (c) {
+          if (c && CASE_IMAGES[c.id]) c.img = CASE_IMAGES[c.id];
+        });
+      }
       function assetUrl(src) { if (!src) return ''; src = String(src); return (/^(https?:|data:|blob:)/i.test(src)) ? src : BASE + src.replace(/^\.\//, ''); }
       const summerDessertItems = [
         { name: "Надувне коло (Лайм)", icon: "7498.jpg" },
@@ -5196,8 +5231,9 @@ button, a, input, select, textarea { position: relative; }
 
       var brokenImgs = {};
       function caseMediaHtml(c) {
-        if (c && c.img && !brokenImgs[c.img]) {
-          return '<img class="case-card__img" src="' + escHtml(assetUrl(c.img)) + '" alt="" loading="eager" decoding="async" onerror="window.__markBrokenImg && window.__markBrokenImg(this, \'' + c.img + '\', \'' + c.icon + '\')" />';
+        var imgSrc = (c && CASE_IMAGES[c.id]) || (c && c.img);
+        if (imgSrc && !brokenImgs[imgSrc]) {
+          return '<img class="case-card__img" src="' + escHtml(assetUrl(imgSrc)) + '" alt="" loading="eager" decoding="async" onerror="window.__markBrokenImg && window.__markBrokenImg(this, \'' + imgSrc + '\', \'' + c.icon + '\')" />';
         }
         return '<span class="case-card__emoji">' + (c ? c.icon : '🎁') + '</span>';
       }
@@ -9478,5 +9514,137 @@ window.anmiCopyToClipboard = function (link) {
     });
   }
 </script>
+<script>
+
+// ОНОВЛЕНИЙ СПИСОК КЕЙСІВ ДЛЯ mykhailobogdan507-coder/anmi-tap-
+// Всього: 29 кейсів (відповідають точним назвам завантажених файлів у GitHub)
+const IMG_PATH = "https://raw.githubusercontent.com/mykhailobogdan507-coder/anmi-tap-/main/";
+
+const CASES_DATA = [
+  { id: "fire_gingerbread", name: "Вогняний Пряник", image: IMG_PATH + "10640.jpg", price: 500, rarity: "common", description: "Пряниковий чоловічок, ліхтарик та льодяник" },
+  { id: "holiday_bear", name: "Святковий Ведмедик", image: IMG_PATH + "10639.jpg", price: 600, rarity: "common", description: "Ведмедик, різдвяна шкарпетка та льодяник" },
+  { id: "ice_vinyl", name: "Крижаний Вініл", image: IMG_PATH + "10638.jpg", price: 1200, rarity: "rare", description: "Програвач, маска, дзвіночок та сигара" },
+  { id: "festive_sleigh", name: "Святкові Сани", image: IMG_PATH + "10637.jpg", price: 1500, rarity: "epic", description: "Шампанське, алмаз, ведмедик та подарунок" },
+  { id: "street_doge", name: "Стріт Пес", image: IMG_PATH + "10664.jpg", price: 1800, rarity: "epic", description: "Пес у худі, сумка, кросівки, кепка та каблучка" },
+  { id: "royal_skull", name: "Королівський Череп", image: IMG_PATH + "10663.jpg", price: 2000, rarity: "epic", description: "Неоновий череп, лялька, каблучка та губи" },
+  { id: "ufc_flame", name: "Вогняний Боєць", image: IMG_PATH + "10662.jpg", price: 2500, rarity: "legendary", description: "Боєць UFC, маска, лялька, казан та сумка" },
+  { id: "birthday_rocket", name: "Святкова Ракета", image: IMG_PATH + "10661.jpg", price: 900, rarity: "rare", description: "Торт зі свічками, ракета, льодяник та ведмедик" },
+  { id: "rune_parrot", name: "Рунічна Скриня", image: IMG_PATH + "10660.jpg", price: 1600, rarity: "epic", description: "Папуга, труна, лялька та казан" },
+  { id: "cozy_ramen", name: "Затишний Рамен", image: IMG_PATH + "10659.jpg", price: 750, rarity: "common", description: "Два ведмедики, рамен, какао та подарунок" },
+  { id: "alien_diamond", name: "Космічний Алмаз", image: IMG_PATH + "10658.jpg", price: 1700, rarity: "epic", description: "Прибулець-кепкейк, алмаз, качка-круг та ведмедик" },
+  { id: "trophy_garland", name: "Кубок Чемпіона", image: IMG_PATH + "10657.jpg", price: 2200, rarity: "legendary", description: "Кубок, ведмедик, серце, подарунок та гірлянда" },
+  { id: "pink_frosting", name: "Рожева Глазур", image: IMG_PATH + "10656.jpg", price: 800, rarity: "common", description: "Рамен, капкейк, морозиво, ведмедик та серця" },
+  { id: "luxury_bag", name: "Люкс Сумка", image: IMG_PATH + "10655.jpg", price: 1400, rarity: "rare", description: "Сумка, зілля, фрукт, тістечко та круг" },
+  { id: "winged_skull", name: "Крилата Скриня", image: IMG_PATH + "10654.jpg", price: 1900, rarity: "epic", description: "Кристал, череп із рогами, пряник-серце та казан" },
+  { id: "cyber_doge", name: "Кібер Пес", image: IMG_PATH + "10653.jpg", price: 2800, rarity: "legendary", description: "Пес у худі й окулярах, кросівки, сумка та кепка" },
+  { id: "rune_merch", name: "Рунічний Мерч", image: IMG_PATH + "10652.jpg", price: 1300, rarity: "rare", description: "Лонгслів, кепка, зілля, фрукт та тістечко" },
+  { id: "citrus_party", name: "Цитрусова Скриня", image: IMG_PATH + "10651.jpg", price: 650, rarity: "common", description: "Торт, апельсини, ведмедик, серце та подарунок" },
+  { id: "rose_fighter", name: "Троянда та Боєць", image: IMG_PATH + "10650.jpg", price: 2400, rarity: "legendary", description: "Троянда під куполом, боєць, парфум, браслет та серце-ключ" },
+  { id: "genie_lamp", name: "Лампа Джина", image: IMG_PATH + "10649.jpg", price: 2600, rarity: "legendary", description: "Лампа джина, троянда під куполом, губи, кава та монети" },
+  { id: "halloween_pumpkins", name: "Гелловінська Скриня", image: IMG_PATH + "10648.jpg", price: 1850, rarity: "epic", description: "Два гарбузи, казан, ключ із крилами, куля з черепом та маска" },
+  { id: "winter_violet", name: "Зимова Ніжність", image: IMG_PATH + "10647.jpg", price: 850, rarity: "common", description: "Ведмедик, два серця та рожева в'язана шкарпетка" },
+  { id: "gothic_eye", name: "Готичний Погляд", image: IMG_PATH + "10646.jpg", price: 1750, rarity: "epic", description: "Око, зілля з черепом, смугаста прикраса, серце-замок та стакан" },
+  { id: "steampunk_watch", name: "Стімпанк Годинник", image: IMG_PATH + "10645.jpg", price: 2100, rarity: "legendary", description: "Кишеньковий годинник, квітка, дзвіночок, букет та шестерні" },
+  { id: "fireworks_party", name: "Святковий Феєрверк", image: IMG_PATH + "10644.jpg", price: 1100, rarity: "rare", description: "Капелюх відьми, півмісяць, шапка Санти, букет та феєрверки" },
+  { id: "cloud_coins", name: "Хмарні Монети", image: IMG_PATH + "10643.jpg", price: 950, rarity: "rare", description: "Рамен, ведмедик, капкейк, серце та золоті монети" },
+  { id: "aurora_ice", name: "Північне Сяйво", image: IMG_PATH + "10642.jpg", price: 1450, rarity: "rare", description: "Зелені рукавиці, стакан, дзвіночки та синій льодяник" },
+  { id: "mossy_snake", name: "Замшіла Скриня", image: IMG_PATH + "10641.jpg", price: 1000, rarity: "rare", description: "Змійка, морозиво на паличці, кубок та квітка" },
+  { id: "spartan_relic", name: "Антична Реліквія", image: IMG_PATH + "10547_2.png", price: 3000, rarity: "legendary", description: "Спартанський шолом, сувій, колона, лавровий вінок та амфора" }
+];
+window.CASES_DATA = CASES_DATA;
+
+</script>
+
+<script>
+(function () {
+  if (!Array.isArray(window.CASES_DATA) || !window.CASES_DATA.length) return;
+  function rarityLabelUk(r) {
+    if (r === 'common') return 'Звичайний';
+    if (r === 'rare') return 'Рідкісний';
+    if (r === 'epic') return 'Епічний';
+    return 'Легендарний';
+  }
+  function rarityIcon(r) {
+    if (r === 'common') return '🎁';
+    if (r === 'rare') return '💠';
+    if (r === 'epic') return '👑';
+    return '🏆';
+  }
+  function injectCasesData() {
+    var s = document.getElementsByTagName('script');
+    for (var i = 0; i < s.length; i++) {
+      var txt = s[i].textContent || '';
+      if (txt.indexOf('var CASES = [') !== -1 && txt.indexOf('function getCase(') !== -1) {
+        // Expose CASES_DATA globally inside scope if needed and append extra cases to catalog if rendered
+        break;
+      }
+    }
+    var catalog = document.getElementById('caseCatalog');
+    if (!catalog) return;
+    var existingIds = {};
+    catalog.querySelectorAll('.case-card').forEach(function (el) {
+      var id = el.getAttribute('data-case-id');
+      if (id) existingIds[id] = true;
+    });
+    window.CASES_DATA.forEach(function (c) {
+      if (existingIds[c.id]) return;
+      var card = document.createElement('div');
+      card.className = 'case-card';
+      card.setAttribute('data-case-id', c.id);
+      card.setAttribute('data-v4-case', '1');
+      card.innerHTML =
+        '<div class="case-card__media"><img class="case-card__img" src="' + c.image + '" alt="" loading="lazy" onerror="this.outerHTML=\'<span class=case-card__emoji>' + rarityIcon(c.rarity) + '</span>\'"></div>' +
+        '<div class="case-card__title">' + c.name + '</div>' +
+        '<button class="case-card__btn" type="button">' + c.price + ' 🪙</button>';
+      card.addEventListener('click', function () {
+        var previewModal = document.getElementById('casePreviewModal');
+        var titleEl = document.getElementById('previewCaseTitle');
+        var costEl = document.getElementById('previewCaseCost');
+        var artEl = document.getElementById('previewCaseArt');
+        var dropsEl = document.getElementById('previewDropsGrid');
+        if (titleEl) titleEl.textContent = c.name;
+        if (costEl) costEl.textContent = c.price + ' 🪙 · ' + rarityLabelUk(c.rarity);
+        if (artEl) artEl.innerHTML = '<img src="' + c.image + '" alt="">';
+        if (dropsEl) {
+          dropsEl.innerHTML = '<div class="preview-drop-card" style="grid-column:1/-1;text-align:left;">' +
+            '<div class="preview-drop-name">' + c.name + '</div>' +
+            '<div class="preview-drop-meta">' + c.description + '</div>' +
+            '</div>';
+        }
+        var openBtn = document.getElementById('previewOpenBtn');
+        if (openBtn) {
+          openBtn.onclick = function () {
+            try {
+              var raw = localStorage.getItem('anmi_tap_clean_v5');
+              var st = raw ? JSON.parse(raw) : null;
+              if (!st || (Number(st.coins) || 0) < c.price) {
+                alert('Недостатньо 🪙 для відкриття кейсу (' + c.price + ' 🪙)');
+                return;
+              }
+              st.coins = (Number(st.coins) || 0) - c.price;
+              st.casesCount = (Number(st.casesCount) || 0) + 1;
+              st.collection = Array.isArray(st.collection) ? st.collection : [];
+              st.collection.push({ id: c.id, name: c.name, label: c.name, type: 'gift', sellStars: Math.max(15, Math.round(c.price / 25)), count: 1, img: c.image });
+              localStorage.setItem('anmi_tap_clean_v5', JSON.stringify(st));
+              var uCoins = document.getElementById('uCoins');
+              if (uCoins) uCoins.textContent = '🪙 ' + st.coins;
+              if (previewModal) previewModal.classList.remove('open');
+              alert('Ви отримали ' + c.name + ' в інвентар!');
+            } catch (e) {}
+          };
+        }
+        if (previewModal) previewModal.classList.add('open');
+      });
+      catalog.appendChild(card);
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(injectCasesData, 120); });
+  } else {
+    setTimeout(injectCasesData, 120);
+  }
+})();
+</script>
+
 </body>
 </html>
