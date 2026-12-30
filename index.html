@@ -10,7 +10,7 @@
 </script><script>try{localStorage.setItem('anmi_tap_lang_v1','ru')}catch(e){}</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>AnMi Tap v4 (Оновлено)</title>
+  <title>AnMi Tap v4</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style> 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -9477,6 +9477,33 @@ window.anmiCopyToClipboard = function (link) {
       requestTonPayment(window.tonConnectUI || null, userId);
     });
   }
+
+const CASE_AVATARS = {
+  cocoa: 'https://raw.githubusercontent.com/mykhailobogdan507-coder/anmi-tap-/main/10684.jpg',
+  first_snow: 'https://raw.githubusercontent.com/mykhailobogdan507-coder/anmi-tap-/main/10685.jpg',
+  garland: 'https://raw.githubusercontent.com/mykhailobogdan507-coder/anmi-tap-/main/10686.jpg',
+  candy: 'https://raw.githubusercontent.com/mykhailobogdan507-coder/anmi-tap-/main/10687.jpg',
+  pocket: 'https://raw.githubusercontent.com/mykhailobogdan507-coder/anmi-tap-/main/10688.jpg',
+  santa_sleigh: 'https://raw.githubusercontent.com/mykhailobogdan507-coder/anmi-tap-/main/10689.jpg',
+  magic_garden: 'https://raw.githubusercontent.com/mykhailobogdan507-coder/anmi-tap-/main/10690.jpg',
+  mystic: 'https://raw.githubusercontent.com/mykhailobogdan507-coder/anmi-tap-/main/10691.jpg',
+};
+
+const GAME_ICONS = {
+  fortress: 'https://raw.githubusercontent.com/mykhailobogdan507-coder/anmi-tap-/main/10634.png',
+};
+
+const CASE_AVATAR_MAP = {
+  x_cocoa: CASE_AVATARS.cocoa,
+  x_snowflake: CASE_AVATARS.first_snow,
+  x_garland: CASE_AVATARS.garland,
+  x_candy: CASE_AVATARS.candy,
+  x_pocket: CASE_AVATARS.pocket,
+  x_sleigh: CASE_AVATARS.santa_sleigh,
+  x_garden: CASE_AVATARS.magic_garden,
+  x_mystic: CASE_AVATARS.mystic,
+};
+
 </script>
 </body>
 </html>
