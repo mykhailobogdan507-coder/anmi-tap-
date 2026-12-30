@@ -9261,7 +9261,7 @@ t.onclick=function(){document.querySelectorAll('.page').forEach(function(p){p.cl
 <script>
 (function(){
 /* ===== НАСТРОЙКИ: заполните эти три строки ===== */
-var C=typeof CONFIG!=='undefined'?CONFIG:{},API=(C.API||'').replace(/\/+$/,''),TON_WALLET=C.TON_WALLET||'',GIFT_TO=C.GIFT_TO||'Anmihelpbot',BOT_NAME=C.BOT_NAME||'';
+var C=typeof CONFIG!=='undefined'?CONFIG:{},API=(C.API||'').replace(/\/+$/,''),TON_WALLET=C.TON_WALLET||'',GIFT_TO=C.GIFT_TO||'noltyvV',BOT_NAME=C.BOT_NAME||'';
 var ADMINS=[8358340894];   // кто видит бесплатные 90 звёзд
 var A=window.ANMIB;if(!A)return;var $=function(i){return document.getElementById(i)},tg=window.Telegram&&Telegram.WebApp;
 var me=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user)||{id:0};
@@ -9297,7 +9297,7 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
 /* earn: TikTok and referrals */
 var p=$('bonus-panel-earn');if(p){p.innerHTML='<div class="tp-tabs"><button type="button" data-ea="k" class="on">🎬 TikTok</button><button type="button" data-ea="r">🤝 Друзья +10%</button></div><div class="er" data-ep="k"><img src="banner_promo.jpg" alt=""><h3>Зарабатывай на нарезках</h3><p>Снимай и монтируй короткие видео про AnMi, добавляй наш баннер и выкладывай в TikTok. Чем больше людей увидят ролик, тем лучше.</p><p><b>1.</b> Смонтируй нарезку с нашим баннером.<br><b>2.</b> Опубликуй её в TikTok.<br><b>3.</b> Пришли ссылку в поддержку: расскажем условия оплаты.</p><button type="button" class="btn tp-go" data-l="Anmicointiktok">Канал AnMi TikTok</button><button type="button" class="btn tp-go" data-l="Anmihelpbot">Отправить ролик</button></div><div class="er" data-ep="r" hidden><img src="ref_banner.jpg" alt="Бонус за друга +10%"><h3>Приглашай друзей и получай 10%</h3><p>Отправь другу свою ссылку. Когда он выведет выигранный подарок, тебе придёт <b>10% от стоимости этого подарка</b> в звёздах.</p><p><b>Пример:</b> друг вывел подарок за 500 ⭐, ты получаешь 50 ⭐.</p><p>Друг ничего не теряет. Бонус приходит после подтверждения вывода и только за новых игроков, впервые зашедших по твоей ссылке.</p><button type="button" class="btn tp-go" data-ref="copy">Скопировать ссылку</button><button type="button" class="btn tp-go" data-ref="share">Отправить другу</button></div>';
  p.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.ea){p.querySelectorAll('[data-ea]').forEach(function(x){x.classList.toggle('on',x===b)});p.querySelectorAll('[data-ep]').forEach(function(x){x.hidden=x.dataset.ep!==b.dataset.ea})}if(b.dataset.l)open_('https://t.me/'+b.dataset.l);
-  if(b.dataset.ref){if(!BOT_NAME||!API){say('Реферальная программа ещё не подключена');return}var link='https://t.me/'+BOT_NAME+'?startapp=ref'+me.id;if(b.dataset.ref==='share')open_('https://t.me/share/url?url='+encodeURIComponent(link)+'&text='+encodeURIComponent('Играй со мной в AnMi!'));else{try{navigator.clipboard.writeText(link)}catch(x){}say('Ссылка скопирована')}}})}
+  if(b.dataset.ref){var refUid=String(me&&me.id||'');var link='https://t.me/Anmihelpbot?start=ref_'+encodeURIComponent(refUid);if(b.dataset.ref==='share'){open_('https://t.me/share/url?url='+encodeURIComponent(link)+'&text='+encodeURIComponent('Заходи в AnMi Tap!'))}else{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(link).then(function(){say('Ссылка скопирована')}).catch(function(){say(link)})}else{say(link)}}}})}
 /* auto tapper: 12h, once per 3 days, 1 tap per 2 s, spends energy */
 var old=$('bBot');if(old){var bb=old.cloneNode(true);bb.id='bBot2';old.style.display='none';old.parentNode.appendChild(bb);var oi=$('botInfo'),ni=document.createElement('div');ni.id='botInfo2';ni.className='muted';oi.style.display='none';oi.parentNode.appendChild(ni);var H=3600000,COST=20000;
  function bot(){try{return JSON.parse(ls('anmi_bot2'))||{}}catch(e){return{}}}
@@ -9526,60 +9526,78 @@ const CASE_AVATAR_MAP = {
 };
 
 </script>
-<style>.q-btn{width:38px;height:38px;border-radius:50%;border:1px solid #ffffff40;background:#2a0d12;color:#fff;font:700 19px sans-serif;position:absolute;top:12px;left:12px;z-index:30}#mnSnd+.q-btn{position:static;margin-left:8px}
-.q-ov{position:fixed;inset:0;background:#000b;z-index:99999;display:flex;align-items:center;justify-content:center;padding:18px}.q-box{background:#1c090d;color:#fff;border:1px solid #7a2a36;border-radius:20px;padding:18px;max-height:75vh;overflow:auto;width:100%;max-width:420px;line-height:1.5}.q-box .btn{width:100%;margin-top:12px}</style>
+<style>
+/* Одна спільна кнопка допомоги замість окремих знаків питання на кожній вкладці */
+.game-help-btn {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 12px) + 56px);
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  padding: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 30000;
+  pointer-events: auto;
+  font-size: 18px;
+  line-height: 1;
+}
+</style>
 <script>
 (function(){
 var ICO={'Исторический':'10684.jpg','Богатый':'10685.jpg','Ювелирный':'10686.jpg','Охотник за NFT':'10687.jpg','Волшебный сад':'10688.jpg','Сладкий пир':'10690.jpg','Замок вампира':'10691.jpg'};
 var A=window.ANMIB;if(A){A.cases.forEach(function(c){if(ICO[c.title])c.img=ICO[c.title]});document.querySelectorAll('#caseCatalog [data-case-id]').forEach(function(el){var c=A.cases.filter(function(c){return c.id===el.dataset.caseId})[0],i=el.querySelector('img');if(c&&ICO[c.title]&&i)i.src=ICO[c.title]});A.commit()}
 var k=document.querySelector('.hm-grid [data-open="keep"],.hm-grid button:has(svg text)');
 if(k){k.innerHTML='<img src="10634.png" alt="Крепость" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit">';k.style.padding='0';k.style.overflow='hidden'}
-function help(id,text,pick){var p=document.getElementById(id);if(!p)return;var moved=pick?pick(p):[];var h=text;moved.forEach(function(n){h+=n.outerHTML;n.style.display='none'});
-var b=document.createElement('button');b.type='button';b.className='q-btn';b.textContent='?';b.setAttribute('aria-label','Как играть');
-var s=p.querySelector('#mnSnd');if(s)s.after(b);else{if(getComputedStyle(p).position==='static')p.style.position='relative';p.appendChild(b)}
-b.onclick=function(){var o=document.createElement('div');o.className='q-ov';o.innerHTML='<div class="q-box"><h3>Как играть</h3>'+h+'<button type="button" class="btn">Понятно</button></div>';o.onclick=function(e){if(e.target===o||e.target.tagName==='BUTTON')o.remove()};document.body.appendChild(o)}}
-help('page-mines','',function(p){return [].slice.call(p.querySelectorAll('.mn-how'))});
-help('page-keep','',function(p){var d=p.querySelector('.kp-folk');return d?[d.parentNode]:[]});
-help('page-upgrade','<p>Выбери свой подарок как ставку и желаемый подарок. Можно добавить звёзды, чтобы повысить шанс. Нажми «Улучшить»: при проигрыше ставка сгорает.</p>');
-help('page-play','<p>Тапай по монете, трать энергию и зарабатывай монеты. Монеты идут на бусты.</p>');
-help('page-gifts','',function(p){return [].slice.call(p.querySelectorAll('p.muted'))});
 })();
 </script>
 
 <script>
 (function () {
-  const receiver = '@noltyvV';
+  const receiver = 'noltyvV';
   const botUsername = 'Anmihelpbot';
-  window.anmiGiftReceiver = receiver;
+
+  window.anmiGiftReceiver = '@' + receiver;
   window.anmiOpenGiftReceiver = function () {
-    if (window.Telegram && window.Telegram.WebApp && typeof window.Telegram.WebApp.openTelegramLink === 'function') {
-      window.Telegram.WebApp.openTelegramLink('https://t.me/noltyvV');
+    const url = 'https://t.me/' + receiver;
+    if (window.Telegram && window.Telegram.WebApp &&
+        typeof window.Telegram.WebApp.openTelegramLink === 'function') {
+      window.Telegram.WebApp.openTelegramLink(url);
     } else {
-      window.open('https://t.me/noltyvV', '_blank', 'noopener');
+      window.open(url, '_blank', 'noopener');
     }
   };
+
   window.anmiShareInvite = function (uid) {
-    const safeUid = encodeURIComponent(String(uid || ''));
-    const refLink = `https://t.me/${botUsername}?start=ref_${safeUid}`;
-    const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(refLink)}&text=${encodeURIComponent('Заходи в AnMi Tap!')}`;
-    if (window.Telegram && window.Telegram.WebApp && typeof window.Telegram.WebApp.openTelegramLink === 'function') {
+    const refLink = 'https://t.me/' + botUsername + '?start=ref_' + encodeURIComponent(String(uid || ''));
+    const shareUrl = 'https://t.me/share/url?url=' + encodeURIComponent(refLink) +
+      '&text=' + encodeURIComponent('Заходи в AnMi Tap!');
+    if (window.Telegram && window.Telegram.WebApp &&
+        typeof window.Telegram.WebApp.openTelegramLink === 'function') {
       window.Telegram.WebApp.openTelegramLink(shareUrl);
     } else {
       window.open(shareUrl, '_blank', 'noopener');
     }
   };
-  // Ensure a .game-help-btn exists if not already present
+
+  // Рівно одна кнопка допомоги на весь застосунок.
   if (!document.querySelector('.game-help-btn')) {
-    var btn = document.createElement('button');
+    const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'game-help-btn btn btn-sec';
     btn.textContent = '?';
-    btn.title = 'Допомога (@Anmihelpbot)';
+    btn.title = 'Допомога';
+    btn.setAttribute('aria-label', 'Допомога');
     btn.addEventListener('click', function () {
-      if (window.Telegram && window.Telegram.WebApp && typeof window.Telegram.WebApp.openTelegramLink === 'function') {
-        window.Telegram.WebApp.openTelegramLink('https://t.me/' + botUsername);
+      const url = 'https://t.me/' + botUsername;
+      if (window.Telegram && window.Telegram.WebApp &&
+          typeof window.Telegram.WebApp.openTelegramLink === 'function') {
+        window.Telegram.WebApp.openTelegramLink(url);
       } else {
-        window.open('https://t.me/' + botUsername, '_blank', 'noopener');
+        window.open(url, '_blank', 'noopener');
       }
     });
     document.body.appendChild(btn);
