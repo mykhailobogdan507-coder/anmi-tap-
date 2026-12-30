@@ -2336,6 +2336,25 @@ body.theme-emerald .theme-frame {
 .nft-rar-epic { background: rgba(34, 197, 94, 0.22); color: #bbf7d0; border: 1px solid rgba(34, 197, 94, 0.5); }
 .nft-rar-mythic { background: rgba(56, 189, 248, 0.22); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.5); }
 .nft-rar-legendary { background: rgba(245, 158, 11, 0.25); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.55); }
+
+.game-top-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-right: 52px; /* місце під кнопку ? */
+  z-index: 5;
+}
+.game-help-btn {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 12px) + 56px);
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  z-index: 30;
+  pointer-events: auto;
+}
+
 </style>
 
 <style id="ANMI_RED_GIFT_THEME_V1">
@@ -9526,5 +9545,47 @@ help('page-play','<p>Тапай по монете, трать энергию и 
 help('page-gifts','',function(p){return [].slice.call(p.querySelectorAll('p.muted'))});
 })();
 </script>
+
+<script>
+(function () {
+  const receiver = '@noltyvV';
+  const botUsername = 'Anmihelpbot';
+  window.anmiGiftReceiver = receiver;
+  window.anmiOpenGiftReceiver = function () {
+    if (window.Telegram && window.Telegram.WebApp && typeof window.Telegram.WebApp.openTelegramLink === 'function') {
+      window.Telegram.WebApp.openTelegramLink('https://t.me/noltyvV');
+    } else {
+      window.open('https://t.me/noltyvV', '_blank', 'noopener');
+    }
+  };
+  window.anmiShareInvite = function (uid) {
+    const safeUid = encodeURIComponent(String(uid || ''));
+    const refLink = `https://t.me/${botUsername}?start=ref_${safeUid}`;
+    const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(refLink)}&text=${encodeURIComponent('Заходи в AnMi Tap!')}`;
+    if (window.Telegram && window.Telegram.WebApp && typeof window.Telegram.WebApp.openTelegramLink === 'function') {
+      window.Telegram.WebApp.openTelegramLink(shareUrl);
+    } else {
+      window.open(shareUrl, '_blank', 'noopener');
+    }
+  };
+  // Ensure a .game-help-btn exists if not already present
+  if (!document.querySelector('.game-help-btn')) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'game-help-btn btn btn-sec';
+    btn.textContent = '?';
+    btn.title = 'Допомога (@Anmihelpbot)';
+    btn.addEventListener('click', function () {
+      if (window.Telegram && window.Telegram.WebApp && typeof window.Telegram.WebApp.openTelegramLink === 'function') {
+        window.Telegram.WebApp.openTelegramLink('https://t.me/' + botUsername);
+      } else {
+        window.open('https://t.me/' + botUsername, '_blank', 'noopener');
+      }
+    });
+    document.body.appendChild(btn);
+  }
+})();
+</script>
+
 </body>
 </html>
