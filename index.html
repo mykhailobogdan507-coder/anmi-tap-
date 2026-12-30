@@ -2413,6 +2413,56 @@ button, a, input, select, textarea { position: relative; }
 @media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
 </style>
 
+
+<style id="anmi-patches-v1">
+.kp-doors.kp-hidden {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 0.25s ease;
+}
+.kp-door.open {
+  animation: kpo 0.8s forwards !important;
+  transform: scale(1.16) !important;
+  z-index: 3;
+  transition: transform 0.8s ease;
+}
+@keyframes kpo {
+  0% { transform: scale(1); filter: brightness(1); }
+  60% { transform: scale(1.18); filter: brightness(1.6); }
+  100% { transform: scale(1.18); filter: brightness(2.0); opacity: 0.25; }
+}
+.bonus-earn-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 15px;
+  margin-bottom: 12px;
+  border-radius: 16px;
+  background: linear-gradient(110deg, #d91f43, #f59e0b);
+  color: #fff;
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 6px 18px rgba(217, 31, 67, 0.35);
+}
+.bonus-earn-banner small {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.9;
+  margin-top: 2px;
+}
+.bonus-earn-banner .beb-badge {
+  background: rgba(0, 0, 0, 0.25);
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+</style>
+
 </head>
 <body>
   <div class="theme-frame" aria-hidden="true"></div>
@@ -2474,7 +2524,7 @@ button, a, input, select, textarea { position: relative; }
 <section id="page-upgrade" class="page"><button class="hm-close" type="button" aria-label="Закрыть">✕</button><div class="wrap"><h2>Апгрейд</h2>
 <div class="up-dial"><div class="up-ticks"></div><div id="upRing"></div><div class="up-core"><b id="upPct">❄</b><span>шанс</span></div><div id="upArrow"></div></div>
 <div class="up-slots"><button type="button" class="up-slot" id="upS" data-slot="stake"></button><button type="button" class="up-slot" id="upT" data-slot="target"></button></div>
-<label class="up-add">Добавить звёзды с баланса (до 20 000)<input id="upExtra" type="number" min="0" max="20000" placeholder="0"></label><div class="up-msg" id="upExtraOut"></div><button class="btn up-go" id="upGo" type="button" disabled>⏫ Улучшить</button><div class="up-seg"><button type="button" id="upTurbo">⚡ Турбо: выкл</button></div><div class="up-msg" id="upMsg"></div>
+<input id="upExtra" type="hidden" value="0"><div id="upExtraOut" style="display:none"></div><button class="btn up-go" id="upGo" type="button" disabled>⏫ Улучшить</button><div class="up-seg"><button type="button" id="upTurbo">⚡ Турбо: выкл</button></div><div class="up-msg" id="upMsg"></div>
 <div class="up-seg" id="upTabs"><button type="button" data-tab-up="stake">Моя ставка</button><button type="button" data-tab-up="target">Желаемые</button></div>
 <div class="up-seg" id="upSrc"><button type="button" data-src="own">Мои подарки</button><button type="button" data-src="shop">Магазин</button></div>
 <div class="up-seg" id="upMul"><button type="button" data-x="1.2">x1.2</button><button type="button" data-x="1.5">x1.5</button><button type="button" data-x="2">x2</button><button type="button" data-x="4">x4</button><button type="button" data-x="10">x10</button><button type="button" data-x="20">x20</button></div>
@@ -2605,6 +2655,13 @@ button, a, input, select, textarea { position: relative; }
 
         </div>
         <div class="bonus-panel active" id="bonus-panel-tasks">
+          <div class="bonus-earn-banner" onclick="var t=document.querySelector('[data-bonus-tab=\'earn\']');if(t)t.click();">
+            <div>
+              <div>💰 Задания на заработок — Заработок</div>
+              <small>Перейдите в раздел «Заработок», чтобы получать награды</small>
+            </div>
+            <span class="beb-badge">Открыть →</span>
+          </div>
           <div class="bonus-timer" id="bonusCountdown"></div>
           <div id="bonusQuestContent"></div>
           <h3 id="bonusHistoryTitle">📚 Історія завдань</h3><div class="quest-card quest-history" id="bonusHistory">Пока нет выполненных заданий.</div>
@@ -2905,18 +2962,18 @@ button, a, input, select, textarea { position: relative; }
       <div class="win-kicker">Поповнення ⭐ / GRAM</div>
       <div class="win-sub">Обери спосіб поповнення або тестовий пакет для перевірки:</div>
       <div class="modal-actions">
-        <div class="win-table" id="tonConvertBox" style="margin-bottom:6px;">
-          <div class="win-row">
-            <span class="muted" id="tonRateLbl">Курс</span>
+        <div class="win-table ton-topup" id="tonConvertBox" style="margin-bottom:8px;">
+          <div class="win-row" style="margin-bottom:6px;">
+            <label for="tonAmountInput" class="muted" style="margin:0;font-weight:700;">Сума (TON)</label>
             <strong id="tonRateVal">1 TON = 40 ⭐</strong>
           </div>
-          <div class="promo-box" style="margin-top:8px;margin-bottom:6px;">
-            <input class="promo-inp" id="tonAmountInput" type="number" min="0.1" step="0.1" value="2" placeholder="TON" />
-            <button class="btn" id="convertTonBtn" type="button" style="padding:9px 10px;font-size:12px;white-space:nowrap;">Конвертувати</button>
+          <div class="promo-box" style="margin-top:6px;margin-bottom:6px;">
+            <input class="promo-inp" id="tonAmountInput" type="number" min="0.01" step="0.01" placeholder="Наприклад, 1.5" />
           </div>
-          <div class="muted" id="tonPreviewText">2 TON = 80 ⭐</div>
+          <div id="starsPreview" class="muted" style="margin-bottom:8px;font-weight:700;color:#fde047;">Отримаєте: 0 зірок</div>
+          <button id="sendTonBtn" class="btn" type="button" style="width:100%;">Оплатити TON</button>
+          <div id="tonStatus" class="muted" style="margin-top:6px;min-height:16px;"></div>
         </div>
-        <button class="btn" id="buyTon2Btn" type="button">💎 Поповнити 2 TON → +80 ⭐</button>
         <button class="btn" id="donateBotBtn" type="button">⭐ Оплатити в @AnMitupbot</button>
         <button class="btn btn-sec" id="copyGramBtn" type="button">💎 Скопіювати адресу GRAM / TON</button>
         <button class="btn test-star-btn" data-stars="30" type="button">Тест: +30 ⭐</button>
@@ -9017,7 +9074,7 @@ window.addEventListener('anmilive',live);live();
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-open]');if(!t)return;var n=t.getAttribute('data-open');
  if(n==='upgrade'){if(!busy){S=T=null;tab='stake';grid();draw()}}
  if(n==='sub'){var u='https://t.me/anmitap',w=window.Telegram&&Telegram.WebApp;if(w&&w.openTelegramLink)w.openTelegramLink(u);else window.open(u,'_blank')}
- if(n==='gifts'){var c=A.cases.filter(function(c){return c.prizes.some(function(p){return p.id==='g1'})})[0];if(c)openCase(c.id)}
+ if(n==='gifts'){var tb=$('tab-cases');if(tb)tb.click();setTimeout(function(){var el=document.querySelector('#caseCatalog [data-case-id="stars30"]');if(el)el.click();else if(window.openCase)window.openCase('stars30');},120)}
 },true);
 $('hmCar').addEventListener('scroll',function(){var i=Math.round(this.scrollLeft/(this.clientWidth+10));q('i',$('hmDots')).forEach(function(d,k){d.className=k===i?'on':''})});
 q('.hm-car img,.hm-grid img').forEach(function(i){function f(){var b=i.parentNode;b.classList.add('hm-noimg');b.textContent=i.alt}i.onerror=f;if(i.complete&&!i.naturalWidth)f()});
@@ -9094,7 +9151,7 @@ $('dGo').onclick=function(){var d=dget();if(d.date===today())return;var n=d.n%7,
  try{localStorage.setItem('anmi_daily7',JSON.stringify({n:n+1,date:today()}))}catch(e){}A.commit();sound();daily();$('dMsg').textContent='Получено: '+msg};
 /* home tiles */
 var grid=document.querySelector('.hm-grid');grid.insertBefore(el('<button class="hm-tile" data-go="mines" type="button"><img src="tile_mines.jpg" alt="Мины"></button>'),grid.querySelector('.hm-gifts'));
-grid.querySelector('.hm-gifts').setAttribute('data-go','gifts');grid.querySelector('.hm-gifts').removeAttribute('data-open');
+grid.querySelector('.hm-gifts').setAttribute('data-open','gifts');grid.querySelector('.hm-gifts').removeAttribute('data-go');
 document.querySelector('.hm-car [data-open="daily"]').setAttribute('data-go','daily');document.querySelector('[data-go="daily"]').removeAttribute('data-open');
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-go]');if(!t)return;var n=t.getAttribute('data-go');if(n==='daily')daily();if(n==='mines'){if(!G)mn();info()}open_(n)});
 /* case filters */
@@ -9201,14 +9258,14 @@ function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstC
 $('page-home').parentNode.appendChild(el('<section id="page-keep" class="page"><button class="hm-close" type="button">✕</button><div class="wrap"><div class="kp-scene" id="kpScene"><div class="kp-title"><b id="kpRoom"></b><small id="kpSub"></small></div><div class="kp-doors" id="kpDoors"></div><div class="kp-pop" id="kpPop"></div></div><div class="up-msg" id="kpMsg"></div><div id="kpLadder"></div><div class="mn-box"><div class="mn-row"><label>⭐<input id="kpBet" type="number" min="10" max="10000" value="10"></label><button type="button" data-b="h">½</button><button type="button" data-b="d">2×</button><button type="button" data-b="m">Макс</button></div><button type="button" id="kpGo"></button></div><div class="mn-box"><p>Открой дверь: получишь награду или встретишь монстра. Монстр сжигает ставку. Забрать можно после любой комнаты, дорогой выигрыш приходит подарком и сдачей. Исход зависит от шанса сложности, а не от выбранной двери. С каждой комнатой шанс меньше. Пройти все 10: Иней ≈2.7%, Вьюга ≈0.14%, Буран ≈0.001%.</p><h3>Друзья крепости</h3><div class="kp-folk">'+FR.map(function(f){return'<div>'+f.s+'<b>'+f.n+'</b><br>'+f.d+'</div>'}).join('')+'</div><h3>Монстры крепости</h3><div class="kp-folk">'+MN.map(function(m){return'<div>'+m[1]+'<b>'+m[0]+'</b></div>'}).join('')+'</div></div></div></section>'));
 function draw(){var d=G?G.d:sel,n=G?G.n:0,bet=G?G.bet:Math.floor(+$('kpBet').value)||0;
  $('kpRoom').textContent=ROOMS[Math.min(n,9)];$('kpSub').textContent=D[d].n+' · комната '+Math.min(n+1,10)+' из 10 · рекорд '+(function(){try{return localStorage.getItem('anmi_kp_best')||0}catch(e){return 0}})()+' · шанс '+(G&&G.safe?100:Math.round(D[d].p[Math.min(n,9)]*100))+'%';
- $('kpDoors').innerHTML=[0,1,2].map(function(i){var k=G?d:i;return'<button type="button" class="kp-door'+(!G&&i===sel?' sel':'')+'" data-i="'+i+'"><img src="door_'+(k+1)+'.jpg" alt="">'+(G?'':'<span>'+D[i].n+'<br>до ×'+mult(i,10).toFixed(1)+'</span>')+'</button>'}).join('');
+ $('kpDoors').classList.remove('kp-hidden');$('kpDoors').innerHTML=[0,1,2].map(function(i){var k=G?d:i;return'<button type="button" class="kp-door'+(!G&&i===sel?' sel':'')+'" data-i="'+i+'"><img src="door_'+(k+1)+'.jpg" alt="">'+(G?'':'<span>'+D[i].n+'<br>до ×'+mult(i,10).toFixed(1)+'</span>')+'</button>'}).join('');
  var h='';for(var i=1;i<=10;i++){var w=G?win(i):Math.floor(bet*mult(d,i));h+='<div class="'+(i<=n?'ok':i===n+1?'on':'')+'"><i>'+art(gift(w))+'</i>×'+(w/(bet||1)).toFixed(2)+'<br>'+w+'⭐</div>'}
  $('kpLadder').innerHTML=h;var c=$('kpLadder').children[Math.max(0,n-1)];$('kpLadder').scrollLeft=c.offsetLeft-$('kpLadder').firstChild.offsetLeft;
  $('kpGo').textContent=G?(n?'Забрать '+win(n)+' ⭐ или открыть дверь':'Выбери дверь'):'Начать: '+D[sel].n;$('kpGo').disabled=busy||(!!G&&!n)}
 function pop(html,bad,ms){var p=$('kpPop');if(p.parentNode!==document.body)document.body.appendChild(p);var bg=$('kpScene').style.backgroundImage;p.className='kp-pop'+(bad?' bad':'');p.innerHTML=html;p.style.backgroundImage=bg;p.style.display='flex';setTimeout(function(){p.style.display='none';busy=false;draw()},ms)}
 function cash(){var st=A.state(),w=win(G.n),g=gift(w);G=null;if(g){A.add(g,{id:'upgrade'});st.stars+=w-Math.ceil(g.sellStars)>0?w-Math.ceil(g.sellStars):0}else st.stars+=w;A.commit();if(window.ANMIwin)ANMIwin();
  busy=true;pop('<div class="kp-res">Забрано!</div><div class="kp-floor"><div class="kp-item">'+art(g)+'</div></div><div class="kp-sum">'+(g?g.label+(w>Math.ceil(g.sellStars)?' + '+(w-Math.ceil(g.sellStars))+' ⭐':''):w+' ⭐')+'</div>',false,2000)}
-function open_(i){var b=$('kpDoors').children[i];busy=true;b.className+=' open';var v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.poster='door_'+(G.d+1)+'.jpg';v.src='door_'+(G.d+1)+'.mp4';v.onloadedmetadata=function(){v.playbackRate=Math.max(.5,v.duration/1.2)};b.replaceChild(v,b.firstChild);var pl=v.play();if(pl)pl.catch(function(){});$('kpGo').disabled=true;if(window.ANMIac)ANMIac();
+function open_(i){var dWrap=$('kpDoors');var b=dWrap.children[i];busy=true;b.className+=' open';setTimeout(function(){dWrap.classList.add('kp-hidden');},900);var v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.poster='door_'+(G.d+1)+'.jpg';v.src='door_'+(G.d+1)+'.mp4';v.onloadedmetadata=function(){v.playbackRate=Math.max(.5,v.duration/1.2)};b.replaceChild(v,b.firstChild);var pl=v.play();if(pl)pl.catch(function(){});$('kpGo').disabled=true;if(window.ANMIac)ANMIac();
  setTimeout(function(){newLoc();var ok=G.safe||rnd()<D[G.d].p[G.n];G.safe=false;
   if(!ok){var m=MN[Math.floor(rnd()*4)],bet=G.bet;G=null;if(window.ANMIboom){ANMIboom();setTimeout(ANMIlose,200)}pop('<div class="kp-res">'+m[0]+'!</div><div class="kp-runner">'+m[1]+'</div><div class="kp-floor"><div class="kp-sum">Вы проиграли · −'+bet+' ⭐</div></div>',true,2800);return}
   G.n++;var f=rnd()<.06?Math.floor(rnd()*4):-1,extra='';if(f===3&&G.fox)f=1;
@@ -9397,6 +9454,86 @@ window.anmiCopyToClipboard = function (link) {
   try { document.execCommand('copy'); } catch (x) {}
   document.body.removeChild(ta);
 };
+</script>
+
+<script>
+  const TON_RECEIVER = "UQARROda4iYlCzZM8uJ3HoNyX-lTiGGQR6hDc3-1nyvrl-zJ";
+  const STARS_PER_TON = 40; // за потреби змінюй курс тут
+
+  const tonInput = document.getElementById("tonAmountInput");
+  const starsPreview = document.getElementById("starsPreview");
+  const sendTonBtn = document.getElementById("sendTonBtn");
+  const tonStatus = document.getElementById("tonStatus");
+
+  function parseTonAmount() {
+    const raw = String((tonInput && tonInput.value) || "").replace(",", ".").trim();
+    const amount = Number(raw);
+    if (!Number.isFinite(amount) || amount <= 0) return null;
+    return amount;
+  }
+
+  function updatePreview() {
+    if (!starsPreview) return;
+    const amount = parseTonAmount();
+    if (!amount) {
+      starsPreview.textContent = "Отримаєте: 0 зірок";
+      return;
+    }
+    const stars = Math.floor(amount * STARS_PER_TON);
+    starsPreview.textContent = `Отримаєте: ${stars} зірок`;
+  }
+
+  if (tonInput) {
+    tonInput.addEventListener("input", updatePreview);
+  }
+
+  async function requestTonPayment(tonConnectUI, userId) {
+    const amount = parseTonAmount();
+    if (!amount) {
+      if (tonStatus) tonStatus.textContent = "Вкажи коректну суму в TON. Запит скасовано.";
+      return;
+    }
+
+    const expectedStars = Math.floor(amount * STARS_PER_TON);
+    const nanoAmount = Math.round(amount * 1e9).toString();
+    const orderId = `ton_${userId}_${Date.now()}`;
+
+    const tx = {
+      validUntil: Math.floor(Date.now() / 1000) + 300,
+      messages: [
+        {
+          address: TON_RECEIVER,
+          amount: nanoAmount
+        }
+      ]
+    };
+
+    try {
+      if (tonStatus) tonStatus.textContent = "Підтвердь переказ у гаманці...";
+      if (!tonConnectUI || typeof tonConnectUI.sendTransaction !== "function") {
+        if (tonStatus) tonStatus.textContent = "TonConnect гаманець ще не підключено.";
+        return;
+      }
+      // tonConnectUI має бути ініціалізований вище
+      const result = await tonConnectUI.sendTransaction(tx);
+
+      // Далі відправляємо result.boc + orderId + amount на бекенд для перевірки в блокчейні
+      if (tonStatus) tonStatus.textContent = `Запит на перевірку відправлено (${amount} TON ≈ ${expectedStars} зірок).`;
+    } catch (err) {
+      // Користувач відхилив запит або не вистачило коштів / зв'язку
+      if (tonStatus) tonStatus.textContent = "Оплату скасовано. Зірки не нараховано.";
+    }
+  }
+
+  if (sendTonBtn) {
+    sendTonBtn.addEventListener("click", function () {
+      const tgUser = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe
+        ? window.Telegram.WebApp.initDataUnsafe.user
+        : null;
+      const userId = tgUser && tgUser.id ? tgUser.id : "guest";
+      requestTonPayment(window.tonConnectUI || null, userId);
+    });
+  }
 </script>
 </body>
 </html>
