@@ -9242,7 +9242,7 @@ t.onclick=function(){document.querySelectorAll('.page').forEach(function(p){p.cl
 <script>
 (function(){
 /* ===== НАСТРОЙКИ: заполните эти три строки ===== */
-var C=window.ANMI||{},API=(C.API||'').replace(/\/+$/,''),TON_WALLET=C.TON_WALLET||'',GIFT_TO=C.GIFT_TO||'Anmihelpbot',BOT_NAME=C.BOT_NAME||'';
+var C=typeof CONFIG!=='undefined'?CONFIG:{},API=(C.API||'').replace(/\/+$/,''),TON_WALLET=C.TON_WALLET||'',GIFT_TO=C.GIFT_TO||'Anmihelpbot',BOT_NAME=C.BOT_NAME||'';
 var ADMINS=[8358340894];   // кто видит бесплатные 90 звёзд
 var A=window.ANMIB;if(!A)return;var $=function(i){return document.getElementById(i)},tg=window.Telegram&&Telegram.WebApp;
 var me=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user)||{id:0};
@@ -9251,11 +9251,13 @@ function api(path,body){body=body||{};body.initData=tg?tg.initData:'';return fet
 function say(t){if(tg&&tg.showAlert)try{tg.showAlert(t);return}catch(e){}alert(t)}
 function open_(u){if(tg&&tg.openTelegramLink)tg.openTelegramLink(u);else window.open(u,'_blank')}
 function credit(n){var st=A.state();st.stars+=n;ls('anmi_dep',(+ls('anmi_dep')||0)+n);A.commit()}
-function claim(){if(!API)return;api('/claim').then(function(r){if(r.stars){credit(r.stars);say('Зачислено '+r.stars+' ⭐')}}).catch(function(){})}
+function claim(){if(!API||!tg||!tg.initData)return;api('/claim').then(function(r){var g=r.gifts||[];g.forEach(function(x){A.add({id:x.id,label:x.label,type:'gift',em:'🎁',rarity:'epic',sellStars:0},null)});if(r.stars)credit(r.stars);else if(g.length)A.commit();var m=[];if(r.stars)m.push('Зачислено '+r.stars+' ⭐');if(g.length)m.push('В инвентаре: '+g.map(function(x){return x.label}).join(', '));if(m.length)say(m.join('\n'))}).catch(function(){})}
+document.addEventListener('visibilitychange',function(){if(!document.hidden)claim()});
 claim();
 if(API&&tg)api('/ref').catch(function(){});
 window.ANMIwd=function(item){var t='Вывод подарка: '+item.label+'. Комиссия 30 ⭐ списана.';if(!API){open_('https://t.me/Anmihelpbot?text='+encodeURIComponent(t));return}api('/withdraw',{item:item.label,value:Math.ceil(item.sellStars||0)}).then(function(r){say(r.ok?'Заявка на вывод отправлена':'Не удалось отправить, напишите в поддержку')}).catch(function(){open_('https://t.me/Anmihelpbot?text='+encodeURIComponent(t))})};
 /* case icons */
+var ICO={'Исторический':'10684.jpg','Богатый':'10685.jpg','Ювелирный':'10686.jpg','Охотник за NFT':'10687.jpg','Волшебный сад':'10688.jpg','Сладкий пир':'10690.jpg','Замок вампира':'10691.jpg'};
 var BOX=["x_fighter", "x_mystic", "x_durov", "x_oligarch", "x_emperor", "x_jackpot", "x_royal", "x_crypt", "x_potion", "x_pumpkin", "x_traveler", "x_candy", "x_cupid", "x_wedding", "x_party", "x_date", "x_cocoa", "x_garland", "x_snowflake", "x_tangerine", "x_sleigh", "x_aurora", "x_fireworks", "x_icecastle", "x_pocket", "x_crush", "x_lollipop", "x_pets"];A.cases.forEach(function(c){if(BOX.indexOf(c.id)>-1)c.img='box_'+c.id+'.jpg'});A.commit();
 /* top-up window */
 var m=$('donateModal');
@@ -9504,6 +9506,25 @@ const CASE_AVATAR_MAP = {
   x_mystic: CASE_AVATARS.mystic,
 };
 
+</script>
+<style>.q-btn{width:38px;height:38px;border-radius:50%;border:1px solid #ffffff40;background:#2a0d12;color:#fff;font:700 19px sans-serif;position:absolute;top:12px;left:12px;z-index:30}#mnSnd+.q-btn{position:static;margin-left:8px}
+.q-ov{position:fixed;inset:0;background:#000b;z-index:99999;display:flex;align-items:center;justify-content:center;padding:18px}.q-box{background:#1c090d;color:#fff;border:1px solid #7a2a36;border-radius:20px;padding:18px;max-height:75vh;overflow:auto;width:100%;max-width:420px;line-height:1.5}.q-box .btn{width:100%;margin-top:12px}</style>
+<script>
+(function(){
+var ICO={'Исторический':'10684.jpg','Богатый':'10685.jpg','Ювелирный':'10686.jpg','Охотник за NFT':'10687.jpg','Волшебный сад':'10688.jpg','Сладкий пир':'10690.jpg','Замок вампира':'10691.jpg'};
+var A=window.ANMIB;if(A){A.cases.forEach(function(c){if(ICO[c.title])c.img=ICO[c.title]});document.querySelectorAll('#caseCatalog [data-case-id]').forEach(function(el){var c=A.cases.filter(function(c){return c.id===el.dataset.caseId})[0],i=el.querySelector('img');if(c&&ICO[c.title]&&i)i.src=ICO[c.title]});A.commit()}
+var k=document.querySelector('.hm-grid [data-open="keep"],.hm-grid button:has(svg text)');
+if(k){k.innerHTML='<img src="10634.png" alt="Крепость" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit">';k.style.padding='0';k.style.overflow='hidden'}
+function help(id,text,pick){var p=document.getElementById(id);if(!p)return;var moved=pick?pick(p):[];var h=text;moved.forEach(function(n){h+=n.outerHTML;n.style.display='none'});
+var b=document.createElement('button');b.type='button';b.className='q-btn';b.textContent='?';b.setAttribute('aria-label','Как играть');
+var s=p.querySelector('#mnSnd');if(s)s.after(b);else{if(getComputedStyle(p).position==='static')p.style.position='relative';p.appendChild(b)}
+b.onclick=function(){var o=document.createElement('div');o.className='q-ov';o.innerHTML='<div class="q-box"><h3>Как играть</h3>'+h+'<button type="button" class="btn">Понятно</button></div>';o.onclick=function(e){if(e.target===o||e.target.tagName==='BUTTON')o.remove()};document.body.appendChild(o)}}
+help('page-mines','',function(p){return [].slice.call(p.querySelectorAll('.mn-how'))});
+help('page-keep','',function(p){var d=p.querySelector('.kp-folk');return d?[d.parentNode]:[]});
+help('page-upgrade','<p>Выбери свой подарок как ставку и желаемый подарок. Можно добавить звёзды, чтобы повысить шанс. Нажми «Улучшить»: при проигрыше ставка сгорает.</p>');
+help('page-play','<p>Тапай по монете, трать энергию и зарабатывай монеты. Монеты идут на бусты.</p>');
+help('page-gifts','',function(p){return [].slice.call(p.querySelectorAll('p.muted'))});
+})();
 </script>
 </body>
 </html>
