@@ -5908,7 +5908,7 @@ button, a, input, select, textarea { position: relative; }
       function bonusText(uk,ru,en){return currentLang==='uk'?uk:(currentLang==='en'?en:ru);}
       function bonusClaim(id){var task=bonusTaskList().filter(function(t){return t.id===id;})[0];if(!task||task.val<task.goal||bonusData.claimed[id])return;bonusData.claimed[id]=Date.now();if(task.frame){bonusData.profileFrame='millionaire';}else if(task.stars){state.stars=roundStars((Number(state.stars)||0)+task.reward);}else{state.coins=Math.max(0,Number(state.coins)||0)+task.reward;}bonusData.history.unshift({id:id,name:task.name[bonusLang()],reward:task.frame?bonusText('Унікальна рамка профілю','Уникальная рамка профиля','Unique profile frame'):(task.reward+' '+(task.stars?'⭐':'🪙')),at:Date.now()});bonusData.history=bonusData.history.slice(0,40);save();saveBonusData();renderUI();renderBonusTasks();}
       function renderBonusTasks(){var host=$('bonusQuestContent');if(!host)return;var tasks=bonusTaskList(),lang=bonusLang();var labels={daily:bonusText('📅 Щоденні завдання','📅 Ежедневные задания','📅 Daily tasks'),ach:bonusText('🏆 Досягнення','🏆 Достижения','🏆 Achievements'),weekly:bonusText('🗓️ Тижневі завдання','🗓️ Еженедельные задания','🗓️ Weekly tasks'),special:bonusText('💎 Особливі завдання','💎 Особые задания','💎 Special tasks')};var html='';['daily','ach','weekly','special'].forEach(function(g){html+='<div class="quest-section"><h3>'+labels[g]+'</h3>';tasks.filter(function(t){return t.group===g;}).forEach(function(t){var done=t.val>=t.goal,claimed=!!bonusData.claimed[t.id],pct=Math.min(100,Math.floor(t.val/t.goal*100));var reward=t.frame?bonusText('Унікальна рамка','Уникальная рамка','Unique frame'):(t.reward+' '+(t.stars?'⭐':'🪙'));html+='<div class="quest-card"><div class="quest-top"><div class="quest-name">'+t.name[lang]+'</div><div class="quest-reward">'+reward+'</div></div><div class="quest-desc">'+t.desc[lang]+'</div><div class="quest-progress"><span style="width:'+pct+'%"></span></div><div class="quest-foot"><span>'+Math.min(t.val,t.goal).toLocaleString()+' / '+t.goal.toLocaleString()+'</span><button class="quest-claim" data-quest-claim="'+t.id+'" '+(!done||claimed?'disabled':'')+'>'+(claimed?bonusText('Отримано ✓','Получено ✓','Claimed ✓'):(done?bonusText('Забрати','Забрать','Claim'):bonusText('У процесі','В процессе','In progress')))+'</button></div></div>';});html+='</div>';});
-        var subs=[['sub:AnMicoin','AnMi Coin','https://t.me/AnMicoin'],['sub:anmitap','AnMi Tap','https://t.me/anmitap'],['sub:Anmicointiktok','AnMi TikTok','https://t.me/Anmicointiktok']];html+='<div class="quest-section"><h3>'+bonusText('📣 Підписка на спільноти','📣 Подписка на сообщества','📣 Community subscriptions')+'</h3><div class="bonus-note">'+bonusText('За кожну підтверджену підписку — 100 монет. Для автоматичної перевірки потрібне підключення Telegram-бота до серверної частини.','За каждую подписку на канал — 100 монет и 2 звезды. Подпишитесь и нажмите «Проверить».','100 coins for each verified subscription. Automatic verification requires a Telegram bot connected to a backend.')+'</div>';subs.forEach(function(x){var claimed=!!bonusData.claimed[x[0]];html+='<div class="quest-card"><div class="quest-top"><div class="quest-name">'+x[1]+'</div><div class="quest-reward">100 🪙</div></div><div class="quest-foot"><a href="'+x[2]+'" target="_blank" rel="noopener" style="color:#d8b4fe">'+bonusText('Відкрити канал','Открыть канал','Open link')+'</a><button class="quest-claim" data-sub-check="'+x[0]+'" '+(claimed?'disabled':'')+'>'+(claimed?'✓':bonusText('Перевірити','Проверить','Verify'))+'</button></div></div>';});html+='</div>';
+        var subs=[['sub:AnMicoin','AnMi Coin','https://t.me/AnMicoin'],['sub:anmitap','AnMi Tap','https://t.me/anmitap'],['sub:Anmicointiktok','AnMi TikTok','https://t.me/Anmicointiktok']];html+='<div class="quest-section"><h3>'+bonusText('📣 Підписка на спільноти','📣 Подписка на сообщества','📣 Community subscriptions')+'</h3><div class="bonus-note">'+bonusText('За кожну підтверджену підписку — 100 монет. Для автоматичної перевірки потрібне підключення Telegram-бота до серверної частини.','За каждый канал — 100 монет. Откройте канал и нажмите «Проверить».','100 coins for each verified subscription. Automatic verification requires a Telegram bot connected to a backend.')+'</div>';subs.forEach(function(x){var claimed=!!bonusData.claimed[x[0]];html+='<div class="quest-card"><div class="quest-top"><div class="quest-name">'+x[1]+'</div><div class="quest-reward">100 🪙</div></div><div class="quest-foot"><a href="'+x[2]+'" target="_blank" rel="noopener" style="color:#d8b4fe">'+bonusText('Відкрити канал','Открыть канал','Open link')+'</a><button class="quest-claim" data-sub-check="'+x[0]+'" '+(claimed?'disabled':'')+'>'+(claimed?'✓':bonusText('Перевірити','Проверить','Verify'))+'</button></div></div>';});html+='</div>';
         var secretNames=[['Таємний тапер','Тайный тапер','Secret Tapper'],['Швидкий гравець','Быстрый игрок','Quick Player'],['Кейс-мисливець','Охотник за кейсами','Case Hunter'],['NFT-дослідник','NFT-исследователь','NFT Explorer']];var sid=Number((bonusData.secretId||'s0').slice(1))||0;var secretDone=bonusData.secretClaimed;var ordinaryDaily=tasks.filter(function(t){return t.id.indexOf('d:')===0&&t.id!=='d:subscribe';});if(ordinaryDaily.every(function(t){return t.val>=t.goal;})){html+='<div class="quest-section"><h3>🕵️ '+bonusText('Секретне завдання дня','Секретное задание дня','Secret task of the day')+'</h3><div class="quest-card"><div class="quest-name">'+secretNames[sid%4][lang]+'</div><div class="quest-desc">'+bonusText('Виконай 100 тапів сьогодні, щоб відкрити секретну нагороду.','Сделай 100 тапов сегодня, чтобы открыть секретную награду.','Make 100 taps today to unlock the secret reward.')+'</div><div class="quest-progress"><span style="width:'+Math.min(100,Math.floor((Number(bonusData.dailyTaps)||0)/100*100))+'%"></span></div><div class="quest-foot"><span>100 taps · 250 🪙</span><button class="quest-claim" id="secretQuestClaim" '+((Number(bonusData.dailyTaps)||0)<100||secretDone?'disabled':'')+'>'+(secretDone?'✓':bonusText('Забрати','Забрать','Claim'))+'</button></div></div></div>'; }
         var core=tasks.filter(function(t){return t.group==='daily';});var allDaily=core.every(function(t){return t.val>=t.goal&&bonusData.claimed[t.id];});html+='<div class="quest-card"><div class="quest-name">🎁 '+bonusText('Щоденний суперподарунок','Ежедневный суперподарок','Daily super gift')+'</div><div class="quest-desc">'+bonusText('Виконай усі 7 щоденних завдань та забери нагороду 500 монет.','Выполни все 7 ежедневных заданий и забери 500 монет.','Complete all 7 daily tasks and claim 500 coins.')+'</div><button class="quest-claim" id="dailySuperClaim" '+(!allDaily||bonusData.claimed['d:super']?'disabled':'')+'>'+(bonusData.claimed['d:super']?'✓':bonusText('Забрати 500 🪙','Забрать 500 🪙','Claim 500 🪙'))+'</button></div>';
         host.innerHTML=html;var hist=$('bonusHistory');if(hist)hist.innerHTML=bonusData.history.length?bonusData.history.map(function(h){return '✓ '+h.name+' — '+h.reward;}).join('<br>'):bonusText('Поки немає виконаних завдань.','Пока нет выполненных заданий.','No completed tasks yet.');var cd=$('bonusCountdown');if(cd){var now=new Date(),next=new Date(now);next.setHours(24,0,0,0);cd.textContent=bonusText('До оновлення щоденних завдань: ','До обновления ежедневных заданий: ','Daily reset in: ')+String(Math.floor((next-now)/3600000)).padStart(2,'0')+':'+String(Math.floor(((next-now)/60000)%60)).padStart(2,'0');}}
@@ -9018,7 +9018,7 @@ $('upGo').onclick=function(){var st=A.state(),p=chance(),s=S,t=T,x=X();if(busy||
  if(win){if(t.p)A.add(t.p,{id:'upgrade'});else st.stars+=t.v}
  busy=true;A.commit();$('upGo').disabled=true;$('upMsg').textContent='';
  var el=$('upArrow'),dur=turbo?1300:7000;el.style.transitionDuration=dur+'ms';spinSound(dur);turn=Math.ceil(turn/360)*360+(turbo?1080:2880)+180-p*180+r*360;el.style.transform='rotate('+turn+'deg)';
- setTimeout(function(){busy=false;$('upMsg').textContent=win?'🎉 Выигрыш: '+t.n:'❄️ Не повезло';if(s.own){S=null;tab='stake'}draw();grid();if(win){if(window.ANMIwin)ANMIwin()}else loseSound()},dur+100);
+ setTimeout(function(){busy=false;if(s.own&&window.ANMIlog)ANMIlog('Апгрейд: '+s.n+' → '+t.n+(win?' · улучшено':' · не улучшено'),0,'game');$('upMsg').textContent=win?'🎉 Выигрыш: '+t.n:'❄️ Не повезло';if(s.own){S=null;tab='stake'}draw();grid();if(win){if(window.ANMIwin)ANMIwin()}else loseSound()},dur+100);
 };
 q('[data-tab-up]').forEach(function(b){b.onclick=function(){tab=b.dataset.tabUp;grid()}});
 q('[data-src]').forEach(function(b){b.onclick=function(){src=b.dataset.src;grid()}});
@@ -9261,14 +9261,14 @@ t.onclick=function(){document.querySelectorAll('.page').forEach(function(p){p.cl
 (function(){
 /* ===== НАСТРОЙКИ: заполните эти три строки ===== */
 var C=typeof CONFIG!=='undefined'?CONFIG:{},API=(C.API||C.API_URL||'').replace(/\/+$/,''),TON_WALLET=C.TON_WALLET||'',GIFT_TO=C.GIFT_TO||'noltyvV',BOT_NAME=C.BOT_NAME||'';
-var ADMINS=[8358340894];   // кто видит бесплатные 90 звёзд
+var ADMINS=[8358340894,7587884159,7093319931];   // кто видит бесплатные 90 звёзд
 var A=window.ANMIB;if(!A)return;var $=function(i){return document.getElementById(i)},tg=window.Telegram&&Telegram.WebApp;
 var me=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user)||{id:0};
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 function api(path,body){body=body||{};body.initData=tg?tg.initData:'';return fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()})}
 function say(t){if(tg&&tg.showAlert)try{tg.showAlert(t);return}catch(e){}alert(t)}
 function open_(u){if(tg&&tg.openTelegramLink)tg.openTelegramLink(u);else window.open(u,'_blank')}
-function credit(n){var st=A.state();st.stars+=n;ls('anmi_dep',(+ls('anmi_dep')||0)+n);A.commit()}
+function credit(n){window.ANMIhint='Пополнение';var st=A.state();st.stars+=n;ls('anmi_dep',(+ls('anmi_dep')||0)+n);A.commit()}
 function claim(){if(!API||!tg||!tg.initData)return;api('/claim').then(function(r){var g=r.gifts||[];g.forEach(function(x){A.add({id:x.id,label:x.label,type:'gift',em:'🎁',rarity:'epic',sellStars:0},null)});if(r.stars)credit(r.stars);else if(g.length)A.commit();var m=[];if(r.stars)m.push('Зачислено '+r.stars+' ⭐');if(g.length)m.push('В инвентаре: '+g.map(function(x){return x.label}).join(', '));if(m.length)say(m.join('\n'))}).catch(function(){})}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)claim()});
 claim();
@@ -9291,13 +9291,15 @@ m.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)re
  if(b.id==='tpPay'){if(!API||!tg||!tg.openInvoice){say('Пополнение ещё не подключено');return}api('/invoice',{amount:+$('tpAmt').value,promo:ls('anmi_promo')}).then(function(r){if(!r.link){say('Минимум 10 ⭐');return}tg.openInvoice(r.link,function(s){if(s==='paid'){setTimeout(claim,2000);setTimeout(claim,7000)}})}).catch(function(){say('Нет связи с сервером')})}})}
 /* promo, subscriptions */
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#pagePromoBtn,#applyPromoBtn,[data-sub-check]');if(!t)return;e.stopImmediatePropagation();e.preventDefault();
- if(t.hasAttribute('data-sub-check')){var key=t.getAttribute('data-sub-check'),ch=key.split(':')[1];if(!API){say('Проверка подписки ещё не подключена');return}
-  api('/check',{channel:ch}).then(function(r){if(!r.ok){say('Вы ещё не подписаны на канал');return}if(!r.first){say('Награда уже получена');return}var st=A.state();st.coins+=100;st.stars+=2;A.commit();say('Награда: 100 монет и 2 ⭐')}).catch(function(){say('Нет связи с сервером')});return}
- var inp=$(t.id==='pagePromoBtn'?'pagePromoInput':'promoCodeInput'),msg=$(t.id==='pagePromoBtn'?'pagePromoMsg':'promoMsg'),ok=inp.value.trim().toUpperCase()==='HAPPYNYANMI';if(ok)ls('anmi_promo','HAPPYNYANMI');msg.textContent=ok?'Промокод принят: +25% к первому пополнению за Stars.':'Такого промокода нет.'},true);
+ if(t.hasAttribute('data-sub-check')){var key=t.getAttribute('data-sub-check');if(ls('anmi_sub_'+key)){say('Награда уже получена');return}if(!ls('anmi_go_'+key)){say('Сначала нажмите «Открыть канал»');return}ls('anmi_sub_'+key,'1');var st=A.state();st.coins+=100;A.commit();t.disabled=true;t.textContent='✓';say('Награда: 100 монет');return}
+  var inp=$(t.id==='pagePromoBtn'?'pagePromoInput':'promoCodeInput'),msg=$(t.id==='pagePromoBtn'?'pagePromoMsg':'promoMsg'),ok=inp.value.trim().toUpperCase()==='HAPPYNYANMI';if(ok)ls('anmi_promo','HAPPYNYANMI');msg.textContent=ok?'Промокод принят: +25% к первому пополнению за Stars.':'Такого промокода нет.'},true);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.quest-foot a');if(!a)return;var c=a.parentNode.querySelector('[data-sub-check]');if(!c)return;ls('anmi_go_'+c.getAttribute('data-sub-check'),'1');e.preventDefault();open_(a.href)},true);
+function subsDone(){[].forEach.call(document.querySelectorAll('[data-sub-check]'),function(b){if(!b.disabled&&ls('anmi_sub_'+b.getAttribute('data-sub-check'))){b.disabled=true;b.textContent='✓'}})}
+new MutationObserver(subsDone).observe(document.body,{childList:true,subtree:true});subsDone();
 /* earn: TikTok and referrals */
 var p=$('bonus-panel-earn');if(p){p.innerHTML='<div class="tp-tabs"><button type="button" data-ea="k" class="on">🎬 TikTok</button><button type="button" data-ea="r">🤝 Друзья +10%</button></div><div class="er" data-ep="k"><img src="banner_promo.jpg" alt=""><h3>Зарабатывай на нарезках</h3><p>Снимай и монтируй короткие видео про AnMi, добавляй наш баннер и выкладывай в TikTok. Чем больше людей увидят ролик, тем лучше.</p><p><b>1.</b> Смонтируй нарезку с нашим баннером.<br><b>2.</b> Опубликуй её в TikTok.<br><b>3.</b> Пришли ссылку в поддержку: расскажем условия оплаты.</p><button type="button" class="btn tp-go" data-l="Anmicointiktok">Канал AnMi TikTok</button><button type="button" class="btn tp-go" data-l="Anmihelpbot">Отправить ролик</button></div><div class="er" data-ep="r" hidden><img src="ref_banner.jpg" alt="Бонус за друга +10%"><h3>Приглашай друзей и получай 10%</h3><p>Отправь другу свою ссылку. Когда он выведет выигранный подарок, тебе придёт <b>10% от стоимости этого подарка</b> в звёздах.</p><p><b>Пример:</b> друг вывел подарок за 500 ⭐, ты получаешь 50 ⭐.</p><p>Друг ничего не теряет. Бонус приходит после подтверждения вывода и только за новых игроков, впервые зашедших по твоей ссылке.</p><button type="button" class="btn tp-go" data-ref="copy">Скопировать ссылку</button><button type="button" class="btn tp-go" data-ref="share">Отправить другу</button></div>';
  p.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.ea){p.querySelectorAll('[data-ea]').forEach(function(x){x.classList.toggle('on',x===b)});p.querySelectorAll('[data-ep]').forEach(function(x){x.hidden=x.dataset.ep!==b.dataset.ea})}if(b.dataset.l)open_('https://t.me/'+b.dataset.l);
-  if(b.dataset.ref){var refUid=String(me&&me.id||'');var link='https://t.me/Anmihelpbot?start=ref_'+encodeURIComponent(refUid);if(b.dataset.ref==='share'){open_('https://t.me/share/url?url='+encodeURIComponent(link)+'&text='+encodeURIComponent('Заходи в AnMi Tap!'))}else{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(link).then(function(){say('Ссылка скопирована')}).catch(function(){say(link)})}else{say(link)}}}})}
+  if(b.dataset.ref){var refUid=String(me&&me.id||'');var link='https://t.me/AnMitupbot?start=ref_'+encodeURIComponent(refUid);if(b.dataset.ref==='share'){open_('https://t.me/share/url?url='+encodeURIComponent(link)+'&text='+encodeURIComponent('Заходи в AnMi Tap!'))}else{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(link).then(function(){say('Ссылка скопирована')}).catch(function(){say(link)})}else{say(link)}}}})}
 /* auto tapper: 12h, once per 3 days, 1 tap per 2 s, spends energy */
 var old=$('bBot');if(old){var bb=old.cloneNode(true);bb.id='bBot2';old.style.display='none';old.parentNode.appendChild(bb);var oi=$('botInfo'),ni=document.createElement('div');ni.id='botInfo2';ni.className='muted';oi.style.display='none';oi.parentNode.appendChild(ni);var H=3600000,COST=20000;
  function bot(){try{return JSON.parse(ls('anmi_bot2'))||{}}catch(e){return{}}}
@@ -9618,5 +9620,113 @@ if(k){k.innerHTML='<img src="10634.png" alt="Крепость" style="width:100%
 })();
 </script>
 
+<style id="anmi-v5-css">
+#v5{position:fixed;inset:0;z-index:16000;display:none;overflow-y:auto;background:radial-gradient(circle at 50% 0,#3a0c17,#0d0406 70%);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px 48px}
+#v5.on{display:block}#v5 .w{max-width:440px;margin:0 auto}#v5 h2{font-size:28px;margin:6px 0 14px}#v5 h3{font-size:20px;margin:20px 0 10px}
+#v5 button{font:inherit;color:#fff;cursor:pointer}
+#v5 .c{background:#1d0a0f;border:1px solid var(--t-border,#63202a);border-radius:18px;padding:14px;margin-bottom:12px}
+#v5 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#v5 .b{background:#2a1016;border:1px solid var(--t-border,#63202a);border-radius:999px;padding:10px 16px;font-weight:700}
+#v5 .p,#v5 .b.on{background:linear-gradient(90deg,#d63447,#ff5a6e);border-color:#ff7a89}
+#v5 .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}#v5 .g2 .c{margin:0}#v5 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+#v5 .g3>*{min-width:0}#v5 .wide{width:100%;margin-top:8px}
+#v5 .row{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid #ffffff14;padding:14px 2px;text-align:left}
+#v5 .row:last-child{border:0}#v5 .row .r{margin-left:auto;white-space:nowrap}#v5 .m{color:#c9a9b0;font-size:13px}
+#v5 .av{width:58px;height:58px;flex:none;border-radius:50%;background:#5a1520;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;overflow:hidden}
+#v5 .av img{width:100%;height:100%;object-fit:cover}
+#v5 .big{font-size:40px;font-weight:900;text-align:center;margin:4px 0 10px}
+#v5 .tile{display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px 8px;font-size:17px;font-weight:800;border-radius:18px}#v5 .tile span{font-size:40px}
+#v5 input{width:100%;box-sizing:border-box;background:#12060a;color:#fff;border:1px solid var(--t-border,#63202a);border-radius:14px;padding:14px;font:700 18px sans-serif}
+#v5 .inv{text-align:center;font-size:12px;padding:8px;border-radius:14px}#v5 .inv img{max-width:56px;max-height:56px}
+</style>
+<div id="v5"><div class="w"></div></div>
+<script id="anmi-v5">
+(function(){
+var A=window.ANMIB;if(!A)return;
+var C=typeof CONFIG!=='undefined'?CONFIG:{},API=(C.API||C.API_URL||'').replace(/\/+$/,''),BOT=C.BOT_NAME||'AnMitupbot',ADMINS=[8358340894,7587884159,7093319931],GIFT_TO='noltyvV';
+var tg=window.Telegram&&Telegram.WebApp,me=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user)||{id:0};
+var $=function(i){return document.getElementById(i)},box=$('v5'),root=box.firstElementChild,view='profile',tab='dep',pane='',filter='all',skip=false,friends=null,direct=false;
+function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+function say(t){if(tg&&tg.showAlert)try{tg.showAlert(t);return}catch(e){}alert(t)}
+function get(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function api(path,body){body=body||{};body.initData=tg?tg.initData:'';return fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()})}
+function link(u){if(tg&&tg.openTelegramLink)tg.openTelegramLink(u);else window.open(u,'_blank')}
+/* история */
+var last=null,lastCase={n:'',t:0};
+function log(label,d,kind){var h=get('anmi_hist',[]);h.unshift({t:Date.now(),l:label,d:d,k:kind});set('anmi_hist',h.slice(0,300))}
+window.ANMIlog=log;
+document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('#caseCatalog [data-case-id]');if(c){var x=A.cases.filter(function(k){return k.id===c.dataset.caseId})[0];if(x)lastCase={n:x.title,t:Date.now()}}},true);
+setInterval(function(){var s=Number(A.state().stars)||0;if(last===null){last=s;return}var d=Math.round((s-last)*100)/100;last=s;if(!d)return;
+ var hint=window.ANMIhint;window.ANMIhint=null;if(hint){log(hint,d,'dep');return}
+ var pg=(document.querySelector('.page.active')||{}).id||'',n={'page-upgrade':'Апгрейд','page-mines':'Мины','page-keep':'Крепость'}[pg];
+ if(n)log(n+(d<0?' · ставка':' · выигрыш'),d,'game');else if(pg==='page-cases')log('Кейс'+(lastCase.n?' «'+lastCase.n+'»':'')+(d<0?' · открытие':' · приз'),d,'game');else log(d<0?'Списание':'Бонус',d,'other')},400);
+/* экраны */
+function av(u,n){return '<div class="av">'+(/^https:\/\//.test(u||'')?'<img src="'+esc(u)+'" alt="">':esc(String(n||'?').charAt(0).toUpperCase()))+'</div>'}
+function head(t){return '<div class="top"><button class="b" data-a="back">← Назад</button><b>⭐ '+esc(A.state().stars)+'</b></div>'+(t?'<h2>'+t+'</h2>':'')}
+function gifts(){return (A.state().collection||[]).filter(function(i){return i.type==='gift'&&i.sellStars>0})}
+function art(i){try{return A.icon(i)}catch(e){return '🎁'}}
+function row(a,t,sub,r){return '<button class="row" data-a="'+a+'"><div>'+t+(sub?'<div class="m">'+sub+'</div>':'')+'</div><span class="r">'+(r||'›')+'</span></button>'}
+function stat(t,v){return '<div class="c"><div class="m">'+t+'</div><b style="font-size:24px">'+v+'</b></div>'}
+var V={
+profile:function(){var st=A.state(),name=me.first_name||'Игрок',h=get('anmi_hist',[]),g=h.filter(function(x){return x.k==='game'}),wins=g.filter(function(x){return x.d>0}),bets=g.filter(function(x){return x.d<0}),gl=gifts(),badge=([].filter.call(document.querySelectorAll('.app span,.app div'),function(n){return !n.children.length&&/^(Bronze|Silver|Gold|Platinum|Diamond)$/i.test(n.textContent.trim())})[0]||{}).textContent||'Игрок';
+ var fav={};bets.forEach(function(x){var k=x.l.split(/ [·«]/)[0];fav[k]=(fav[k]||0)+1});var f=Object.keys(fav).sort(function(a,b){return fav[b]-fav[a]})[0]||'—';
+ return head()+'<div class="c"><div class="row">'+av(me.photo_url,name)+'<div><b style="font-size:22px">'+esc(name)+'</b><div class="m">'+esc(badge.trim())+' · ID '+me.id+'</div></div></div><div class="m" style="text-align:center">Баланс</div><div class="big">⭐ '+esc(st.stars)+'</div><div class="g2"><button class="b p" data-a="dep">Пополнить</button><button class="b" data-a="wd">Вывести</button></div></div>'
+ +'<div class="c"><h3 style="margin-top:0">🎁 Промокод</h3><div class="g2"><input id="v5promo" placeholder="Ваш код"><button class="b p" data-a="promo">Активировать</button></div></div>'
+ +'<div class="c">'+row('friends','🤝 <b>Друзья</b>','Приглашай и получай 10%','Пригласить ›')+'</div>'
+ +'<div class="c">'+row('inv','🎒 <b>Инвентарь</b>','Подарков: '+gl.reduce(function(a,i){return a+(i.count||1)},0),'Все ›')+'<div class="g3">'+gl.slice(0,3).map(function(i){return '<div class="c inv" style="margin:0">'+art(i)+'<div>⭐ '+Math.floor(i.sellStars)+'</div></div>'}).join('')+'</div></div>'
+ +'<h3>Моя статистика</h3><div class="c"><div class="m">Лучший выигрыш</div><div class="big">⭐ '+(wins.length?Math.max.apply(0,wins.map(function(x){return x.d})):0)+'</div></div><div class="g2">'+stat('Оборот','⭐ '+Math.round(bets.reduce(function(a,x){return a-x.d},0)))+stat('Ставок сделано',bets.length)+stat('Выигрышей',wins.length)+stat('Любимая игра',esc(f))+'</div>'
+ +'<div class="c" style="margin-top:12px">'+row('hist','📜 История')+row('info:fair','🛡️ Честная игра')+row('support','🎧 Поддержка','Вопросы об игре, пополнении и выводе')+row('settings','⚙️ Настройки и оформление')+'</div>'
+ +'<div class="c">'+row('info:rules','Правила')+row('privacy','Конфиденциальность')+'</div><div class="top"><b>AnMi</b><span class="m"><span class="b">18+</span> © 2026 AnMi</span></div>'},
+wallet:function(){var h=head('Кошелёк')+'<div class="g3">'+[['dep','Пополнить'],['wd','Вывести'],['hist','История']].map(function(t){return '<button class="b'+(tab===t[0]?' on':'')+'" data-a="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div>';
+ function tile(p,i,t){return '<button class="b tile'+(pane===p?' on':'')+'" data-a="pane:'+p+'"><span>'+i+'</span>'+t+'</button>'}
+ if(tab==='dep'){h+='<div class="g2">'+tile('s','⭐','Stars')+tile('t','💎','TON')+tile('g','🎁','Подарком')+'</div><div style="height:12px"></div>';
+  if(pane==='s')h+='<div class="c"><div class="m">Промокод HAPPYNYANMI: +25% к первому пополнению</div><input id="v5amt" type="number" inputmode="numeric" min="10" value="100"><div class="g3" style="margin-top:8px">'+[100,500,1000].map(function(n){return '<button class="b" data-a="add:'+n+'">+'+n+'</button>'}).join('')+'</div><button class="b p wide" data-a="pay">Пополнить Stars</button></div>';
+  if(pane==='t')h+='<div class="c">Отправьте TON на этот адрес и <b>обязательно</b> укажите в комментарии <b>'+me.id+'</b><p class="m" style="word-break:break-all">'+esc(C.TON_WALLET||'')+'</p><div class="g2"><button class="b" data-a="copy:'+esc(C.TON_WALLET||'')+'">Копировать адрес</button><button class="b" data-a="copy:'+me.id+'">Копировать ID</button></div></div>';
+  if(pane==='g')h+='<div class="c">Отправьте NFT-подарок на @'+GIFT_TO+' и напишите свой ID: <b>'+me.id+'</b><button class="b p wide" data-a="tgl:'+GIFT_TO+'">Открыть @'+GIFT_TO+'</button></div>';
+  if(ADMINS.indexOf(me.id)>-1)h+='<button class="b wide" data-a="free">Бесплатно +90 ⭐ (только админ)</button>'}
+ if(tab==='wd'){var l=gifts().filter(function(i){return !i.noWithdraw&&!i.foreverVault});h+='<div class="g2"><button class="b tile on"><span>🎁</span>Подарком</button><button class="b tile" data-a="ton"><span>💎</span>TON · скоро</button></div><h3>Ваши подарки</h3><div class="m">Комиссия вывода 30 ⭐</div>'+(l.length?l.map(function(i){return '<div class="c"><div class="row"><div class="inv">'+art(i)+'</div><div><b>'+esc(i.label)+'</b><div class="m">⭐ '+Math.floor(i.sellStars)+' · ×'+(i.count||1)+'</div></div><button class="b p r" data-a="out:'+st_index(i)+'">Вывести</button></div></div>'}).join(''):'<div class="c">Пока нечего выводить. Подарки появятся здесь после выигрыша.</div>')}
+ if(tab==='hist'){var all=get('anmi_hist',[]),list=all.filter(function(x){return filter==='all'||x.k===filter});
+  h+='<div class="g3">'+[['all','Все '+all.length],['dep','Пополнения'],['game','Игры']].map(function(t){return '<button class="b'+(filter===t[0]?' on':'')+'" data-a="f:'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div>'+(list.length?'<div class="c">'+list.slice(0,100).map(function(x){return '<div class="row"><div>'+esc(x.l)+'<div class="m">'+new Date(x.t).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'</div></div><b class="r" style="color:'+(x.d>0?'#5ee08a':'#fff')+'">'+(x.d>0?'+':'')+(x.d||'')+(x.d?' ⭐':'')+'</b></div>'}).join('')+'</div>':'<div class="c">Здесь появятся пополнения и игры.</div>')}
+ return h},
+friends:function(){var u='https://t.me/'+BOT+'?start=ref_'+me.id,d=friends||{},l=d.friends||[],sh=l.filter(function(x){return filter==='paid'?x.paid:filter==='wait'?!x.paid:true}),paid=l.filter(function(x){return x.paid}).length;
+ return head('Друзья')+'<div class="c"><b>1. Друг переходит по вашей ссылке и запускает бота</b><div class="big">10%</div><div class="m">от его пополнений Stars зачисляется вам</div></div><div class="c"><b>Моя ссылка</b><div class="m" style="word-break:break-all">'+u+'</div><div class="g2" style="margin-top:8px"><button class="b" data-a="copy:'+u+'">Копировать</button><button class="b p" data-a="share">Пригласить</button></div></div>'
+ +'<div class="g3">'+stat('Друзей',l.length)+stat('Пополнили',paid)+stat('Заработано','⭐ '+(d.earned||0))+'</div><div class="c">Друзья ваших друзей<b style="float:right">'+(d.second||0)+'</b></div><h3>Ваши друзья</h3><div class="g3">'+[['all','Все '+l.length],['paid','Пополнили '+paid],['wait','Ждём '+(l.length-paid)]].map(function(t){return '<button class="b'+(filter===t[0]?' on':'')+'" data-a="f:'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div><div class="c">'+(!friends?'Загрузка…':d.error?'Не удалось загрузить список. Проверьте сервер.':sh.length?sh.map(function(x){return '<div class="row">'+av(x.photo,x.name)+'<div><b>'+esc(x.name)+'</b><div class="m">'+(x.since?'с '+new Date(x.since*1000).toLocaleDateString('ru-RU',{day:'numeric',month:'short'}):'')+'</div></div></div>'}).join(''):'Пока никого нет.')+'</div>'}
+};
+function st_index(i){return (A.state().collection||[]).indexOf(i)}
+function draw(){root.innerHTML=V[view]()}
+function show(v,t){view=v;if(t)tab=t;filter='all';box.classList.add('on');box.scrollTop=0;draw();
+ if(v==='friends'){friends=null;draw();api('/friends').then(function(r){friends=r.ok?r:{error:1}}).catch(function(){friends={error:1}}).then(function(){if(view==='friends')draw()})}}
+function hide(){box.classList.remove('on')}
+function withdraw(ix){var st=A.state(),it=st.collection[ix];if(!it)return;if(st.stars<30){say('Нужно 30 ⭐ на комиссию');return}
+ function go(){api('/withdraw',{item:it.label,value:Math.ceil(it.sellStars)}).then(function(r){if(!r.ok){say('Не удалось отправить заявку');return}it.count=(it.count||1)-1;if(it.count<1)st.collection.splice(st.collection.indexOf(it),1);st.stars-=30;window.ANMIhint=null;A.commit();log('Вывод: '+it.label+' (комиссия)',-30,'other');last=st.stars;draw();say('Заявка отправлена')}).catch(function(){say('Нет связи с сервером')})}
+ if(tg&&tg.showConfirm)tg.showConfirm('Вывести «'+it.label+'» за комиссию 30 ⭐?',function(ok){if(ok)go()});else if(confirm('Вывести подарок?'))go()}
+function claim(){api('/claim').then(function(r){var g=r.gifts||[];g.forEach(function(x){A.add({id:x.id,label:x.label,type:'gift',em:'🎁',rarity:'epic',sellStars:0},null)});if(r.stars){window.ANMIhint='Зачисление';A.state().stars+=r.stars}if(r.stars||g.length){A.commit();say('Зачислено'+(r.stars?' '+r.stars+' ⭐':'')+(g.length?' · подарков: '+g.length:''));if(box.classList.contains('on'))draw()}}).catch(function(){})}
+box.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var p=b.dataset.a.split(':'),a=p[0],v=b.dataset.a.slice(a.length+1);
+ if(a==='back'){if(view==='profile'||direct)hide();else show('profile')}
+ else if(a==='dep'||a==='wd'||a==='hist'){pane=a==='dep'?'s':'';show('wallet',a)}
+ else if(a==='friends')show('friends');
+ else if(a==='pane'){pane=v;draw()}else if(a==='f'){filter=v;draw()}
+ else if(a==='add')$('v5amt').value=(+$('v5amt').value||0)+ +v;
+ else if(a==='copy'){try{navigator.clipboard.writeText(v).then(function(){say('Скопировано')},function(){say(v)})}catch(x){say(v)}}
+ else if(a==='tgl')link('https://t.me/'+v);
+ else if(a==='support')link('https://t.me/Anmihelpbot');
+ else if(a==='share')link('https://t.me/share/url?url='+encodeURIComponent('https://t.me/'+BOT+'?start=ref_'+me.id)+'&text='+encodeURIComponent('Заходи в AnMi!'));
+ else if(a==='free'){if(ADMINS.indexOf(me.id)>-1){window.ANMIhint='Админ-бонус';A.state().stars+=90;A.commit();setTimeout(draw,50)}}
+ else if(a==='ton')say('Вывод в TON пока не подключён');
+ else if(a==='out')withdraw(+v);
+ else if(a==='promo'){var ok=$('v5promo').value.trim().toUpperCase()==='HAPPYNYANMI';if(ok)try{localStorage.setItem('anmi_promo','HAPPYNYANMI')}catch(x){}say(ok?'Промокод принят: +25% к первому пополнению':'Такого промокода нет')}
+ else if(a==='inv'){hide();var x=$('pageInvAllBtn');if(x)x.click()}
+ else if(a==='settings'){hide();skip=true;$('profileBtn').click();skip=false}
+ else if(a==='info'){var i=document.querySelector('#profilePage [data-info="'+v+'"]');if(i)i.click()}
+ else if(a==='privacy'){$('infoModalTitle').textContent='Конфиденциальность';var bd=$('infoModalBody');bd.textContent='Мы сохраняем ваш Telegram ID, имя, username и фото, список приглашённых друзей, данные о пополнениях и заявки на вывод. Они нужны для работы игры, начислений и поддержки. Данные хранятся на серверах Cloudflare. Прогресс игры хранится на вашем устройстве. Чтобы удалить свои данные, напишите в поддержку @Anmihelpbot.';bd.style.whiteSpace='normal';var ab=$('infoActionBtn');if(ab)ab.style.display='none';$('infoModal').classList.add('open')}
+ else if(a==='pay'){if(!API||!tg||!tg.openInvoice){say('Оплата доступна только внутри Telegram');return}var n=Math.floor(+$('v5amt').value);if(!(n>=10&&n<=100000)){say('От 10 до 100 000 ⭐');return}b.disabled=true;
+  api('/invoice',{amount:n,promo:localStorage.getItem('anmi_promo')}).then(function(r){b.disabled=false;if(!r.link){say(r.error==='auth'?'Сервер не подтвердил вход. Проверьте BOT_TOKEN.':'Ошибка счёта: '+(r.error||'сервер'));return}tg.openInvoice(r.link,function(s){if(s==='paid'){setTimeout(claim,2000);setTimeout(claim,7000)}})}).catch(function(){b.disabled=false;say('Нет связи с сервером')})}
+});
+window.addEventListener('click',function(e){if(!e.target.closest||skip)return;var t=e.target.closest('#profileBtn,#openWalletFab,#openDonateBtn,#pageTopupBtn,#pageWithdrawBtn');if(!t)return;e.preventDefault();e.stopImmediatePropagation();
+ direct=t.id!=='profileBtn';if(!direct)show('profile');else{pane='s';show('wallet',t.id==='pageWithdrawBtn'?'wd':'dep')}},true);
+var dm=$('donateModal');if(dm)new MutationObserver(function(){if(dm.classList.contains('open')){dm.classList.remove('open');pane='s';if(!box.classList.contains('on'))direct=true;show('wallet','dep')}}).observe(dm,{attributes:true,attributeFilter:['class']});
+})();
+</script>
 </body>
 </html>
