@@ -2492,9 +2492,9 @@ button, a, input, select, textarea { position: relative; }
 <button class="hm-tile hm-gifts" data-open="gifts" type="button"><img src="banner_gifts.jpg" alt="Подарки Telegram"></button>
 </div></div></section>
 <section id="page-upgrade" class="page"><button class="hm-close" type="button" aria-label="Закрыть">✕</button><div class="wrap"><h2>Апгрейд</h2>
-<div class="up-dial"><div class="up-ticks"></div><div id="upRing"></div><div class="up-core"><b id="upPct">❄</b><span>шанс</span></div><div id="upArrow"></div></div>
+<div class="up-dial"><div class="up-ticks"></div><div id="upRing"></div><div class="up-core"><b id="upPct">❄</b><span>шанс</span></div><div id="upArrow"></div><i id="upStar">🎁</i></div><p id="upInfo"></p>
 <div class="up-slots"><button type="button" class="up-slot" id="upS" data-slot="stake"></button><button type="button" class="up-slot" id="upT" data-slot="target"></button></div>
-<div id="upChips"><button type="button" data-q="2">x2</button><button type="button" data-q="4">x4</button><button type="button" data-q="8">x8</button><button type="button" data-q="1.5385">65%</button><button type="button" data-q="1.8182">55%</button><button type="button" data-q="2.8571">35%</button></div><div class="up-bal"><span>Добавить с баланса</span><b id="upAddV">0 ⭐</b><input id="upAdd" type="range" min="0" max="5000" step="10" value="0"></div><button class="btn up-go" id="upGo" type="button" disabled>⏫ Улучшить</button><div class="up-seg"><button type="button" id="upTurbo">⚡ Турбо: выкл</button></div><div class="up-msg" id="upMsg"></div>
+<div id="upChips"><button type="button" data-q="2">x2</button><button type="button" data-q="4">x4</button><button type="button" data-q="8">x8</button><button type="button" data-q="1.5385">65%</button><button type="button" data-q="1.8182">55%</button><button type="button" data-q="2.8571">35%</button></div><div class="up-bal"><span>Добавить с баланса</span><b id="upAddV">0 ⭐</b><input id="upAdd" type="range" min="0" max="5000" step="1" value="0"></div><button class="btn up-go" id="upGo" type="button" disabled>⏫ Улучшить</button><div class="up-seg"><button type="button" id="upTurbo">⚡ Турбо: выкл</button></div><div class="up-msg" id="upMsg"></div>
 <div class="up-seg" id="upTabs"><button type="button" data-tab-up="stake">Моя ставка</button><button type="button" data-tab-up="target">Желаемые</button></div>
 <div class="up-seg" id="upSrc"><button type="button" data-src="own">Мои подарки</button><button type="button" data-src="shop">Магазин</button></div>
 <div class="up-seg" id="upMul"><button type="button" data-x="1.2">x1.2</button><button type="button" data-x="1.5">x1.5</button><button type="button" data-x="2">x2</button><button type="button" data-x="4">x4</button><button type="button" data-x="10">x10</button><button type="button" data-x="20">x20</button><button type="button" data-x="50">x50</button><button type="button" data-x="100">x100</button></div>
@@ -8979,18 +8979,18 @@ var tab='stake',src='own',S=null,T=null,busy=false,turn=180,desc=false,EDGE=.7;
 function esc(x){return String(x).replace(/[&<>"]/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
 function art(x){var n=x.p&&A.nfts.filter(function(f){return f.id===x.p.id})[0];if(n)return '<img loading="lazy" src="'+n.img+'" alt="">';return x.p?A.icon(x.p):'<span class="up-star">⭐</span>'}
 function card(x){return art(x)+'<span>'+esc(x.n)+'</span><b>'+x.v+' ⭐</b>'}
-function X(){var e=$('upAdd');return e?Math.min(+e.value||0,5000,Math.floor(A.state().stars-(S&&!S.own?S.v:0))):0}
-function chance(){if(!S||!T)return 0;var r=T.m||T.v/(S.v+X()),P=[[1.2,.8],[1.5,.75],[2,.5],[4,.25],[10,.1],[20,.05]];if(r<=1.2)return .8;for(var i=1;i<P.length;i++)if(r<=P[i][0]){var a=P[i-1],b=P[i];return a[1]+(b[1]-a[1])*(r-a[0])/(b[0]-a[0])}return 1/r}
+function X(){var e=$('upAdd');return e?Math.min(+e.value||0,5000,Math.floor(A.state().stars-(S&&!S.own?S.v:0)),T&&!T.m&&S?Math.max(0,T.v-S.v):5000):0}
+function chance(){if(!S||!T)return 0;if(isStreak())return LV[Math.min(run,10)]/100;var r=T.m||T.v/(S.v+X()),P=[[1.2,.8],[1.5,.75],[2,.5],[4,.25],[10,.1],[20,.05]];if(r<=1)return 1;if(r<=1.2)return 1-(r-1);for(var i=1;i<P.length;i++)if(r<=P[i][0]){var a=P[i-1],b=P[i];return a[1]+(b[1]-a[1])*(r-a[0])/(b[0]-a[0])}return 1/r}
 function items(){
  var st=A.state(),l;
  if(tab==='stake'){l=src==='own'?(st.collection||[]).filter(function(i){return i.type==='gift'&&i.sellStars>0&&!i.noWithdraw&&!i.foreverVault}).map(function(i){return{own:i,p:i,n:i.label,v:Math.floor(i.sellStars),c:i.count||1}})
    :cat.map(function(p){return{p:p,n:p.label,v:p.v}})}
- else{l=cat.map(function(p){return{p:p,n:p.label,v:p.v}}).concat([88000,196000].map(function(v){return{n:v+' ⭐',v:v}}));if(S)l=l.filter(function(x){return x.v>=S.v*1.2&&x.v<=S.v*100})}
+ else{l=cat.map(function(p){return{p:p,n:p.label,v:p.v}}).concat([88000,196000].map(function(v){return{n:v+' ⭐',v:v}}));if(S)l=l.filter(function(x){return x.v>=S.v*1.2&&x.v<=(S.v+X())*100})}
  var a=+$('upMin').value||0,b=+$('upMax').value||1e12,f=$('upFind').value.toLowerCase();
  return l.filter(function(x){return x.v>=a&&x.v<=b&&x.n.toLowerCase().indexOf(f)>-1}).sort(function(x,y){return desc?y.v-x.v:x.v-y.v})
 }
-function draw(){if(S&&T&&T.m)T.v=Math.floor((S.v+X())*T.m);
- var p=chance(),w=$('upRing');
+function draw(){var e=$('upAdd');if(e){e.max=Math.max(0,Math.min(5000,Math.floor(A.state().stars-(S&&!S.own?S.v:0)),T&&!T.m&&S?T.v-S.v:5000));$('upAddV').textContent=X()+' ⭐'}if(S&&T&&T.m)T.v=Math.floor((S.v+X())*T.m);
+ var p=chance(),w=$('upRing');var st=isStreak();setTimeout(function(){w.style.background='conic-gradient(from '+(180-p*180)+'deg,#fff 0 '+p*360+'deg,#ffffff1f 0)';var c=document.querySelector('#page-upgrade .up-core span');c.textContent=st?'Streak ×'+(run+1):'шанс';var k=$('upStar');k.style.display=show&&!st&&S&&sp(S.v)?'block':'none';k.title='Стрик '+(S?sp(S.v)*100:0)+'%';$('upInfo').textContent=show&&!st&&S&&sp(S.v)?'🎁 Шанс поймать стрик: до '+sp(S.v)*100+'%':''},0);
  w.style.background='conic-gradient(from '+(180-p*180)+'deg,#ffd45a 0,#ff2d4b '+p*360+'deg,#26151a 0)';
  $('upPct').textContent=p?(Math.floor(p*1000)/10)+'%':'❄';
  $('upS').innerHTML=S?card(S):'<i>⌄</i><span>Выберите ставку</span>';$('upT').innerHTML=T?card(T):'<i>⌃</i><span>Выберите цель</span>';
@@ -9003,7 +9003,7 @@ function grid(){q('[data-tab-up]').forEach(function(b){b.classList.toggle('on',b
  if(!l.length){g.innerHTML='<p>'+(tab==='stake'&&src==='own'?'У вас пока нет подарков. Купите во вкладке «Магазин».':'Ничего не найдено')+'</p>';return}
  l.forEach(function(x){var b=document.createElement('button'),sel=tab==='stake'?S:T;b.type='button';b.className='up-item'+(sel&&sel.n===x.n&&sel.v===x.v&&!sel.own===!x.own?' on':'');
   b.innerHTML=card(x)+(x.c>1?'<em>×'+x.c+'</em>':'');
-  b.onclick=function(){if(busy)return;if(tab==='stake'){S=x;if(T&&(T.v<S.v*1.2||T.v>S.v*100))T=null;tab='target'}else T=x;$('upMsg').textContent='';grid();draw();if(T&&S)$('upRing').scrollIntoView({block:'center',behavior:'smooth'})};g.appendChild(b)})
+  b.onclick=function(){if(busy)return;if(tab==='stake'){S=x;if(T&&(T.v<S.v*1.2||T.v>(S.v+X())*100))T=null;tab='target'}else T=x;$('upMsg').textContent='';grid();draw();if(T&&S)$('upRing').scrollIntoView({block:'center',behavior:'smooth'})};g.appendChild(b)})
 }
 function rnd(){var a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/4294967296}
 var turbo=false,AC;$('upTurbo').onclick=function(){turbo=!turbo;this.textContent='⚡ Турбо: '+(turbo?'вкл':'выкл');this.className=turbo?'on':''};
@@ -9018,18 +9018,21 @@ $('upGo').onclick=function(){var st=A.state(),p=chance(),s=S,t=T,x=X();if(busy||
  st.stars-=x;var r=rnd(),win=r<p;
  if(win){if(t.p)A.add(t.p,{id:'upgrade'});else st.stars+=t.v}
  busy=true;A.commit();$('upGo').disabled=true;$('upMsg').textContent='';
- var el=$('upArrow'),dur=turbo?1300:7000;el.style.transitionDuration=dur+'ms';spinSound(dur);turn=Math.ceil(turn/360)*360+(turbo?1080:2880)+180-p*180+r*360;var fake=win&&p<.95&&rnd()<.12,end=turn;if(fake)turn=end-(r+.025)*360;el.style.transform='rotate('+turn+'deg)';
+ var el=$('upArrow'),dur=turbo?1300:7000;el.style.transitionDuration=dur+'ms';spinSound(dur);turn=Math.ceil(turn/360)*360+(turbo?1080:2880)+180-p*180+r*360;var was=isStreak();var fake=win&&p<.95&&rnd()<.12,end=turn;if(fake)turn=end-(r+.025)*360;el.style.transform='rotate('+turn+'deg)';
  if(fake)setTimeout(function(){var d=$('page-upgrade');d.classList.add('shake');boom();$('upMsg').textContent='⚡ Докручивает…';turn=end;el.style.transitionDuration='1400ms';el.style.transform='rotate('+end+'deg)';setTimeout(function(){d.classList.remove('shake')},700)},dur+450);
- setTimeout(function(){busy=false;if(s.own&&window.ANMIlog)ANMIlog('Апгрейд: '+s.n+' → '+t.n+(win?' · улучшено':' · не улучшено'),0,'game');$('upMsg').textContent=win?'🎉 Выигрыш: '+t.n:'❄️ Не повезло';if(s.own){S=null;tab='stake'}draw();grid();if(win){if(window.ANMIwin)ANMIwin()}else loseSound();streak(win,s,t)},dur+(fake?2000:100));
+ setTimeout(function(){busy=false;if(s.own&&window.ANMIlog)ANMIlog('Апгрейд: '+s.n+' → '+t.n+(win?' · улучшено':' · не улучшено'),0,'game');$('upMsg').textContent=win?'🎉 Выигрыш: '+t.n:'❄️ Не повезло';if(s.own){S=null;tab='stake'}draw();grid();if(win){if(window.ANMIwin)ANMIwin()}else loseSound();streak(win,s,t,r,p,was)},dur+(fake?2000:100));
 };
-var STREAK_CHANCE=.005,run=0,on=false,safe=false;
+var LV=[50,45,40,35,30,25,20,15,10,5,1],run=0,on=false,safe=false,SS,ST;
+var SHOW=.4,show=Math.random()<SHOW;
+function sp(v){return v>=400?.05:v>=15?.01:0}
+function isStreak(){return on&&S===SS&&T===ST&&!X()}
 function owned(l){var i=(A.state().collection||[]).filter(function(i){return i.label===l})[0];return i&&{own:i,p:i,n:i.label,v:Math.floor(i.sellStars),c:i.count||1}}
-function next(x){S=x;var l=cat.filter(function(p){return p.v>=x.v*1.8&&p.v<=x.v*2.3}).sort(function(a,b){return Math.abs(a.v-x.v*2)-Math.abs(b.v-x.v*2)})[0];if(!l){on=false;return}T={p:l,n:l.label,v:l.v};$('upAdd').value=0;grid();draw()}
-function streak(win,s,t){if(on){if(win){run++;if(run===2)safe=true}else if(safe){safe=false;A.add(s.p,{id:'upgrade'});A.commit();$('upMsg').textContent='🛡 Сейв! Подарок вернулся';next(owned(s.n));return}else{on=false;return}}
- else{if(!win||!t.p||rnd()>=STREAK_CHANCE)return;run=0;safe=false}
- var x=owned(t.n);if(!x)return;var ask=function(ok){on=ok;if(ok){next(x);if(on)$('upMsg').textContent='🔥 Стрик ×'+(run+1)+(safe?' · есть сейв':'')+' — жми «Улучшить»'}};
- var m='🔥 Стрик! Поставить «'+x.n+'» на следующий подарок (шанс около 50%)? Отмена — забрать.';var tg=window.Telegram&&Telegram.WebApp;if(tg&&tg.showConfirm)tg.showConfirm(m,ask);else ask(confirm(m))}
-$('upAdd').oninput=function(){$('upAddV').textContent=X()+' ⭐';draw()};
+function next(x){S=x;var l=cat.filter(function(p){return p.v>=x.v*1.8&&p.v<=x.v*2.3}).sort(function(a,b){return Math.abs(a.v-x.v*2)-Math.abs(b.v-x.v*2)})[0];if(!l){on=false;return}T={p:l,n:l.label,v:l.v};$('upAdd').value=0;SS=S;ST=T;grid();draw()}
+function streak(win,s,t,r,p,was){var had=show;show=Math.random()<SHOW;setTimeout(draw,0);if(was){if(win){run++;if(run===2)safe=true}else if(safe){safe=false;A.add(s.p,{id:'upgrade'});A.commit();next(owned(s.n));$('upMsg').textContent='🛡 Сейв! Подарок вернулся';return}else{on=false;draw();return}}
+ else{on=false;if(!had||!win||!t.p||Math.abs(r-p/2)>=Math.min(sp(s.v),p)/2)return;run=0;safe=false}
+ var x=owned(t.n);if(!x)return;var ask=function(ok){on=ok;if(ok){next(x);if(on)$('upMsg').textContent='🔥 Стрик ×'+(run+1)+(safe?' · есть сейв':'')+' — жми «Улучшить»'}else draw()};
+ var m='🔥 Стрик! Поставить «'+x.n+'» дальше с шансом '+LV[Math.min(run,10)]+'%? Отмена — забрать подарок.';var tg=window.Telegram&&Telegram.WebApp;if(tg&&tg.showConfirm)tg.showConfirm(m,ask);else ask(confirm(m))}
+$('upAdd').oninput=function(){draw();grid()};
 q('[data-q]').forEach(function(b){b.onclick=function(){if(busy||!S){$('upMsg').textContent='Сначала выберите подарок';return}var want=(S.v+X())*b.dataset.q;var l=cat.filter(function(p){return p.v>=S.v*1.2}).sort(function(a,c){return Math.abs(a.v-want)-Math.abs(c.v-want)})[0];if(l){T={p:l,n:l.label,v:l.v};grid();draw()}}});
 q('[data-tab-up]').forEach(function(b){b.onclick=function(){tab=b.dataset.tabUp;grid()}});
 q('[data-src]').forEach(function(b){b.onclick=function(){src=b.dataset.src;grid()}});
@@ -9743,5 +9746,19 @@ var dm=$('donateModal');if(dm)new MutationObserver(function(){if(dm.classList.co
 #upChips{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0}#upChips button{padding:12px 0;border-radius:12px;border:1px solid #63202a;background:#2a1016;color:#fff;font-weight:700}
 .up-bal{display:grid;grid-template-columns:1fr auto;gap:8px;padding:12px;margin-bottom:10px;border-radius:16px;border:1px solid #63202a;background:#1d0a0f;color:#fff}.up-bal input{grid-column:1/3;width:100%;accent-color:#ff2d4b}
 #page-upgrade.shake{animation:shk .12s linear 6}@keyframes shk{25%{transform:translate(-9px,4px)}75%{transform:translate(9px,-4px)}}
-</style></body>
+</style><style>
+#page-upgrade{background:radial-gradient(ellipse at 60% 45%,#1a1c3d,transparent 65%),radial-gradient(ellipse at 10% 85%,#0f2636,transparent 45%),#070914!important}
+#upSky{position:fixed;inset:0;pointer-events:none;z-index:0}#page-upgrade>*:not(#upSky):not(.hm-close){position:relative;z-index:1}
+#page-upgrade .up-dial{width:280px!important;height:280px!important;position:relative!important;margin:16px auto!important;background:none!important;border:0!important;box-shadow:none!important}
+#page-upgrade .up-ticks{display:none}
+#page-upgrade #upRing{position:absolute!important;inset:10px!important;border-radius:50%;-webkit-mask:radial-gradient(farthest-side,#0000 calc(100% - 20px),#000 calc(100% - 19px));mask:radial-gradient(farthest-side,#0000 calc(100% - 20px),#000 calc(100% - 19px))}
+#page-upgrade .up-core{position:absolute!important;inset:42px!important;border-radius:50%;background:#0d1024!important;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #ffffff22!important}
+#page-upgrade #upArrow{position:absolute!important;inset:0!important;width:auto!important;height:auto!important;background:none!important;border:0!important;margin:0!important;clip-path:none!important;pointer-events:none;z-index:3;transform-origin:50% 50%!important}
+#page-upgrade #upArrow::before{display:none}#page-upgrade #upArrow::after{content:'';position:absolute;top:-2px;left:calc(50% - 5px);width:10px;height:46px;background:#ffd21f;clip-path:polygon(50% 100%,0 40%,50% 0,100% 40%);filter:drop-shadow(0 0 6px #ffd21f)}
+#upStar{display:none;position:absolute;left:calc(50% - 22px);bottom:-2px;width:44px;height:44px;border-radius:12px;background:#e0263a;box-shadow:0 0 18px #ff2d4b;font:24px/44px sans-serif;text-align:center;z-index:2}
+#upInfo{text-align:center;color:#ffd76a;margin:0 0 8px}
+</style>
+<script>(function(){var P=document.getElementById('page-upgrade'),c=document.createElement('canvas');c.id='upSky';P.prepend(c);var x=c.getContext('2d'),a=[],i;for(i=0;i<70;i++)a.push([Math.random(),Math.random(),Math.random()*1.6+.6,Math.random()*.0012+.0004]);
+(function f(){requestAnimationFrame(f);if(!P.offsetHeight)return;var w=c.width=innerWidth,h=c.height=innerHeight;x.fillStyle='#dfe6ff';a.forEach(function(d){d[1]+=d[3];if(d[1]>1){d[1]=0;d[0]=Math.random()}x.globalAlpha=d[2]/2.2;x.beginPath();x.arc(d[0]*w,d[1]*h,d[2],0,7);x.fill()})})()})()</script>
+</body>
 </html>
