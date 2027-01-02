@@ -9760,7 +9760,17 @@ var dm=$('donateModal');if(dm)new MutationObserver(function(){if(dm.classList.co
 #upInfo{text-align:center;color:#ffd76a;margin:0 0 8px}
 #page-upgrade #upRing{box-shadow:none!important}
 </style>
-<script>(function(){var P=document.getElementById('page-upgrade'),c=document.createElement('canvas');c.id='upSky';P.prepend(c);var x=c.getContext('2d'),a=[],i;for(i=0;i<70;i++)a.push([Math.random(),Math.random(),Math.random()*1.6+.6,Math.random()*.0012+.0004]);
-(function f(){requestAnimationFrame(f);if(!P.offsetHeight)return;var w=c.width=innerWidth,h=c.height=innerHeight;x.fillStyle='#dfe6ff';a.forEach(function(d){d[1]+=d[3];if(d[1]>1){d[1]=0;d[0]=Math.random()}x.globalAlpha=d[2]/2.2;x.beginPath();x.arc(d[0]*w,d[1]*h,d[2],0,7);x.fill()})})()})()</script>
+
+<style id="spaceBg">
+html{background:radial-gradient(ellipse at 85% 14%,#0f2230,transparent 35%),radial-gradient(ellipse at 55% 48%,#181b3b,transparent 60%),radial-gradient(ellipse at 12% 86%,#0e2234,transparent 40%),#060912!important;background-attachment:fixed!important;min-height:100%}
+html:root body:not(#_),html:root body:not(#_) .app,html:root body:not(#_) .page,html:root body:not(#_) [id^="page-"]{background:transparent!important;animation:none!important}
+body::before,body::after,.page::before,.page::after,[id^="page-"]::before,[id^="page-"]::after{display:none!important}
+#themeFX,#iceSnow,.ice-frost,.theme-frame,.ice-corners,.ice-shell,#upSky{display:none!important}
+#spaceStars{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+</style>
+<script>(function(){var c=document.createElement('canvas');c.id='spaceStars';document.body.prepend(c);var x=c.getContext('2d'),a=[],i,w,h;
+function size(){w=c.width=innerWidth;h=c.height=innerHeight}size();addEventListener('resize',size);
+for(i=0;i<60;i++)a.push([Math.random(),Math.random(),Math.random()*1.4+.6,Math.random()*.001+.0004]);
+(function f(){requestAnimationFrame(f);x.clearRect(0,0,w,h);x.fillStyle='#dfe6ff';a.forEach(function(d){d[1]+=d[3];if(d[1]>1){d[1]=0;d[0]=Math.random()}x.globalAlpha=d[2]/2;x.beginPath();x.arc(d[0]*w,d[1]*h,d[2],0,7);x.fill()})})()})()</script>
 </body>
 </html>
